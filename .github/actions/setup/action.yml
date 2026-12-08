@@ -1,0 +1,22 @@
+name: Set up
+description: Installs the pinned Node and pnpm versions and the project's dependencies. Check out the repo first.
+
+runs:
+  using: composite
+  steps:
+    # Installs the Node and pnpm versions pinned in mise.toml.
+    - uses: jdx/mise-action@v5
+
+    - name: Find the pnpm store
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@v6
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+
+    - shell: bash
+      run: pnpm install --frozen-lockfile

@@ -1,9 +1,14 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  # Lets the deploy workflow run these checks on main before it publishes.
+  workflow_call:
+    inputs:
+      build:
+        description: Also build the site. The deploy workflow turns this off because it builds the site itself.
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -20,20 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Installs the Node and pnpm versions pinned in mise.toml.
-      - uses: jdx/mise-action@v5
-
-      - name: Find the pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/cache@v6
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-${{ runner.os }}-
-
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       # Each check runs even if an earlier one failed, so one push shows every problem.
       - name: Typecheck
@@ -51,41 +43,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test
 
+      # On pull requests there are no inputs, so this runs.
       - name: Build
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.build != false }}
         run: pnpm build
-
-      # The site fetches data/*.json at runtime, so the published data ships beside the app.
-      # These two steps only run on main, and only if every check above passed.
-      - name: Add data/ to the site
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          mkdir -p apps/web/out/data
-          cp -R data/. apps/web/out/data/
-          rm -f apps/web/out/data/.gitkeep
-
-      - name: Upload the site
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: apps/web/out
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: check
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    # Let a deploy that has started finish; a newer push deploys after it.
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
