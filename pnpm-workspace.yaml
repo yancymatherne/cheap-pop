@@ -1,3 +1,6 @@
 packages:
   - apps/*
   - packages/*
+
+# Prefix recursive script output with the package it came from.
+stream: true
