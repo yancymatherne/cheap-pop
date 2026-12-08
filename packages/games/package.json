@@ -13,5 +13,8 @@
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
     "@cheap-pop/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }

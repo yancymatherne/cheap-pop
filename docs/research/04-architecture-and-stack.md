@@ -51,11 +51,15 @@ export default defineGame({
   url: "https://www.nytimes.com/games/wordle/",
   tags: ["guesses"],
   puzzle: { kind: "numbered", epoch: "2021-06-19" },  // or { kind: "dated" }
-  detect, parse,                   // from ./parse
-  points: { v: 1, table: { 1: 100, 2: 90, 3: 75, 4: 55, 5: 35, 6: 20, X: 0 } },
+  better: "lower",
+  parse,                           // from ./parse: finds every share in a message
+  points: { v: 1, of: (share) => table[share.attempts ?? "X"] },
+  botch: (share) => !share.solved || share.attempts === 6,
   achievements,                    // optional, from ./achievements
 });
 ```
+
+The fields and the conventions for adding a game are documented in [`packages/games/README.md`](../../packages/games/README.md).
 
 - **Puzzle identity** is either **numbered** (`epoch` maps puzzle number → date, e.g. Wordle) or **dated** (the share text carries a date such as "September 3rd" with no number or year; the year is inferred from the message timestamp, with care around New Year).
 - **Game families:** games built on one engine share one format (e.g. GeoSports, GeoHistory, GeoFooty and the planned GeoScreen, which share "<Name> · <date> <score> / 1,000" plus one colored circle per question). A family parser lives in `games/src/_families/<family>.ts`; each game folder uses it with its own name, URL, max score, points mapping, perfect rule and botch cutoff.
