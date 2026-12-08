@@ -43,7 +43,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test
 
-      # On pull requests there are no inputs, so this runs.
+      # Always on pull requests, where there are no inputs; otherwise as the caller asks.
       - name: Build
-        if: ${{ !cancelled() && inputs.build != false }}
+        if: ${{ !cancelled() && (github.event_name == 'pull_request' || inputs.build) }}
         run: pnpm build
