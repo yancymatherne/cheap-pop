@@ -5,10 +5,10 @@ on:
   # Lets the deploy workflow run these checks on main before it publishes.
   workflow_call:
     inputs:
-      build:
-        description: Also build the site. The deploy workflow turns this off because it builds the site itself.
+      skip-build:
+        description: Skip building the site. The deploy workflow sets this because it builds the site itself.
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +43,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test
 
-      # Always on pull requests, where there are no inputs; otherwise as the caller asks.
       - name: Build
-        if: ${{ !cancelled() && (github.event_name == 'pull_request' || inputs.build) }}
+        if: ${{ !cancelled() && !inputs.skip-build }}
         run: pnpm build

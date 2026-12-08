@@ -20,7 +20,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       # The build job below builds the site, so CI does not need to build it too.
-      build: false
+      skip-build: true
 
   build:
     name: Build the site
