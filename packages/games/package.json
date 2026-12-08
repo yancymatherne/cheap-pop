@@ -1,0 +1,17 @@
+{
+  "name": "@cheap-pop/games",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One folder per game: parser, points table, metadata.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@cheap-pop/core": "workspace:*",
+    "@cheap-pop/schema": "workspace:*"
+  }
+}

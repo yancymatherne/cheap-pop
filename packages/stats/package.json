@@ -1,0 +1,18 @@
+{
+  "name": "@cheap-pop/stats",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Metrics, leaderboards, achievements, records and stories.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@cheap-pop/core": "workspace:*",
+    "@cheap-pop/schema": "workspace:*",
+    "@cheap-pop/games": "workspace:*"
+  }
+}

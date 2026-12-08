@@ -1,0 +1,16 @@
+{
+  "name": "@cheap-pop/schema",
+  "version": "0.0.0",
+  "private": true,
+  "description": "zod contract for facts and published data files.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@cheap-pop/core": "workspace:*"
+  }
+}
