@@ -244,12 +244,12 @@ issue("CH-070", "Scaffold command for new games", "M5", ["area:games", "type:cho
       "`pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.",
       ["Scaffolded game passes lint and an empty test", "Documented in CONTRIBUTING"],
       ["CH-013", "CH-008"], ["arch"])
-issue("CH-059", "GeoHistory and GeoScreen", "M5", ["area:games", "type:feature", "good first issue"],
+issue("CH-059", "GeoHistory and GeoScreen", "M5", ["area:games", "type:feature"],
       "Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).", GAME_DONE, ["CH-015", "CH-070"], ["cat"])
 issue("CH-061", "NYT family helper and Connections", "M5", ["area:games", "type:feature"],
       "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.",
       GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-062", "MapTap", "M5", ["area:games", "type:feature", "good first issue"],
+issue("CH-062", "MapTap", "M5", ["area:games", "type:feature"],
       "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.",
       GAME_DONE, ["CH-014", "CH-070"], ["cat"])
 issue("CH-063", "Britannica family helper and Tightrope", "M5", ["area:games", "type:feature"],
@@ -261,7 +261,7 @@ issue("CH-064", "Revealed", "M5", ["area:games", "type:feature"],
 issue("CH-065", "The Loop", "M5", ["area:games", "type:feature"],
       "Subject and date line, ✅ result, five circles (meaning from CH-068).",
       GAME_DONE, ["CH-063", "CH-068"], ["cat"])
-issue("CH-066", "digit.party", "M5", ["area:games", "type:feature", "good first issue"],
+issue("CH-066", "digit.party", "M5", ["area:games", "type:feature"],
       "Numbered by day; raw points and percent of the daily max; points from percent.",
       GAME_DONE, ["CH-014", "CH-070"], ["cat"])
 issue("CH-067", "Krillion", "M5", ["area:games", "type:feature"],

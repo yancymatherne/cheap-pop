@@ -1,0 +1,84 @@
+# Contributing to Cheap Pop
+
+Cheap Pop is a hobby project with one owner, but it is built to be easy to pick up. This page covers setup, the everyday commands, and the few rules that matter.
+
+## Setup
+
+You need [mise](https://mise.jdx.dev), which installs the pinned Node and pnpm versions from `mise.toml`.
+
+```
+mise install
+pnpm install
+```
+
+Without mise, install Node 26 and any recent pnpm; pnpm switches itself to the version pinned in `package.json`.
+
+## Commands
+
+Run these from the repo root.
+
+| Command          | What it does                                                    |
+| ---------------- | --------------------------------------------------------------- |
+| `pnpm dev`       | Starts the web app at http://localhost:3000/cheap-pop           |
+| `pnpm check`     | Everything CI runs: typecheck, lint, format check, tests, build |
+| `pnpm typecheck` | Type-checks every package                                       |
+| `pnpm lint`      | Oxlint, including the package boundary rules                    |
+| `pnpm format`    | Formats with Prettier (`pnpm format:check` only checks)         |
+| `pnpm test`      | Runs the tests once (`pnpm test:watch` to watch)                |
+| `pnpm build`     | Builds the static site into `apps/web/out`                      |
+
+## Privacy: the one rule that cannot bend
+
+This repo and the site are public, and git history is hard to scrub.
+
+- **Never commit** real names, phone numbers, WhatsApp IDs, chat exports, the SQLite store or `aliases.yaml`. They belong in `~/.cheap-pop`, outside the repo.
+- **Never paste** chat text that is not a puzzle result into code, fixtures, issues, pull requests or screenshots.
+- **Fixtures** are real share texts with every name removed.
+
+The full rules are in [`docs/research/02-data-pipeline-and-privacy.md`](docs/research/02-data-pipeline-and-privacy.md).
+
+## How work flows
+
+1. **Pick an issue.** Work is planned as issues, grouped into milestones, each with a "Done when" checklist. An issue can start once the issues blocking it are closed.
+2. **Branch** from `main` as `<issue number>-<short-name>`, for example `7-repo-hygiene`.
+3. **One issue is about one pull request.** The pull request template asks for a summary, the issue's checklist and what you tested. Start the description with `Closes #<issue>`.
+4. **CI must pass.** Run `pnpm check` before pushing to see the same result locally.
+
+When something has to differ from what the issue says, say so in the pull request, and comment on the issue if the reason will matter later.
+
+### Opening issues
+
+Use a template: **Feature**, **Bug**, **Decision**, **New game** or **Discover**. Every issue gets one `type:` label (the templates set it) and one or more `area:` labels.
+
+| Label                                                                                         | Use                  |
+| --------------------------------------------------------------------------------------------- | -------------------- |
+| `area:infra`, `area:core`, `area:ingest`, `area:games`, `area:stats`, `area:web`, `area:docs` | Where the work lives |
+| `type:epic`, `type:feature`, `type:chore`, `type:decision`, `type:discover`, `type:bug`       | What kind of work    |
+
+## Code layout
+
+```
+apps/web        Next.js static export; contains no data
+apps/ingest     Local CLI: export → SQLite → data/
+packages/core   Shared types and helpers
+packages/schema zod contracts for facts and published files
+packages/games  One folder per game: parser, points, metadata
+packages/stats  Metrics, leaderboards, achievements, records
+data/           Published JSON only, written by ingest
+```
+
+Dependencies flow one way: `core ← schema ← games ← stats ← apps`. A package imports only from packages to its left, always by name (`@cheap-pop/core`), never by relative path. Lint enforces this.
+
+Packages ship TypeScript source and have no build step. The architecture is described in [`docs/research/04-architecture-and-stack.md`](docs/research/04-architecture-and-stack.md).
+
+## Tests
+
+Tests sit next to the code as `*.test.ts` and run with Vitest. Parsers are tested with snapshots: feed in a sample, snapshot the parsed result. To accept an intended change, run `pnpm test -u` and review the snapshot diff before committing. CI never writes snapshots; a missing or changed one fails.
+
+## Adding a game
+
+Open a **New game** issue with anonymized samples. Each game lives in its own folder under `packages/games/src` with its parser, points table, metadata and tests, and is added to the registry. Formats seen so far are in [`docs/research/07-game-catalog.md`](docs/research/07-game-catalog.md).
+
+## Decisions
+
+Decisions that are cross-cutting, had a real alternative and cannot be explained by the code are recorded as ADRs. See [`docs/adr`](docs/adr/README.md) for the threshold, the template and the list so far.

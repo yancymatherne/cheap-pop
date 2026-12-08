@@ -42,7 +42,7 @@ Milestones overlap: an issue can start as soon as its blockers close, so M3 and 
 - **Dependencies** use GitHub's native blocked-by / blocking links (available on free plans; `gh issue create --blocked-by`).
 - **Epics** become parent issues with sub-issues, so progress shows on each epic.
 - **Decisions** (`type:decision`) are closed by merging an ADR in `docs/adr/`. They block the issues that need their answer.
-- **Games** use the new-game template: samples → parser → tests → points, perfect and botch rules → catalog update. Simple ones are tagged `good first issue`.
+- **Games** use the new-game template: samples → parser → tests → points, perfect and botch rules → catalog update.
 - **Discovery** (`type:discover`): after the first full export (and any later export), review the Falls Count Anywhere report and open one new-game issue per unparsed game.
 
 ### Labels
@@ -51,7 +51,6 @@ Milestones overlap: an issue can start as soon as its blockers close, so M3 and 
 |-------|-----|
 | `area:infra`, `area:core`, `area:ingest`, `area:games`, `area:stats`, `area:web`, `area:docs` | Where the work lives |
 | `type:epic`, `type:feature`, `type:chore`, `type:decision`, `type:discover`, `type:bug` | What kind of work |
-| `good first issue` | Small, well-specified, template-driven |
 
 ## Optional: GitHub Projects board
 

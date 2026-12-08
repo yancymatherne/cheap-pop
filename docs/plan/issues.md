@@ -827,7 +827,7 @@ Discovery from the real export plus one issue per known game and family helper. 
 
 ### CH-059 — GeoHistory and GeoScreen
 
-**Labels:** `area:games`, `type:feature`, `good first issue`
+**Labels:** `area:games`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-015 (GeoGames family helper and GeoSports), CH-070 (Scaffold command for new games)
 
@@ -860,7 +860,7 @@ Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrde
 
 ### CH-062 — MapTap
 
-**Labels:** `area:games`, `type:feature`, `good first issue`
+**Labels:** `area:games`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
 
@@ -926,7 +926,7 @@ Subject and date line, ✅ result, five circles (meaning from CH-068).
 
 ### CH-066 — digit.party
 
-**Labels:** `area:games`, `type:feature`, `good first issue`
+**Labels:** `area:games`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
 

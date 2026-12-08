@@ -558,7 +558,7 @@ issues:
   - id: CH-059
     title: "GeoHistory and GeoScreen"
     milestone: M5
-    labels: ["area:games", "type:feature", "good first issue"]
+    labels: ["area:games", "type:feature"]
     epic: "CH-058"
     blocked_by: ["CH-015", "CH-070"]
     sub_issues: []
@@ -578,7 +578,7 @@ issues:
   - id: CH-062
     title: "MapTap"
     milestone: M5
-    labels: ["area:games", "type:feature", "good first issue"]
+    labels: ["area:games", "type:feature"]
     epic: "CH-058"
     blocked_by: ["CH-014", "CH-070"]
     sub_issues: []
@@ -618,7 +618,7 @@ issues:
   - id: CH-066
     title: "digit.party"
     milestone: M5
-    labels: ["area:games", "type:feature", "good first issue"]
+    labels: ["area:games", "type:feature"]
     epic: "CH-058"
     blocked_by: ["CH-014", "CH-070"]
     sub_issues: []
