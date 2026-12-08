@@ -158,3 +158,16 @@ vite.config.ts.timestamp-*
 
 # macOS
 .DS_Store
+
+# Private data: never commit. The local store lives in ~/.cheap-pop, outside the
+# repo; these patterns are a second line of defence (docs/research/02).
+WhatsApp Chat*
+_chat.txt
+/exports/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+aliases.yaml
+aliases.yml
+.cheap-pop/

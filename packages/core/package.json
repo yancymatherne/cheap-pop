@@ -1,0 +1,13 @@
+{
+  "name": "@cheap-pop/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Facts types, define* helpers and shared helpers.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc"
+  }
+}

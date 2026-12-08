@@ -1,0 +1,19 @@
+{
+  "name": "@cheap-pop/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local CLI: WhatsApp export to SQLite to data/.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@cheap-pop/core": "workspace:*",
+    "@cheap-pop/schema": "workspace:*",
+    "@cheap-pop/games": "workspace:*",
+    "@cheap-pop/stats": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
