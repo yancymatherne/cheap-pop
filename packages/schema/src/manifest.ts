@@ -1,0 +1,96 @@
+import type { Game, Player } from "@cheap-pop/core";
+import { z } from "zod";
+import { gameId, playerId, slug, timeZone } from "./fields";
+import { SCHEMA_VERSION } from "./version";
+
+/** A published player. See `Player` in `@cheap-pop/core`. */
+export const playerSchema = z.strictObject({
+  id: playerId,
+  name: z.string().min(1).max(40),
+  slugs: z.array(slug).min(1).max(20),
+  initials: z.string().min(1).max(3),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Expected a color like #0072b2"),
+  avatar: z
+    .string()
+    .max(100)
+    .regex(/^[a-z0-9][a-z0-9/_.-]*$/, "Expected a relative file path")
+    .optional(),
+  city: z.string().min(1).max(60).optional(),
+  tz: timeZone.optional(),
+  mergedInto: playerId.optional(),
+}) satisfies z.ZodType<Player>;
+
+/** A published game. See `Game` in `@cheap-pop/core`. */
+export const gameSchema = z.strictObject({
+  id: gameId,
+  name: z.string().min(1).max(60),
+  url: z.url({ protocol: /^https$/ }).max(200),
+  tags: z
+    .array(z.string().regex(/^[a-z][a-z0-9-]{0,19}$/, "Expected a short lowercase tag"))
+    .max(10),
+}) satisfies z.ZodType<Game>;
+
+function duplicates(values: string[]): string[] {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const value of values) {
+    if (seen.has(value)) repeated.add(value);
+    seen.add(value);
+  }
+  return [...repeated];
+}
+
+/**
+ * `data/manifest.json`: the players, the games and which result files exist.
+ *
+ * Beyond the shape, it checks that IDs and slugs are unique (a slug must lead to one
+ * player) and that every `mergedInto` points at a player in the file.
+ */
+export const manifestSchema = z
+  .strictObject({
+    schemaVersion: z.literal(SCHEMA_VERSION),
+    /** When the data was generated, in UTC. */
+    lastUpdated: z.iso.datetime(),
+    players: z.array(playerSchema),
+    games: z.array(gameSchema),
+    /** The years that have a `results/<year>.json` file, so the site knows what to fetch. */
+    resultYears: z.array(z.int().min(2000).max(2200)),
+  })
+  .superRefine((manifest, ctx) => {
+    const report = (path: string, what: string, values: string[]) => {
+      for (const value of duplicates(values)) {
+        ctx.addIssue({ code: "custom", path: [path], message: `Duplicate ${what}: ${value}` });
+      }
+    };
+    report(
+      "players",
+      "player ID",
+      manifest.players.map((player) => player.id),
+    );
+    report(
+      "players",
+      "player slug",
+      manifest.players.flatMap((player) => player.slugs),
+    );
+    report(
+      "games",
+      "game ID",
+      manifest.games.map((game) => game.id),
+    );
+    report("resultYears", "year", manifest.resultYears.map(String));
+
+    const ids = new Set(manifest.players.map((player) => player.id));
+    manifest.players.forEach((player, index) => {
+      if (player.mergedInto === undefined) return;
+      if (player.mergedInto === player.id || !ids.has(player.mergedInto)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["players", index, "mergedInto"],
+          message: `mergedInto must name another player in the manifest: ${player.mergedInto}`,
+        });
+      }
+    });
+  });
+
+/** The contents of `data/manifest.json`. */
+export type Manifest = z.infer<typeof manifestSchema>;
