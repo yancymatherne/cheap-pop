@@ -42,7 +42,10 @@ The full rules are in [`docs/research/02-data-pipeline-and-privacy.md`](docs/res
 1. **Pick an issue.** Work is planned as issues, grouped into milestones, each with a "Done when" checklist. An issue can start once the issues blocking it are closed.
 2. **Branch** from `main` as `<issue number>-<short-name>`, for example `7-repo-hygiene`.
 3. **One issue is about one pull request.** The pull request template asks for a summary, the issue's checklist and what you tested. Start the description with `Closes #<issue>`.
-4. **CI must pass.** Run `pnpm check` before pushing to see the same result locally.
+4. **CI must pass.** `main` only accepts changes whose CI check is green. Run `pnpm check` before pushing to see the same result locally.
+5. **Squash and merge.** Each pull request lands on `main` as one commit, and merging deploys the site.
+
+The repo owner can push to `main` directly. That exists for one case: the ingest command committing `data/`, which is guarded by the leak check rather than by review.
 
 When something has to differ from what the issue says, say so in the pull request, and comment on the issue if the reason will matter later.
 
@@ -54,6 +57,20 @@ Use a template: **Feature**, **Bug**, **Decision**, **New game** or **Discover**
 | --------------------------------------------------------------------------------------------- | -------------------- |
 | `area:infra`, `area:core`, `area:ingest`, `area:games`, `area:stats`, `area:web`, `area:docs` | Where the work lives |
 | `type:epic`, `type:feature`, `type:chore`, `type:decision`, `type:discover`, `type:bug`       | What kind of work    |
+
+### Finishing a milestone
+
+When the last issue in a milestone closes:
+
+1. Close the milestone's epic issue; GitHub does not close it when its sub-issues close.
+2. Close the milestone.
+3. Create a release from `main`. The version's minor number is the milestone number (`v0.0.0` for M0, `v0.1.0` for M1), the title is the milestone name, and the notes are GitHub's generated list plus a sentence on what the milestone delivered:
+
+   ```
+   gh release create v0.1.0 --target main --title "M1 Thin end-to-end (GeoSports)" --generate-notes --notes "<what it delivered>"
+   ```
+
+A release is a marker, not a deployment: the site is published on every push to `main`.
 
 ## Code layout
 
