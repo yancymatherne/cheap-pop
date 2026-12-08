@@ -1,14 +1,16 @@
 # Cheap Pop — project plan
 
-The work broken into milestones and issues, with dependencies, ready to become GitHub issues when you choose. Nothing here has been pushed to GitHub.
+The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub; M2 onward are still plan-only.
 
 | File | What it is |
 |------|------------|
 | [`issues.md`](issues.md) | Readable plan: every issue with labels, description, done checklist, blocked-by / blocks, and doc links |
 | [`dependencies.md`](dependencies.md) | Mermaid diagrams: milestone graph, one graph per milestone, and the longest dependency chain |
-| [`issues.yaml`](issues.yaml) | The same data, machine-readable, for a future creation script |
+| [`issues.yaml`](issues.yaml) | The same data, machine-readable |
+| [`issue-numbers.json`](issue-numbers.json) | Real GitHub issue number for every `CH-xxx` created so far |
 | [`tools/issues_src.py`](tools/issues_src.py) | **Source of truth.** Edit this, then regenerate |
 | [`tools/generate.py`](tools/generate.py) | Regenerates the three files and validates the plan (unknown IDs, cycles, epics matching milestones) |
+| [`tools/create_issues.py`](tools/create_issues.py) | Creates the GitHub issues for the milestones you name |
 
 Regenerate after editing:
 
@@ -62,11 +64,17 @@ Not required: milestones, labels, epics and blocked-by links already cover track
 
 When the issues are created later, the script can add each one to the board with `gh project item-add` (the CLI needs the `project` scope: `gh auth refresh -s project`).
 
-## Turning this into GitHub issues (later)
+## Turning this into GitHub issues
 
-A small script reading `issues.yaml` would, in dependency order:
+```
+python3 docs/plan/tools/create_issues.py M2 --dry-run
+python3 docs/plan/tools/create_issues.py M2
+```
 
-1. Create labels and milestones.
-2. Create each issue with `gh issue create`, recording the real number for each `CH-xxx`.
-3. Add blocked-by links (`gh issue edit <n> --add-blocked-by <m>`) and attach sub-issues to epics.
-4. Optionally add every issue to the Projects board.
+For the milestones named, the script:
+
+1. Creates any missing labels and the milestone.
+2. Creates the epic, then each issue in dependency order, as a sub-issue of its epic with its blocked-by links, and rewrites `CH-xxx` references to real numbers where they exist.
+3. Records each number in `issue-numbers.json` as it goes, so a re-run skips what already exists. Commit that file afterwards.
+
+Blockers must already be on GitHub or part of the same run, so create milestones roughly in order. It does not add issues to a Projects board.
