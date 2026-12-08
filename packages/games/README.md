@@ -1,0 +1,116 @@
+# @cheap-pop/games
+
+One folder per game. A game's folder is the single place that knows how to read that game's shares and how to score them.
+
+```
+src/
+  define.ts        defineGame() and the GameDef type
+  puzzle.ts        Puzzle identity: numbered or dated, and year inference
+  registry.ts      The explicit list of all games
+  _families/       Shared parsers for games built on one engine
+  <game-id>/
+    index.ts       export default defineGame({ ... })
+    parse.ts       Finds the game's shares in a message
+    parse.test.ts  Snapshot tests against the fixtures
+    fixtures/      Real share texts, with every name removed
+```
+
+This package runs in the browser as well as in the ingest CLI, so game code must not use Node APIs. Tests may.
+
+## Adding a game
+
+1. Create `src/<game-id>/`. The folder name is the game's permanent ID: lowercase, hyphen-separated, and never changed afterwards.
+2. In `index.ts`, default-export a definition:
+
+   ```ts
+   import { defineGame } from "../define";
+   import { parse } from "./parse";
+
+   export default defineGame({
+     id: "example-game", // same as the folder name
+     name: "Example Game",
+     url: "https://example.com/play",
+     tags: ["guesses"],
+     puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1 },
+     better: "lower",
+     parse,
+     points: { v: 1, of: (share) => (share.solved ? 100 - ((share.attempts ?? 1) - 1) * 15 : 0) },
+     botch: (share) => !share.solved,
+   });
+   ```
+
+3. Add it to the list in `registry.ts`.
+
+`registry.test.ts` fails if a folder is not in the list, if the list names a game with no folder, or if a definition's `id` differs from its folder name. Folders whose names start with `_` are not games and are skipped.
+
+To remove a game, delete its folder and its registry line.
+
+## What a definition holds
+
+| Field                       | What it is                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| `id`, `name`, `url`, `tags` | What gets published about the game                                                               |
+| `puzzle`                    | How the game identifies its puzzles (below)                                                      |
+| `better`                    | Whether a higher or a lower raw score is better                                                  |
+| `parse(text)`               | Returns every share of this game found in a message, each with its `start` and `end` in the text |
+| `points`                    | `{ v, of(share) }`: the share's 0 to 100 points, and a version to raise when the mapping changes |
+| `botch(share)`              | Whether the share is a fail or a bottom-tier result                                              |
+| `achievements`              | Optional badges that only make sense for this game                                               |
+
+`parse` scans the whole message, because one message can hold several shares mixed with chat. It should match only on the game's strong anchors, such as a header line or a domain, and end each share where the share format ends. A share says what the text says; the player, the resolved date and the points are added by ingest.
+
+## Puzzle identity
+
+A result belongs to its puzzle's day, not to the day it was posted.
+
+- **Numbered** games (`{ kind: "numbered", epoch, epochNumber? }`) carry a puzzle number. `epoch` is the date of puzzle `epochNumber`, which defaults to 0. Any known pairing of a number and its date works.
+- **Dated** games (`{ kind: "dated" }`) carry a date, often with no year. `resolvePuzzle` picks the year that puts the date nearest to when the message was posted, so a December 31 puzzle posted on January 1 lands in the old year and a January 1 puzzle posted while it is still December 31 elsewhere lands in the new one. A date that cannot be placed within about six months of the post is rejected, not guessed.
+
+A parser returns the puzzle as written, `{ number }` or `{ month, day, year? }`, and `resolvePuzzle(identity, ref, postedAt)` turns it into the puzzle key and date.
+
+## Families
+
+Some games run on one engine and share a format. The GeoGames (GeoSports, GeoHistory, GeoScreen) all post a header, a score out of 1,000, five round emojis and a domain, and differ only in name, link and themed emoji.
+
+A family is one function in `src/_families/<family>.ts` that holds what the games share and takes what differs as its config:
+
+```ts
+// src/_families/score-out-of.ts
+import { defineGame, type GameFamily } from "../define";
+
+interface Config {
+  id: string;
+  name: string;
+  url: string;
+  max: number;
+}
+
+export const scoreOutOf: GameFamily<Config> = (config) =>
+  defineGame({
+    id: config.id,
+    name: config.name,
+    url: config.url,
+    tags: ["score"],
+    puzzle: { kind: "dated" },
+    better: "higher",
+    parse: (text) => parseScoreOutOf(text, config), // the shared parser
+    points: { v: 1, of: (share) => (Number(share.meta?.score) / config.max) * 100 },
+    botch: (share) => Number(share.meta?.score) < config.max * 0.4,
+  });
+```
+
+Each game in the family still has its own folder, registry line, fixtures and tests. Its `index.ts` is just the call:
+
+```ts
+// src/example-geo/index.ts
+import { scoreOutOf } from "../_families/score-out-of";
+
+export default scoreOutOf({
+  id: "example-geo",
+  name: "Example Geo",
+  url: "https://example.com",
+  max: 1000,
+});
+```
+
+Keep a family to what the games truly share. When one game needs a different rule, pass it in through the config, or give that game a definition of its own.

@@ -1,0 +1,121 @@
+/**
+ * Puzzle identity: turning what a share says about its puzzle into a stable key and
+ * the puzzle's date.
+ *
+ * Results are keyed by the puzzle's day, not by when they were posted, so a result
+ * posted late at night or the next morning still lands on the right day.
+ *
+ * @see docs/research/02-data-pipeline-and-privacy.md
+ */
+import type { IsoDate } from "@cheap-pop/core";
+
+/**
+ * How a game identifies its puzzles.
+ *
+ * - `numbered`: shares carry a puzzle number that goes up by one each day (Wordle,
+ *   Connections). `epoch` is the date of puzzle number `epochNumber`, which defaults
+ *   to 0. Any known pairing works: for a game whose puzzle #1 ran on 2023-06-12, use
+ *   `{ epoch: "2023-06-12", epochNumber: 1 }`.
+ * - `dated`: shares carry the puzzle's date, often without a year ("Dec 7th").
+ */
+export type PuzzleIdentity =
+  { kind: "numbered"; epoch: IsoDate; epochNumber?: number } | { kind: "dated" };
+
+/** What a parser read from a share: a puzzle number, or a date that may lack its year. */
+export type PuzzleRef = { number: number } | { month: number; day: number; year?: number };
+
+/** A resolved puzzle: its key within the game and the day it belongs to. */
+export interface ResolvedPuzzle {
+  /** The puzzle number as text for numbered games, the date for dated ones. */
+  puzzle: string;
+  date: IsoDate;
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * A dated share with no year is matched to the nearest year. Anything that would land
+ * further than this from the day it was posted is treated as unreadable, not guessed.
+ */
+const MAX_DAYS_FROM_POST = 180;
+
+/** Builds a UTC date, or `null` when the parts are not a real calendar date. */
+function utcDate(year: number, month: number, day: number): Date | null {
+  if (![year, month, day].every(Number.isInteger)) return null;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const real =
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  return real ? date : null;
+}
+
+function toIsoDate(date: Date): IsoDate {
+  return date.toISOString().slice(0, 10);
+}
+
+function parseIsoDate(value: IsoDate): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  return utcDate(Number(match[1]), Number(match[2]), Number(match[3]));
+}
+
+/** Whether `value` is a real calendar date written as `YYYY-MM-DD`. */
+export function isIsoDate(value: string): boolean {
+  return parseIsoDate(value) !== null;
+}
+
+/**
+ * Picks the year for a date that was shared without one, such as "Dec 31st".
+ *
+ * It chooses the year that puts the date closest to when the message was posted. That
+ * handles both sides of New Year: a December 31 puzzle posted on January 1 belongs to
+ * the year before, and a January 1 puzzle posted while it is still December 31
+ * somewhere belongs to the year after.
+ *
+ * @param postedAt - When the message was posted. Only its date matters.
+ * @returns The year, or `null` when no nearby year makes it a real date within about
+ *   six months of the post (February 30, or February 29 far from a leap year).
+ */
+export function inferYear(month: number, day: number, postedAt: Date): number | null {
+  const postedYear = postedAt.getUTCFullYear();
+  let best: { year: number; distance: number } | null = null;
+
+  for (const year of [postedYear - 1, postedYear, postedYear + 1]) {
+    const candidate = utcDate(year, month, day);
+    if (!candidate) continue;
+    const distance = Math.abs(candidate.getTime() - postedAt.getTime()) / DAY_MS;
+    if (!best || distance < best.distance) best = { year, distance };
+  }
+
+  return best && best.distance <= MAX_DAYS_FROM_POST ? best.year : null;
+}
+
+/**
+ * Resolves what a share says about its puzzle into a key and a date.
+ *
+ * @param identity - How the game identifies puzzles.
+ * @param ref - What the parser read from the share.
+ * @param postedAt - When the message was posted; used only to infer a missing year.
+ * @returns The puzzle, or `null` when the reference cannot be a real puzzle: the wrong
+ *   kind for the game, a number before the game's first, or a date that does not exist.
+ */
+export function resolvePuzzle(
+  identity: PuzzleIdentity,
+  ref: PuzzleRef,
+  postedAt: Date,
+): ResolvedPuzzle | null {
+  if (identity.kind === "numbered") {
+    if (!("number" in ref) || !Number.isInteger(ref.number)) return null;
+    const epochNumber = identity.epochNumber ?? 0;
+    const epoch = parseIsoDate(identity.epoch);
+    if (!epoch || ref.number < epochNumber) return null;
+    const date = new Date(epoch.getTime() + (ref.number - epochNumber) * DAY_MS);
+    return { puzzle: String(ref.number), date: toIsoDate(date) };
+  }
+
+  if (!("month" in ref)) return null;
+  const year = ref.year ?? inferYear(ref.month, ref.day, postedAt);
+  if (year === null) return null;
+  const date = utcDate(year, ref.month, ref.day);
+  if (!date) return null;
+  return { puzzle: toIsoDate(date), date: toIsoDate(date) };
+}

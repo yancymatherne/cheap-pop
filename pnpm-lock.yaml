@@ -294,6 +294,10 @@ importers:
       '@cheap-pop/schema':
         specifier: workspace:*
         version: link:../schema
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
 
   packages/schema:
     dependencies:
