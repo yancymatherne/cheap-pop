@@ -46,11 +46,14 @@ flowchart TD
   CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]
   CH007["CH-007<br/>Deploy workflow to GitHub Pages"]
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]
+  CH009["CH-009<br/>README: quick start and development"]
   CH002 --> CH003
   CH002 --> CH006
   CH003 --> CH007
   CH006 --> CH007
   CH002 --> CH008
+  CH007 --> CH009
+  CH008 --> CH009
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
@@ -183,6 +186,7 @@ flowchart TD
   CH055["CH-055<br/>Game detail screen"]
   CH056["CH-056<br/>The Card screen"]
   CH057["CH-057<br/>Accessibility and responsive pass"]
+  CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
   CH006 --> CH048
   CH048 --> CH049
   CH003 --> CH049
@@ -206,9 +210,14 @@ flowchart TD
   CH053 --> CH057
   CH055 --> CH057
   CH056 --> CH057
+  CH009 --> CH092
+  CH025 --> CH092
+  CH057 --> CH092
   CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
   CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext
+  CH009["CH-009<br/>README: quick start and development"]:::ext
   CH023["CH-023<br/>web: data client and first GeoSports page"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
   CH038["CH-038<br/>Points per game and scoringVersion"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH041["CH-041<br/>Puzzler Rating"]:::ext

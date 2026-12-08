@@ -4,11 +4,11 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 
 | Milestone | Issues |
 |---|---|
-| M0 · Foundations | 6 |
+| M0 · Foundations | 7 |
 | M1 · Thin end-to-end (GeoSports) | 13 |
 | M2 · Ingest done properly | 8 |
 | M3 · Scoring and stats engine | 11 |
-| M4 · Core screens | 11 |
+| M4 · Core screens | 12 |
 | M5 · Game coverage | 12 |
 | M6 · Fun features | 12 |
 | M7 · Year in review and later | 7 |
@@ -20,7 +20,7 @@ Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene.
 ### CH-001 — Epic: Foundations
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-002, CH-003, CH-006, CH-007, CH-008
+**Sub-issues:** CH-002, CH-003, CH-006, CH-007, CH-008, CH-009
 
 Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene. Parent of this milestone's issues (sub-issues).
 
@@ -79,7 +79,7 @@ ESLint + Prettier with import rules enforcing `core ← schema ← games ← sta
 **Labels:** `area:infra`, `type:feature`
 **Epic:** CH-001
 **Blocked by:** CH-003 (Tooling and CI: lint, format, boundaries, tests), CH-006 (Scaffold Next.js static-export app with shadcn)
-**Blocks:** CH-025
+**Blocks:** CH-009, CH-025
 
 Workflow on push to `main`: build web, copy `data/` into `out/data/`, `upload-pages-artifact`, `deploy-pages`. Pages source set to GitHub Actions.
 
@@ -95,7 +95,7 @@ Workflow on push to `main`: build web, copy `data/` into `out/data/`, `upload-pa
 **Labels:** `area:docs`, `type:chore`
 **Epic:** CH-001
 **Blocked by:** CH-002 (Set up pnpm workspace and repo layout)
-**Blocks:** CH-035, CH-040, CH-042, CH-070, CH-068, CH-072
+**Blocks:** CH-009, CH-035, CH-040, CH-042, CH-070, CH-068, CH-072
 
 Issue templates (feature, bug, decision, new game, discover), PR template, label set (area/type), `CONTRIBUTING.md`, `docs/adr/` with a template, and ADR-001 recording the foundational decisions already made (free hosting, privacy rules, data/app separation, stack, mobile first, colorblind-friendly design).
 
@@ -106,6 +106,23 @@ Issue templates (feature, bug, decision, new game, discover), PR template, label
 - [ ] ADR-001 merged, linking to docs/research
 
 **Refs:** [01-overview-and-requirements.md](../research/01-overview-and-requirements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-009 — README: quick start and development
+
+**Labels:** `area:docs`, `type:chore`
+**Epic:** CH-001
+**Blocked by:** CH-007 (Deploy workflow to GitHub Pages), CH-008 (Repo hygiene, ADRs and ADR-001)
+**Blocks:** CH-092
+
+Replace the planning-stage root `README.md` with one that matches the scaffolded repo: prerequisites (Node and pnpm versions), install, the everyday commands (dev server, build, lint, test), the workspace layout, a CI status badge, the live site link, and pointers to `CONTRIBUTING.md` and `docs/`. Drop the "no code yet" status note.
+
+**Done when:**
+- [ ] A clean clone can be running locally by following the README alone
+- [ ] Every command shown has been run and works
+- [ ] CI badge and live site link resolve
+- [ ] Layout section matches the real folders
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ## M1 · Thin end-to-end (GeoSports)
 
@@ -305,7 +322,7 @@ Data client: fetch `data/*.json` at runtime, validate with the shared schema, re
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-010
 **Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages)
-**Blocks:** CH-069
+**Blocks:** CH-092, CH-069
 
 Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.
 
@@ -606,7 +623,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-056, CH-057
+**Sub-issues:** CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-056, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -753,6 +770,7 @@ Play links for active games sorted by recent popularity, who played today, “I'
 **Labels:** `area:web`, `type:chore`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen)
+**Blocks:** CH-092
 
 Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.
 
@@ -761,6 +779,22 @@ Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, 
 - [ ] Checklist recorded in the PR
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-092 — README: screenshots, how it works and ingest guide
+
+**Labels:** `area:docs`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-009 (README: quick start and development), CH-025 (First real data publish), CH-057 (Accessibility and responsive pass)
+
+Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short "how it works" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.
+
+**Done when:**
+- [ ] Screenshots are current and contain no real names, numbers or chat text
+- [ ] Pipeline diagram renders on GitHub
+- [ ] Ingest steps verified against the real CLI
+- [ ] Links to research, design and plan docs resolve
+
+**Refs:** [01-overview-and-requirements.md](../research/01-overview-and-requirements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ## M5 · Game coverage
 

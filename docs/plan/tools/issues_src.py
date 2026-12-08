@@ -41,7 +41,7 @@ GAME_DONE = ["Real samples added as fixtures (anonymized), including edge cases"
              "Snapshot tests pass; catalog entry in docs/research/07 updated"]
 
 # ---------------- M0 Foundations
-epic("CH-001", "M0", ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008"])
+epic("CH-001", "M0", ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008", "CH-009"])
 issue("CH-002", "Set up pnpm workspace and repo layout", "M0", ["area:infra", "type:chore"],
       "Create the monorepo skeleton: `apps/web`, `apps/ingest`, `packages/{core,schema,games,stats}`, `data/`, `scripts/`. Shared `tsconfig` base, Node version pin, and `.gitignore` entries for private files (exports, `*.sqlite`, `aliases.yaml`, `.env*`).",
       ["`pnpm install` and `pnpm -r build` succeed on a clean clone", "Folder layout matches docs/research/04", "Private-file patterns in `.gitignore`"],
@@ -62,6 +62,10 @@ issue("CH-008", "Repo hygiene, ADRs and ADR-001", "M0", ["area:docs", "type:chor
       "Issue templates (feature, bug, decision, new game, discover), PR template, label set (area/type), `CONTRIBUTING.md`, `docs/adr/` with a template, and ADR-001 recording the foundational decisions already made (free hosting, privacy rules, data/app separation, stack, mobile first, colorblind-friendly design).",
       ["Templates appear when opening a new issue", "Labels created", "ADR template in `docs/adr/000-template.md`", "ADR-001 merged, linking to docs/research"],
       ["CH-002"], ["req", "arch"])
+issue("CH-009", "README: quick start and development", "M0", ["area:docs", "type:chore"],
+      "Replace the planning-stage root `README.md` with one that matches the scaffolded repo: prerequisites (Node and pnpm versions), install, the everyday commands (dev server, build, lint, test), the workspace layout, a CI status badge, the live site link, and pointers to `CONTRIBUTING.md` and `docs/`. Drop the \"no code yet\" status note.",
+      ["A clean clone can be running locally by following the README alone", "Every command shown has been run and works", "CI badge and live site link resolve", "Layout section matches the real folders"],
+      ["CH-007", "CH-008"], ["arch"])
 
 # ---------------- M1 Thin end-to-end
 epic("CH-010", "M1", ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-025"])
@@ -188,7 +192,7 @@ issue("CH-046", "Records engine", "M3", ["area:stats", "type:feature"],
       ["CH-037", "CH-044"], ["score"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057"])
+epic("CH-047", "M4", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
       "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash.",
       ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default"],
@@ -229,6 +233,10 @@ issue("CH-057", "Accessibility and responsive pass", "M4", ["area:web", "type:ch
       "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.",
       ["Issues found are fixed or filed", "Checklist recorded in the PR"],
       ["CH-052", "CH-053", "CH-055", "CH-056"], ["ux"])
+issue("CH-092", "README: screenshots, how it works and ingest guide", "M4", ["area:docs", "type:chore"],
+      "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.",
+      ["Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"],
+      ["CH-009", "CH-025", "CH-057"], ["req", "pipe", "ux"])
 
 # ---------------- M5 Game coverage
 epic("CH-058", "M5", ["CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069", "CH-070"])

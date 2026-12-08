@@ -18,7 +18,7 @@ python3 docs/plan/tools/generate.py docs/plan
 
 ## Shape
 
-80 issues across 8 milestones, each milestone with an epic (parent issue).
+82 issues across 8 milestones, each milestone with an epic (parent issue).
 
 | Milestone | Goal |
 |-----------|------|

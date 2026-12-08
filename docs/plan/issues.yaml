@@ -31,7 +31,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008"]
+    sub_issues: ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008", "CH-009"]
     refs: []
     body: "Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -85,6 +85,16 @@ issues:
     refs: ["docs/research/01-overview-and-requirements.md", "docs/research/04-architecture-and-stack.md"]
     body: "Issue templates (feature, bug, decision, new game, discover), PR template, label set (area/type), `CONTRIBUTING.md`, `docs/adr/` with a template, and ADR-001 recording the foundational decisions already made (free hosting, privacy rules, data/app separation, stack, mobile first, colorblind-friendly design)."
     done: ["Templates appear when opening a new issue", "Labels created", "ADR template in `docs/adr/000-template.md`", "ADR-001 merged, linking to docs/research"]
+  - id: CH-009
+    title: "README: quick start and development"
+    milestone: M0
+    labels: ["area:docs", "type:chore"]
+    epic: "CH-001"
+    blocked_by: ["CH-007", "CH-008"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md"]
+    body: "Replace the planning-stage root `README.md` with one that matches the scaffolded repo: prerequisites (Node and pnpm versions), install, the everyday commands (dev server, build, lint, test), the workspace layout, a CI status badge, the live site link, and pointers to `CONTRIBUTING.md` and `docs/`. Drop the \"no code yet\" status note."
+    done: ["A clean clone can be running locally by following the README alone", "Every command shown has been run and works", "CI badge and live site link resolve", "Layout section matches the real folders"]
   - id: CH-010
     title: "Epic: Thin end-to-end (GeoSports)"
     milestone: M1
@@ -411,7 +421,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057"]
+    sub_issues: ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"]
     refs: []
     body: "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -515,6 +525,16 @@ issues:
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark."
     done: ["Issues found are fixed or filed", "Checklist recorded in the PR"]
+  - id: CH-092
+    title: "README: screenshots, how it works and ingest guide"
+    milestone: M4
+    labels: ["area:docs", "type:chore"]
+    epic: "CH-047"
+    blocked_by: ["CH-009", "CH-025", "CH-057"]
+    sub_issues: []
+    refs: ["docs/research/01-overview-and-requirements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/05-features-and-ux.md"]
+    body: "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export \u2192 local store \u2192 parsers \u2192 `data/` \u2192 static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only."
+    done: ["Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"]
   - id: CH-058
     title: "Epic: Game coverage"
     milestone: M5
