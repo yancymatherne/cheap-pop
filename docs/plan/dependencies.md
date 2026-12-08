@@ -1,0 +1,398 @@
+# Dependencies
+
+Generated from `tools/issues_src.py`. Arrows point from a blocking issue to the issue it unblocks. GitHub renders these diagrams.
+
+## Milestones
+
+```mermaid
+flowchart LR
+  M0["M0 · Foundations"]
+  M1["M1 · Thin end-to-end (GeoSports)"]
+  M2["M2 · Ingest done properly"]
+  M3["M3 · Scoring and stats engine"]
+  M4["M4 · Core screens"]
+  M5["M5 · Game coverage"]
+  M6["M6 · Fun features"]
+  M7["M7 · Year in review and later"]
+  M0 --> M1
+  M0 --> M2
+  M0 --> M3
+  M0 --> M4
+  M0 --> M5
+  M0 --> M6
+  M1 --> M2
+  M1 --> M3
+  M1 --> M4
+  M1 --> M5
+  M1 --> M7
+  M2 --> M5
+  M2 --> M6
+  M2 --> M7
+  M3 --> M4
+  M3 --> M6
+  M3 --> M7
+  M4 --> M6
+  M4 --> M7
+  M5 --> M6
+  M6 --> M7
+```
+
+## M0 · Foundations
+
+```mermaid
+flowchart TD
+  CH002["CH-002<br/>Set up pnpm workspace and repo layout"]
+  CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]
+  CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]
+  CH007["CH-007<br/>Deploy workflow to GitHub Pages"]
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]
+  CH009["CH-009<br/>README: quick start and development"]
+  CH002 --> CH003
+  CH002 --> CH006
+  CH003 --> CH007
+  CH006 --> CH007
+  CH002 --> CH008
+  CH007 --> CH009
+  CH008 --> CH009
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M1 · Thin end-to-end (GeoSports)
+
+```mermaid
+flowchart TD
+  CH011["CH-011<br/>Core types and published data contract"]
+  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]
+  CH014["CH-014<br/>Parsing utilities: normalization, dates, keycaps"]
+  CH015["CH-015<br/>GeoGames family helper and GeoSports"]
+  CH016["CH-016<br/>ingest: export reader and local SQLite store"]
+  CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]
+  CH019["CH-019<br/>ingest: parse pipeline"]
+  CH020["CH-020<br/>ingest: write data/ files"]
+  CH021["CH-021<br/>Leak check (local and CI)"]
+  CH022["CH-022<br/>ingest: CLI command and publish flow"]
+  CH023["CH-023<br/>web: data client and first GeoSports page"]
+  CH025["CH-025<br/>First real data publish"]
+  CH002 --> CH011
+  CH011 --> CH013
+  CH003 --> CH013
+  CH013 --> CH014
+  CH013 --> CH015
+  CH014 --> CH015
+  CH002 --> CH016
+  CH003 --> CH016
+  CH011 --> CH018
+  CH016 --> CH018
+  CH015 --> CH019
+  CH018 --> CH019
+  CH011 --> CH020
+  CH019 --> CH020
+  CH018 --> CH021
+  CH003 --> CH021
+  CH020 --> CH022
+  CH021 --> CH022
+  CH011 --> CH023
+  CH006 --> CH023
+  CH022 --> CH025
+  CH023 --> CH025
+  CH007 --> CH025
+  CH002["CH-002<br/>Set up pnpm workspace and repo layout"]:::ext
+  CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
+  CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext
+  CH007["CH-007<br/>Deploy workflow to GitHub Pages"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M2 · Ingest done properly
+
+```mermaid
+flowchart TD
+  CH027["CH-027<br/>Partial and overlapping exports"]
+  CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]
+  CH030["CH-030<br/>Player slugs and merges in the manifest"]
+  CH031["CH-031<br/>Chat stats"]
+  CH032["CH-032<br/>Locations, time zones and local posting hour"]
+  CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
+  CH035["CH-035<br/>Decision: duplicates, corrections and forwarded results"]
+  CH016 --> CH027
+  CH018 --> CH027
+  CH019 --> CH029
+  CH018 --> CH030
+  CH020 --> CH030
+  CH019 --> CH031
+  CH020 --> CH031
+  CH018 --> CH032
+  CH020 --> CH032
+  CH019 --> CH033
+  CH035 --> CH033
+  CH008 --> CH035
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
+  CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
+  CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
+  CH019["CH-019<br/>ingest: parse pipeline"]:::ext
+  CH020["CH-020<br/>ingest: write data/ files"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M3 · Scoring and stats engine
+
+```mermaid
+flowchart TD
+  CH037["CH-037<br/>stats: plugin interfaces, registries and helpers"]
+  CH038["CH-038<br/>Points per game and scoringVersion"]
+  CH039["CH-039<br/>Same-day head-to-head"]
+  CH040["CH-040<br/>Decision: points mappings, perfect and botch rules"]
+  CH041["CH-041<br/>Puzzler Rating"]
+  CH042["CH-042<br/>Decision: Puzzler Rating constants"]
+  CH043["CH-043<br/>Leaderboards engine"]
+  CH044["CH-044<br/>Core metrics"]
+  CH045["CH-045<br/>Achievements engine"]
+  CH046["CH-046<br/>Records engine"]
+  CH011 --> CH037
+  CH013 --> CH037
+  CH037 --> CH038
+  CH040 --> CH038
+  CH037 --> CH039
+  CH019 --> CH039
+  CH008 --> CH040
+  CH038 --> CH041
+  CH042 --> CH041
+  CH008 --> CH042
+  CH041 --> CH043
+  CH039 --> CH043
+  CH044 --> CH043
+  CH037 --> CH044
+  CH037 --> CH045
+  CH037 --> CH046
+  CH044 --> CH046
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
+  CH011["CH-011<br/>Core types and published data contract"]:::ext
+  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]:::ext
+  CH019["CH-019<br/>ingest: parse pipeline"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M4 · Core screens
+
+```mermaid
+flowchart TD
+  CH048["CH-048<br/>Theme tokens, player colors and dark mode"]
+  CH049["CH-049<br/>Colorblind-friendly toggle and palette check"]
+  CH050["CH-050<br/>Avatar component with champion belt"]
+  CH051["CH-051<br/>App shell, navigation and routing"]
+  CH052["CH-052<br/>Home / Boards screen"]
+  CH053["CH-053<br/>Player profile screen"]
+  CH054["CH-054<br/>Calendar heatmap component"]
+  CH055["CH-055<br/>Game detail screen"]
+  CH056["CH-056<br/>The Card screen"]
+  CH057["CH-057<br/>Accessibility and responsive pass"]
+  CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
+  CH006 --> CH048
+  CH048 --> CH049
+  CH003 --> CH049
+  CH048 --> CH050
+  CH023 --> CH051
+  CH048 --> CH051
+  CH043 --> CH052
+  CH050 --> CH052
+  CH051 --> CH052
+  CH041 --> CH053
+  CH039 --> CH053
+  CH050 --> CH053
+  CH051 --> CH053
+  CH054 --> CH053
+  CH048 --> CH054
+  CH038 --> CH055
+  CH051 --> CH055
+  CH050 --> CH056
+  CH051 --> CH056
+  CH052 --> CH057
+  CH053 --> CH057
+  CH055 --> CH057
+  CH056 --> CH057
+  CH009 --> CH092
+  CH025 --> CH092
+  CH057 --> CH092
+  CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
+  CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext
+  CH009["CH-009<br/>README: quick start and development"]:::ext
+  CH023["CH-023<br/>web: data client and first GeoSports page"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
+  CH038["CH-038<br/>Points per game and scoringVersion"]:::ext
+  CH039["CH-039<br/>Same-day head-to-head"]:::ext
+  CH041["CH-041<br/>Puzzler Rating"]:::ext
+  CH043["CH-043<br/>Leaderboards engine"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M5 · Game coverage
+
+```mermaid
+flowchart TD
+  CH070["CH-070<br/>Scaffold command for new games"]
+  CH059["CH-059<br/>GeoHistory and GeoScreen"]
+  CH061["CH-061<br/>NYT family helper and Connections"]
+  CH062["CH-062<br/>MapTap"]
+  CH063["CH-063<br/>Britannica family helper and Tightrope"]
+  CH064["CH-064<br/>Revealed"]
+  CH065["CH-065<br/>The Loop"]
+  CH066["CH-066<br/>digit.party"]
+  CH067["CH-067<br/>Krillion"]
+  CH068["CH-068<br/>Decision: game-specific constants"]
+  CH069["CH-069<br/>Discover games from the full export"]
+  CH013 --> CH070
+  CH008 --> CH070
+  CH015 --> CH059
+  CH070 --> CH059
+  CH014 --> CH061
+  CH070 --> CH061
+  CH014 --> CH062
+  CH070 --> CH062
+  CH014 --> CH063
+  CH070 --> CH063
+  CH063 --> CH064
+  CH063 --> CH065
+  CH068 --> CH065
+  CH014 --> CH066
+  CH070 --> CH066
+  CH014 --> CH067
+  CH070 --> CH067
+  CH008 --> CH068
+  CH025 --> CH069
+  CH029 --> CH069
+  CH070 --> CH069
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
+  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]:::ext
+  CH014["CH-014<br/>Parsing utilities: normalization, dates, keycaps"]:::ext
+  CH015["CH-015<br/>GeoGames family helper and GeoSports"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
+  CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M6 · Fun features
+
+```mermaid
+flowchart TD
+  CH072["CH-072<br/>Decision: title belt rules"]
+  CH073["CH-073<br/>Title belt engine and belt badges"]
+  CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
+  CH075["CH-075<br/>Badge set v1"]
+  CH077["CH-077<br/>Badges UI"]
+  CH078["CH-078<br/>Rivalry page"]
+  CH079["CH-079<br/>Hall of fame page"]
+  CH080["CH-080<br/>Group fails page"]
+  CH081["CH-081<br/>Game rise and fall page"]
+  CH082["CH-082<br/>Streak at risk banner"]
+  CH083["CH-083<br/>Game-specific achievements"]
+  CH008 --> CH072
+  CH039 --> CH073
+  CH072 --> CH073
+  CH045 --> CH073
+  CH073 --> CH074
+  CH050 --> CH074
+  CH051 --> CH074
+  CH045 --> CH075
+  CH039 --> CH075
+  CH031 --> CH075
+  CH075 --> CH077
+  CH052 --> CH077
+  CH053 --> CH077
+  CH039 --> CH078
+  CH050 --> CH078
+  CH051 --> CH078
+  CH046 --> CH079
+  CH051 --> CH079
+  CH044 --> CH080
+  CH051 --> CH080
+  CH044 --> CH081
+  CH051 --> CH081
+  CH044 --> CH082
+  CH032 --> CH082
+  CH052 --> CH082
+  CH045 --> CH083
+  CH061 --> CH083
+  CH063 --> CH083
+  CH064 --> CH083
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
+  CH031["CH-031<br/>Chat stats"]:::ext
+  CH032["CH-032<br/>Locations, time zones and local posting hour"]:::ext
+  CH039["CH-039<br/>Same-day head-to-head"]:::ext
+  CH044["CH-044<br/>Core metrics"]:::ext
+  CH045["CH-045<br/>Achievements engine"]:::ext
+  CH046["CH-046<br/>Records engine"]:::ext
+  CH050["CH-050<br/>Avatar component with champion belt"]:::ext
+  CH051["CH-051<br/>App shell, navigation and routing"]:::ext
+  CH052["CH-052<br/>Home / Boards screen"]:::ext
+  CH053["CH-053<br/>Player profile screen"]:::ext
+  CH061["CH-061<br/>NYT family helper and Connections"]:::ext
+  CH063["CH-063<br/>Britannica family helper and Tightrope"]:::ext
+  CH064["CH-064<br/>Revealed"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M7 · Year in review and later
+
+```mermaid
+flowchart TD
+  CH085["CH-085<br/>Story engine and interest scoring"]
+  CH086["CH-086<br/>Player year in review"]
+  CH087["CH-087<br/>Group year in review"]
+  CH088["CH-088<br/>Sunday recap image, paste text and link preview"]
+  CH090["CH-090<br/>Map: reset wave and rivalry arcs"]
+  CH091["CH-091<br/>Local-time analysis"]
+  CH037 --> CH085
+  CH044 --> CH085
+  CH046 --> CH085
+  CH085 --> CH086
+  CH052 --> CH086
+  CH053 --> CH086
+  CH055 --> CH086
+  CH074 --> CH086
+  CH077 --> CH086
+  CH085 --> CH087
+  CH031 --> CH087
+  CH086 --> CH087
+  CH043 --> CH088
+  CH022 --> CH088
+  CH032 --> CH090
+  CH039 --> CH090
+  CH051 --> CH090
+  CH032 --> CH091
+  CH044 --> CH091
+  CH051 --> CH091
+  CH054 --> CH091
+  CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
+  CH031["CH-031<br/>Chat stats"]:::ext
+  CH032["CH-032<br/>Locations, time zones and local posting hour"]:::ext
+  CH037["CH-037<br/>stats: plugin interfaces, registries and helpers"]:::ext
+  CH039["CH-039<br/>Same-day head-to-head"]:::ext
+  CH043["CH-043<br/>Leaderboards engine"]:::ext
+  CH044["CH-044<br/>Core metrics"]:::ext
+  CH046["CH-046<br/>Records engine"]:::ext
+  CH051["CH-051<br/>App shell, navigation and routing"]:::ext
+  CH052["CH-052<br/>Home / Boards screen"]:::ext
+  CH053["CH-053<br/>Player profile screen"]:::ext
+  CH054["CH-054<br/>Calendar heatmap component"]:::ext
+  CH055["CH-055<br/>Game detail screen"]:::ext
+  CH074["CH-074<br/>Belt screen and champion overlay everywhere"]:::ext
+  CH077["CH-077<br/>Badges UI"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## Longest dependency chain
+
+The longest chain (12 issues) sets the minimum sequence of work:
+
+1. CH-002 — Set up pnpm workspace and repo layout
+2. CH-011 — Core types and published data contract
+3. CH-013 — games: defineGame, registry and puzzle identity
+4. CH-014 — Parsing utilities: normalization, dates, keycaps
+5. CH-015 — GeoGames family helper and GeoSports
+6. CH-019 — ingest: parse pipeline
+7. CH-020 — ingest: write data/ files
+8. CH-031 — Chat stats
+9. CH-075 — Badge set v1
+10. CH-077 — Badges UI
+11. CH-086 — Player year in review
+12. CH-087 — Group year in review

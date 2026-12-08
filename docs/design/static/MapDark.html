@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark · Map and local time</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1115}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit}
+.dots{background-image:radial-gradient(#3A3E48 1.2px,transparent 1.3px);background-size:9px 9px}
+</style>
+</head>
+<body>
+<div style="width: 390px; min-height: 1440px; box-sizing: border-box; background: #0F1115; font-family: Inter, system-ui, sans-serif; color: #F2F1EC; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Around the board</h1>
+<div style="font-size: 13px; color: #9A9DA5; margin-top: 2px">4 cities · 3 time zones · 1 group chat</div>
+</header>
+
+<section style="margin: 14px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 20px; padding: 14px 14px 12px; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="font-size: 13px; font-weight: 600">Puzzle reset wave</div>
+<div style="font-size: 12px; color: #B9BBC2">Replay · Dec 6</div>
+</div>
+<div class="dots" style="position: relative; margin-top: 10px; height: 220px; border-radius: 12px; overflow: hidden; background-color: #1F2229">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 100px; background: rgba(8, 10, 16, 0.55)"></div>
+<div style="position: absolute; left: 100px; top: 0; bottom: 0; border-left: 2px dashed #FFB86B"></div>
+<div style="position: absolute; left: 106px; top: 8px; font-size: 11px; color: #FFB86B">midnight · New Orleans resets</div>
+<svg width="322" height="220" viewbox="0 0 322 220" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="M18 86 Q170 -10 300 62" fill="none" stroke="#E39AC4" stroke-width="1.5" opacity="0.8"></path>
+<path d="M92 188 Q110 130 122 137" fill="none" stroke="#2DBE95" stroke-width="1.5" opacity="0.8"></path>
+<path d="M92 188 Q200 60 300 62" fill="none" stroke="#F0B23A" stroke-width="2.5" opacity="0.9"></path>
+</svg>
+
+<div style="position: absolute; left: 12px; top: 79px; display: flex; align-items: center; gap: 6px">
+<div style="width: 14px; height: 14px; border-radius: 7px; background: #3D9BE0; border: 2px solid #1A1D23; box-shadow: 0 0 0 3px rgba(61,155,224,0.25)"></div>
+<div style="font-size: 11px; line-height: 1.25; background: rgba(22, 24, 29, 0.85); padding: 2px 6px; border-radius: 6px"><b style="font-weight: 600">Dave</b><br>Seattle · 10 PM</div>
+</div>
+
+<div style="position: absolute; left: 85px; top: 181px; display: flex; align-items: center; gap: 6px">
+<div style="width: 14px; height: 14px; border-radius: 7px; background: #F0B23A; border: 2px solid #1A1D23; box-shadow: 0 0 0 3px rgba(255,184,107,0.6)"></div>
+<div style="font-size: 11px; line-height: 1.25; background: rgba(22, 24, 29, 0.85); padding: 2px 6px; border-radius: 6px"><b style="font-weight: 600">Mel</b><br>New Orleans · 12 AM</div>
+</div>
+
+<div style="position: absolute; left: 115px; top: 128px; display: flex; align-items: center; gap: 6px">
+<div style="width: 14px; height: 14px; border-radius: 7px; background: #2DBE95; border: 2px solid #1A1D23; box-shadow: 0 0 0 3px rgba(45,190,149,0.25)"></div>
+<div style="font-size: 11px; line-height: 1.25; background: rgba(22, 24, 29, 0.85); padding: 2px 6px; border-radius: 6px"><b style="font-weight: 600">Sam</b><br>DC · 1 AM</div>
+</div>
+
+<div style="position: absolute; left: 210px; top: 55px; display: flex; align-items: center; gap: 6px">
+<div style="width: 14px; height: 14px; border-radius: 7px; background: #E39AC4; border: 2px solid #1A1D23; box-shadow: 0 0 0 3px rgba(227,154,196,0.35)"></div>
+<div style="font-size: 11px; line-height: 1.25; background: rgba(22, 24, 29, 0.85); padding: 2px 6px; border-radius: 6px"><b style="font-weight: 600">Priya</b><br>London · 6 AM, posted</div>
+</div>
+
+</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 10px">
+<button aria-label="Play replay" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewbox="0 0 24 24" fill="#16181D" aria-hidden="true"><path d="M7 5v14l12-7z"></path></svg></button>
+<div style="flex: 1; height: 4px; border-radius: 2px; background: #3A3E48"><div style="width: 38%; height: 4px; border-radius: 2px; background: #FFB86B"></div></div>
+<div style="font-size: 12px; color: #B9BBC2; width: 64px; text-align: right">06:00 UTC</div>
+</div>
+<div style="font-size: 11px; color: #8D9099; margin-top: 8px">Arcs = rivalries, thicker = closer head-to-head · outlines from d3-geo in the build</div>
+</section>
+
+<section style="padding: 18px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9DA5"><span style="width: 8px; height: 8px; border-radius: 4px; background: #3D9BE0"></span>Seattle</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px">6:07 AM</div>
+<div style="font-size: 12px; color: #9A9DA5">Dave · playing</div>
+</div>
+
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9DA5"><span style="width: 8px; height: 8px; border-radius: 4px; background: #F0B23A"></span>New Orleans</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px">8:07 AM</div>
+<div style="font-size: 12px; color: #9A9DA5">Mel · done for today</div>
+</div>
+
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9DA5"><span style="width: 8px; height: 8px; border-radius: 4px; background: #2DBE95"></span>Washington, DC</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px">9:07 AM</div>
+<div style="font-size: 12px; color: #9A9DA5">Sam · not yet</div>
+</div>
+
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9DA5"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E39AC4"></span>London</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px">2:07 PM</div>
+<div style="font-size: 12px; color: #9A9DA5">Priya · done for today</div>
+</div>
+
+</section>
+
+<section style="margin: 18px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">When people post · their local time</h2>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">Dave</span><span style="color: #9A9DA5">Early bird · peaks 6 AM</span></div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px">
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.23)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.48)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.44)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.75)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,1.00)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.75)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.36)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.25)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.35)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.41)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.35)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(61,155,224,0.25)"></div>
+
+</div>
+</div>
+
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">Mel</span><span style="color: #9A9DA5">Breakfast solver · 7–8 AM</span></div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px">
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.28)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.59)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.94)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.94)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.59)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.31)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.26)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.32)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.36)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.32)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(240,178,58,0.24)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+</div>
+</div>
+
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">Sam</span><span style="color: #9A9DA5">Night owl · peaks 10 PM</span></div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px">
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.46)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.24)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.33)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.41)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.33)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.24)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.46)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.81)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,1.00)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(45,190,149,0.81)"></div>
+
+</div>
+</div>
+
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">Priya</span><span style="color: #9A9DA5">Commuter · 6 AM and 6 PM</span></div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px">
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.25)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.61)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.92)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.61)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.25)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.30)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.57)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.74)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.57)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: rgba(227,154,196,0.30)"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+<div style="height: 16px; border-radius: 2px; background: #262A31"></div>
+
+</div>
+</div>
+
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #9A9DA5; margin-top: 6px"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+</section>
+
+<section style="margin: 14px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Are you better with coffee?</h2>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Group avg daily points by local time of play</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; height: 120px">
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">84</div>
+<div style="width: 36px; border-radius: 6px 6px 0 0; background: #F2F1EC; height: 92px"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">79</div>
+<div style="width: 36px; border-radius: 6px 6px 0 0; background: #3A3E47; height: 82px"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">76</div>
+<div style="width: 36px; border-radius: 6px 6px 0 0; background: #3A3E47; height: 76px"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">68</div>
+<div style="width: 36px; border-radius: 6px 6px 0 0; background: #3A3E47; height: 60px"></div>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; font-size: 12px; color: #9A9DA5; text-align: center"><span>Morning</span><span>Afternoon</span><span>Evening</span><span>Late night</span></div>
+</section>
+
+<section style="padding: 18px 20px 28px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Fastest after reset</h2>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Median time from local midnight to first post</div>
+<div style="margin-top: 10px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 0">
+<div style="width: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #9A9DA5">1</div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">Priya</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">6 h 08 m</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid #262A31">
+<div style="width: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #9A9DA5">2</div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">Dave</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">6 h 12 m</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid #262A31">
+<div style="width: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #9A9DA5">3</div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">Mel</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">7 h 40 m</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid #262A31">
+<div style="width: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #9A9DA5">4</div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">Sam</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">22 h 15 m</div>
+</div>
+
+</div>
+</section>
+</div>
+</body>
+</html>

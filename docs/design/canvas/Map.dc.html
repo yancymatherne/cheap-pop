@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map and local time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit}
+.dots{background-image:radial-gradient(#3A3E48 1.2px,transparent 1.3px);background-size:9px 9px}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1440px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Around the board</h1>
+<div style="font-size: 13px; color: #5E6168; margin-top: 2px">4 cities · 3 time zones · 1 group chat</div>
+</header>
+
+<section style="margin: 14px 20px 0; background: #16181D; border-radius: 20px; padding: 14px 14px 12px; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="font-size: 13px; font-weight: 600">Puzzle reset wave</div>
+<div style="font-size: 12px; color: #B9BBC2">Replay · Dec 6</div>
+</div>
+<div class="dots" style="position: relative; margin-top: 10px; height: 220px; border-radius: 12px; overflow: hidden; background-color: #1F2229">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 100px; background: rgba(8, 10, 16, 0.55)"></div>
+<div style="position: absolute; left: 100px; top: 0; bottom: 0; border-left: 2px dashed #FFB86B"></div>
+<div style="position: absolute; left: 106px; top: 8px; font-size: 11px; color: #FFB86B">midnight · New Orleans resets</div>
+<svg width="322" height="220" viewBox="0 0 322 220" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="M18 86 Q170 -10 300 62" fill="none" stroke="#CC79A7" stroke-width="1.5" opacity="0.8"></path>
+<path d="M92 188 Q110 130 122 137" fill="none" stroke="#009E73" stroke-width="1.5" opacity="0.8"></path>
+<path d="M92 188 Q200 60 300 62" fill="none" stroke="#E69F00" stroke-width="2.5" opacity="0.9"></path>
+</svg>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="4">
+<div style="position: absolute; left: {{p.x}}; top: {{p.y}}; display: flex; align-items: center; gap: 6px">
+<div style="width: 14px; height: 14px; border-radius: 7px; background: {{p.color}}; border: 2px solid #16181D; box-shadow: 0 0 0 3px {{p.ring}}"></div>
+<div style="font-size: 11px; line-height: 1.25; background: rgba(22, 24, 29, 0.85); padding: 2px 6px; border-radius: 6px"><b style="font-weight: 600">{{p.name}}</b><br>{{p.status}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 10px">
+<button aria-label="Play replay" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="#16181D" aria-hidden="true"><path d="M7 5v14l12-7z"></path></svg></button>
+<div style="flex: 1; height: 4px; border-radius: 2px; background: #3A3E48"><div style="width: 38%; height: 4px; border-radius: 2px; background: #FFB86B"></div></div>
+<div style="font-size: 12px; color: #B9BBC2; width: 64px; text-align: right">06:00 UTC</div>
+</div>
+<div style="font-size: 11px; color: #8D9099; margin-top: 8px">Arcs = rivalries, thicker = closer head-to-head · outlines from d3-geo in the build</div>
+</section>
+
+<section style="padding: 18px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{clocks}}" as="c" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5E6168"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{c.color}}"></span>{{c.city}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px">{{c.time}}</div>
+<div style="font-size: 12px; color: #5E6168">{{c.name}} · {{c.state}}</div>
+</div>
+</sc-for>
+</section>
+
+<section style="margin: 18px 20px 0; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">When people post · their local time</h2>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{strips}}" as="s" hint-placeholder-count="4">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 600">{{s.name}}</span><span style="color: #5E6168">{{s.tag}}</span></div>
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{s.hours}}" as="h" hint-placeholder-count="24">
+<div style="height: 16px; border-radius: 2px; background: {{h.bg}}"></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5E6168; margin-top: 6px"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+</section>
+
+<section style="margin: 14px 20px 0; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Are you better with coffee?</h2>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Group avg daily points by local time of play</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; height: 120px">
+<sc-for list="{{tod}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">{{t.v}}</div>
+<div style="width: 36px; border-radius: 6px 6px 0 0; background: {{t.bg}}; height: {{t.h}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; font-size: 12px; color: #5E6168; text-align: center"><span>Morning</span><span>Afternoon</span><span>Evening</span><span>Late night</span></div>
+</section>
+
+<section style="padding: 18px 20px 28px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Fastest after reset</h2>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Median time from local midnight to first post</div>
+<div style="margin-top: 10px; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; overflow: hidden">
+<sc-for list="{{fast}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: {{f.divider}}">
+<div style="width: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #5E6168">{{f.rank}}</div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">{{f.name}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{f.t}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1440}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const pins = [
+      ['Dave', '#0072B2', 12, 79, 'Seattle · 10 PM', 'rgba(0,114,178,0.25)'],
+      ['Mel', '#E69F00', 85, 181, 'New Orleans · 12 AM', 'rgba(255,184,107,0.6)'],
+      ['Sam', '#009E73', 115, 128, 'DC · 1 AM', 'rgba(0,158,115,0.25)'],
+      ['Priya', '#CC79A7', 210, 55, 'London · 6 AM, posted', 'rgba(204,121,167,0.35)']
+    ].map(([name, color, x, y, status, ring]) => ({ name, color, status, ring, x: x + 'px', y: y + 'px' }));
+    const clocks = [
+      ['Seattle', '6:07 AM', 'Dave', 'playing', '#0072B2'],
+      ['New Orleans', '8:07 AM', 'Mel', 'done for today', '#E69F00'],
+      ['Washington, DC', '9:07 AM', 'Sam', 'not yet', '#009E73'],
+      ['London', '2:07 PM', 'Priya', 'done for today', '#CC79A7']
+    ].map(([city, time, name, state, color]) => ({ city, time, name, state, color }));
+    const shade = (hex, a) => {
+      const n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
+    const profile = (peaks) => Array.from({ length: 24 }, (_, h) => {
+      let v = 0;
+      peaks.forEach(([c, w, amp]) => { const d = Math.min(Math.abs(h - c), 24 - Math.abs(h - c)); v += amp * Math.exp(-(d * d) / (2 * w * w)); });
+      return Math.min(1, v);
+    });
+    const strips = [
+      ['Dave', '#0072B2', 'Early bird · peaks 6 AM', [[6, 1.2, 1], [3, 0.6, 0.35], [21, 1.5, 0.3]]],
+      ['Mel', '#E69F00', 'Breakfast solver · 7–8 AM', [[7.5, 1.3, 1], [13, 1.5, 0.25]]],
+      ['Sam', '#009E73', 'Night owl · peaks 10 PM', [[22, 1.4, 1], [12, 1.2, 0.3]]],
+      ['Priya', '#CC79A7', 'Commuter · 6 AM and 6 PM', [[6, 1, 0.9], [18, 1.2, 0.7]]]
+    ].map(([name, color, tag, peaks]) => ({ name, tag, hours: profile(peaks).map((v) => ({ bg: v < 0.08 ? '#EFEDE7' : shade(color, (0.15 + v * 0.85).toFixed(2)) })) }));
+    const tod = [['84', 92], ['79', 82], ['76', 76], ['68', 60]].map(([v, h], i) => ({ v, h: h + 'px', bg: i === 0 ? '#16181D' : '#C9C7C0' }));
+    const fast = [['Priya', '6 h 08 m'], ['Dave', '6 h 12 m'], ['Mel', '7 h 40 m'], ['Sam', '22 h 15 m']]
+      .map(([name, t], i) => ({ name, t, rank: String(i + 1), divider: i === 0 ? '0' : '1px solid #EFEDE7' }));
+    return { pins, clocks, strips, tod, fast };
+  }
+}
+</script>
+</body>
+</html>

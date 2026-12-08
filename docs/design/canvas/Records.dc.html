@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hall of fame</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1180px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; padding-bottom: 28px">
+<div style="padding: 12px 12px 0">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px; font-size: 14px; color: #5E6168"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Boards</a>
+</div>
+<h1 style="margin: 4px 20px 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px">Hall of fame</h1>
+<div style="margin: 2px 20px 0; font-size: 13px; color: #5E6168">All-time records · since Mar 2025</div>
+
+<section style="margin: 16px 20px 0; background: #16181D; color: #FFFFFF; border-radius: 20px; padding: 18px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #FFB86B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path></svg>Rarest feat</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; margin-top: 8px">Wordle in 1</div>
+<div style="font-size: 14px; color: #D5D6DA; margin-top: 4px">Mel · #1,396 · Apr 14, 2026 · once in 1,204 group results</div>
+</section>
+
+<section style="margin: 16px 20px 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Records</h2>
+<div style="margin-top: 10px; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; overflow: hidden">
+<sc-for list="{{records}}" as="r" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: {{r.divider}}">
+<div style="position: relative; width: 34px; height: 34px; border-radius: 17px; background: {{r.color}}; color: {{r.ink}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{r.initial}}<sc-if value="{{r.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600">{{r.title}}</div>
+<div style="font-size: 12px; color: #5E6168">{{r.who}} · {{r.when}}</div>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; text-align: right">{{r.value}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 16px 20px 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Recently broken</h2>
+<div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 14px; padding: 12px 14px">
+<div style="font-size: 14px; font-weight: 600">Fastest Mini Crossword</div>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Dave 0:31 beat Priya's 0:34 · held for 147 days · Nov 22</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 14px; padding: 12px 14px">
+<div style="font-size: 14px; font-weight: 600">Longest daily streak</div>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Mel is 22 days away from Dave's 63</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const C = { Mel: '#E69F00', Dave: '#0072B2', Priya: '#CC79A7', Sam: '#009E73', Group: '#16181D' };
+    const records = [
+      ['Fastest Mini Crossword', 'Dave', 'Nov 22, 2026', '0:31'],
+      ['Highest weekly rating', 'Mel', 'Oct 12–18, 2026', '131.2'],
+      ['Longest daily streak', 'Dave', 'Jan 4 – Mar 7, 2026', '63 days'],
+      ['Perfect Connections in a row', 'Priya', 'Aug 2026', '7'],
+      ['Most games in one day', 'Dave', 'Jul 4, 2026', '19'],
+      ['Spelling Bee Queen Bee count', 'Sam', 'all time', '23'],
+      ['Earliest post after reset', 'Priya', 'May 2, 2026', '0:00:41'],
+      ['Best group day', 'Group', 'Sep 9, 2026 · everyone 2/6 or 3/6', 'avg 2.6']
+    ].map(([title, who, when, value], i) => ({ title, who, when, value, color: C[who], initial: who === 'Group' ? 'G' : who[0], divider: i === 0 ? '0' : '1px solid #EFEDE7' }));
+    return { records };
+  }
+}
+</script>
+</body>
+</html>

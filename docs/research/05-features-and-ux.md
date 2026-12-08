@@ -1,0 +1,80 @@
+# 05 — Features and UX
+
+All screens are mocked up in [`../design`](../design/README.md). Sample data only.
+
+## Principles
+
+- **Mobile first.** Friends open links from WhatsApp on phones. Desktop must still render well.
+- **Light and dark mode.** Default follows the OS (`prefers-color-scheme`); a System / Light / Dark toggle overrides it. Custom colors (player colors, heatmap ramps, chart lines, map) are theme tokens with light and dark values; player colors are slightly brighter in dark mode, and heatmaps invert so darker means less.
+- **Player colors are stable** per player everywhere (fixed assignment, never by rank).
+- **Touch targets ≥ 44 px**, real buttons and links, sufficient contrast.
+
+## Avatars
+
+One shared `Avatar` component used everywhere a player appears (lists, cards, profile headers, chart labels), in several sizes.
+
+- **v1: initials.** One word → one letter (Dave → D); two or more words → two letters (Turbo Muffin → TM). Optional `initials` override in `aliases.yaml` for clashes. Background is the player color; text color is chosen for contrast in both themes.
+- **Later: images.** Optional `avatar` in the manifest pointing to `data/avatars/<player-id>.webp`, falling back to initials. The site is public, so prefer illustrated avatars or icons over photos of real faces.
+- **Champion belt.** A `champion` flag wraps the avatar in a belt: a gold strap across the lower part of the circle with a center plate, drawn as a scalable SVG overlay. At small sizes it simplifies to a gold ring plus a tiny plate. The plate shape marks the champ without relying on color, and the accessible name says "current champion". Driven by the belt calculation, so it follows the title everywhere.
+- **One decoration at a time.** The overlay can later show other states (streak flame, new player), but never more than one.
+
+## Accessibility: color vision
+
+At least one player has red-green color vision deficiency. Rule: **color is never the only signal** in Cheap Pop's own UI.
+
+- **Player identity:** an initial avatar or name label always accompanies a player color. Charts label lines directly (name at the line end) instead of relying on a legend; multi-series charts also vary marker shape or dash pattern.
+- **Palette:** use a colorblind-safe categorical set such as Okabe–Ito (blue, orange, bluish green, reddish purple, sky blue, vermillion), with player colors that also differ in **lightness**. The current mockup palette has confusable pairs (blue/purple, teal/blue) and must be revised.
+- **Good vs bad:** no red/green deltas. Use ▲/▼ and +/− with blue/orange.
+- **Bars and splits:** win/loss bars and head-to-head splits carry numbers or initials on the bars.
+- **Heatmaps:** single-hue light-to-dark ramps (already the case).
+- **Game colors are never changed.** Result tiles render exactly as posted, so they match what everyone sees in the game. A player using a game's high-contrast mode (e.g. Wordle 🟧🟦 instead of 🟩🟨) sees their tiles that way. The actual result ("3/6", "0:48", "perfect") is always shown as text beside the tiles, so tiles are decorative.
+- **Parsers accept both standard and high-contrast emoji sets** for every game that has them, covered by fixtures in each game's tests.
+- **Setting:** a "colorblind-friendly" toggle beside the theme switch, saved in the browser, that swaps Cheap Pop's own colors to the safest palette and adds patterns. It never changes game colors.
+- **Checks:** review every screen in light and dark with a colorblindness simulator (Chrome DevTools), and add an automated palette check (distinguishability under protanopia and deuteranopia first, tritanopia as a bonus) to CI.
+
+## Core screens
+
+| Screen | Contents |
+|--------|----------|
+| Home / Boards | Today card (who leads, who has posted), period tabs (Day/Week/Month/All), category chips, leaderboard with deltas and min-games note, badges this week, latest results feed, bottom nav |
+| Player profile | Stat tiles, Puzzler Rating breakdown, rating over time vs group, calendar heatmap, head-to-head records, best games |
+| Game detail | Play button (links to the game), today's results with result shapes, guess distributions per player, points table, game stats, other games |
+| The Card | Quick links to play every game: active games sorted by recent popularity, a play button each (from the game's `url`), initials of who has played today, an optional "I'm…" picker saved in the browser that highlights games you haven't played today, and a collapsed retired section. Replaces the Games tab in the bottom nav (Boards, Card, Players, Map); tapping a game opens its detail page. Good to save to a phone home screen |
+| Map / local time | Puzzle reset wave with rivalry arcs, local clocks, posting-hour strips per player, score vs time of day, fastest after reset |
+
+## Time zones and the map
+
+- Store an **IANA zone per player**. Export timestamps are converted from the exporter's zone to each player's zone.
+- **Puzzle number stays the key for which day a result belongs to**; local time is for analysis only.
+- Location precision: city at most (Seattle, New Orleans, Washington DC, London).
+- Map: `d3-geo` + `world-atlas` SVG cropped to the North Atlantic (West Coast to Western Europe) so the pins aren't a tiny cluster.
+- Ideas: **puzzle reset wave** (midnight sweeping across the map, players lighting up as their puzzle unlocks, a "today" replay of posting times), a **day/night line**, **rivalry arcs** weighted by head-to-head.
+
+## Local-time analysis
+
+- Hour × weekday heatmap per player (reuses the calendar grid component).
+- 24-hour posting strips (early bird vs night owl).
+- **Time after reset**: median time from local midnight to first post; its own speed leaderboard.
+- **Score vs time of day**: "are you better with coffee?" The most genuinely interesting one; prioritize it.
+
+## Fun features
+
+| Feature | Notes |
+|---------|-------|
+| **Year in review (per player)** | Swipeable cards: total puzzles, rarest feat, nemesis, night-owl rating, biggest week. Cards chosen by interest score. |
+| **Year in review (group)** | Total puzzles, game of the year, champion and standings, busiest day, chat stats (non-score messages and media counts only), shared losses. |
+| **Sunday recap image** | Portrait (4:5) image plus paste-ready text, generated by the ingest step, to post back into WhatsApp. |
+| **Rivalry page** | Any two players: all-time record, last 14 days, who owns which game, best winning runs, closest races. |
+| **Game rise and fall** | Stacked area of results per month by game, rising/fading cards, lifespans timeline. |
+| **Hall of fame** | All-time records with holder and date, rarest feat, recently broken records. |
+| **Group fails** | Puzzles that beat everyone who tried them. |
+| **Streak at risk** | Home banner with countdown to each player's local midnight; only for streaks of 7+ days. |
+| **Title belt** | Champion card, tonight's title defense, title history, belt records. See [03](03-scoring-stats-achievements.md). |
+| **Link previews** | OG image for links shared in WhatsApp ("This week: Mel leads"). Must be generated by the ingest step, since the app build is data-free. |
+
+## Theme and naming
+
+- **Name:** Cheap Pop (`cheap-pop`). In wrestling, a cheap pop is an easy crowd reaction; posting your score is fishing for one.
+- Tagline candidates: "Daily puzzle scores, for the cheap pop." / "Every 3/6 deserves a crowd." / "Post your score. Get your pop."
+- In-app vocabulary: **the belt** (championship), **promos** (latest results feed), **the card** (today's games), **Falls Count Anywhere** (new-game badge and the unknown-score report).
+- Names considered: Brag Board (placeholder), Bragdle, Leaderbored, Streakhouse, Gridiron, Gloat, Dailies, Kayfabe, Heel Turn, Three Count, Main Event, Sore Winners, Petty Stats.
