@@ -4,3 +4,8 @@ packages:
 
 # Prefix recursive script output with the package it came from.
 stream: true
+
+# Install scripts of dependencies are off unless listed as true here.
+# esbuild (used by tsx) works without its script.
+allowBuilds:
+  esbuild: false

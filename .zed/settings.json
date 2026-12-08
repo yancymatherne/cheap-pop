@@ -1,0 +1,12 @@
+// Project settings for Zed.
+//
+// The repo is on TypeScript 7. Zed's default TypeScript server (vtsls) bundles
+// TypeScript 5 and reports errors the real compiler does not, such as
+// "Cannot find name 'Temporal'". Use the TypeScript 7 server instead.
+// Needs the "tsgo" extension: Extensions → search "tsgo" → Install.
+{
+  "languages": {
+    "TypeScript": { "language_servers": ["tsgo", "!vtsls", "!typescript-language-server", "..."] },
+    "TSX": { "language_servers": ["tsgo", "!vtsls", "!typescript-language-server", "..."] }
+  }
+}

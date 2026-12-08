@@ -75,11 +75,11 @@ The fields and the conventions for adding a game are documented in [`packages/ga
 | Language | TypeScript everywhere | One language for the CLI, shared packages and the web app |
 | Workspace | pnpm workspaces | Turborepo only if builds get slow |
 | Runtime (CLI) | Node 22+, `tsx` | No build step for the CLI |
-| Local store | `better-sqlite3` (or `node:sqlite`) | |
-| Export parsing | `whatsapp-chat-parser` | Verify maintenance first |
+| Local store | `node:sqlite` | Built into Node, so no native module to build |
+| Export parsing | Own reader in `apps/ingest` | `whatsapp-chat-parser` was last released in 2024 and reads timestamps in the laptop's zone, not the exporting phone's |
 | Validation | `zod` | Parser outputs, published schema, client-side validation on load |
 | Config | `yaml` | `aliases.yaml` |
-| Dates | `date-fns-tz` or Temporal | Fixed-zone day bucketing, IANA zones |
+| Dates | Temporal (ingest) | IANA zones and DST. Browser code sticks to plain UTC date arithmetic |
 | Lint and format | Oxlint (type-aware) + Prettier | ESLint's TypeScript support does not accept TypeScript 7 |
 | Tests | `vitest` | Snapshot tests per parser against real anonymized fixtures |
 | Web framework | Next.js, `output: 'export'` | Owner knows Next; static HTML/JS to `out/` |
