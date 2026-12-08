@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Typecheck, lint, format, test
+    name: Typecheck, lint, format, test, build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,3 +50,7 @@ jobs:
       - name: Test
         if: ${{ !cancelled() }}
         run: pnpm test
+
+      - name: Build
+        if: ${{ !cancelled() }}
+        run: pnpm build

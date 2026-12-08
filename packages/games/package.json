@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsc"
+    "typecheck": "tsc"
   },
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
