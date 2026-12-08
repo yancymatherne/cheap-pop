@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+
+# Planning material: hand-written notes, generated plan files and design mockups.
+docs/
+
+# Published JSON, written by the ingest CLI.
+data/
+
+# Written by vitest.
+__snapshots__/

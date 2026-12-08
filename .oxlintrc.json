@@ -1,0 +1,175 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": ["docs/**", "data/**"],
+  "rules": {
+    "unicorn/require-module-specifiers": "off"
+  },
+  "overrides": [
+    {
+      "files": ["packages/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": [
+                  "@cheap-pop/schema",
+                  "@cheap-pop/games",
+                  "@cheap-pop/stats",
+                  "@cheap-pop/ingest",
+                  "@cheap-pop/web",
+                  "@cheap-pop/schema/**",
+                  "@cheap-pop/games/**",
+                  "@cheap-pop/stats/**",
+                  "@cheap-pop/ingest/**",
+                  "@cheap-pop/web/**"
+                ],
+                "message": "Breaks the dependency direction core ← schema ← games ← stats ← apps (docs/research/04)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/schema/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": [
+                  "@cheap-pop/games",
+                  "@cheap-pop/stats",
+                  "@cheap-pop/ingest",
+                  "@cheap-pop/web",
+                  "@cheap-pop/games/**",
+                  "@cheap-pop/stats/**",
+                  "@cheap-pop/ingest/**",
+                  "@cheap-pop/web/**"
+                ],
+                "message": "Breaks the dependency direction core ← schema ← games ← stats ← apps (docs/research/04)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/games/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": [
+                  "@cheap-pop/stats",
+                  "@cheap-pop/ingest",
+                  "@cheap-pop/web",
+                  "@cheap-pop/stats/**",
+                  "@cheap-pop/ingest/**",
+                  "@cheap-pop/web/**"
+                ],
+                "message": "Breaks the dependency direction core ← schema ← games ← stats ← apps (docs/research/04)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/stats/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": [
+                  "@cheap-pop/ingest",
+                  "@cheap-pop/web",
+                  "@cheap-pop/ingest/**",
+                  "@cheap-pop/web/**"
+                ],
+                "message": "Breaks the dependency direction core ← schema ← games ← stats ← apps (docs/research/04)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/ingest/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": ["@cheap-pop/web", "@cheap-pop/web/**"],
+                "message": "Apps do not import each other; share code through a package."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+([^/]+/src|packages|apps)(/|$)",
+                "message": "Import other workspace packages by name (@cheap-pop/<name>), not by relative path."
+              },
+              {
+                "group": ["@cheap-pop/ingest", "@cheap-pop/ingest/**"],
+                "message": "Apps do not import each other; share code through a package."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
