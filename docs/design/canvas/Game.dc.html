@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1400px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; display: flex; flex-direction: column">
+<div style="padding: 12px 12px 0">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px; font-size: 14px; color: #5E6168"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Games</a>
+</div>
+<header style="padding: 4px 20px 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.5px">Wordle</h1>
+<a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Play<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+<div style="font-size: 13px; color: #5E6168; margin-top: 4px">Lower is better · 1,204 results since Mar 2025</div>
+<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap">
+<span style="font-size: 12px; padding: 5px 10px; border-radius: 999px; background: #E3F5F1; color: #0B5E51">Active · played today</span>
+<span style="font-size: 12px; padding: 5px 10px; border-radius: 999px; background: #EAE8E1; color: #3D4047">Scoring v1</span>
+</div>
+</header>
+
+<section style="padding: 18px 20px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Puzzle #1,631</h2>
+<div style="font-size: 12px; color: #5E6168">Sun Dec 6 · 3 of 5 posted</div>
+</div>
+<div style="margin-top: 10px; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; overflow: hidden">
+<sc-for list="{{today}}" as="t" hint-placeholder-count="5">
+<a href="Player.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: {{t.divider}}">
+<div style="position: relative; width: 32px; height: 32px; border-radius: 16px; background: {{t.color}}; color: {{t.ink}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.initial}}<sc-if value="{{t.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600">{{t.name}}</div>
+<div style="font-size: 12px; color: #5E6168">{{t.when}}</div>
+</div>
+<div style="display: flex; gap: 2px">
+<sc-for list="{{t.rows}}" as="g" hint-placeholder-count="6">
+<div style="width: 7px; height: 22px; border-radius: 2px; background: {{g.bg}}"></div>
+</sc-for>
+</div>
+<div style="width: 44px; text-align: right">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">{{t.result}}</div>
+<div style="font-size: 11px; color: #5E6168">{{t.pts}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 18px 20px 0; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Guess distribution · last 90 days</h2>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px">
+<sc-for list="{{dists}}" as="d" hint-placeholder-count="4">
+<div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{d.color}}"></span>{{d.name}}<span style="font-weight: 400; color: #5E6168">avg {{d.avg}}</span></div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{d.bars}}" as="b" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #5E6168">
+<span style="width: 10px">{{b.label}}</span>
+<div style="height: 10px; border-radius: 0 3px 3px 0; background: {{d.color}}; width: {{b.w}}"></div>
+<span>{{b.n}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 14px 20px 0; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Points table</h2>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Fixed per game, so past days never change</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{rubric}}" as="r" hint-placeholder-count="7">
+<div style="background: #F6F5F1; border-radius: 10px; padding: 8px 0; text-align: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{r.k}}</div>
+<div style="font-size: 11px; color: #5E6168; margin-top: 2px">{{r.v}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 14px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #5E6168">Hardest day</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; margin-top: 4px">#1,587</div>
+<div style="font-size: 12px; color: #5E6168">group avg 5.4 · 2 fails</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #5E6168">Group solve rate</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; margin-top: 4px">97.8%</div>
+<div style="font-size: 12px; color: #5E6168">27 fails all time</div>
+</div>
+</section>
+
+<section style="padding: 20px 20px 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Other games</h2>
+<div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="8">
+<a href="Game.dc.html" style="height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; border: 1px solid #E4E2DC; background: #FFFFFF; font-size: 13px; color: {{o.color}}">{{o.name}}</a>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1400}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const G = '#3E9B5B', Y = '#D9A520', N = '#D3D1CA', E = '#EFEDE7';
+    const mk = (n) => [0, 1, 2, 3, 4, 5].map((i) => ({ bg: i < n - 1 ? (i % 2 ? Y : N) : i === n - 1 ? G : E }));
+    const today = [
+      ['Priya', '#CC79A7', '2/6', '90 pts', '6:14 AM London', 2],
+      ['Mel', '#E69F00', '3/6*', '75 pts', '7:41 AM New Orleans · hard mode', 3],
+      ['Dave', '#0072B2', '4/6', '55 pts', '5:58 AM Seattle', 4],
+      ['Sam', '#009E73', '—', 'not yet', 'Usually posts 10:30 PM DC', 0],
+      ['Turbo Muffin', '#56B4E9', '—', 'not yet', 'Unknown sender', 0]
+    ].map(([name, color, result, pts, when, n], i) => ({ name, color, result, pts, when, initial: name[0], rows: n ? mk(n) : mk(0), divider: i === 0 ? '0' : '1px solid #EFEDE7' }));
+    const raw = { Mel: [1, 9, 31, 28, 14, 4, 1], Dave: [0, 7, 26, 33, 16, 6, 2], Priya: [2, 12, 24, 27, 15, 5, 3], Sam: [0, 3, 12, 15, 9, 4, 2] };
+    const cols = { Mel: '#E69F00', Dave: '#0072B2', Priya: '#CC79A7', Sam: '#009E73' };
+    const avgs = { Mel: '3.6', Dave: '3.9', Priya: '3.7', Sam: '4.0' };
+    const dists = Object.keys(raw).map((name) => {
+      const max = Math.max(...raw[name]);
+      return { name, color: cols[name], avg: avgs[name], bars: raw[name].map((n, i) => ({ label: i === 6 ? 'X' : String(i + 1), n: String(n), w: Math.max(2, Math.round(n / max * 110)) + 'px' })) };
+    });
+    const rubric = [['1', '100'], ['2', '90'], ['3', '75'], ['4', '55'], ['5', '35'], ['6', '20'], ['X', '0']].map(([k, v]) => ({ k, v }));
+    const others = [['Connections', '#16181D'], ['Strands', '#16181D'], ['Mini Crossword', '#16181D'], ['Spelling Bee', '#16181D'], ['Framed', '#16181D'], ['Costcodle', '#16181D'], ['Worldle', '#16181D'], ['Quordle · inactive', '#5E6168']].map(([name, color]) => ({ name, color }));
+    return { today, dists, rubric, others };
+  }
+}
+</script>
+</body>
+</html>

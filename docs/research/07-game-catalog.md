@@ -1,0 +1,242 @@
+# 07 — Game catalog
+
+Share formats for the games the group plays, with real samples (December 2026) that become parser fixtures. Samples are copied verbatim, including odd spacing. Web-sourced formats are marked as unconfirmed until a real sample replaces them.
+
+## Cross-cutting parsing rules (learned from samples)
+
+- **Formats change over time.** MapTap added an emoji after each round score sometime after mid-2026 web examples were posted. Parsers must be tolerant (take what they need, ignore extras) and versioned.
+- **Dates come in many shapes:** `Dec 7th`, `September 3rd`, `December 7`, `Dec. 7, 2026`, `Dec 7, 2026`. Some include the year, some don't. Accept full and abbreviated months, with or without a period, with or without ordinal suffixes. When the year is missing, infer it from the message timestamp (careful around New Year).
+- **Whitespace is unreliable:** trailing spaces, runs of spaces (`T   I   G   H …`), blank lines, and WhatsApp may re-wrap lines. Normalize before matching.
+- **Emoji normalization:** strip variation selectors (U+FE0F) and compare base code points (`⬜️` vs `⬜`, `✅` vs `✔️`).
+- **Accept high-contrast emoji sets** where a game offers them.
+- **Extra lines are common:** page titles (`Tightrope, a daily trivia game | Britannica`), URLs, taglines (`I couldn't solve it. Can you?`). Detect on a few strong anchors, not the whole layout.
+- **One message can contain several shares and commentary** (see [02](02-data-pipeline-and-privacy.md)). Each parser stops where its share format ends, so a line typed directly under a grid is not part of the share. Fixtures should include shares wrapped in commentary.
+
+## Families
+
+| Family | Games | Shared traits |
+|--------|-------|---------------|
+| GeoGames (one engine) | GeoSports, GeoHistory, GeoScreen (also GeoFooty) | `<Name> · <Mon> <day><ordinal>`, `<score> / 1,000`, 5 round emojis, domain line |
+| Britannica | Tightrope, Revealed, likely The Loop (also Tagline, Reunion, Quordle) | Dated shares; header/title lines |
+| NYT | Connections (also Wordle, Strands, Mini, Spelling Bee) | `Puzzle #<n>` numbering; colored square grids |
+
+## Games
+
+### GeoSports / GeoHistory / GeoScreen (GeoGames family)
+
+```
+GeoSports · Dec 7th
+693 / 1,000
+🟢🟡🟢🔴🟡
+www.geosports.app
+```
+```
+GeoHistory · Dec 7th
+967 / 1,000
+📜🟢🟢🟢🟢
+www.geohistory.gg
+```
+```
+GeoScreen · Dec 7th
+844 / 1,000
+🟢🎬🟡🟢🟡
+www.geoscreen.gg
+```
+```
+GeoSports · Dec 7th
+898 / 1,000
+🏆🏆🏆🟡🟢
+www.geosports.app
+```
+```
+GeoHistory · Dec 7th
+987 / 1,000
+📜🟢📜🟢📜
+www.geohistory.gg
+```
+```
+GeoScreen · Dec 7th
+960 / 1,000
+🎬🎬🟡🟢🟢
+www.geoscreen.gg
+```
+
+- **Puzzle identity:** dated, no year.
+- **Score:** 0–1,000, higher is better. Points = score ÷ 10 (tentative).
+- **Rounds:** 5, one emoji each. Tier order (best first): **themed emoji** → 🟢 → 🟡 → 🔴. Themed emoji per game: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen (each game has its own; higher scores carry more of them, consistent across samples). Exact point bands per tier unknown.
+- **Perfect:** all rounds at the top tier (tentative).
+- **Domains differ** (`.app` vs `.gg`), so detection keys on the `Geo<Name> ·` header plus `/ 1,000`, not the URL.
+
+### MapTap
+
+```
+www.maptap.gg December 7
+87🎓 87🎓 75😂 91👑 85💫
+Final score: 852
+```
+
+Older format seen on the web (no per-round emoji):
+```
+www.maptap.gg October 27
+97 93 100 96 95
+Final score: 963
+```
+
+Challenge mode (separate game ID `maptap-challenge`, unconfirmed in our chat):
+```
+MapTap Challenge Round - Oct 27
+www.maptap.gg/challenge
+99 99 100 98 100
+Score: 992 in 22.5s (2.5s to spare!)
+```
+
+- **Puzzle identity:** dated, no year.
+- **Score:** `Final score` (0–1,000, higher is better). Five round scores 0–100 each; the final score is not simply their sum (87+87+75+91+85 = 425 vs 852), so store both.
+- **Round emoji** (🎓 😂 👑 💫): meaning unknown, possibly a reaction by score band. Store in `rounds[].tier` raw; don't score on it. **To confirm.**
+- **Perfect:** to decide (e.g. all rounds ≥ 98).
+
+### Connections (NYT)
+
+```
+Connections
+Puzzle #1275
+🟨🟩🟦🟩
+🟪🟪🟪🟪
+🟨🟨🟨🟨
+🟦🟦🟦🟦
+🟩🟩🟩🟩
+```
+
+Failed run (4 mistakes, 2 groups found):
+```
+Connections
+Puzzle #1275
+🟨🟨🟨🟨
+🟦🟦🟦🟦
+🟩🟩🟪🟩
+🟪🟩🟩🟪
+🟩🟪🟩🟩
+🟩🟪🟩🟩
+```
+
+- **Puzzle identity:** numbered (`Puzzle #1275`).
+- **No score in the share.** Derive from the grid: each row is a guess; a single-color row is a correct group, a mixed row is a mistake.
+  - `solved` = four single-color rows. `attempts` = rows. Mistakes = mixed rows (here 1). Game over at 4 mistakes.
+  - `perfect` = 0 mistakes.
+  - `meta.groupOrder` = colors of correct rows in order (here 🟪🟨🟦🟩: **purple first**, a classic flex and an achievement candidate).
+- **Points:** by mistakes (e.g. 0 → 100, 1 → 80, 2 → 60, 3 → 40, fail → 0), plus optional bonus achievements for purple-first. Tentative.
+
+### Tightrope (Britannica)
+
+```
+Tightrope, a daily trivia game | Britannica
+
+Dec. 7, 2026 
+
+ T   I   G   H   T   R   O   P   E 
+✅ ✅ ✅ ✅ 💔 ✅ ✅ ✅ ✅ 🎉
+
+My Score: 1940
+```
+Same day, same 8/9 pattern, faster answers:
+```
+Tightrope, a daily trivia game | Britannica
+
+Dec. 7, 2026 
+
+ T   I   G   H   T   R   O   P   E 
+✅ ✅ ✅ ✅ 💔 ✅ ✅ ✅ ✅ 🎉
+
+My Score: 2090
+```
+
+- **Puzzle identity:** dated, with year.
+- **Score:** total, higher is better. Nine questions; each has a maximum that decays the longer the answer takes. The share shows only ✅ / 💔 per question and the total.
+- **Theoretical max** = 9 × per-question max (**unknown**). Two 8/9 runs on the same day scored 1940 and 2090, confirming the speed component; 2090 ÷ 8 implies at least ~262 per question. Points = total ÷ max once known.
+- **Rounds:** 9, correct / wrong only, no per-question value. 🎉 appears even with misses (likely "finished").
+- **Perfect:** all nine ✅.
+- **Speed estimate:** shortfall between total and (correct × per-question max) hints at answer speed. Badge idea: "Fastest on the Wire".
+
+### Revealed (Britannica)
+
+```
+REVEALED: Dec 7, 2026 
+
+History & Society:
+⬜️⬜️⬜️⬜️⬜️⬜️⬜️⬜️⬜️
+⬜️⬜️⬜️
+
+I couldn’t solve it.  Can you?
+```
+Solved:
+```
+REVEALED: Dec 7, 2026 
+
+History & Society:
+⬜️⬜️⬜️⬜️⬜️⬜️⬜️⬜️⬜️
+⬜️⬜️⬜️
+
+I solved it in 1️⃣ Reveals & 0️⃣ Hints!
+```
+
+- **Puzzle identity:** dated, with year (the site also numbers puzzles, e.g. "Revealed 568").
+- **Format:** a category line, then a grid of ⬜ squares that is **identical for solved and failed runs**, so it carries no result (likely the day's blanks). The result is in the tagline.
+- **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps, e.g. `1️⃣2️⃣` = 12). `I couldn't solve it.` = fail (note the curly apostrophe).
+- **Score:** lower is better: reveals and hints used, fail worst. `meta: { reveals, hints, category }`. Perfect = solved with 0 reveals and 0 hints (tentative). Points mapping to decide (e.g. weight hints differently from reveals).
+
+### digit.party
+
+```
+🟦🟦🟫🟫🟧
+🟦🟦🟫🟨🟧
+⬜🟦🟨🟩🟩
+🟥🟥🟥🟪🟪
+🟥🟥⬜🟪🟪
+day 1344: 164 points 100%
+https://digit.party/
+```
+
+- **Puzzle identity:** numbered (`day 1344`).
+- **Score:** raw points (164) and **percent of the day's maximum** (100%). Store both; points = percent. Raw scores are not comparable across days (the max changes daily).
+- **Grid:** 5×5 squares, colors group matching digits; ⬜ likely isolated (unscored) cells. Decorative for scoring; keep in `meta.grid`.
+- **Perfect:** 100%.
+
+### The Loop (likely Britannica)
+
+```
+THE LOOP
+Salvador Dalí: Dec 7 ✅
+🟢🟢🟢🟢⚪️
+```
+
+- **Puzzle identity:** dated, no year. The day's subject (`Salvador Dalí`) goes in `meta.subject`.
+- **Result:** ✅ solved (❌ or similar presumably for fail; **needs sample**). Five circles, 🟢 vs ⚪: meaning **to confirm** (clues or links used vs unused? attempts?). This decides whether more green is better or worse.
+
+### Krillion
+
+```
+Krillion #145 🦐
+335
+
+🫧🐟🏮🦑🦑🦑🐟
+```
+
+- **Puzzle identity:** numbered (`#145`).
+- **Score:** total points, higher is better. Seven prompts, each scored by answer rarity from 10 to 100, so the max is 700 and points = total ÷ 7.
+- **Rounds:** one tier emoji per prompt (🫧 🐟 🏮 🦑 seen). Six tiers exist, named from Plankton (10) to One in a Krillion (100); the emoji → tier → points mapping is **to confirm** (🫧 may mean no valid answer).
+- **Title emoji** (🦐) is likely a rank or depth badge for the day; store in `meta`.
+
+### Not yet sampled
+
+| Game | What we know (web) | Needed |
+|------|--------------------|--------|
+| (none yet) | Every game the group mentioned so far has at least one real sample. New games will surface in the Falls Count Anywhere report. | |
+
+## Data model implications
+
+- `rounds: { value?: number; max?: number; tier?: string }[]`, so it covers numeric round scores (MapTap), tier emojis (GeoGames, Krillion, The Loop), correct/wrong (Tightrope) and grid rows (Connections).
+- Some games score **lower is better** (Revealed: reveals and hints) and some report a **percent of a daily max** (digit.party).
+- Keycap digit emoji (`1️⃣`) must be decoded as numbers.
+- Puzzle identity: `numbered` (epoch) or `dated` (year inferred when missing).
+- Per-game rules: points mapping, perfect rule, botch cutoff, direction (higher/lower is better).
+- Game modes are separate game IDs (`maptap`, `maptap-challenge`).

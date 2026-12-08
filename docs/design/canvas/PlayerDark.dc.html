@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark · Player profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1115}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1520px; box-sizing: border-box; background: #0F1115; font-family: Inter, system-ui, sans-serif; color: #F2F1EC; display: flex; flex-direction: column">
+<div style="padding: 12px 12px 0">
+<a href="MainDark.dc.html" style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px; font-size: 14px; color: #9A9DA5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Leaderboard</a>
+</div>
+<header style="padding: 4px 20px 0; display: flex; align-items: center; gap: 14px">
+<div style="width: 64px; height: 64px; border-radius: 32px; background: #F0B23A; color: #0F1115; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; display: flex; align-items: center; justify-content: center">M</div>
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px">Mel</h1>
+<div style="font-size: 13px; color: #9A9DA5; margin-top: 2px">New Orleans · 8:02 AM there · since Mar 2025</div>
+</div>
+</header>
+
+<section style="padding: 18px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #23262E; color: #FFFFFF; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #B9BBC2">Puzzler Rating · week</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; margin-top: 4px">118.6</div>
+<div style="font-size: 12px; color: #8FC4FF">▲ 4.1 vs last week</div>
+</div>
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #9A9DA5">Current streak</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; margin-top: 4px">41 days</div>
+<div style="font-size: 12px; color: #9A9DA5">Best: 63</div>
+</div>
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #9A9DA5">Avg daily score</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 4px">81</div>
+</div>
+<div style="background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #9A9DA5">Results this week</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 4px">58 · 11 games</div>
+</div>
+</section>
+
+<section style="margin: 18px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Rating parts · this week</h2>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">From 58 results · each part 0–2.375 · (sum ÷ 6) × 100</div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 500">{{p.label}}</span><span style="color: #9A9DA5">{{p.value}}</span></div>
+<div style="margin-top: 5px; height: 8px; border-radius: 4px; background: #262A31"><div style="height: 8px; border-radius: 4px; background: #F0B23A; width: {{p.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 14px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Rating, last 12 weeks</h2>
+<div style="font-size: 12px; color: #9A9DA5">vs group avg</div>
+</div>
+<svg width="320" height="130" viewBox="0 0 320 130" role="img" aria-label="Mel's weekly rating rising from about 100 to 118 over 12 weeks, above the group average" style="display: block; margin-top: 10px">
+<line x1="0" y1="20" x2="320" y2="20" stroke="#262A31"></line><line x1="0" y1="65" x2="320" y2="65" stroke="#262A31"></line><line x1="0" y1="110" x2="320" y2="110" stroke="#2C3038"></line>
+<text x="0" y="16" font-size="10" fill="#9A9DA5" font-family="Inter">120</text><text x="0" y="61" font-size="10" fill="#9A9DA5" font-family="Inter">100</text>
+<polyline points="24,84 50,80 76,82 102,76 128,78 154,70 180,74 206,70 232,72 258,66 284,68 310,70" fill="none" stroke="#5C606A" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"></polyline>
+<polyline points="24,66 50,62 76,68 102,56 128,52 154,58 180,44 206,40 232,46 258,34 284,30 310,24" fill="none" stroke="#F0B23A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="310" cy="24" r="5" fill="#F0B23A" stroke="#1A1D23" stroke-width="2"></circle>
+</svg>
+</section>
+
+<section style="margin: 14px 20px 0; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Daily score · 15 weeks</h2>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(7, 16px); gap: 3px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="105">
+<div style="border-radius: 3px; background: {{c.bg}}"></div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 11px; color: #9A9DA5">
+<span>Aug 24</span>
+<span style="display: flex; align-items: center; gap: 3px">Less <span style="width: 10px; height: 10px; border-radius: 2px; background: #262A31"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #5C4310"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #9C6B00"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #F0B23A"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #FFD98A"></span> More</span>
+<span>Dec 6</span>
+</div>
+</section>
+
+<section style="padding: 20px 20px 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Head to head · same-day wins</h2>
+<div style="margin-top: 10px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; overflow: hidden">
+<sc-for list="{{h2h}}" as="h" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: {{h.divider}}">
+<div style="position: relative; width: 28px; height: 28px; border-radius: 14px; background: {{h.color}}; color: {{h.ink}}; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{h.initial}}<sc-if value="{{h.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="flex: 1; font-size: 14px; font-weight: 500">vs {{h.name}}</div>
+<div style="width: 90px; height: 6px; border-radius: 3px; background: {{h.color}}; display: flex; justify-content: flex-start"><div style="height: 6px; border-radius: 3px 0 0 3px; background: #F0B23A; width: {{h.pct}}"></div></div>
+<div style="width: 52px; text-align: right; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">{{h.record}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 20px 20px 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">Best games</h2>
+<div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<a href="GameDark.dc.html" style="display: flex; justify-content: space-between; align-items: center; background: #1A1D23; border: 1px solid #2C3038; border-radius: 14px; padding: 12px 14px"><span style="font-size: 14px; font-weight: 600">Wordle</span><span style="font-size: 13px; color: #9A9DA5">avg 3.4 guesses · #1 in group</span></a>
+<a href="GameDark.dc.html" style="display: flex; justify-content: space-between; align-items: center; background: #1A1D23; border: 1px solid #2C3038; border-radius: 14px; padding: 12px 14px"><span style="font-size: 14px; font-weight: 600">Strands</span><span style="font-size: 13px; color: #9A9DA5">91% no hints · #1</span></a>
+<a href="GameDark.dc.html" style="display: flex; justify-content: space-between; align-items: center; background: #1A1D23; border: 1px solid #2C3038; border-radius: 14px; padding: 12px 14px"><span style="font-size: 14px; font-weight: 600">Connections</span><span style="font-size: 13px; color: #9A9DA5">64% perfect · #2</span></a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1520}}'>
+const CP_INK = {"#3D9BE0": "#0F1115", "#F0B23A": "#0F1115", "#E39AC4": "#0F1115", "#2DBE95": "#0F1115", "#9AD3F5": "#0F1115"};
+const CP_CHAMP = '#E39AC4', CP_TM = '#9AD3F5';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const parts = [['Solve %', '94% · 1.92', 1.92], ['Points per result', '81 · 1.70', 1.70], ['Perfect %', '31% · 1.62', 1.62], ['Botch % (lower is better)', '4% · 1.88', 1.88]]
+      .map(([label, value, n]) => ({ label, value, pct: Math.round(n / 2.375 * 100) + '%' }));
+    const ramp = ['#262A31', '#5C4310', '#9C6B00', '#F0B23A', '#FFD98A'];
+    let s = 11;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const cells = [];
+    for (let i = 0; i < 105; i++) {
+      const r = rnd();
+      const lvl = i > 99 ? 0 : (r < 0.06 ? 0 : r < 0.25 ? 1 : r < 0.55 ? 2 : r < 0.85 ? 3 : 4);
+      cells.push({ bg: ramp[lvl] });
+    }
+    const h2h = [['Dave', '#3D9BE0', 34, 28], ['Priya', '#E39AC4', 30, 22], ['Sam', '#2DBE95', 19, 6], ['Turbo Muffin', '#9AD3F5', 4, 3]]
+      .map(([name, color, w, l], i) => ({ name, color, initial: name[0], record: w + '–' + l, pct: Math.round(w / (w + l) * 100) + '%', divider: i === 0 ? '0' : '1px solid #262A31' }));
+    return { parts, cells, h2h };
+  }
+}
+</script>
+</body>
+</html>

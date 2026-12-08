@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group fails</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 920px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; padding-bottom: 28px">
+<div style="padding: 12px 12px 0">
+<a href="Records.dc.html" style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px; font-size: 14px; color: #5E6168"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Hall of fame</a>
+</div>
+<h1 style="margin: 4px 20px 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px">Group fails</h1>
+<div style="margin: 2px 20px 0; font-size: 13px; color: #5E6168">Puzzles that beat everyone who tried them</div>
+
+<section style="margin: 16px 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FCEBEB; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #791F1F">Shared losses</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #501313; margin-top: 2px">14</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 14px">
+<div style="font-size: 12px; color: #5E6168">Worst offender</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; margin-top: 6px">Connections</div>
+<div style="font-size: 12px; color: #5E6168">9 of the 14</div>
+</div>
+</section>
+
+<section style="margin: 16px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{fails}}" as="f" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-size: 15px; font-weight: 600">{{f.game}}</div>
+<div style="font-size: 12px; color: #5E6168">{{f.date}}</div>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap">
+<sc-for list="{{f.people}}" as="p" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 4px; border-radius: 999px; background: #F6F5F1; font-size: 12px"><span style="position: relative; width: 20px; height: 20px; border-radius: 10px; background: {{p.color}}; color: {{p.ink}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.initial}}<sc-if value="{{p.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></span>{{p.result}}</span>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #3D4047; margin-top: 10px">{{f.note}}</div>
+</div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const C = { Mel: '#E69F00', Dave: '#0072B2', Priya: '#CC79A7', Sam: '#009E73' };
+    const fails = [
+      ['Connections #909', 'Dec 3, 2026', [['Mel', '4 mistakes'], ['Dave', '4 mistakes'], ['Priya', '4 mistakes']], '"Things that can precede board" ruined the week.'],
+      ['Wordle #1,587', 'Oct 20, 2026', [['Mel', 'X/6'], ['Dave', 'X/6'], ['Priya', 'X/6'], ['Sam', 'X/6']], 'The only Wordle that took out all four.'],
+      ['Strands #571', 'Sep 28, 2026', [['Mel', '4 hints'], ['Priya', '5 hints']], 'Counted as a fail: more than 3 hints.']
+    ].map(([game, date, ppl, note]) => ({ game, date, note, people: ppl.map(([n, result]) => ({ initial: n[0], color: C[n], result: n + ' · ' + result })) }));
+    return { fails };
+  }
+}
+</script>
+</body>
+</html>

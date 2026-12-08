@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark · Home and leaderboards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1115}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1480px; box-sizing: border-box; background: #0F1115; font-family: Inter, system-ui, sans-serif; color: #F2F1EC; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 8px; display: flex; justify-content: space-between; align-items: center">
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">Cheap Pop</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Updated Sun Dec 6 · 8:02 AM CT</div>
+</div>
+<a href="MapDark.dc.html" aria-label="Open map" style="width: 44px; height: 44px; border-radius: 22px; background: #1A1D23; border: 1px solid #2C3038; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F1EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+</a>
+</header>
+
+<section style="margin: 8px 20px 0; background: #23262E; color: #FFFFFF; border-radius: 20px; padding: 18px 18px 16px">
+<div style="font-size: 12px; color: #B9BBC2; letter-spacing: 0.3px">Today · puzzles for Dec 6</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px">Mel leads</div>
+<div style="font-size: 14px; color: #FFB86B">87 pts avg · 9 games</div>
+</div>
+<div style="font-size: 13px; color: #B9BBC2; margin-top: 12px">Who's posted</div>
+<div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap">
+<sc-for list="{{posted}}" as="p" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 999px; background: {{p.chipBg}}">
+<div style="position: relative; width: 22px; height: 22px; border-radius: 11px; background: {{p.color}}; color: {{p.ink}}; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.initial}}<sc-if value="{{p.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="font-size: 12px; color: {{p.textColor}}">{{p.status}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 22px 20px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Leaderboard</h2>
+<div style="font-size: 12px; color: #9A9DA5">{{periodNote}}</div>
+</div>
+<div role="tablist" aria-label="Period" style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #20232A; padding: 4px; border-radius: 12px">
+<sc-for list="{{periods}}" as="t" hint-placeholder-count="4">
+<button role="tab" onClick="{{t.pick}}" style="height: 36px; border: 0; border-radius: 9px; font-size: 14px; font-weight: 500; cursor: pointer; background: {{t.bg}}; color: {{t.color}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}">{{c.label}}</button>
+</sc-for>
+</div>
+
+<div style="margin-top: 12px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<a href="PlayerDark.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: {{r.divider}}; opacity: {{r.opacity}}">
+<div style="width: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: {{r.rankColor}}">{{r.rank}}</div>
+<div style="position: relative; width: 36px; height: 36px; border-radius: 18px; background: {{r.color}}; color: {{r.ink}}; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center">{{r.initial}}<sc-if value="{{r.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 15px; font-weight: 600">{{r.name}}</div>
+<div style="font-size: 12px; color: #9A9DA5">{{r.sub}}</div>
+<div style="margin-top: 6px; height: 4px; border-radius: 2px; background: #262A31"><div style="height: 4px; border-radius: 2px; width: {{r.bar}}; background: {{r.color}}"></div></div>
+</div>
+<div style="text-align: right">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">{{r.value}}</div>
+<div style="font-size: 11px; color: {{r.deltaColor}}">{{r.delta}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 8px">Min. 10 results to rank on skill boards · Puzzler Rating max 158.3</div>
+</section>
+
+<section style="padding: 22px 0 0">
+<h2 style="margin: 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Badges this week</h2>
+<div style="display: flex; gap: 10px; overflow-x: auto; padding: 12px 20px 4px">
+<div style="flex: none; width: 148px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #3A2A17; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB86B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg></div>
+<div style="font-weight: 600; font-size: 14px; margin-top: 10px">First to post</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Priya · 6 of 7 days</div>
+</div>
+<div style="flex: none; width: 148px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #1E2A4A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FA8FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></div>
+<div style="font-weight: 600; font-size: 14px; margin-top: 10px">3am solver</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Dave · Wordle at 3:12 AM</div>
+</div>
+<div style="flex: none; width: 148px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #123A33; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5FD3BE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></div>
+<div style="font-weight: 600; font-size: 14px; margin-top: 10px">On fire</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Mel · 41-day streak</div>
+</div>
+<div style="flex: none; width: 148px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 16px; padding: 14px">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #262A31; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A9DA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg></div>
+<div style="font-weight: 600; font-size: 14px; margin-top: 10px">Always last</div>
+<div style="font-size: 12px; color: #9A9DA5; margin-top: 2px">Sam · posts after 10 PM</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 22px 20px 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Latest results</h2>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="4">
+<a href="GameDark.dc.html" style="display: flex; align-items: center; gap: 12px; background: #1A1D23; border: 1px solid #2C3038; border-radius: 14px; padding: 10px 12px">
+<div style="width: 8px; height: 36px; border-radius: 4px; background: {{f.color}}"></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600">{{f.who}} · {{f.game}}</div>
+<div style="font-size: 12px; color: #9A9DA5">{{f.detail}}</div>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{f.pts}}</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<div style="flex: 1"></div>
+<nav aria-label="Main" style="position: sticky; bottom: 0; background: #1A1D23; border-top: 1px solid #2C3038; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 18px">
+<a href="MainDark.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #F2F1EC; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg>Boards</a>
+<a href="CardDark.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9A9DA5; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path><path d="M18 16l2 2 3-4"></path></svg>Card</a>
+<a href="PlayerDark.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9A9DA5; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Players</a>
+<a href="MapDark.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9A9DA5; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Map</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1480}}'>
+const CP_INK = {"#3D9BE0": "#0F1115", "#F0B23A": "#0F1115", "#E39AC4": "#0F1115", "#2DBE95": "#0F1115", "#9AD3F5": "#0F1115"};
+const CP_CHAMP = '#E39AC4', CP_TM = '#9AD3F5';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { period: 'week', cat: 'rating' }; }
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const P = {
+      Mel: { c: '#F0B23A', city: 'New Orleans' },
+      Dave: { c: '#3D9BE0', city: 'Seattle' },
+      Priya: { c: '#E39AC4', city: 'London' },
+      Sam: { c: '#2DBE95', city: 'Washington, DC' },
+      'Turbo Muffin': { c: '#9AD3F5', city: 'Unknown sender' }
+    };
+    const data = {
+      day: [['Mel', '121.4', '+8.2', 9], ['Priya', '112.0', '+3.1', 8], ['Dave', '98.7', '-4.0', 9], ['Sam', '91.3', '+0.6', 6], ['Turbo Muffin', '—', '2 games', 2]],
+      week: [['Mel', '118.6', '+4.1', 58], ['Dave', '109.2', '+1.7', 61], ['Priya', '104.8', '-2.3', 52], ['Sam', '88.5', '+6.0', 31], ['Turbo Muffin', '—', '7 games', 7]],
+      month: [['Dave', '112.9', '+2.2', 240], ['Mel', '111.3', '-0.4', 251], ['Priya', '103.6', '+1.0', 198], ['Turbo Muffin', '97.1', 'new', 22], ['Sam', '84.0', '-3.1', 104]],
+      all: [['Dave', '110.4', '412 days', 2980], ['Mel', '109.8', '398 days', 3105], ['Priya', '101.2', '301 days', 2210], ['Sam', '86.7', '188 days', 1022], ['Turbo Muffin', '95.5', '19 days', 31]]
+    };
+    const notes = { day: 'Sun Dec 6', week: 'Nov 30 – Dec 6', month: 'December', all: 'Since Mar 2025' };
+    const per = this.state.period;
+    const rows = data[per].map((r, i) => {
+      const unranked = r[1] === '—';
+      const v = unranked ? 0 : parseFloat(r[1]);
+      return {
+        rank: unranked ? '–' : String(i + 1),
+        rankColor: i === 0 ? '#FFB86B' : '#9A9DA5',
+        name: r[0], initial: r[0][0], color: P[r[0]].c,
+        sub: P[r[0]].city + ' · ' + r[3] + ' games',
+        value: r[1], delta: r[2].charAt(0) === '+' ? '▲ ' + r[2].slice(1) : (r[2].charAt(0) === '-' ? '▼ ' + r[2].slice(1) : r[2]),
+        deltaColor: r[2].charAt(0) === '+' ? '#7DB8FF' : (r[2].charAt(0) === '-' ? '#FFB86B' : '#9A9DA5'),
+        bar: unranked ? '0%' : Math.round(v / 158.3 * 100) + '%',
+        divider: i === 0 ? '0' : '1px solid #262A31',
+        opacity: unranked ? '0.55' : '1'
+      };
+    });
+    const periods = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['all', 'All']].map(([id, label]) => ({
+      label, bg: per === id ? '#2E323B' : 'transparent', color: per === id ? '#F2F1EC' : '#9A9DA5',
+      pick: () => this.setState({ period: id })
+    }));
+    const cats = [['rating', 'Puzzler Rating'], ['avg', 'Avg score'], ['played', 'Games played'], ['wins', 'Wins'], ['solve', 'Solve rate'], ['streak', 'Streak']].map(([id, label]) => {
+      const on = this.state.cat === id;
+      return { label, bg: on ? '#F2F1EC' : '#1A1D23', color: on ? '#16181D' : '#F2F1EC', border: on ? '#F2F1EC' : '#2C3038', pick: () => this.setState({ cat: id }) };
+    });
+    const posted = [['Priya', 'done 9/9', true], ['Mel', 'done 9/9', true], ['Dave', '6/9', true], ['Sam', 'asleep', false], ['Turbo Muffin', '—', false]].map(([n, s, on]) => ({
+      initial: n[0], color: P[n].c, status: n === 'Turbo Muffin' ? 'T. Muffin' : n + ' · ' + s,
+      chipBg: on ? '#2A2D35' : '#1F2127', textColor: on ? '#FFFFFF' : '#8D9099'
+    }));
+    const feed = [
+      ['Mel', 'Wordle #1,631', '3/6 · hard mode · 7:41 AM her time', '75'],
+      ['Priya', 'Connections #912', 'Perfect, no mistakes · 1:02 PM London', '100'],
+      ['Dave', 'Mini Crossword', '0:48 · 5:58 AM Seattle', '88'],
+      ['Mel', 'Strands #640', 'No hints · spangram 3rd', '82']
+    ].map(([w, g, d, p]) => ({ who: w, game: g, detail: d, pts: p, color: P[w].c }));
+    return { rows, periods, cats, posted, feed, periodNote: notes[per] };
+  }
+}
+</script>
+</body>
+</html>

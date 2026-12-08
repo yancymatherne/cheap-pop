@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1300px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">The Card</h1>
+<div style="font-size: 13px; color: #5E6168; margin-top: 2px">Sun Dec 6 · 8 games on tonight's card</div>
+</header>
+
+<section style="padding: 14px 20px 0">
+<div style="font-size: 13px; color: #5E6168">I'm…</div>
+<div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap">
+<sc-for list="{{people}}" as="m" hint-placeholder-count="5">
+<button onClick="{{m.pick}}" style="height: 36px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.text}}; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: {{m.color}}; color: {{m.ink}}; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.initial}}</span>{{m.name}}
+</button>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #5E6168; margin-top: 8px">{{meNote}}</div>
+</section>
+
+<section style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border: {{g.border}}; border-radius: 16px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 10px">
+<a href="Game.dc.html" style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 15px; font-weight: 600">{{g.name}}</span>
+<sc-if value="{{g.todo}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #E6F1FB; color: #0C447C">Your turn</span></sc-if>
+<sc-if value="{{g.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #EAE8E1; color: #3D4047">Played ✓</span></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px">
+<div style="display: flex; gap: 3px">
+<sc-for list="{{g.played}}" as="p" hint-placeholder-count="3">
+<span style="position: relative; width: 22px; height: 22px; border-radius: 11px; background: {{p.color}}; color: {{p.ink}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.initial}}<sc-if value="{{p.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></span>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #5E6168">{{g.sub}}</span>
+</div>
+</a>
+<a href="{{g.url}}" target="_blank" rel="noopener" aria-label="Play {{g.name}}" style="flex: none; height: 44px; padding: 0 14px; border-radius: 999px; background: #16181D; color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">Play<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</sc-for>
+</section>
+
+<section style="padding: 16px 20px 24px">
+<button onClick="{{toggleRetired}}" style="width: 100%; height: 44px; border-radius: 12px; border: 1px dashed #C9C7C0; background: transparent; color: #3D4047; font-size: 14px; font-weight: 500; cursor: pointer">{{retiredLabel}}</button>
+<sc-if value="{{showRetired}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{retired}}" as="r" hint-placeholder-count="2">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 10px; opacity: 0.8">
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{r.name}}</div><div style="font-size: 12px; color: #5E6168; margin-top: 2px">{{r.sub}}</div></div>
+<a href="{{r.url}}" target="_blank" rel="noopener" aria-label="Play {{r.name}}" style="flex: none; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9C7C0; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600">Play</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<div style="flex: 1"></div>
+<nav aria-label="Main" style="position: sticky; bottom: 0; background: #FFFFFF; border-top: 1px solid #E4E2DC; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 18px">
+<a href="Main.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5E6168; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg>Boards</a>
+<a href="Card.dc.html" aria-current="page" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #16181D; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path><path d="M18 16l2 2 3-4"></path></svg>Card</a>
+<a href="Player.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5E6168; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Players</a>
+<a href="Map.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #5E6168; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Map</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { me: 'Dave', showRetired: false }; }
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const P = { Dave: '#0072B2', Mel: '#E69F00', Priya: '#CC79A7', Sam: '#009E73', 'Turbo Muffin': '#56B4E9' };
+    const me = this.state.me;
+    const people = Object.keys(P).map((name) => {
+      const on = me === name;
+      return { name: name === 'Turbo Muffin' ? 'Turbo' : name, initial: name[0], color: P[name], bg: on ? '#16181D' : '#FFFFFF', text: on ? '#FFFFFF' : '#16181D', border: on ? '#16181D' : '#E4E2DC', pick: () => this.setState({ me: on ? null : name }) };
+    });
+    const list = [
+      ['Wordle', 'https://www.nytimes.com/games/wordle/index.html', ['Priya', 'Mel', 'Dave'], '412 results this month'],
+      ['Connections', 'https://www.nytimes.com/games/connections', ['Priya', 'Mel'], '388 this month'],
+      ['Strands', 'https://www.nytimes.com/games/strands', ['Mel', 'Priya', 'Dave'], '301 this month'],
+      ['Mini Crossword', 'https://www.nytimes.com/crosswords/game/mini', ['Dave', 'Priya'], '244 this month'],
+      ['Costcodle', 'https://costcodle.com', ['Priya'], '120 this month · rising'],
+      ['Spelling Bee', 'https://www.nytimes.com/puzzles/spelling-bee', [], '58 this month'],
+      ['Worldle', 'https://worldle.teuteuf.fr', ['Mel'], '44 this month'],
+      ['Framed', 'https://framed.wtf', [], '21 this month']
+    ];
+    const games = list.map(([name, url, who, sub]) => {
+      const done = !!me && who.includes(me);
+      const todo = !!me && !done;
+      return { name, url, sub, done, todo, border: todo ? '2px solid #0072B2' : '1px solid #E4E2DC', played: who.map((n) => ({ initial: n[0], color: P[n] })) };
+    });
+    const left = games.filter((g) => g.todo).length;
+    const retired = [['Quordle', 'https://www.merriam-webster.com/games/quordle', 'Last played Aug 2025'], ['Waffle', 'https://wafflegame.net', 'Last played Jun 2025']].map(([name, url, sub]) => ({ name, url, sub }));
+    return {
+      people, games, retired,
+      meNote: me ? (left ? left + ' games left for you today, ' + me + '.' : 'All done today, ' + me + '.') : 'Pick yourself to see what you have left. Saved on this device.',
+      showRetired: this.state.showRetired,
+      retiredLabel: this.state.showRetired ? 'Hide retired games' : 'Show 2 retired games',
+      toggleRetired: () => this.setState({ showRetired: !this.state.showRetired })
+    };
+  }
+}
+</script>
+</body>
+</html>

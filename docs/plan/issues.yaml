@@ -1,0 +1,827 @@
+# Generated from issues_src.py. Machine-readable plan for a future `gh issue create` script.
+milestones:
+  - key: M0
+    title: "Foundations"
+    description: "Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene."
+  - key: M1
+    title: "Thin end-to-end (GeoSports)"
+    description: "One game all the way from export to a live page, with privacy guardrails in place before any real data is published."
+  - key: M2
+    title: "Ingest done properly"
+    description: "Partial exports, IDs and slugs, unknown-score report, chat stats, locations."
+  - key: M3
+    title: "Scoring and stats engine"
+    description: "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records."
+  - key: M4
+    title: "Core screens"
+    description: "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."
+  - key: M5
+    title: "Game coverage"
+    description: "Discovery from the real export plus one issue per known game and family helper."
+  - key: M6
+    title: "Fun features"
+    description: "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
+  - key: M7
+    title: "Year in review and later"
+    description: "Stories, year in review, recap image, link previews, map and local-time analysis."
+issues:
+  - id: CH-001
+    title: "Epic: Foundations"
+    milestone: M0
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008"]
+    refs: []
+    body: "Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-002
+    title: "Set up pnpm workspace and repo layout"
+    milestone: M0
+    labels: ["area:infra", "type:chore"]
+    epic: "CH-001"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Create the monorepo skeleton: `apps/web`, `apps/ingest`, `packages/{core,schema,games,stats}`, `data/`, `scripts/`. Shared `tsconfig` base, Node version pin, and `.gitignore` entries for private files (exports, `*.sqlite`, `aliases.yaml`, `.env*`)."
+    done: ["`pnpm install` and `pnpm -r build` succeed on a clean clone", "Folder layout matches docs/research/04", "Private-file patterns in `.gitignore`"]
+  - id: CH-003
+    title: "Tooling and CI: lint, format, boundaries, tests"
+    milestone: M0
+    labels: ["area:infra", "type:chore"]
+    epic: "CH-001"
+    blocked_by: ["CH-002"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md"]
+    body: "ESLint + Prettier with import rules enforcing `core \u2190 schema \u2190 games \u2190 stats \u2190 apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR."
+    done: ["`pnpm lint` and `pnpm test` run across the workspace", "An import that breaks the direction fails lint", "Example snapshot test committed", "CI fails on lint, type or test errors"]
+  - id: CH-006
+    title: "Scaffold Next.js static-export app with shadcn"
+    milestone: M0
+    labels: ["area:web", "type:chore"]
+    epic: "CH-001"
+    blocked_by: ["CH-002"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md"]
+    body: "`apps/web` with `output: 'export'`, `basePath: '/cheap-pop'`, `images.unoptimized`, Tailwind, shadcn/ui init, Recharts installed, `next-themes` stub. No data imported at build time."
+    done: ["`next build` writes static files to `out/`", "Placeholder page renders locally under the base path"]
+  - id: CH-007
+    title: "Deploy workflow to GitHub Pages"
+    milestone: M0
+    labels: ["area:infra", "type:feature"]
+    epic: "CH-001"
+    blocked_by: ["CH-003", "CH-006"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md"]
+    body: "Workflow on push to `main`: build web, copy `data/` into `out/data/`, `upload-pages-artifact`, `deploy-pages`. Pages source set to GitHub Actions."
+    done: ["Placeholder page live at the project URL", "Data-only pushes republish without code changes", "Deploy only runs after CI passes"]
+  - id: CH-008
+    title: "Repo hygiene, ADRs and ADR-001"
+    milestone: M0
+    labels: ["area:docs", "type:chore"]
+    epic: "CH-001"
+    blocked_by: ["CH-002"]
+    sub_issues: []
+    refs: ["docs/research/01-overview-and-requirements.md", "docs/research/04-architecture-and-stack.md"]
+    body: "Issue templates (feature, bug, decision, new game, discover), PR template, label set (area/type), `CONTRIBUTING.md`, `docs/adr/` with a template, and ADR-001 recording the foundational decisions already made (free hosting, privacy rules, data/app separation, stack, mobile first, colorblind-friendly design)."
+    done: ["Templates appear when opening a new issue", "Labels created", "ADR template in `docs/adr/000-template.md`", "ADR-001 merged, linking to docs/research"]
+  - id: CH-010
+    title: "Epic: Thin end-to-end (GeoSports)"
+    milestone: M1
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-025"]
+    refs: []
+    body: "One game all the way from export to a live page, with privacy guardrails in place before any real data is published. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-011
+    title: "Core types and published data contract"
+    milestone: M1
+    labels: ["area:core", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-002"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
+    body: "`packages/core`: types for `Result` (incl. `rounds: {value?, max?, tier?}[]`, `meta`), `ChatDay`, `Context`, and `define*` helper signatures. `packages/schema`: strict zod schemas for `manifest.json`, `results/<year>.json`, `chat-stats.json` with `schemaVersion`; unknown fields rejected (the publish whitelist)."
+    done: ["Types and schemas exported with TSDoc", "An extra field fails validation in a test", "Schema version constant", "Unit tests for helpers"]
+  - id: CH-013
+    title: "games: defineGame, registry and puzzle identity"
+    milestone: M1
+    labels: ["area:games", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-011", "CH-003"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md", "docs/research/07-game-catalog.md"]
+    body: "`defineGame` and `GameDef`; explicit registry with a test that every game folder is registered; puzzle identity as `numbered` (epoch) or `dated` (year inferred from message time, New Year edge cases); family helper mechanism (`_families/`)."
+    done: ["Registry completeness test", "Dated-puzzle year inference tested across Dec 31 / Jan 1", "Family helper pattern documented"]
+  - id: CH-014
+    title: "Parsing utilities: normalization, dates, keycaps"
+    milestone: M1
+    labels: ["area:games", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-013"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Shared helpers: whitespace and emoji normalization (strip U+FE0F, base code points), the five date shapes seen in samples, keycap digit decoding, high-contrast emoji equivalence."
+    done: ["Unit tests cover every date shape and emoji variant in docs/research/07", "Keycap multi-digit decoding tested"]
+  - id: CH-015
+    title: "GeoGames family helper and GeoSports"
+    milestone: M1
+    labels: ["area:games", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-013", "CH-014"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "First game. Family parser for `<Name> \u00b7 <date>` / `<score> / 1,000` / 5 round emojis / domain; GeoSports config (\ud83c\udfc6 theme tier). Points provisional (score \u00f7 10) until CH-040."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-016
+    title: "ingest: export reader and local SQLite store"
+    milestone: M1
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-002", "CH-003"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Read an export `.txt` (date format detected per file, multiline messages, `<Media omitted>`, system lines; candidate `whatsapp-chat-parser`, check maintenance first) and store it at `~/.cheap-pop/raw.sqlite` (outside the repo): `messages` and `imports` tables, append-only, initial dedupe key."
+    done: ["Parses anonymized fixture exports in two locales", "Multiline and media lines handled", "Re-importing the same export adds nothing", "Store path configurable and never inside the repo"]
+  - id: CH-018
+    title: "ingest: aliases, player IDs and anonymous names"
+    milestone: M1
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-011", "CH-016"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Load and validate `aliases.yaml`: permanent random player IDs, sender lists, manual merges only, random unique cute names for unknown senders (persisted), hard error when a sender appears under two players."
+    done: ["Unknown sender gets a stable cute name across runs", "Duplicate sender mapping fails with a clear error", "IDs never derived from numbers or names"]
+  - id: CH-019
+    title: "ingest: parse pipeline"
+    milestone: M1
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-015", "CH-018"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
+    body: "Re-parse every stored message with every registered game parser; each parser claims spans so one message can yield several results; overlapping claims flagged."
+    done: ["Multi-game message fixture yields multiple results", "Commentary before, after, between and directly under shares is never claimed as part of a share", "Score-like commentary (\"3/6 is embarrassing\", \"\ud83d\udfe9\ud83d\udfe9 lol\") produces no results; detection uses each game's strong anchors only", "Full rebuild from the store is deterministic"]
+  - id: CH-020
+    title: "ingest: write data/ files"
+    milestone: M1
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-011", "CH-019"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Produce `data/manifest.json`, `data/results/<year>.json`, `data/chat-stats.json` validated against the schema; keyed by player ID."
+    done: ["Output validates against `packages/schema`", "Re-running with no new messages produces identical files"]
+  - id: CH-021
+    title: "Leak check (local and CI)"
+    milestone: M1
+    labels: ["area:ingest", "area:infra", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-018", "CH-003"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Scan everything to be published, plus test fixtures, for phone-number patterns and every real name/sender in `aliases.yaml` (locally); CI runs the pattern scan over `data/` and fixtures."
+    done: ["Seeded leak in a test fixture fails CI", "Local run aborts publishing on a match", "No hashed identifiers allowed"]
+  - id: CH-022
+    title: "ingest: CLI command and publish flow"
+    milestone: M1
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-020", "CH-021"]
+    sub_issues: []
+    refs: ["docs/research/01-overview-and-requirements.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    body: "`pnpm ingest -- <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation."
+    done: ["`--dry-run` stops before committing", "Only `data/` is ever staged", "Summary printed"]
+  - id: CH-023
+    title: "web: data client and first GeoSports page"
+    milestone: M1
+    labels: ["area:web", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-011", "CH-006"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md", "docs/research/05-features-and-ux.md"]
+    body: "Data client: fetch `data/*.json` at runtime, validate with the shared schema, readable error on `schemaVersion` mismatch, cache per session; the only place the app touches data. Plus a bare-bones page listing recent GeoSports results and a simple raw-score leaderboard (replaced by the real Home in M4)."
+    done: ["Client unit-tested with fixture data", "Mismatch renders a readable error", "No data imported at build time", "Page renders from `data/` locally and on Pages, and works on a phone"]
+  - id: CH-025
+    title: "First real data publish"
+    milestone: M1
+    labels: ["area:ingest", "type:chore"]
+    epic: "CH-010"
+    blocked_by: ["CH-022", "CH-023", "CH-007"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/06-open-questions.md"]
+    body: "Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first."
+    done: ["Live site shows real GeoSports data", "Leak check clean", "No raw text, numbers or real names in the repo"]
+  - id: CH-026
+    title: "Epic: Ingest done properly"
+    milestone: M2
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-027", "CH-029", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035"]
+    refs: []
+    body: "Partial exports, IDs and slugs, unknown-score report, chat stats, locations. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-027
+    title: "Partial and overlapping exports"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-016", "CH-018"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`)."
+    done: ["Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"]
+  - id: CH-029
+    title: "Unknown-score report (Falls Count Anywhere)"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-019"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, times) printed locally, grouped by first line with digits stripped, with counts and first/last seen."
+    done: ["Report shows unparsed games from a fixture export", "Minimum-evidence threshold keeps score-like commentary out of the report", "Never published"]
+  - id: CH-030
+    title: "Player slugs and merges in the manifest"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-018", "CH-020"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Slugs from current names plus past slugs; uniqueness across current and past; collision stops ingest; merges set `mergedInto` and move slugs."
+    done: ["Rename keeps the old slug resolvable", "Collision produces a clear error"]
+  - id: CH-031
+    title: "Chat stats"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-019", "CH-020"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Count non-score messages and media per player per day into `chat-stats.json`. Content never stored in `data/`."
+    done: ["Counts match a fixture", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/", "Leak check passes"]
+  - id: CH-032
+    title: "Locations, time zones and local posting hour"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-018", "CH-020"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/05-features-and-ux.md"]
+    body: "IANA zone and city (precision-limited) per player in `aliases.yaml`; published at configured precision; `postedLocalHour` on results."
+    done: ["DST weeks handled (US/EU switch on different dates)", "City only published at or above configured precision"]
+  - id: CH-033
+    title: "Duplicate, corrected and forwarded results"
+    milestone: M2
+    labels: ["area:ingest", "type:feature"]
+    epic: "CH-026"
+    blocked_by: ["CH-019", "CH-035"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md"]
+    body: "One result per player per puzzle (first post wins); rules from CH-035 for corrections and forwarded results."
+    done: ["Fixtures for each case", "Rules documented in the catalog"]
+  - id: CH-035
+    title: "Decision: duplicates, corrections and forwarded results"
+    milestone: M2
+    labels: ["area:docs", "type:decision"]
+    epic: "CH-026"
+    blocked_by: ["CH-008"]
+    sub_issues: []
+    refs: ["docs/research/06-open-questions.md"]
+    body: "Rules for posting the same puzzle twice, correcting a post, and posting someone else's result."
+    done: ["ADR merged"]
+  - id: CH-036
+    title: "Epic: Scoring and stats engine"
+    milestone: M3
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-037", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-043", "CH-044", "CH-045", "CH-046"]
+    refs: []
+    body: "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-037
+    title: "stats: plugin interfaces, registries and helpers"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-011", "CH-013"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/04-architecture-and-stack.md"]
+    body: "`Metric`, `Achievement`, `RecordDef`, `Story` interfaces; explicit registries combining generic and per-game definitions with completeness tests; shared helpers (`streaks`, `countWhere`, `firstPostOfDay`) in `core`."
+    done: ["Registries and completeness tests", "Helpers unit-tested", "Games can contribute definitions without importing stats"]
+  - id: CH-038
+    title: "Points per game and scoringVersion"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-037", "CH-040"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Apply each game's points mapping (tables, linear, percent, lower-is-better) with versioning; per-game perfect and botch rules."
+    done: ["Every registered game produces 0\u2013100 points", "Version recorded in published data"]
+  - id: CH-039
+    title: "Same-day head-to-head"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-037", "CH-019"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Matchups between players who played the same game and puzzle."
+    done: ["Wins/losses/ties per pair per day", "Single-player game-days produce no matchups"]
+  - id: CH-040
+    title: "Decision: points mappings, perfect and botch rules"
+    milestone: M3
+    labels: ["area:docs", "type:decision"]
+    epic: "CH-036"
+    blocked_by: ["CH-008"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    body: "Approach per game type (hand-tuned tables vs calibrated-then-frozen vs linear), fail handling, hard mode and hints."
+    done: ["ADR merged", "Defaults per game type documented"]
+  - id: CH-041
+    title: "Puzzler Rating"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-038", "CH-042"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Passer-rating style from totals over any span: solve %, points per result, perfect %, botch % (inverted), each clamped 0\u20132.375; (sum \u00f7 6) \u00d7 100."
+    done: ["Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"]
+  - id: CH-042
+    title: "Decision: Puzzler Rating constants"
+    milestone: M3
+    labels: ["area:docs", "type:decision"]
+    epic: "CH-036"
+    blocked_by: ["CH-008"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    body: "Offsets and multipliers per component, what counts as a botch per game type, and botch % vs win rate as the fourth component."
+    done: ["ADR merged with worked examples"]
+  - id: CH-043
+    title: "Leaderboards engine"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-041", "CH-039", "CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Every metric \u00d7 period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period."
+    done: ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped"]
+  - id: CH-044
+    title: "Core metrics"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-037"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Games played, active days, solve %, average points, wins, current/longest streak, first to post, time after reset."
+    done: ["Each metric is one file with tests"]
+  - id: CH-045
+    title: "Achievements engine"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-037"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Chronological replay producing deterministic `earnedOn`; once / per-period / tiered kinds."
+    done: ["New data never revokes an old award (test)", "Tiered thresholds supported"]
+  - id: CH-046
+    title: "Records engine"
+    milestone: M3
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-037", "CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
+    done: ["Records derived from metrics automatically where possible", "Recently broken records available"]
+  - id: CH-047
+    title: "Epic: Core screens"
+    milestone: M4
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057"]
+    refs: []
+    body: "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-048
+    title: "Theme tokens, player colors and dark mode"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-006"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Okabe\u2013Ito-based player palette (light/dark) with avatar ink, \u25b2/\u25bc with blue/orange, System/Light/Dark via next-themes without flash."
+    done: ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default"]
+  - id: CH-049
+    title: "Colorblind-friendly toggle and palette check"
+    milestone: M4
+    labels: ["area:web", "area:infra", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-048", "CH-003"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI."
+    done: ["Toggle persists", "CI fails on a palette that breaks distinguishability"]
+  - id: CH-050
+    title: "Avatar component with champion belt"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-048"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Initials from nickname (override supported), player color, sizes 20\u201364 px, champion belt overlay that simplifies at small sizes, accessible name."
+    done: ["Matches the mockups at every size", "Screen readers announce the champion"]
+  - id: CH-051
+    title: "App shell, navigation and routing"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-023", "CH-048"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/research/04-architecture-and-stack.md"]
+    body: "Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout."
+    done: ["Old slugs land on the right page", "Usable at 360 px and 1440 px"]
+  - id: CH-052
+    title: "Home / Boards screen"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-043", "CH-050", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed."
+    done: ["Matches the Home mockup", "Every category \u00d7 period works"]
+  - id: CH-053
+    title: "Player profile screen"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-041", "CH-039", "CH-050", "CH-051", "CH-054"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games."
+    done: ["Matches the Player mockup", "Charts labeled without relying on color"]
+  - id: CH-054
+    title: "Calendar heatmap component"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-048"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour \u00d7 weekday later."
+    done: ["Keyboard and screen-reader accessible", "Works in light and dark"]
+  - id: CH-055
+    title: "Game detail screen"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-038", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats."
+    done: ["Matches the Game mockup", "Result always readable as text"]
+  - id: CH-056
+    title: "The Card screen"
+    milestone: M4
+    labels: ["area:web", "type:feature"]
+    epic: "CH-047"
+    blocked_by: ["CH-050", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Play links for active games sorted by recent popularity, who played today, \u201cI'm\u2026\u201d picker saved per device, retired section."
+    done: ["Matches The Card mockup", "Picker highlights remaining games"]
+  - id: CH-057
+    title: "Accessibility and responsive pass"
+    milestone: M4
+    labels: ["area:web", "type:chore"]
+    epic: "CH-047"
+    blocked_by: ["CH-052", "CH-053", "CH-055", "CH-056"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark."
+    done: ["Issues found are fixed or filed", "Checklist recorded in the PR"]
+  - id: CH-058
+    title: "Epic: Game coverage"
+    milestone: M5
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069", "CH-070"]
+    refs: []
+    body: "Discovery from the real export plus one issue per known game and family helper. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-070
+    title: "Scaffold command for new games"
+    milestone: M5
+    labels: ["area:games", "type:chore"]
+    epic: "CH-058"
+    blocked_by: ["CH-013", "CH-008"]
+    sub_issues: []
+    refs: ["docs/research/04-architecture-and-stack.md"]
+    body: "`pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line."
+    done: ["Scaffolded game passes lint and an empty test", "Documented in CONTRIBUTING"]
+  - id: CH-059
+    title: "GeoHistory and GeoScreen"
+    milestone: M5
+    labels: ["area:games", "type:feature", "good first issue"]
+    epic: "CH-058"
+    blocked_by: ["CH-015", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Two GeoGames family configs: GeoHistory (\ud83d\udcdc theme tier, geohistory.gg) and GeoScreen (\ud83c\udfac theme tier, geoscreen.gg)."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-061
+    title: "NYT family helper and Connections"
+    milestone: M5
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-062
+    title: "MapTap"
+    milestone: M5
+    labels: ["area:games", "type:feature", "good first issue"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-063
+    title: "Britannica family helper and Tightrope"
+    milestone: M5
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Title/date/letter header handling; nine \u2705/\ud83d\udc94 rounds; total score with time decay."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-064
+    title: "Revealed"
+    milestone: M5
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-063"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-065
+    title: "The Loop"
+    milestone: M5
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-063", "CH-068"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Subject and date line, \u2705 result, five circles (meaning from CH-068)."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-066
+    title: "digit.party"
+    milestone: M5
+    labels: ["area:games", "type:feature", "good first issue"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Numbered by day; raw points and percent of the daily max; points from percent."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-067
+    title: "Krillion"
+    milestone: M5
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Numbered; total out of 700; seven tier emojis stored raw until the mapping is confirmed."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+  - id: CH-068
+    title: "Decision: game-specific constants"
+    milestone: M5
+    labels: ["area:docs", "type:decision"]
+    epic: "CH-058"
+    blocked_by: ["CH-008"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md", "docs/research/06-open-questions.md"]
+    body: "Confirm with the group: GeoGames tier bands, MapTap round emoji, Tightrope per-question max, The Loop circles, Krillion tier emoji and title emoji."
+    done: ["Answers recorded in docs/research/07", "Affected game issues updated"]
+  - id: CH-069
+    title: "Discover games from the full export"
+    milestone: M5
+    labels: ["area:games", "type:discover"]
+    epic: "CH-058"
+    blocked_by: ["CH-025", "CH-029", "CH-070"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports."
+    done: ["One issue per discovered game, each with samples", "Catalog updated with each new format", "Report shows nothing unexplained"]
+  - id: CH-071
+    title: "Epic: Fun features"
+    milestone: M6
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    refs: []
+    body: "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-072
+    title: "Decision: title belt rules"
+    milestone: M6
+    labels: ["area:docs", "type:decision"]
+    epic: "CH-071"
+    blocked_by: ["CH-008"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    body: "Shared-games minimum, ties, champ not posting, whether new games count immediately."
+    done: ["ADR merged"]
+  - id: CH-073
+    title: "Title belt engine and belt badges"
+    milestone: M6
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-039", "CH-072", "CH-045"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks)."
+    done: ["Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
+  - id: CH-074
+    title: "Belt screen and champion overlay everywhere"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-073", "CH-050", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar."
+    done: ["Matches the Belt mockup", "Champion shown on all screens"]
+  - id: CH-075
+    title: "Badge set v1"
+    milestone: M6
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-045", "CH-039", "CH-031"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Dark Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, first to post, streak tiers."
+    done: ["One file and test per badge", "Thresholds documented"]
+  - id: CH-077
+    title: "Badges UI"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-075", "CH-052", "CH-053"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Badge strip on Home, badges on profiles, badge detail with how it was earned."
+    done: ["Matches mockups", "Icons never rely on color alone"]
+  - id: CH-078
+    title: "Rivalry page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-039", "CH-050", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Any two players: record, last 14 days, who owns which game, best runs, closest races."
+    done: ["Matches the Rivalry mockup"]
+  - id: CH-079
+    title: "Hall of fame page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-046", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Rarest feat, all-time records, recently broken."
+    done: ["Matches the Records mockup"]
+  - id: CH-080
+    title: "Group fails page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Puzzles that beat everyone who tried, with each person's result."
+    done: ["Matches the Fails mockup"]
+  - id: CH-081
+    title: "Game rise and fall page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans."
+    done: ["Matches the Trends mockup"]
+  - id: CH-082
+    title: "Streak at risk banner"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044", "CH-032", "CH-052"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Countdown to each player's local midnight for streaks of 7+ days."
+    done: ["Matches the mockup", "Uses player time zones"]
+  - id: CH-083
+    title: "Game-specific achievements"
+    milestone: M6
+    labels: ["area:games", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-045", "CH-061", "CH-063", "CH-064"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    body: "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder."
+    done: ["Each defined in its game folder with tests"]
+  - id: CH-084
+    title: "Epic: Year in review and later"
+    milestone: M7
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-091"]
+    refs: []
+    body: "Stories, year in review, recap image, link previews, map and local-time analysis. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-085
+    title: "Story engine and interest scoring"
+    milestone: M7
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-037", "CH-044", "CH-046"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Story plugins returning an interest score; top cards per player and for the group."
+    done: ["Deterministic selection", "New stories compete without code changes elsewhere"]
+  - id: CH-086
+    title: "Player year in review"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-085", "CH-052", "CH-053", "CH-055", "CH-074", "CH-077"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Swipeable cards per player (rarest feat, nemesis, night-owl rating, biggest week\u2026), shareable."
+    done: ["Matches the Wrapped mockup"]
+  - id: CH-087
+    title: "Group year in review"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-085", "CH-031", "CH-086"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "Totals, game of the year, champion, busiest day, chat stats, shared losses."
+    done: ["Matches the Group Wrapped mockup"]
+  - id: CH-088
+    title: "Sunday recap image, paste text and link preview"
+    milestone: M7
+    labels: ["area:ingest", "area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-043", "CH-022"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG link-preview image (same rendering pipeline) so shared links show the current leader."
+    done: ["Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"]
+  - id: CH-090
+    title: "Map: reset wave and rivalry arcs"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-032", "CH-039", "CH-051"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
+    body: "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks."
+    done: ["Matches the Map mockup", "No tiles or API keys"]
+  - id: CH-091
+    title: "Local-time analysis"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-032", "CH-044", "CH-051", "CH-054"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Posting-hour strips, score vs time of day, fastest after reset."
+    done: ["Matches the Map mockup sections"]

@@ -1,0 +1,150 @@
+# 03 — Scoring, stats and achievements
+
+## The stability rule
+
+> A day's scores may depend only on data from that day or earlier, plus fixed rules.
+
+- New data never changes old days.
+- Changing an algorithm is allowed to recompute history. Every algorithm carries a version (`scoringVersion`, per-game `points.v`, per-definition versions) so it is clear what produced what.
+- There is no "closing" of days or periods and no late-post rule. Every ingest rebuilds `data/` from scratch, and a result always counts for its puzzle's day, whenever it was posted.
+- **Posting time is for fun stats only.** It feeds time-of-day analysis, "first to post", "time after reset" and badges like Dark Match, but it never changes points, the Puzzler Rating, head-to-head or the belt. (A game's own timer, like Tightrope's, is part of that game's score and is unaffected.)
+
+Rejected: z-scores or percentiles against a game's **full** history, because every new day shifts every old score.
+
+## Three complementary scores (not one blended number)
+
+### 1. Daily points (per game, fixed tables)
+
+Each game defines a fixed table from raw result to 0–100 points. Example, Wordle v1:
+
+| Guesses | 1 | 2 | 3 | 4 | 5 | 6 | X |
+|---------|---|---|---|---|---|---|---|
+| Points | 100 | 90 | 75 | 55 | 35 | 20 | 0 |
+
+- Timed games use target times.
+- Option: calibrate a table automatically from a game's first few weeks of data, then **freeze** it.
+- Works on days when only one person plays.
+
+### 2. Same-day head-to-head
+
+For each game-day, compare only the people who played: a point for every friend you beat. Naturally adjusts for hard puzzles. Feeds win rate, rivalries, badges and the title belt.
+
+### 3. Puzzler Rating (passer-rating style)
+
+Modeled directly on the NFL passer rating. A **day is a game** and **each result is an attempt**. Like the passer rating, it is computed from **totals over any span**: one day, a partial day, a week, a month, a year ("season") or all time ("career"). A span's rating is the formula applied to that span's summed counts, never an average of daily ratings.
+
+| NFL component | Cheap Pop component | Calculation |
+|---------------|---------------------|-------------|
+| Completion % | Solve % | solved ÷ results |
+| Yards per attempt | Points per result | total points ÷ results |
+| TD % | Perfect % | perfect results ÷ results |
+| INT % (inverted) | Botch % (inverted) | (fails + bottom-tier results) ÷ results |
+
+- Each component is scaled with a fixed offset and multiplier and **clamped to 0–2.375**. Rating = (sum of the four ÷ 6) × 100, so a perfect rating is **158.3**.
+- Offsets and multipliers are chosen so a typical player scores about 1.0 per component, as the NFL formula was designed. They are versioned constants.
+- **Botch** = a fail or a bottom-tier result (e.g. 6/6, very slow time). "Fail %" was rejected because it is just 100 − solve %.
+- Skill only. **Breadth and activity are not in the rating**; games played, active days and breadth get their own leaderboards. Win rate stays in head-to-head and the belt.
+- **Qualifying:** leaderboards require a minimum number of results in the span, like the NFL's minimum attempts.
+
+Elo was considered and dropped: a black box to the friends and slow to settle.
+
+## Leaderboards
+
+A grid of **category × period**.
+
+- **Periods:** day, week, month, all-time. Bucketed by **puzzle date**, not posting time.
+- **Categories:** Puzzler Rating, average daily score, games played, days active, wins, solve rate, longest streak, first to post, plus one board per game.
+- **Minimum results** to qualify on skill boards (e.g. 10 per week), like minimum attempts for passers. Ratios, not sums, so sporadic players can compete.
+
+## The title belt
+
+One championship passed around like real wrestling.
+
+- The champ defends every day. A challenger takes the belt by **outscoring the champ on the games they both played that day**, with a minimum of 3 shared games. Ties go to the champ. (Rules to confirm.)
+- Tracks reigns, defenses, title changes, longest reign, most reigns, and who never held it.
+- A belt icon next to the champ's name everywhere.
+
+## Achievements (badges)
+
+Kinds: **once** (Wordle in 1), **per-period** (first to post this week), **tiered** (7/30/100-day streak).
+
+### Wrestling-themed candidates
+
+| Badge | Rule |
+|-------|------|
+| Squash Match | Beat everyone by a huge margin on the same day |
+| Battle Royal | Win a day when all players played |
+| False Finish | Solve on the last possible attempt (6/6) |
+| Botch | Fail a puzzle everyone else solved in ≤3 |
+| Jobber | Lose 7 days in a row (affectionate) |
+| Heel Turn | Finally beat last month's most frequent conqueror |
+| Iron Man | Play every active game in one day |
+| Ladder Match | Last to first within one week |
+| Dark Match | Solve after local midnight |
+| Run-In | Win a game the first time you play it |
+| Falls Count Anywhere | Win the first day a new game appears in the chat |
+| Undisputed | Hold the belt 4 straight weeks |
+| Comeback Tour | Return after 30+ days away and win a day |
+| Cutting a Promo | Most chat messages in a week |
+| Finisher | Profile label: your best game by win rate |
+
+### Other candidates from the mockups
+
+First to post, 3am solver, On fire (streak), Always last, Streak at risk notices.
+
+Avoid WWE-trademarked event names and wrestler catchphrases; generic wrestling terms are fine.
+
+## Extensibility model
+
+Everything is computed from a small set of **normalized facts** by small plugin modules.
+
+### Facts
+
+- **Result:** player, game, puzzle key, puzzle date, posted time (UTC + player-local hour), raw score, points, `solved`, `perfect`, optional `attempts` / `timeSec` / `hints`, optional `rounds: { value?, max?, tier? }[]` for games with per-question results (numeric round scores, tier emojis, correct/wrong, grid rows; see [07](07-game-catalog.md)), and a typed game-specific `meta` object (e.g. Connections group order, Spelling Bee `queenBee`).
+- `perfect` is defined per game (e.g. all rounds `hit` for geo games, not necessarily the maximum score). The botch cutoff is also per game (e.g. below 400 / 1,000).
+- **ChatDay:** player, date, messages, media.
+- **Context:** players (with time zones) and games (with tags like `timed`, `guesses`, `hints`).
+
+Parsers map every game onto the shared fields, so generic definitions ("10 perfect solves") work across games automatically, including future ones.
+
+### Plugin kinds
+
+```ts
+interface Metric {      // leaderboards, profile stats, records
+  id: string; label: string; better: "higher" | "lower"; minGames?: number;
+  compute(facts: Facts, scope: Scope): number | null; // scope = player/game/date range
+}
+interface Achievement { // badges
+  id: string; name: string; icon: string; kind: "once" | "perPeriod" | "tiered";
+  evaluate(facts: Facts): Award[];                     // { player, earnedOn, detail }
+}
+interface RecordDef {   // hall of fame
+  id: string; label: string; better: "higher" | "lower";
+  candidates(facts: Facts): Entry[];
+}
+interface Story {       // year-in-review cards
+  id: string; audience: "player" | "group";
+  build(facts: Facts, year: number, player?: string): { interest: number; card: CardData } | null;
+}
+```
+
+- **Leaderboards** = every metric × every period, no extra code.
+- **Records** often fall out of metrics ("best value ever").
+- **Achievements** use shared helpers (`streaks()`, `firstPostOfDay()`, `countWhere()`); most definitions are a few lines.
+- **Stories** return an interest score (how rare is this compared to the group). Each player sees their top 5–6 cards, so new story ideas compete for a slot.
+- **Awards replay chronologically**, so `earnedOn` is deterministic and new data never revokes an old badge.
+
+### Where definitions live
+
+- **Generic** metrics/achievements/records/stories: `packages/stats/src/<kind>/<id>.ts`.
+- **Game-specific** ones (Wordle in 1, Queen Bee, purple-first in Connections): inside the game's folder.
+- Types, `define*` helpers and shared helpers live in `packages/core` so `games` and `stats` don't depend on each other.
+
+## Starter list of things to track
+
+- **Skill:** points, solve rate, perfect rate, attempts/time per game, rating.
+- **Activity:** games played, active days, breadth, streaks.
+- **Social:** same-day wins, head-to-head, first/last to post, time after reset.
+- **Timing:** local hour, weekday, score vs time of day.
+- **Group:** games over time, group fails, busiest days.
+- **Chat:** message and media counts per person per day.

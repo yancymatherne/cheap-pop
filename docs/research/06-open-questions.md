@@ -1,0 +1,51 @@
+# 06 — Open questions
+
+Decisions still to make before or during implementation.
+
+## Scoring
+
+- [ ] Points tables: hand-tuned per game, or calibrated from the first N weeks and then frozen?
+- [ ] Fail handling per game type: X/6, timed games abandoned, pass/fail-only games.
+- [ ] What counts as a fail where it isn't explicit (e.g. Strands with more than 3 hints)?
+- [ ] Hard mode and hints: bonus, penalty, or tracked only?
+- [ ] Does a game played by only one person on a day count toward head-to-head (no) and toward the rating (probably yes)?
+- [ ] Puzzler Rating offsets/multipliers per component, and what counts as a bottom-tier "botch" per game type.
+- [ ] Fourth component: Botch % (current choice) vs head-to-head win rate.
+- [ ] Minimum games for skill boards per period.
+- [ ] Which group time zone defines "week" boundaries, or purely puzzle dates?
+
+## Title belt
+
+- [ ] Shared-games minimum (proposed 3) and tie rule (proposed: champ retains).
+- [ ] Do brand-new games count toward title defenses immediately, or after a week?
+- [ ] What happens when the champ doesn't post: auto-retain, or forfeit after N days?
+
+## Parsing
+
+- [ ] Rules for duplicate posts, corrections, forwarded results ("Mel got 3/6"), and puzzles from the wrong day.
+- [ ] How to handle format changes in a game over time (versioned parsers?).
+- [ ] GeoGames: point bands for each round tier (🏆/📜/🎬 → 🟢 → 🟡 → 🔴).
+- [ ] MapTap: meaning of the per-round emoji (🎓 😂 👑 💫) and how the final score relates to round scores.
+- [ ] Tightrope: per-question maximum score.
+- [ ] Revealed: points mapping for reveals and hints.
+- [ ] The Loop: meaning of 🟢 vs ⚪ circles, and a failed sample.
+- [ ] Krillion: emoji → rarity tier → points mapping, and the meaning of the title emoji (🦐).
+- [ ] Points mapping for 0–1,000 score games: linear (÷10) or a table, plus perfect and botch rules per game.
+- [ ] How far back the chat goes and whether old formats differ.
+- [ ] Confirm `whatsapp-chat-parser` handles the exporting phone's locale.
+
+## Privacy and people
+
+- [ ] Friends' consent for publishing nicknames, cities and chat counts.
+- [ ] Nickname choices for the real players.
+- [ ] Whether any player wants to be fully anonymous.
+
+## Product
+
+- [ ] Recap image format and how it gets to WhatsApp (manual share from the laptop?).
+- [ ] Link preview image generation approach.
+- [ ] Desktop layouts (mockups are phone-only so far).
+- [ ] Avatar belt overlay: review the mocked design at small sizes (22–28 px).
+- [ ] Image avatars: who makes them, and whether any player wants one.
+- [ ] Have our red-green colorblind friend test the palette and toggle.
+- [ ] Confirm the Okabe–Ito-based player palette (light and dark) with our colorblind friend.

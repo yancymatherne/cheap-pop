@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Streak at risk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 460px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #16181D; padding: 20px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">Cheap Pop</div>
+<div style="font-size: 12px; color: #5E6168; margin-top: 2px">Sun Dec 6 · 9:46 PM CT</div>
+
+<section style="margin-top: 16px; background: #FAEEDA; border: 1px solid #F2D9AE; border-radius: 16px; padding: 14px 16px">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>
+<div style="font-size: 15px; font-weight: 600; color: #633806">Streaks at risk tonight</div>
+</div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{risk}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="position: relative; width: 32px; height: 32px; border-radius: 16px; background: {{r.color}}; color: {{r.ink}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{r.initial}}<sc-if value="{{r.champ}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></sc-if></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; color: #412402">{{r.name}} · {{r.streak}}</div>
+<div style="font-size: 12px; color: #633806">{{r.detail}}</div>
+</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: #412402">{{r.left}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 12px; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 12px 16px">
+<div style="font-size: 12px; color: #5E6168">Safe for today</div>
+<div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap">
+<span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #F6F5F1">Mel · 41 days</span>
+<span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #F6F5F1">Priya · 27 days</span>
+</div>
+</section>
+<div style="font-size: 12px; color: #5E6168; margin-top: 10px">Counted to each player's local midnight. Shows only when a streak is 7+ days.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":460}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const risk = [
+      ['Sam', '#009E73', '18-day streak', 'No posts yet · midnight in DC', '1 h 14 m'],
+      ['Dave', '#0072B2', '33-day streak', 'No posts yet · midnight in Seattle', '4 h 14 m']
+    ].map(([name, color, streak, detail, left]) => ({ name, color, streak, detail, left, initial: name[0] }));
+    return { risk };
+  }
+}
+</script>
+</body>
+</html>

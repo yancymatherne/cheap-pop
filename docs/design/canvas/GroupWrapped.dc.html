@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group year in review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{bg}}; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 18px 22px 26px">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="6">
+<div style="height: 4px; border-radius: 2px; background: {{s.bg}}"></div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex">
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #0072B2; border: 2px solid rgba(255,255,255,0.9); font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">D</div>
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #E69F00; color: #16181D; border: 2px solid rgba(255,255,255,0.9); margin-left: -8px; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">M</div>
+<div style="position: relative; width: 28px; height: 28px; border-radius: 14px; background: #CC79A7; color: #16181D; border: 2px solid rgba(255,255,255,0.9); margin-left: -8px; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">P<svg viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%%; height: 100%%; overflow: visible"><rect x="-5" y="32" width="50" height="6" rx="3" fill="#C9A227" stroke="#6B5208" stroke-width="1"></rect><rect x="14" y="29" width="12" height="12" rx="4" fill="#E9C54A" stroke="#6B5208" stroke-width="1.2"></rect><path d="M20 31.2 l1.3 2.5 2.8.4 -2 1.9 .5 2.7 -2.6 -1.4 -2.6 1.4 .5 -2.7 -2 -1.9 2.8 -.4z" fill="#6B5208"></path></svg></div>
+<div style="width: 28px; height: 28px; border-radius: 14px; background: #009E73; color: #16181D; border: 2px solid rgba(255,255,255,0.9); margin-left: -8px; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">S</div>
+</div>
+<div style="font-size: 14px; font-weight: 600">The group's 2026</div>
+</div>
+<div style="font-size: 13px; opacity: 0.9">Cheap Pop wrapped</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center">
+<div style="font-size: 16px; font-weight: 500; opacity: 0.92">{{kicker}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{bigSize}}; line-height: 1; letter-spacing: -2px; margin-top: 12px">{{big}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; margin-top: 14px">{{line}}</div>
+<div style="font-size: 15px; line-height: 1.5; margin-top: 18px; opacity: 0.92">{{detail}}</div>
+</div>
+
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="Previous card" style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button style="flex: 1; height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #16181D; font-size: 15px; font-weight: 600; cursor: pointer">Share to the chat</button>
+<button onClick="{{next}}" aria-label="Next card" style="width: 52px; height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CP_INK = {"#0072B2": "#FFFFFF", "#E69F00": "#16181D", "#CC79A7": "#16181D", "#009E73": "#16181D", "#56B4E9": "#16181D"};
+const CP_CHAMP = '#CC79A7', CP_TM = '#56B4E9';
+function cpDecorate(v) {
+  if (Array.isArray(v)) return v.map(cpDecorate);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = cpDecorate(v[k]);
+    if (typeof o.color === 'string' && CP_INK[o.color]) {
+      o.ink = CP_INK[o.color];
+      o.champ = o.color === CP_CHAMP;
+      if (o.initial === 'T' && o.color === CP_TM) o.initial = 'TM';
+    }
+    return o;
+  }
+  return v;
+}
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0 }; }
+  renderVals() { return cpDecorate(this.rv()); }
+  rv() {
+    const cards = [
+      { bg: '#16181D', kicker: 'Together you solved', big: '9,341', line: 'puzzles across 21 different games.', detail: 'Laid end to end, that is 25 puzzles a day, every day of the year.' },
+      { bg: '#B8430A', kicker: 'Game of the year', big: 'Connections', bigSize: '46px', line: '2,410 results. It passed Wordle in August.', detail: 'Wordle held on for second. Quordle did not survive the summer.' },
+      { bg: '#2F4FC7', kicker: 'Champion of 2026', big: 'Dave', line: 'by 0.6 rating points over Mel.', detail: 'Priya took third and Sam fourth. Turbo Muffin played 31 games and still nobody knows who that is.' },
+      { bg: '#0B6E5C', kicker: 'Busiest day', big: 'Jul 4', line: '61 results posted in one day.', detail: 'Dave alone posted 19 of them. Happy Independence Day to the scoreboard.' },
+      { bg: '#7A2E8E', kicker: 'The chat itself', big: '4,812', line: 'messages that were not scores.', detail: '612 of them were GIFs or photos. Mel sent the most; Sam sent the fewest but the longest.' },
+      { bg: '#A32D2D', kicker: 'Shared losses', big: '14', line: 'puzzles beat everyone who tried.', detail: 'Nine were Connections. Wordle #1,587 is still not spoken of.' }
+    ];
+    const i = this.state.i;
+    const c = cards[i];
+    const segs = cards.map((_, k) => ({ bg: k <= i ? '#FFFFFF' : 'rgba(255,255,255,0.35)' }));
+    return {
+      bigSize: c.bigSize || '64px', ...c, segs,
+      next: () => this.setState({ i: (i + 1) % cards.length }),
+      prev: () => this.setState({ i: (i + cards.length - 1) % cards.length })
+    };
+  }
+}
+</script>
+</body>
+</html>
