@@ -2,32 +2,82 @@
 
 > Daily puzzle scores, for the cheap pop.
 
+[![Deploy](https://github.com/yancymatherne/cheap-pop/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/yancymatherne/cheap-pop/actions/workflows/deploy.yml)
+
+**Live site: <https://yancymatherne.github.io/cheap-pop/>**
+
 Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsApp chat (Wordle, Connections, Strands, the Mini and about 20 others) into leaderboards, player and game stats, a title belt, badges and a year in review. It is a hobby project, published as a free static site on GitHub Pages.
 
 ## Status
 
-**Planning stage: there is no application code yet.** The repo currently holds the research, design mockups and project plan that the build will follow. This README is a first draft and will be filled out as the code lands (see `CH-009` and `CH-092` in the [plan](docs/plan/issues.md)).
+The foundations are in place: the workspace, tooling, CI and the deploy pipeline. The live site is a placeholder page for now. Parsing, scoring and the real screens are being built milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
 
-## How it will work
+## Quick start
+
+You need [mise](https://mise.jdx.dev), which installs the pinned versions of Node (26) and pnpm (12) from `mise.toml`.
+
+```
+git clone https://github.com/yancymatherne/cheap-pop.git
+cd cheap-pop
+mise install
+pnpm install
+pnpm dev
+```
+
+Then open <http://localhost:3000/cheap-pop>.
+
+Without mise, install Node 26 and any recent pnpm yourself; pnpm switches to the version pinned in `package.json`.
+
+## Commands
+
+Run these from the repo root.
+
+| Command          | What it does                                                    |
+| ---------------- | --------------------------------------------------------------- |
+| `pnpm dev`       | Starts the web app with live reload                             |
+| `pnpm build`     | Builds the static site into `apps/web/out`                      |
+| `pnpm lint`      | Lints, including the package boundary rules                     |
+| `pnpm test`      | Runs the tests once                                             |
+| `pnpm typecheck` | Type-checks every package                                       |
+| `pnpm format`    | Formats the code with Prettier                                  |
+| `pnpm check`     | Everything CI runs: typecheck, lint, format check, tests, build |
+
+## How it works
 
 1. The owner exports the WhatsApp chat and runs one local command.
 2. The export is merged into a local SQLite store that never leaves the laptop, and every stored message is re-parsed by one parser per game.
 3. Derived, nickname-keyed results are written to `data/*.json`, behind a schema whitelist and a leak check.
-4. A static Next.js site fetches that data at runtime and renders the boards, profiles and stats.
+4. The static site fetches that data at runtime and renders the boards, profiles and stats.
 
 Raw messages, phone numbers, WhatsApp IDs and real names are never committed or published.
 
-## Planned stack
+Steps 1 to 3 are not built yet; the plan for them is in [`docs/research`](docs/research/README.md).
 
-TypeScript throughout, pnpm workspaces, Next.js static export, shadcn/ui, Recharts, d3-geo, zod and vitest. Hosting is GitHub Pages with GitHub Actions, so it costs nothing to run.
+## Layout
+
+```
+apps/web         Next.js static export; the site
+apps/ingest      Local CLI: export → SQLite → data/
+packages/core    Shared types and helpers
+packages/schema  zod contracts for facts and published files
+packages/games   One folder per game: parser, points, metadata
+packages/stats   Metrics, leaderboards, achievements, records
+data/            Published JSON only, written by ingest
+scripts/         Repo scripts
+docs/            Research, design mockups, plan and decisions
+```
+
+Dependencies flow one way, `core ← schema ← games ← stats ← apps`, and lint enforces it. Everything is TypeScript, in a pnpm workspace. Every push to `main` is checked and then deployed to GitHub Pages.
 
 ## Documentation
 
-| Folder                                     | What is in it                                                                                                                                      |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring, architecture, features, open questions and the game catalog                                      |
-| [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Clone the repo and open `docs/design/static/index.html` in a browser to click through them |
-| [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                                                               |
+| Where                                      | What is in it                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | Setup, workflow, the privacy rule, tests, adding a game                                                    |
+| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring, architecture, features, open questions, the game catalog |
+| [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Open `docs/design/static/index.html` in a browser  |
+| [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                       |
+| [`docs/adr`](docs/adr/README.md)           | Decision records, and when to write one                                                                    |
 
 ## License
 
