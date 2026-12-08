@@ -16,7 +16,13 @@
   },
   "ignorePatterns": ["docs/**", "data/**"],
   "rules": {
-    "unicorn/require-module-specifiers": "off"
+    "unicorn/require-module-specifiers": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ]
   },
   "overrides": [
     {
@@ -153,7 +159,9 @@
     },
     {
       "files": ["apps/web/**"],
+      "plugins": ["react", "nextjs", "jsx-a11y"],
       "rules": {
+        "react/react-in-jsx-scope": "off",
         "no-restricted-imports": [
           "error",
           {

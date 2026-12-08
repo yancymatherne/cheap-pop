@@ -5,7 +5,7 @@
   "description": "Local CLI: WhatsApp export to SQLite to data/.",
   "type": "module",
   "scripts": {
-    "build": "tsc"
+    "typecheck": "tsc"
   },
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
