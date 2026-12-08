@@ -17,7 +17,7 @@
 - An export contains only what is on the phone. After a phone replacement without a restored backup, exports start from zero, so **exports are not always full history**.
 - Edited messages carry an "edited" marker in their text.
 - Attachments appear as `<Media omitted>` (GIFs and photos are probably indistinguishable).
-- Candidate library: `whatsapp-chat-parser` (handles locale date formats and multiline). Check maintenance before adopting; otherwise borrow its format detection.
+- The reader is our own (`apps/ingest/src/export`). `whatsapp-chat-parser` was the candidate, but it was last released in 2024, reads timestamps in the laptop's time zone instead of the exporting phone's, and does not report the date order it detected. Ours detects the order per file: an impossible month rules an order out, and otherwise the order in which time never runs backwards wins.
 
 ## Local store (laptop only)
 

@@ -1,0 +1,2 @@
+# Export fixtures depend on their exact bytes (CRLF line ends, invisible marks): never convert them.
+apps/ingest/src/fixtures/exports/*.txt -text
