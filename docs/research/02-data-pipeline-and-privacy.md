@@ -94,10 +94,17 @@ Only nickname-keyed, derived data in `data/`:
 
 ```
 data/
-  manifest.json      # schemaVersion, players (id, name, slugs, initials, color, avatar?, city, tz, mergedInto?), games (id, name, url, tags), lastUpdated
-  results/2026.json  # { date, game (id), puzzle, player (id), raw, points, solved, perfect, attempts?, timeSec?, hints?, meta?, postedLocalHour }
-  chat-stats.json    # { date, player (id), messages, media }
+  manifest.json      # { schemaVersion, lastUpdated, resultYears, players, games }
+                     #   player: id, name, slugs, initials, color, avatar?, city?, tz?, mergedInto?
+                     #   game:   id, name, url, tags
+  results/2026.json  # { schemaVersion, results }
+                     #   result: date, game (id), puzzle, player (id), raw, points, solved, perfect,
+                     #           attempts?, timeSec?, hints?, rounds?, meta?, postedLocalHour?
+  chat-stats.json    # { schemaVersion, days }
+                     #   day:    date, player (id), messages, media
 ```
+
+The exact contract, including the limits on every text field, is the zod schemas in `packages/schema`; the matching TypeScript types are in `packages/core`.
 
 ## Guardrails
 
