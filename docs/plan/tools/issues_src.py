@@ -47,7 +47,7 @@ issue("CH-002", "Set up pnpm workspace and repo layout", "M0", ["area:infra", "t
       ["`pnpm install` and `pnpm -r build` succeed on a clean clone", "Folder layout matches docs/research/04", "Private-file patterns in `.gitignore`"],
       [], ["arch", "pipe"])
 issue("CH-003", "Tooling and CI: lint, format, boundaries, tests", "M0", ["area:infra", "type:chore"],
-      "ESLint + Prettier with import rules enforcing `core ← schema ← games ← stats ← apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR.",
+      "Oxlint + Prettier with import rules enforcing `core ← schema ← games ← stats ← apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR.",
       ["`pnpm lint` and `pnpm test` run across the workspace", "An import that breaks the direction fails lint", "Example snapshot test committed", "CI fails on lint, type or test errors"],
       ["CH-002"], ["arch"])
 issue("CH-006", "Scaffold Next.js static-export app with shadcn", "M0", ["area:web", "type:chore"],

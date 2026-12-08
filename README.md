@@ -23,11 +23,11 @@ TypeScript throughout, pnpm workspaces, Next.js static export, shadcn/ui, Rechar
 
 ## Documentation
 
-| Folder | What is in it |
-|--------|---------------|
-| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring, architecture, features, open questions and the game catalog |
-| [`docs/design`](docs/design/README.md) | Mobile-first mockups of every screen, with sample data. Clone the repo and open `docs/design/static/index.html` in a browser to click through them |
-| [`docs/plan`](docs/plan/README.md) | The work broken into milestones and issues, with dependency diagrams |
+| Folder                                     | What is in it                                                                                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring, architecture, features, open questions and the game catalog                                      |
+| [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Clone the repo and open `docs/design/static/index.html` in a browser to click through them |
+| [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                                                               |
 
 ## License
 

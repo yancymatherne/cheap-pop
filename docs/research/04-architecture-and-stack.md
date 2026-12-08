@@ -34,7 +34,7 @@ cheap-pop/
 └─ scripts/                Leak check, new-game scaffold
 ```
 
-Dependency direction (enforced with ESLint import rules):
+Dependency direction (enforced with Oxlint restricted-import rules in `.oxlintrc.json`):
 
 ```
 core  ←  schema  ←  games  ←  stats  ←  apps
@@ -76,6 +76,7 @@ export default defineGame({
 | Validation | `zod` | Parser outputs, published schema, client-side validation on load |
 | Config | `yaml` | `aliases.yaml` |
 | Dates | `date-fns-tz` or Temporal | Fixed-zone day bucketing, IANA zones |
+| Lint and format | Oxlint (type-aware) + Prettier | ESLint's TypeScript support does not accept TypeScript 7 |
 | Tests | `vitest` | Snapshot tests per parser against real anonymized fixtures |
 | Web framework | Next.js, `output: 'export'` | Owner knows Next; static HTML/JS to `out/` |
 | UI | shadcn/ui + Tailwind | Data Table (TanStack) for leaderboards |

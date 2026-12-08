@@ -49,7 +49,7 @@ Create the monorepo skeleton: `apps/web`, `apps/ingest`, `packages/{core,schema,
 **Blocked by:** CH-002 (Set up pnpm workspace and repo layout)
 **Blocks:** CH-007, CH-013, CH-016, CH-021, CH-049
 
-ESLint + Prettier with import rules enforcing `core ← schema ← games ← stats ← apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR.
+Oxlint + Prettier with import rules enforcing `core ← schema ← games ← stats ← apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR.
 
 **Done when:**
 - [ ] `pnpm lint` and `pnpm test` run across the workspace

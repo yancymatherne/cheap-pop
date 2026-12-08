@@ -53,7 +53,7 @@ issues:
     blocked_by: ["CH-002"]
     sub_issues: []
     refs: ["docs/research/04-architecture-and-stack.md"]
-    body: "ESLint + Prettier with import rules enforcing `core \u2190 schema \u2190 games \u2190 stats \u2190 apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR."
+    body: "Oxlint + Prettier with import rules enforcing `core \u2190 schema \u2190 games \u2190 stats \u2190 apps`; workspace-wide vitest with snapshot support; GitHub Actions workflow (standard runners) running typecheck, lint and tests on every push and PR."
     done: ["`pnpm lint` and `pnpm test` run across the workspace", "An import that breaks the direction fails lint", "Example snapshot test committed", "CI fails on lint, type or test errors"]
   - id: CH-006
     title: "Scaffold Next.js static-export app with shadcn"
