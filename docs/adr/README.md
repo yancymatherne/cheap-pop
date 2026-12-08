@@ -1,0 +1,27 @@
+# Architecture decision records
+
+Short records of decisions that shape the project, so the reasoning outlives the conversation it came from.
+
+| ADR | Decision | Status |
+|-----|----------|--------|
+| [001](001-foundational-decisions.md) | Foundational decisions: free hosting, privacy, data/app separation, stack, mobile first, colorblind-friendly | Accepted |
+| [002](002-oxlint-instead-of-eslint.md) | Oxlint instead of ESLint | Accepted |
+
+## When to write one
+
+Write an ADR when all three are true:
+
+1. **It is cross-cutting or costly to reverse.** It shapes many files or later issues, not one module.
+2. **There was a real alternative.** A reasonable person could have gone the other way.
+3. **The code cannot explain why.** Someone reading the repo later would ask "why not X?" and find no answer.
+
+Formatting widths, CI trigger details and other choices that are cheap to change do not need one; a line in the pull request is enough.
+
+## How
+
+1. Copy [`000-template.md`](000-template.md) to `NNN-short-title.md`, using the next free number.
+2. Keep it to a page. Link to `docs/research` for background instead of repeating it.
+3. Add a row to the table above.
+4. Merge it with the change it describes, or on its own for a `type:decision` issue, which the ADR closes.
+
+ADRs are not edited after the fact, apart from typos. When a decision changes, write a new ADR and mark the old one "Superseded by".
