@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc",
-    "inspect-export": "tsx src/export/inspect-cli.ts"
+    "inspect-export": "tsx src/export/inspect-cli.ts",
+    "parse-share": "tsx src/parse/parse-share-cli.ts"
   },
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
