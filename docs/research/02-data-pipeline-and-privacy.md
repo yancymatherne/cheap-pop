@@ -73,6 +73,7 @@ players:
 
 - Each player has a **permanent random ID** (e.g. `p_7kq2xw`) created with the entry and never derived from a phone number or name. Display names can change freely; data and URLs use the ID.
 - Each player has a **list of senders** (numbers or display names). Several numbers can belong to one player.
+- Senders are matched loosely, since phones format them differently: a number is compared by its digits (`+1 (555) 010-1234` equals `+1 555 010 1234`), and a name ignoring case, extra spaces and WhatsApp's leading `~`.
 - **Merging is manual only.** The script never guesses that two senders are the same person.
 - **Unknown senders are never dropped.** On first sight they get a **random** adjective + animal/food name ("Sleepy Otter", "Turbo Muffin"), stored in `aliases.yaml` so it is stable across runs. Names are unique.
 - Names are **random, not derived from a hash of the number**: phone numbers are a small space, so a hash could be brute-forced back.

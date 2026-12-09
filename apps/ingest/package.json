@@ -12,7 +12,9 @@
     "@cheap-pop/core": "workspace:*",
     "@cheap-pop/games": "workspace:*",
     "@cheap-pop/schema": "workspace:*",
-    "@cheap-pop/stats": "workspace:*"
+    "@cheap-pop/stats": "workspace:*",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

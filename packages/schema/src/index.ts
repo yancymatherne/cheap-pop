@@ -6,6 +6,11 @@
  * site validates what it fetches.
  */
 export { SCHEMA_VERSION } from "./version";
+export {
+  playerId as playerIdSchema,
+  slug as slugSchema,
+  timeZone as timeZoneSchema,
+} from "./fields";
 export { chatDaySchema, chatStatsFileSchema, type ChatStatsFile } from "./chat-stats";
 export { gameSchema, manifestSchema, playerSchema, type Manifest } from "./manifest";
 export {
