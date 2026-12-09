@@ -32,17 +32,18 @@ Without mise, install Node 26 and any recent pnpm yourself; pnpm switches to the
 
 Run these from the repo root.
 
-| Command                       | What it does                                                                                       |
-| ----------------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                    | Starts the web app with live reload                                                                |
-| `pnpm build`                  | Builds the static site into `apps/web/out`                                                         |
-| `pnpm lint`                   | Lints, including the package boundary rules                                                        |
-| `pnpm test`                   | Runs the tests once                                                                                |
-| `pnpm typecheck`              | Type-checks every package                                                                          |
-| `pnpm format`                 | Formats the code with Prettier                                                                     |
-| `pnpm check`                  | Everything CI runs: typecheck, lint, format check, tests, build                                    |
-| `pnpm inspect-export <file>`  | Summarizes a WhatsApp export without showing names or message text, including what each game reads |
-| `pbpaste \| pnpm parse-share` | Shows what the game parsers read from a pasted message                                             |
+| Command                       | What it does                                                                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                    | Starts the web app with live reload                                                                                                     |
+| `pnpm build`                  | Builds the static site into `apps/web/out`                                                                                              |
+| `pnpm lint`                   | Lints, including the package boundary rules                                                                                             |
+| `pnpm test`                   | Runs the tests once                                                                                                                     |
+| `pnpm typecheck`              | Type-checks every package                                                                                                               |
+| `pnpm format`                 | Formats the code with Prettier                                                                                                          |
+| `pnpm check`                  | Everything CI runs: typecheck, lint, format check, tests, build                                                                         |
+| `pnpm inspect-export <file>`  | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                      |
+| `pbpaste \| pnpm parse-share` | Shows what the game parsers read from a pasted message                                                                                  |
+| `pnpm leak-check`             | Scans `data/` and test fixtures for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit |
 
 ## How it works
 
