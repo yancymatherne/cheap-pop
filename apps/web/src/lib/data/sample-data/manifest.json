@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-07T18:30:00Z",
+  "players": [
+    {
+      "id": "p_dave01",
+      "name": "Dave",
+      "slugs": [
+        "dave"
+      ],
+      "initials": "D",
+      "color": "#0072b2"
+    },
+    {
+      "id": "p_mel002",
+      "name": "Mel",
+      "slugs": [
+        "mel"
+      ],
+      "initials": "M",
+      "color": "#d55e00"
+    },
+    {
+      "id": "p_sam003",
+      "name": "Sam",
+      "slugs": [
+        "sam"
+      ],
+      "initials": "S",
+      "color": "#009e73"
+    },
+    {
+      "id": "p_priya4",
+      "name": "Priya",
+      "slugs": [
+        "priya"
+      ],
+      "initials": "P",
+      "color": "#cc79a7"
+    }
+  ],
+  "games": [
+    {
+      "id": "geosports",
+      "name": "GeoSports",
+      "url": "https://www.geosports.app",
+      "tags": [
+        "geo",
+        "sports"
+      ]
+    },
+    {
+      "id": "geohistory",
+      "name": "GeoHistory",
+      "url": "https://www.geohistory.gg",
+      "tags": [
+        "geo",
+        "history"
+      ]
+    }
+  ],
+  "resultYears": [
+    2025,
+    2026
+  ]
+}

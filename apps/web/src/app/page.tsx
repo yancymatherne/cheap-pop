@@ -1,20 +1,15 @@
-import { buttonVariants } from "@/components/ui/button";
+import { GeoSportsBoard } from "@/components/geosports/board";
 
-// Placeholder until the first real screen lands.
+// A first, bare-bones page: one game, straight from the published data.
+// The real Home replaces it in M4.
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-4xl font-semibold tracking-tight">Cheap Pop</h1>
-      <p className="text-muted-foreground">Daily puzzle scores, for the cheap pop.</p>
-      <p className="text-sm text-muted-foreground">
-        Nothing to see yet. The scoreboard is on its way.
-      </p>
-      <a
-        className={buttonVariants({ variant: "outline" })}
-        href="https://github.com/yancymatherne/cheap-pop"
-      >
-        Follow along on GitHub
-      </a>
+    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 p-4 sm:p-6">
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight">Cheap Pop</h1>
+        <p className="text-sm text-muted-foreground">GeoSports scores from the group chat.</p>
+      </header>
+      <GeoSportsBoard />
     </main>
   );
 }

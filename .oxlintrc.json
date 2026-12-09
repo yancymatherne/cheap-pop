@@ -180,6 +180,24 @@
       }
     },
     {
+      "files": ["apps/web/src/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "fetch",
+            "message": "Only the data client (apps/web/src/lib/data) reads data. Use `api` from there."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/lib/data/**"],
+      "rules": {
+        "no-restricted-globals": "off"
+      }
+    },
+    {
       "files": ["packages/**"],
       "rules": {
         "import/no-nodejs-modules": "error"

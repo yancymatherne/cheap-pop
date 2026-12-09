@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "date": "2025-12-30",
+      "game": "geosports",
+      "puzzle": "2025-12-30",
+      "player": "p_dave01",
+      "raw": "663 / 1,000",
+      "points": 66.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-30",
+      "game": "geosports",
+      "puzzle": "2025-12-30",
+      "player": "p_mel002",
+      "raw": "894 / 1,000",
+      "points": 89.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟢"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-30",
+      "game": "geosports",
+      "puzzle": "2025-12-30",
+      "player": "p_sam003",
+      "raw": "650 / 1,000",
+      "points": 65.0,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-30",
+      "game": "geosports",
+      "puzzle": "2025-12-30",
+      "player": "p_priya4",
+      "raw": "563 / 1,000",
+      "points": 56.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "game": "geosports",
+      "puzzle": "2025-12-31",
+      "player": "p_dave01",
+      "raw": "737 / 1,000",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "game": "geosports",
+      "puzzle": "2025-12-31",
+      "player": "p_mel002",
+      "raw": "886 / 1,000",
+      "points": 88.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🏆"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "game": "geosports",
+      "puzzle": "2025-12-31",
+      "player": "p_priya4",
+      "raw": "705 / 1,000",
+      "points": 70.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ]
+    }
+  ]
+}
