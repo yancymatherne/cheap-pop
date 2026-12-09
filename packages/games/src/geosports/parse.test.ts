@@ -1,0 +1,94 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, test } from "vitest";
+import { normalizeText } from "../_text";
+import geosports from ".";
+
+const dir = join(import.meta.dirname, "fixtures");
+const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
+
+function parseFixture(name: string) {
+  const text = normalizeText(readFileSync(join(dir, name), "utf8"));
+  return { text, shares: geosports.parse(text) };
+}
+
+function withRounds(rounds: string) {
+  return geosports.parse(`GeoSports · Dec 9th\n1,000 / 1,000\n${rounds}\nwww.geosports.app`)[0];
+}
+
+describe("GeoSports fixtures", () => {
+  test.each(fixtures)("%s", (name) => {
+    const { text, shares } = parseFixture(name);
+
+    expect({
+      shares,
+      texts: shares.map((share) => text.slice(share.start, share.end)),
+    }).toMatchSnapshot();
+  });
+});
+
+describe("GeoSports", () => {
+  test("reads the shared fields, meta, points and botch", () => {
+    const [share] = parseFixture("plain.txt").shares;
+
+    expect(share).toMatchObject({
+      puzzle: { month: 12, day: 7 },
+      raw: "693 / 1,000",
+      solved: true,
+      perfect: false,
+      meta: { score: 693 },
+    });
+    expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🟢🟡🟢🔴🟡");
+    expect(share && geosports.points.of(share)).toBe(69.3);
+    expect(share && geosports.botch(share)).toBe(false);
+  });
+
+  test("a score under 600 is a botch", () => {
+    const [share] = parseFixture("lowest-score.txt").shares;
+
+    expect(share && geosports.botch(share)).toBe(true);
+  });
+
+  test("ends the share before a comment that replaces the domain", () => {
+    const { text, shares } = parseFixture("no-domain-comment.txt");
+
+    expect(text.slice(shares[0]?.start, shares[0]?.end)).toBe(
+      "GeoSports · Dec 7th\n637 / 1,000\n🟢🟡🟡🔴🟡",
+    );
+  });
+
+  test("keeps the score when the rounds line is missing", () => {
+    const [share] = parseFixture("no-rounds.txt").shares;
+
+    expect(share?.meta).toEqual({ score: 707 });
+    expect(share?.rounds).toBeUndefined();
+  });
+
+  test("ignores the other GeoGames and chat about scores", () => {
+    expect(parseFixture("family-bundle.txt").shares).toHaveLength(1);
+    expect(parseFixture("not-a-share.txt").shares).toEqual([]);
+  });
+
+  // Invented: no perfect GeoSports share has been seen yet.
+  test("five 🏆 rounds is perfect, any other tier is not", () => {
+    expect(withRounds("🏆🏆🏆🏆🏆")?.perfect).toBe(true);
+    expect(withRounds("🏆🏆🏆🏆🟢")?.perfect).toBe(false);
+  });
+
+  test("rejects a score over 1,000, an impossible date and another game's round emoji", () => {
+    expect(geosports.parse("GeoSports · Dec 9th\n1,200 / 1,000")).toEqual([]);
+    expect(geosports.parse("GeoSports · Feb 30th\n700 / 1,000")).toEqual([]);
+    expect(
+      geosports.parse("GeoSports · Dec 9th\n700 / 1,000\n📜🟢🟢🟢🟢")[0]?.rounds,
+    ).toBeUndefined();
+  });
+
+  test("finds two shares in one message", () => {
+    const text = "GeoSports · Dec 8th\n719 / 1,000\n\nGeoSports · Dec 9th\n801 / 1,000";
+
+    expect(geosports.parse(text).map((share) => share.puzzle)).toEqual([
+      { month: 12, day: 8 },
+      { month: 12, day: 9 },
+    ]);
+  });
+});

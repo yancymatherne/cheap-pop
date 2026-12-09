@@ -1,0 +1,383 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GeoSports fixtures > family-bundle.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 60,
+      "meta": {
+        "score": 719,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 8,
+        "month": 12,
+      },
+      "raw": "719 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Dec 8th
+719 / 1,000
+🟢🟢🟡🟡🔴
+www.geosports.app",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > full-month.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 67,
+      "meta": {
+        "score": 988,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+      },
+      "raw": "988 / 1,000",
+      "rounds": [
+        {
+          "tier": "🏆",
+        },
+        {
+          "tier": "🏆",
+        },
+        {
+          "tier": "🏆",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🏆",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · September 22nd
+988 / 1,000
+🏆🏆🏆🟢🏆
+www.geosports.app",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > lowest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 64,
+      "meta": {
+        "score": 505,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 4,
+        "month": 10,
+      },
+      "raw": "505 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · October 4th
+505 / 1,000
+🟡🟡🟡🔴🔴
+www.geosports.app",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > no-domain-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 42,
+      "meta": {
+        "score": 637,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 7,
+        "month": 12,
+      },
+      "raw": "637 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🟡",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Dec 7th
+637 / 1,000
+🟢🟡🟡🔴🟡",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > no-domain-then-next-game.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 43,
+      "meta": {
+        "score": 577,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 12,
+        "month": 10,
+      },
+      "raw": "577 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Oct 12th
+577 / 1,000
+🟡🟡🟢🔴🔴",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > no-rounds.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 31,
+      "meta": {
+        "score": 707,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 5,
+        "month": 11,
+      },
+      "raw": "707 / 1,000",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Nov 5th
+707 / 1,000",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`GeoSports fixtures > plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 60,
+      "meta": {
+        "score": 693,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 7,
+        "month": 12,
+      },
+      "raw": "693 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🟡",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Dec 7th
+693 / 1,000
+🟢🟡🟢🔴🟡
+www.geosports.app",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > single-digit-day.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 60,
+      "meta": {
+        "score": 702,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 3,
+        "month": 12,
+      },
+      "raw": "702 / 1,000",
+      "rounds": [
+        {
+          "tier": "🏆",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Dec 3rd
+702 / 1,000
+🏆🟢🟡🟡🔴
+www.geosports.app",
+  ],
+}
+`;
+
+exports[`GeoSports fixtures > unnormalized.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 60,
+      "meta": {
+        "score": 693,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 7,
+        "month": 12,
+      },
+      "raw": "693 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🟡",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoSports · Dec 7th
+693 / 1,000
+🟢🟡🟢🔴🟡
+www.geosports.app",
+  ],
+}
+`;
