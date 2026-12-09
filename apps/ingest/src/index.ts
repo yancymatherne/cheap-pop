@@ -5,7 +5,11 @@ export {
   StoreLocationError,
   enclosingRepo,
   localDataDir,
+  resolveAliasesPath,
   resolveStorePath,
 } from "./store/path";
 export { Store, openMemoryStore, openStore } from "./store/store";
 export type { ImportRecord, ImportSummary, StoredMessage } from "./store/store";
+export { Aliases, AliasesError, loadAliases, senderKey } from "./aliases/aliases";
+export type { AliasPlayer } from "./aliases/aliases";
+export { initialsOf, slugOf } from "./aliases/names";

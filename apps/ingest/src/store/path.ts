@@ -27,6 +27,19 @@ export function enclosingRepo(path: string): string | null {
   }
 }
 
+function outsideAnyRepo(path: string, what: string): string {
+  const resolved = resolve(path);
+  const repo = enclosingRepo(dirname(resolved));
+  if (repo) {
+    throw new StoreLocationError(
+      `Refusing to keep ${what} at ${resolved}: it is inside the git repository ${repo}. ` +
+        `It holds real names and numbers and must stay outside any repository. Use the default ` +
+        `(~/.cheap-pop) or set ${HOME_ENV} to a folder that is not in a repository.`,
+    );
+  }
+  return resolved;
+}
+
 /**
  * Decides where the raw message store lives, and refuses anywhere inside a git
  * repository.
@@ -38,14 +51,16 @@ export function enclosingRepo(path: string): string | null {
  * @throws {StoreLocationError} If the path is inside a git repository.
  */
 export function resolveStorePath(path?: string, env: NodeJS.ProcessEnv = process.env): string {
-  const resolved = resolve(path ?? join(localDataDir(env), "raw.sqlite"));
-  const repo = enclosingRepo(dirname(resolved));
-  if (repo) {
-    throw new StoreLocationError(
-      `Refusing to keep the raw message store at ${resolved}: it is inside the git repository ` +
-        `${repo}. Raw messages must stay outside any repository. Use the default (~/.cheap-pop) ` +
-        `or set ${HOME_ENV} to a folder that is not in a repository.`,
-    );
-  }
-  return resolved;
+  return outsideAnyRepo(path ?? join(localDataDir(env), "raw.sqlite"), "the raw message store");
+}
+
+/**
+ * Decides where `aliases.yaml` lives, with the same rule as the store: it maps real
+ * senders to players, so it is refused anywhere inside a git repository.
+ *
+ * @param path - An explicit path; otherwise `aliases.yaml` in {@link localDataDir}.
+ * @throws {StoreLocationError} If the path is inside a git repository.
+ */
+export function resolveAliasesPath(path?: string, env: NodeJS.ProcessEnv = process.env): string {
+  return outsideAnyRepo(path ?? join(localDataDir(env), "aliases.yaml"), "the aliases file");
 }

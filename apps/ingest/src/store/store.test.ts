@@ -177,7 +177,7 @@ describe("where the store may live", () => {
     const path = join(import.meta.dirname, relative);
 
     expect(() => resolveStorePath(path)).toThrow(StoreLocationError);
-    expect(() => openStore(path)).toThrow("Raw messages must stay outside any repository");
+    expect(() => openStore(path)).toThrow("must stay outside any repository");
     expect(existsSync(path)).toBe(false);
   });
 
