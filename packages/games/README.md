@@ -8,6 +8,7 @@ src/
   puzzle.ts        Puzzle identity: numbered or dated, and year inference
   registry.ts      The explicit list of all games
   _families/       Shared parsers for games built on one engine
+  _text/           Shared text helpers: normalization, dates, emoji, keycap digits
   <game-id>/
     index.ts       export default defineGame({ ... })
     parse.ts       Finds the game's shares in a message
