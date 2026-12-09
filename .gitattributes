@@ -1,2 +1,5 @@
 # Export fixtures depend on their exact bytes (CRLF line ends, invisible marks): never convert them.
 apps/ingest/src/fixtures/exports/*.txt -text
+
+# Game fixtures: the unnormalized one tests CRLF line ends.
+packages/games/src/*/fixtures/*.txt -text

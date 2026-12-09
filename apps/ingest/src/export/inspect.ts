@@ -6,7 +6,15 @@
  * masked shapes: every letter becomes `a` and every digit `9`. It is safe to paste
  * into an issue or a pull request.
  */
-import { ExportFormatError, readExport, type DateOrder, type ReadOptions } from "./read";
+import { games } from "@cheap-pop/games";
+import { findShares } from "../parse/shares";
+import {
+  ExportFormatError,
+  readExport,
+  type DateOrder,
+  type ExportMessage,
+  type ReadOptions,
+} from "./read";
 
 /** Replaces letters with `a`, digits with `9` and emoji with `□`; keeps punctuation and spaces. */
 export function mask(text: string): string {
@@ -55,6 +63,33 @@ export interface ExportSummary {
    * number. Counted from the raw file, by the form they take, with masked examples.
    */
   mentions: { wrapped: number; digits: number; other: number; shapes: string[] };
+  /** What each registered game read from the messages. Counts only. */
+  games: GameSummary[];
+}
+
+/** What one game read from an export. */
+export interface GameSummary {
+  id: string;
+  shares: number;
+  perfect: number;
+  botch: number;
+  /** Lowest and highest points, or `null` when there are no shares. */
+  points: [number, number] | null;
+}
+
+function summarizeGames(messages: ExportMessage[]): GameSummary[] {
+  const found = messages.filter((m) => m.kind === "text").flatMap((m) => findShares(m.text));
+  return games.map((game) => {
+    const mine = found.filter((f) => f.game.id === game.id);
+    const points = mine.map((f) => f.points);
+    return {
+      id: game.id,
+      shares: mine.length,
+      perfect: mine.filter((f) => f.share.perfect).length,
+      botch: mine.filter((f) => f.botch).length,
+      points: points.length > 0 ? [Math.min(...points), Math.max(...points)] : null,
+    };
+  });
 }
 
 const TIMESTAMP_LIKE = /^[^\p{L}\p{N}]{0,3}\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\D/u;
@@ -162,6 +197,7 @@ export function summarizeExport(content: string, options: ReadOptions): ExportSu
       other: other.length,
       shapes: sample([...wrapped, ...digits, ...other].map(mask)),
     },
+    games: summarizeGames(read.messages),
   };
 }
 
@@ -206,5 +242,14 @@ export function formatSummary(summary: ExportSummary): string {
     `  other @word                 ${summary.mentions.other}`,
     "  shapes (· is an invisible mark):",
     ...bullets(summary.mentions.shapes).map((line) => `  ${line}`),
+    "",
+    "Shares read by each game:",
+    ...bullets(
+      summary.games.map(
+        (g) =>
+          `${g.id.padEnd(16)} ${g.shares} shares, ${g.perfect} perfect, ${g.botch} botch` +
+          (g.points ? `, points ${g.points[0]} to ${g.points[1]}` : ""),
+      ),
+    ),
   ].join("\n");
 }

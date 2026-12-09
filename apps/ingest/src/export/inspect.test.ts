@@ -39,6 +39,13 @@ describe("summarizeExport", () => {
     expect(android().shareMarkers["/ 1,000"]).toBe(4);
   });
 
+  test("counts what each game reads", () => {
+    const geosports = android().games.find((game) => game.id === "geosports");
+
+    expect(geosports?.shares).toBeGreaterThan(0);
+    expect(formatSummary(android())).toContain(`geosports        ${geosports?.shares} shares`);
+  });
+
   test("tells contact names from numbers", () => {
     const summary = summarizeExport(
       "12/13/26, 9:14 AM - +1 (555) 010-1234: hi\n12/13/26, 9:15 AM - Dave: hi",
