@@ -1,0 +1,178 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { defineGame, games } from "@cheap-pop/games";
+import { describe, expect, test } from "vitest";
+import { ingest, type IngestOptions } from "./ingest";
+
+const EXPORT = join(import.meta.dirname, "fixtures", "exports", "android-us.txt");
+
+function git(cwd: string, ...args: string[]): string {
+  return execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+}
+
+/** A repo on `main` with one commit, pushed to a bare "origin", and a separate local home. */
+function setup() {
+  const base = mkdtempSync(join(tmpdir(), "ingest-"));
+  const origin = join(base, "origin.git");
+  const root = join(base, "repo");
+  const home = join(base, "home");
+  mkdirSync(home);
+  git(base, "init", "-q", "--bare", "-b", "main", origin);
+  git(base, "init", "-q", "-b", "main", root);
+  git(root, "config", "user.email", "test@example.com");
+  git(root, "config", "user.name", "Test");
+  mkdirSync(join(root, "data"));
+  writeFileSync(join(root, "data", ".gitkeep"), "");
+  writeFileSync(join(root, "README.md"), "test\n");
+  git(root, "add", ".");
+  git(root, "commit", "-q", "-m", "init");
+  git(root, "remote", "add", "origin", origin);
+  git(root, "push", "-q", "-u", "origin", "main");
+
+  const lines: string[] = [];
+  const options = (extra: Partial<IngestOptions> = {}): IngestOptions => ({
+    root,
+    exportFile: EXPORT,
+    timeZone: "America/Chicago",
+    storePath: join(home, "raw.sqlite"),
+    aliasesPath: join(home, "aliases.yaml"),
+    exportsDir: join(home, "exports"),
+    log: (line) => lines.push(line),
+    ...extra,
+  });
+  return { root, origin, home, lines, options, output: () => lines.join("\n") };
+}
+
+describe("ingest", () => {
+  test("--dry-run writes data/ and the aliases, prints a summary, and commits nothing", async () => {
+    const { root, home, options, output } = setup();
+
+    expect(await ingest(options({ dryRun: true }))).toEqual({ status: "dry-run" });
+    expect(git(root, "log", "--oneline").split("\n")).toHaveLength(1);
+    expect(git(root, "status", "--porcelain")).toBe(
+      "?? data/chat-stats.json\n?? data/manifest.json\n?? data/results/",
+    );
+    expect(readFileSync(join(home, "aliases.yaml"), "utf8")).toContain("senders:");
+    expect(output()).toMatch(/Imported {7}\d+ messages, \d+ new/);
+    expect(output()).toMatch(/Players {8}4, new: /);
+    expect(output()).toContain("Results        geosports: 3, 3 new");
+    expect(output()).toContain("Leak check     passed");
+    expect(output()).toContain("Dry run");
+  });
+
+  test("publishes only data/, then has nothing new on a second run", async () => {
+    const { root, origin, options, output } = setup();
+    writeFileSync(join(root, "notes.txt"), "not for publishing\n");
+
+    expect(await ingest(options({ yes: true }))).toEqual({ status: "published" });
+    expect(git(root, "show", "--name-only", "--format=", "HEAD").split("\n").toSorted()).toEqual([
+      "data/chat-stats.json",
+      "data/manifest.json",
+      "data/results/2026.json",
+    ]);
+    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 3 results");
+    expect(git(root, "status", "--porcelain")).toBe("?? notes.txt");
+
+    expect(await ingest(options({ yes: true }))).toEqual({ status: "unchanged" });
+    expect(output()).toContain("Results        geosports: 3, 0 new");
+  });
+
+  test("asks before publishing, and a no leaves data/ uncommitted", async () => {
+    const { root, options } = setup();
+    const questions: string[] = [];
+
+    const outcome = await ingest(
+      options({
+        confirm: async (question) => {
+          questions.push(question);
+          return false;
+        },
+      }),
+    );
+
+    expect(outcome).toEqual({ status: "declined" });
+    expect(questions).toEqual(["Commit and push data/ to main?"]);
+    expect(git(root, "log", "--oneline")).not.toContain("Update data");
+  });
+
+  test("refuses to publish on top of other staged changes", async () => {
+    const { root, options } = setup();
+    writeFileSync(join(root, "README.md"), "changed\n");
+    git(root, "add", "README.md");
+
+    const outcome = await ingest(options({ yes: true }));
+
+    expect(outcome.status).toBe("failed");
+    expect(outcome.reason).toContain("Other changes are staged");
+  });
+
+  test("refuses to publish from another branch", async () => {
+    const { root, options } = setup();
+    git(root, "checkout", "-q", "-b", "feature");
+
+    expect((await ingest(options({ yes: true }))).reason).toContain("Switch to main");
+  });
+
+  test("stops before writing data/ when two games claim the same text", async () => {
+    const { root, options } = setup();
+    const greedy = defineGame({
+      id: "greedy",
+      name: "Greedy",
+      url: "https://example.com",
+      tags: [],
+      puzzle: { kind: "dated" },
+      better: "higher",
+      parse: (text) =>
+        [...text.matchAll(/^\d+ \/ 1,000$/gm)].map((m) => ({
+          start: m.index,
+          end: m.index + m[0].length,
+          puzzle: { month: 12, day: 5 },
+          raw: m[0],
+          solved: true,
+          perfect: false,
+        })),
+      points: { v: 1, of: () => 0 },
+      botch: () => false,
+    });
+
+    const outcome = await ingest(options({ dryRun: true, games: [...games, greedy] }));
+
+    expect(outcome.status).toBe("failed");
+    expect(outcome.reason).toContain("geosports and greedy");
+    expect(git(root, "status", "--porcelain")).toBe("");
+  });
+
+  test("stops before changing data/ when the built files would leak", async () => {
+    const { root, options } = setup();
+    // A broken game that copies a phone number into the published score.
+    const leaky = defineGame({
+      ...games[0]!,
+      parse: (text) =>
+        games[0]!.parse(text).map((share) => Object.assign(share, { raw: "+44 20 7946 0123" })),
+    });
+
+    const outcome = await ingest(options({ dryRun: true, games: [leaky] }));
+
+    expect(outcome.status).toBe("failed");
+    expect(outcome.reason).toContain("Leak check failed; data/ was not changed");
+    expect(outcome.reason).toContain("data/results/2026.json:");
+    expect(outcome.reason).not.toContain("7946");
+    expect(git(root, "status", "--porcelain")).toBe("");
+  });
+
+  test("also checks files already in data/ that the build would not replace", async () => {
+    const { root, home, options } = setup();
+    mkdirSync(join(home, "exports"));
+    writeFileSync(
+      join(home, "exports", "chat.txt"),
+      "12/5/26, 9:16 AM - Mel: hi @\u2068~Priya Shah\u2069",
+    );
+    writeFileSync(join(root, "data", "notes.json"), '{"note": "Priya Shah"}');
+
+    const outcome = await ingest(options({ dryRun: true }));
+
+    expect(outcome.reason).toContain("data/notes.json:1  private-name");
+  });
+});
