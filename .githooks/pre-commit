@@ -2,6 +2,6 @@
 # Blocks a commit if data/ or a test fixture holds a phone number, a mention, a hash or a
 # real name from ~/.cheap-pop. Enabled by `pnpm install` (core.hooksPath = .githooks).
 if command -v pnpm >/dev/null 2>&1; then
-  exec pnpm --silent leak-check
+  exec pnpm --silent leak-check --staged
 fi
-exec mise exec -- pnpm --silent leak-check
+exec mise exec -- pnpm --silent leak-check --staged

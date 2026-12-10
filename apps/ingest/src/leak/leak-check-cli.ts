@@ -1,20 +1,30 @@
 /**
  * Scans what gets published, and the test fixtures, for personal details.
  *
- *   pnpm leak-check
+ *   pnpm leak-check            scans the files on disk
+ *   pnpm leak-check --staged   scans what the next commit would hold (the pre-commit hook)
  *
  * Exits with 1 on any finding. Findings are printed masked. In CI there is no
  * aliases.yaml or message store, so only the pattern rules run.
  */
 import { join } from "node:path";
-import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from "./scan";
+import {
+  filesToScan,
+  formatFindings,
+  leakRules,
+  privateNames,
+  scanFiles,
+  scanStaged,
+} from "./scan";
 
 const root = join(import.meta.dirname, "../../../..");
 const names = privateNames();
-const files = filesToScan(root);
-const findings = scanFiles(root, files, leakRules(names));
+const staged = process.argv.includes("--staged");
+const rules = leakRules(names);
+const findings = staged ? scanStaged(root, rules) : scanFiles(root, filesToScan(root), rules);
 
-const scope = `${files.length} files, ${names.length} private names from ~/.cheap-pop`;
+const what = staged ? "staged files" : `${filesToScan(root).length} files`;
+const scope = `${what}, ${names.length} private names from ~/.cheap-pop`;
 if (findings.length > 0) {
   console.error(`Leak check failed (${scope}):\n${formatFindings(findings)}`);
   console.error(

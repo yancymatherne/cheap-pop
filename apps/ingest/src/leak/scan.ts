@@ -7,8 +7,9 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { loadAliases } from "../aliases/aliases";
 import { mask } from "../export/inspect";
 import { openStore } from "../store/store";
@@ -34,38 +35,42 @@ export class LeakError extends Error {
   }
 }
 
-/** Folders scanned wherever they appear under a package's `src`. */
-const FIXTURE_FOLDERS = new Set(["fixtures", "sample-data", "__snapshots__"]);
 /** Shorter names would match ordinary words; the mention rule covers how they leak. */
 const MIN_NAME_LENGTH = 3;
+
+/**
+ * Whether the check covers a file, by its path from the repo root: anything in `data/`,
+ * and anything in a `fixtures`, `sample-data` or `__snapshots__` folder under
+ * `apps/*\/src` or `packages/*\/src`.
+ */
+export function isScanned(path: string): boolean {
+  const posix = path.split(sep).join("/");
+  if (posix.endsWith(".gitkeep") || posix.includes("/node_modules/")) return false;
+  return (
+    posix.startsWith("data/") ||
+    /^(?:apps|packages)\/[^/]+\/src\/(?:.+\/)?(?:fixtures|sample-data|__snapshots__)\//.test(posix)
+  );
+}
 
 function filesUnder(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { recursive: true, encoding: "utf8" })
     .map((entry) => join(dir, entry))
-    .filter((path) => statSync(path).isFile() && !path.endsWith(".gitkeep"));
+    .filter((path) => statSync(path).isFile());
 }
 
-/**
- * Every file the check covers: `data/`, and each fixture, sample-data and snapshot
- * folder under `apps/*\/src` and `packages/*\/src`.
- */
+/** Every file on disk the check covers (see {@link isScanned}). */
 export function filesToScan(root: string): string[] {
-  const files = filesUnder(join(root, "data"));
+  const dirs = [join(root, "data")];
   for (const group of ["apps", "packages"]) {
     for (const pkg of existsSync(join(root, group)) ? readdirSync(join(root, group)) : []) {
-      const src = join(root, group, pkg, "src");
-      if (!existsSync(src)) continue;
-      const folders = readdirSync(src, { recursive: true, encoding: "utf8" }).filter(
-        (entry) =>
-          FIXTURE_FOLDERS.has(entry.split(/[/\\]/).at(-1) ?? "") &&
-          !entry.includes("node_modules") &&
-          statSync(join(src, entry)).isDirectory(),
-      );
-      for (const folder of folders) files.push(...filesUnder(join(src, folder)));
+      dirs.push(join(root, group, pkg, "src"));
     }
   }
-  return [...new Set(files)].toSorted();
+  return dirs
+    .flatMap((dir) => filesUnder(dir))
+    .filter((path) => isScanned(relative(root, path)))
+    .toSorted();
 }
 
 /** Scans one text against the rules. */
@@ -86,6 +91,20 @@ export function scanText(text: string, rules: LeakRule[], file = ""): Finding[] 
 /** Scans files, reporting paths relative to `root`. */
 export function scanFiles(root: string, files: string[], rules: LeakRule[]): Finding[] {
   return files.flatMap((path) => scanText(readFileSync(path, "utf8"), rules, relative(root, path)));
+}
+
+/**
+ * Scans what the next commit would hold: the staged version of every covered file, not
+ * the copy on disk. A leak that is staged and then fixed only on disk is still caught,
+ * and a file staged for deletion is not scanned. Used by the pre-commit hook.
+ */
+export function scanStaged(root: string, rules: LeakRule[]): Finding[] {
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return git("ls-files", "-z")
+    .split("\0")
+    .filter((path) => path !== "" && isScanned(path))
+    .flatMap((path) => scanText(git("show", `:${path}`), rules, path));
 }
 
 /**

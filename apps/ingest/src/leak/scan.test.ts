@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,9 +9,11 @@ import {
   LeakError,
   assertNoLeaks,
   filesToScan,
+  isScanned,
   leakRules,
   privateNames,
   scanFiles,
+  scanStaged,
   scanText,
 } from "./scan";
 
@@ -194,5 +197,55 @@ describe("the check", () => {
     const root = join(import.meta.dirname, "../../../..");
 
     expect(scanFiles(root, filesToScan(root), leakRules())).toEqual([]);
+  });
+});
+
+describe("which files are covered", () => {
+  test.each([
+    ["data/results/2026.json", true],
+    ["packages/games/src/geosports/fixtures/plain.txt", true],
+    ["packages/games/src/geosports/__snapshots__/parse.test.ts.snap", true],
+    ["apps/web/src/lib/data/sample-data/manifest.json", true],
+    ["apps/ingest/src/fixtures/exports/ios-uk.txt", true],
+    ["data/.gitkeep", false],
+    ["packages/games/src/geosports/parse.test.ts", false],
+    ["docs/research/07-game-catalog.md", false],
+    ["fixtures/plain.txt", false],
+  ])("%s: %s", (path, expected) => {
+    expect(isScanned(path)).toBe(expected);
+  });
+});
+
+function gitRepo(): string {
+  const root = tempDir();
+  execFileSync("git", ["init", "-q"], { cwd: root });
+  return root;
+}
+
+describe("scanStaged", () => {
+  const fixture = join("packages", "games", "src", "wordle", "fixtures", "chat.txt");
+
+  test("scans the staged version, so a leak fixed only on disk is still caught", () => {
+    const root = gitRepo();
+    write(join(root, fixture), "4/6\n+44 20 7946 0123");
+    execFileSync("git", ["add", "."], { cwd: root });
+    write(join(root, fixture), "4/6");
+
+    expect(scanStaged(root, PATTERN_RULES)).toEqual([
+      {
+        file: "packages/games/src/wordle/fixtures/chat.txt",
+        line: 2,
+        rule: "phone-number",
+        masked: "+99 99 9999 9999",
+      },
+    ]);
+    expect(scanFiles(root, filesToScan(root), PATTERN_RULES)).toEqual([]);
+  });
+
+  test("ignores a leak on disk that is not staged", () => {
+    const root = gitRepo();
+    write(join(root, fixture), "4/6\n+44 20 7946 0123");
+
+    expect(scanStaged(root, PATTERN_RULES)).toEqual([]);
   });
 });
