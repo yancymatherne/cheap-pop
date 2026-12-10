@@ -6,10 +6,10 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 |---|---|
 | M0 · Foundations | 7 |
 | M1 · Thin end-to-end (GeoSports) | 15 |
-| M2 · Ingest done properly | 12 |
-| M3 · Scoring and stats engine | 11 |
-| M4 · Core screens | 12 |
-| M5 · Game coverage | 12 |
+| M2 · Every game, visible | 16 |
+| M3 · Ingest done properly | 9 |
+| M4 · Scoring and stats engine | 11 |
+| M5 · Core screens | 12 |
 | M6 · Fun features | 12 |
 | M7 · Year in review and later | 7 |
 
@@ -241,7 +241,7 @@ Load and validate `aliases.yaml`: permanent random player IDs, sender lists, man
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-015 (GeoGames family helper and GeoSports), CH-018 (ingest: aliases, player IDs and anonymous names)
-**Blocks:** CH-020, CH-029, CH-031, CH-033, CH-039
+**Blocks:** CH-020, CH-031, CH-033, CH-039, CH-029
 
 Re-parse every stored message with every registered game parser; each parser claims spans so one message can yield several results; overlapping claims flagged.
 
@@ -305,7 +305,7 @@ Scan everything to be published, plus test fixtures, for phone-number patterns a
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-011 (Core types and published data contract), CH-006 (Scaffold Next.js static-export app with shadcn)
-**Blocks:** CH-025, CH-051
+**Blocks:** CH-025, CH-051, CH-099
 
 Data client: fetch `data/*.json` at runtime, validate with the shared schema, readable error on `schemaVersion` mismatch, cache per session; the only place the app touches data. Plus a bare-bones page listing recent GeoSports results and a simple raw-score leaderboard (replaced by the real Home in M4).
 
@@ -322,7 +322,7 @@ Data client: fetch `data/*.json` at runtime, validate with the shared schema, re
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-010
 **Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages), CH-093 (Data files named by kind and year)
-**Blocks:** CH-094, CH-095, CH-097, CH-098, CH-092, CH-069
+**Blocks:** CH-094, CH-098, CH-092, CH-099, CH-097, CH-095, CH-069
 
 Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.
 
@@ -370,16 +370,277 @@ Fixes from the review of everything built in M1, before tagging v0.1.0. (1) `pnp
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
-## M2 · Ingest done properly
+## M2 · Every game, visible
 
-Partial exports, IDs and slugs, unknown-score report, chat stats, locations.
+A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page.
+
+### CH-058 — Epic: Every game, visible
+
+**Labels:** `type:epic`
+**Sub-issues:** CH-099, CH-097, CH-095, CH-029, CH-070, CH-059, CH-061, CH-062, CH-063, CH-064, CH-065, CH-066, CH-067, CH-068, CH-069
+
+A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page. Parent of this milestone's issues (sub-issues).
+
+**Done when:**
+- [ ] All sub-issues closed
+
+### CH-099 — Basic page for any game
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
+**Blocks:** CH-055, CH-059, CH-061, CH-062, CH-063, CH-066, CH-067
+
+The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open the home page, see every game in the manifest listed with its result count, and open each one's page
+- [ ] A game with no results shows an empty state; an unknown `?id=` shows a not-found message
+- [ ] Works at 320 px and on desktop
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-097 — Game definition checks before more games
+
+**Labels:** `area:games`, `type:chore`
+**Epic:** CH-058
+**Blocked by:** CH-025 (First real data publish)
+**Blocks:** CH-070
+
+From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).
+
+**Done when:**
+- [ ] Check: `pnpm test` fails when a game is given an invalid tag or a points mapping above 100, and passes again when it is fixed
+- [ ] Each case above has a test
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-095 — Leak check hardening
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-058
+**Blocked by:** CH-025 (First real data publish)
+**Blocks:** CH-070
+
+From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, except files that are numbers by nature: the design mockups in `docs/design`, CSS and the lockfile. Accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.
+
+**Done when:**
+- [ ] Check: `pnpm leak-check` reports how many files it scanned (now including tests and docs) and passes; a seeded fake number with a no-break space in a test file makes it fail
+- [ ] Each case above has a test
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-029 — Unknown-score report (Falls Count Anywhere)
+
+**Labels:** `area:ingest`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-019 (ingest: parse pipeline)
+**Blocks:** CH-070, CH-069
+
+Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, times) printed locally, grouped by first line with digits stripped, with counts and first/last seen. Its order sets the order of the parser issues: most-posted games first.
+
+**Done when:**
+- [ ] Check: run the report on the real export and see the unparsed games, most-posted first, with counts and first/last seen, and no names or chat text
+- [ ] Report shows unparsed games from a fixture export
+- [ ] Minimum-evidence threshold keeps score-like commentary out of the report
+- [ ] Never published
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-070 — Scaffold command for new games
+
+**Labels:** `area:games`, `type:chore`
+**Epic:** CH-058
+**Blocked by:** CH-013 (games: defineGame, registry and puzzle identity), CH-008 (Repo hygiene, ADRs and ADR-001), CH-097 (Game definition checks before more games), CH-095 (Leak check hardening), CH-029 (Unknown-score report (Falls Count Anywhere))
+**Blocks:** CH-059, CH-061, CH-062, CH-063, CH-066, CH-067, CH-069
+
+`pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.
+
+**Done when:**
+- [ ] Check: `pnpm new:game example` creates a game that passes `pnpm check`, then delete it
+- [ ] Documented in CONTRIBUTING
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-059 — GeoHistory and GeoScreen
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-015 (GeoGames family helper and GeoSports), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-061 — NYT family helper and Connections
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+**Blocks:** CH-083
+
+Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-062 — MapTap
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-063 — Britannica family helper and Tightrope
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+**Blocks:** CH-064, CH-065, CH-083
+
+Title/date/letter header handling; nine ✅/💔 rounds; total score with time decay.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-064 — Revealed
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-063 (Britannica family helper and Tightrope)
+**Blocks:** CH-083
+
+Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-065 — The Loop
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-063 (Britannica family helper and Tightrope), CH-068 (Decision: game-specific constants)
+
+Subject and date line, ✅ result, five circles (meaning from CH-068).
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-066 — digit.party
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Numbered by day; raw points and percent of the daily max; points from percent.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-067 — Krillion
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Numbered; total out of 700; seven tier emojis stored raw until the mapping is confirmed.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-068 — Decision: game-specific constants
+
+**Labels:** `area:docs`, `type:decision`
+**Epic:** CH-058
+**Blocked by:** CH-008 (Repo hygiene, ADRs and ADR-001)
+**Blocks:** CH-065
+
+Confirm with the group: GeoGames tier bands, MapTap round emoji, Tightrope per-question max, The Loop circles, Krillion tier emoji and title emoji.
+
+**Done when:**
+- [ ] Answers recorded in docs/research/07
+- [ ] Affected game issues updated
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [06-open-questions.md](../research/06-open-questions.md)
+
+### CH-069 — Discover games from the full export
+
+**Labels:** `area:games`, `type:discover`
+**Epic:** CH-058
+**Blocked by:** CH-025 (First real data publish), CH-029 (Unknown-score report (Falls Count Anywhere)), CH-070 (Scaffold command for new games)
+
+Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports.
+
+**Done when:**
+- [ ] Check: the unknown-score report on the real export shows nothing unexplained
+- [ ] One issue per discovered game, each with samples
+- [ ] Catalog updated with each new format
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+## M3 · Ingest done properly
+
+Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results, small fixes from the M1 review.
 
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-029, CH-030, CH-031, CH-032, CH-033, CH-035, CH-095, CH-096, CH-097, CH-098
+**Sub-issues:** CH-027, CH-030, CH-031, CH-032, CH-033, CH-035, CH-096, CH-098
 
-Partial exports, IDs and slugs, unknown-score report, chat stats, locations. Parent of this milestone's issues (sub-issues).
+Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results, small fixes from the M1 review. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
@@ -391,28 +652,13 @@ Partial exports, IDs and slugs, unknown-score report, chat stats, locations. Par
 **Blocked by:** CH-016 (ingest: export reader and local SQLite store), CH-018 (ingest: aliases, player IDs and anonymous names)
 **Blocks:** CH-096
 
-Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`). The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.
+Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.
 
 **Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts
 - [ ] Fixture: full export then partial post-phone-reset export merges correctly
 - [ ] Contact renamed on a new phone still dedupes
 - [ ] Repeated identical messages counted correctly
-
-**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
-
-### CH-029 — Unknown-score report (Falls Count Anywhere)
-
-**Labels:** `area:ingest`, `type:feature`
-**Epic:** CH-026
-**Blocked by:** CH-019 (ingest: parse pipeline)
-**Blocks:** CH-069
-
-Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, times) printed locally, grouped by first line with digits stripped, with counts and first/last seen.
-
-**Done when:**
-- [ ] Report shows unparsed games from a fixture export
-- [ ] Minimum-evidence threshold keeps score-like commentary out of the report
-- [ ] Never published
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
@@ -422,9 +668,10 @@ Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, ti
 **Epic:** CH-026
 **Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
 
-Slugs from current names plus past slugs; uniqueness across current and past; collision stops ingest; merges set `mergedInto` and move slugs.
+Slug collisions already stop ingest, and a merged player's old links already redirect through `mergedInto`. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.
 
 **Done when:**
+- [ ] Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`
 - [ ] Rename keeps the old slug resolvable
 - [ ] Collision produces a clear error
 
@@ -437,28 +684,28 @@ Slugs from current names plus past slugs; uniqueness across current and past; co
 **Blocked by:** CH-019 (ingest: parse pipeline), CH-020 (ingest: write data/ files)
 **Blocks:** CH-075, CH-087
 
-Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Much of the counting already exists from CH-020; this issue checks it against a fixture and fills the gaps.
+Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Counting, yearly files and Pacific days exist from M1. Left: check the counts against a fixture, and leave share-like text that no parser placed (unplaced spans) out of chat counts.
 
 **Done when:**
-- [ ] Counts match a fixture
+- [ ] Check: `pnpm ingest <export> --dry-run` shows chat days and message totals that match a hand count on a fixture export
+- [ ] Unplaced share text is not counted as chat
 - [ ] A message with scores plus commentary counts as score posts and as one chat message
 - [ ] Commentary text never written to data/
-- [ ] Leak check passes
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
-### CH-032 — Locations, time zones and local posting hour
+### CH-032 — Local posting hour across DST
 
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-026
 **Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
 **Blocks:** CH-082, CH-090, CH-091
 
-IANA zone and city (precision-limited) per player in `aliases.yaml`; published at configured precision; `postedLocalHour` on results.
+A player's zone and city in `aliases.yaml`, publishing them only at `precision: city`, and `postedLocalHour` on results were built in M1. Left: prove `postedLocalHour` across the DST weeks, when the US and Europe switch on different dates.
 
 **Done when:**
-- [ ] DST weeks handled (US/EU switch on different dates)
-- [ ] City only published at or above configured precision
+- [ ] Check: a test with posts in the March and November DST weeks gives the right local hour for a US and a UK player
+- [ ] City only published at `precision: city`
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
@@ -468,9 +715,10 @@ IANA zone and city (precision-limited) per player in `aliases.yaml`; published a
 **Epic:** CH-026
 **Blocked by:** CH-019 (ingest: parse pipeline), CH-035 (Decision: duplicates, corrections and forwarded results)
 
-One result per player per puzzle (first post wins); rules from CH-035 for corrections and forwarded results.
+One result per player per puzzle (first post wins, already built); rules from CH-035 for corrections and forwarded results.
 
 **Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` on a fixture with a repost, a correction and a forwarded result counts each the way CH-035 decided
 - [ ] Fixtures for each case
 - [ ] Rules documented in the catalog
 
@@ -490,46 +738,19 @@ Rules for posting the same puzzle twice, correcting a post, and posting someone 
 
 **Refs:** [06-open-questions.md](../research/06-open-questions.md)
 
-### CH-095 — Leak check hardening
-
-**Labels:** `area:ingest`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-025 (First real data publish)
-
-From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, and accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.
-
-**Done when:**
-- [ ] Each case above has a test
-- [ ] `pnpm leak-check` covers tests and docs and passes
-
-**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
-
 ### CH-096 — Import robustness
 
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-026
 **Blocked by:** CH-027 (Partial and overlapping exports)
 
-From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Leave unplaced share spans out of chat counts. Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.
+From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.
 
 **Done when:**
+- [ ] Check: importing a fixture export with the wrong `--tz` warns, and removing that import brings the dry-run counts back
 - [ ] Each case above has a test
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
-
-### CH-097 — Game definition checks before more games
-
-**Labels:** `area:games`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-025 (First real data publish)
-
-From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Limit `raw` and `meta` strings to digits, punctuation and emoji. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).
-
-**Done when:**
-- [ ] Each case above has a test
-- [ ] Adding a game with an invalid tag fails the registry test
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 
 ### CH-098 — Small web and repo fixes from the M1 review
 
@@ -537,14 +758,15 @@ From the M1 review, before adding games. `resolvePuzzle` returns null instead of
 **Epic:** CH-026
 **Blocked by:** CH-025 (First real data publish)
 
-Web: show "Updated" in the visitor's own date, not UTC; give tied players the same rank; fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's "require up to date" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.
+Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the "Updated" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's "require up to date" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.
 
 **Done when:**
+- [ ] Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`
 - [ ] Each item done or consciously declined in the pull request
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
-## M3 · Scoring and stats engine
+## M4 · Scoring and stats engine
 
 Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records.
 
@@ -661,6 +883,7 @@ Every metric × period (day/week/month/all), bucketed by puzzle date, minimum re
 **Done when:**
 - [ ] Leaderboard for any metric and period
 - [ ] Unqualified players flagged, not dropped
+- [ ] Tied players share a rank
 - [ ] A week spanning New Year (Dec 28 – Jan 3) is one week with one winner
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
@@ -709,7 +932,7 @@ Hall of fame entries (best ever per metric plus custom records) with holder, val
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 
-## M4 · Core screens
+## M5 · Core screens
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 
@@ -791,7 +1014,7 @@ Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game
 **Blocked by:** CH-043 (Leaderboards engine), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
 **Blocks:** CH-057, CH-077, CH-082, CH-086
 
-Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed.
+Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.
 
 **Done when:**
 - [ ] Matches the Home mockup
@@ -834,10 +1057,10 @@ CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday late
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
-**Blocked by:** CH-038 (Points per game and scoringVersion), CH-051 (App shell, navigation and routing)
+**Blocked by:** CH-038 (Points per game and scoringVersion), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
 **Blocks:** CH-057, CH-086
 
-Play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
+Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
 **Done when:**
 - [ ] Matches the Game mockup
@@ -890,196 +1113,6 @@ Make the root `README.md` portfolio-ready once the core screens exist: light and
 - [ ] Links to research, design and plan docs resolve
 
 **Refs:** [01-overview-and-requirements.md](../research/01-overview-and-requirements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
-
-## M5 · Game coverage
-
-Discovery from the real export plus one issue per known game and family helper.
-
-### CH-058 — Epic: Game coverage
-
-**Labels:** `type:epic`
-**Sub-issues:** CH-059, CH-061, CH-062, CH-063, CH-064, CH-065, CH-066, CH-067, CH-068, CH-069, CH-070
-
-Discovery from the real export plus one issue per known game and family helper. Parent of this milestone's issues (sub-issues).
-
-**Done when:**
-- [ ] All sub-issues closed
-
-### CH-070 — Scaffold command for new games
-
-**Labels:** `area:games`, `type:chore`
-**Epic:** CH-058
-**Blocked by:** CH-013 (games: defineGame, registry and puzzle identity), CH-008 (Repo hygiene, ADRs and ADR-001)
-**Blocks:** CH-059, CH-061, CH-062, CH-063, CH-066, CH-067, CH-069
-
-`pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.
-
-**Done when:**
-- [ ] Scaffolded game passes lint and an empty test
-- [ ] Documented in CONTRIBUTING
-
-**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
-
-### CH-059 — GeoHistory and GeoScreen
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-015 (GeoGames family helper and GeoSports), CH-070 (Scaffold command for new games)
-
-Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-061 — NYT family helper and Connections
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
-**Blocks:** CH-083
-
-Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-062 — MapTap
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
-
-Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-063 — Britannica family helper and Tightrope
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
-**Blocks:** CH-064, CH-065, CH-083
-
-Title/date/letter header handling; nine ✅/💔 rounds; total score with time decay.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-064 — Revealed
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-063 (Britannica family helper and Tightrope)
-**Blocks:** CH-083
-
-Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-065 — The Loop
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-063 (Britannica family helper and Tightrope), CH-068 (Decision: game-specific constants)
-
-Subject and date line, ✅ result, five circles (meaning from CH-068).
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-066 — digit.party
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
-
-Numbered by day; raw points and percent of the daily max; points from percent.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-067 — Krillion
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games)
-
-Numbered; total out of 700; seven tier emojis stored raw until the mapping is confirmed.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-068 — Decision: game-specific constants
-
-**Labels:** `area:docs`, `type:decision`
-**Epic:** CH-058
-**Blocked by:** CH-008 (Repo hygiene, ADRs and ADR-001)
-**Blocks:** CH-065
-
-Confirm with the group: GeoGames tier bands, MapTap round emoji, Tightrope per-question max, The Loop circles, Krillion tier emoji and title emoji.
-
-**Done when:**
-- [ ] Answers recorded in docs/research/07
-- [ ] Affected game issues updated
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [06-open-questions.md](../research/06-open-questions.md)
-
-### CH-069 — Discover games from the full export
-
-**Labels:** `area:games`, `type:discover`
-**Epic:** CH-058
-**Blocked by:** CH-025 (First real data publish), CH-029 (Unknown-score report (Falls Count Anywhere)), CH-070 (Scaffold command for new games)
-
-Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports.
-
-**Done when:**
-- [ ] One issue per discovered game, each with samples
-- [ ] Catalog updated with each new format
-- [ ] Report shows nothing unexplained
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ## M6 · Fun features
 
@@ -1228,7 +1261,7 @@ Stacked area of results per month by game (Recharts), rising/fading cards, lifes
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-044 (Core metrics), CH-032 (Locations, time zones and local posting hour), CH-052 (Home / Boards screen)
+**Blocked by:** CH-044 (Core metrics), CH-032 (Local posting hour across DST), CH-052 (Home / Boards screen)
 
 Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.
 
@@ -1327,7 +1360,7 @@ Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-032 (Locations, time zones and local posting hour), CH-039 (Same-day head-to-head), CH-051 (App shell, navigation and routing)
+**Blocked by:** CH-032 (Local posting hour across DST), CH-039 (Same-day head-to-head), CH-051 (App shell, navigation and routing)
 
 d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.
 
@@ -1341,7 +1374,7 @@ d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rival
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-032 (Locations, time zones and local posting hour), CH-044 (Core metrics), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
+**Blocked by:** CH-032 (Local posting hour across DST), CH-044 (Core metrics), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
 
 Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).
 

@@ -1,6 +1,6 @@
 # Cheap Pop — project plan
 
-The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub; M2 onward are still plan-only.
+The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub and done (released as v0.0.0 and v0.1.0); M2 onward are still plan-only.
 
 | File | What it is |
 |------|------------|
@@ -20,24 +20,27 @@ python3 docs/plan/tools/generate.py docs/plan
 
 ## Shape
 
-82 issues across 8 milestones, each milestone with an epic (parent issue).
+8 milestones, each with an epic (parent issue). Issue counts per milestone are at the top of [`issues.md`](issues.md).
 
 | Milestone | Goal |
 |-----------|------|
 | M0 Foundations | Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene |
 | M1 Thin end-to-end (GeoSports) | One game from export to a live page, privacy guardrails before any real data |
-| M2 Ingest done properly | Partial exports, slugs, unknown-score report, chat stats, locations |
-| M3 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
-| M4 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game, The Card |
-| M5 Game coverage | Discovery from the real export, one issue per known game and family helper |
+| M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first |
+| M3 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results |
+| M4 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
+| M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game, The Card |
 | M6 Fun features | Belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
 | M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis |
 
-Milestones overlap: an issue can start as soon as its blockers close, so M3 and M5 work can begin before M2 is finished.
+Milestones overlap: an issue can start as soon as its blockers close. M3's ingest work can slot in between M2's parsers.
+
+Why this order: every pull request should have something to run and look at. The basic game page comes first, so each new parser is checked by opening its game's page with the full history. Scoring (M4) then has real data from many games to design against, and the core screens (M5) grow the basic game page instead of replacing it.
 
 ## Conventions
 
 - **One issue ≈ one pull request**, half a day to two days, with a "Done when" checklist.
+- **Every issue can be checked**: one "Done when" item starts with `Check:` and says what to run and what you will see. Epics and decisions are exempt. `create_issues.py` refuses an issue without one, so later milestones get theirs before they are created.
 - **IDs** (`CH-001`…) are temporary. A creation script maps them to real issue numbers and rewrites references.
 - **Dependencies** use GitHub's native blocked-by / blocking links (available on free plans; `gh issue create --blocked-by`).
 - **Epics** become parent issues with sub-issues, so progress shows on each epic.

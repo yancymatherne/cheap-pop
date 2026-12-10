@@ -8,10 +8,10 @@ Generated from `tools/issues_src.py`. Arrows point from a blocking issue to the 
 flowchart LR
   M0["M0 · Foundations"]
   M1["M1 · Thin end-to-end (GeoSports)"]
-  M2["M2 · Ingest done properly"]
-  M3["M3 · Scoring and stats engine"]
-  M4["M4 · Core screens"]
-  M5["M5 · Game coverage"]
+  M2["M2 · Every game, visible"]
+  M3["M3 · Ingest done properly"]
+  M4["M4 · Scoring and stats engine"]
+  M5["M5 · Core screens"]
   M6["M6 · Fun features"]
   M7["M7 · Year in review and later"]
   M0 --> M1
@@ -27,13 +27,13 @@ flowchart LR
   M1 --> M7
   M2 --> M5
   M2 --> M6
-  M2 --> M7
-  M3 --> M4
   M3 --> M6
   M3 --> M7
+  M4 --> M5
   M4 --> M6
   M4 --> M7
   M5 --> M6
+  M5 --> M7
   M6 --> M7
 ```
 
@@ -108,24 +108,84 @@ flowchart TD
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M2 · Ingest done properly
+## M2 · Every game, visible
+
+```mermaid
+flowchart TD
+  CH099["CH-099<br/>Basic page for any game"]
+  CH097["CH-097<br/>Game definition checks before more games"]
+  CH095["CH-095<br/>Leak check hardening"]
+  CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]
+  CH070["CH-070<br/>Scaffold command for new games"]
+  CH059["CH-059<br/>GeoHistory and GeoScreen"]
+  CH061["CH-061<br/>NYT family helper and Connections"]
+  CH062["CH-062<br/>MapTap"]
+  CH063["CH-063<br/>Britannica family helper and Tightrope"]
+  CH064["CH-064<br/>Revealed"]
+  CH065["CH-065<br/>The Loop"]
+  CH066["CH-066<br/>digit.party"]
+  CH067["CH-067<br/>Krillion"]
+  CH068["CH-068<br/>Decision: game-specific constants"]
+  CH069["CH-069<br/>Discover games from the full export"]
+  CH023 --> CH099
+  CH025 --> CH099
+  CH025 --> CH097
+  CH025 --> CH095
+  CH019 --> CH029
+  CH013 --> CH070
+  CH008 --> CH070
+  CH097 --> CH070
+  CH095 --> CH070
+  CH029 --> CH070
+  CH015 --> CH059
+  CH070 --> CH059
+  CH099 --> CH059
+  CH014 --> CH061
+  CH070 --> CH061
+  CH099 --> CH061
+  CH014 --> CH062
+  CH070 --> CH062
+  CH099 --> CH062
+  CH014 --> CH063
+  CH070 --> CH063
+  CH099 --> CH063
+  CH063 --> CH064
+  CH063 --> CH065
+  CH068 --> CH065
+  CH014 --> CH066
+  CH070 --> CH066
+  CH099 --> CH066
+  CH014 --> CH067
+  CH070 --> CH067
+  CH099 --> CH067
+  CH008 --> CH068
+  CH025 --> CH069
+  CH029 --> CH069
+  CH070 --> CH069
+  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
+  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]:::ext
+  CH014["CH-014<br/>Parsing utilities: normalization, dates, keycaps"]:::ext
+  CH015["CH-015<br/>GeoGames family helper and GeoSports"]:::ext
+  CH019["CH-019<br/>ingest: parse pipeline"]:::ext
+  CH023["CH-023<br/>web: data client and first GeoSports page"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M3 · Ingest done properly
 
 ```mermaid
 flowchart TD
   CH027["CH-027<br/>Partial and overlapping exports"]
-  CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]
   CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH031["CH-031<br/>Chat stats"]
-  CH032["CH-032<br/>Locations, time zones and local posting hour"]
+  CH032["CH-032<br/>Local posting hour across DST"]
   CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
   CH035["CH-035<br/>Decision: duplicates, corrections and forwarded results"]
-  CH095["CH-095<br/>Leak check hardening"]
   CH096["CH-096<br/>Import robustness"]
-  CH097["CH-097<br/>Game definition checks before more games"]
   CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
   CH016 --> CH027
   CH018 --> CH027
-  CH019 --> CH029
   CH018 --> CH030
   CH020 --> CH030
   CH019 --> CH031
@@ -135,9 +195,7 @@ flowchart TD
   CH019 --> CH033
   CH035 --> CH033
   CH008 --> CH035
-  CH025 --> CH095
   CH027 --> CH096
-  CH025 --> CH097
   CH025 --> CH098
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
@@ -148,7 +206,7 @@ flowchart TD
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M3 · Scoring and stats engine
+## M4 · Scoring and stats engine
 
 ```mermaid
 flowchart TD
@@ -186,7 +244,7 @@ flowchart TD
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M4 · Core screens
+## M5 · Core screens
 
 ```mermaid
 flowchart TD
@@ -218,6 +276,7 @@ flowchart TD
   CH048 --> CH054
   CH038 --> CH055
   CH051 --> CH055
+  CH099 --> CH055
   CH050 --> CH056
   CH051 --> CH056
   CH052 --> CH057
@@ -236,51 +295,7 @@ flowchart TD
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH041["CH-041<br/>Puzzler Rating"]:::ext
   CH043["CH-043<br/>Leaderboards engine"]:::ext
-  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
-```
-
-## M5 · Game coverage
-
-```mermaid
-flowchart TD
-  CH070["CH-070<br/>Scaffold command for new games"]
-  CH059["CH-059<br/>GeoHistory and GeoScreen"]
-  CH061["CH-061<br/>NYT family helper and Connections"]
-  CH062["CH-062<br/>MapTap"]
-  CH063["CH-063<br/>Britannica family helper and Tightrope"]
-  CH064["CH-064<br/>Revealed"]
-  CH065["CH-065<br/>The Loop"]
-  CH066["CH-066<br/>digit.party"]
-  CH067["CH-067<br/>Krillion"]
-  CH068["CH-068<br/>Decision: game-specific constants"]
-  CH069["CH-069<br/>Discover games from the full export"]
-  CH013 --> CH070
-  CH008 --> CH070
-  CH015 --> CH059
-  CH070 --> CH059
-  CH014 --> CH061
-  CH070 --> CH061
-  CH014 --> CH062
-  CH070 --> CH062
-  CH014 --> CH063
-  CH070 --> CH063
-  CH063 --> CH064
-  CH063 --> CH065
-  CH068 --> CH065
-  CH014 --> CH066
-  CH070 --> CH066
-  CH014 --> CH067
-  CH070 --> CH067
-  CH008 --> CH068
-  CH025 --> CH069
-  CH029 --> CH069
-  CH070 --> CH069
-  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
-  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]:::ext
-  CH014["CH-014<br/>Parsing utilities: normalization, dates, keycaps"]:::ext
-  CH015["CH-015<br/>GeoGames family helper and GeoSports"]:::ext
-  CH025["CH-025<br/>First real data publish"]:::ext
-  CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]:::ext
+  CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
@@ -330,7 +345,7 @@ flowchart TD
   CH064 --> CH083
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
-  CH032["CH-032<br/>Locations, time zones and local posting hour"]:::ext
+  CH032["CH-032<br/>Local posting hour across DST"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
   CH045["CH-045<br/>Achievements engine"]:::ext
@@ -378,7 +393,7 @@ flowchart TD
   CH054 --> CH091
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
-  CH032["CH-032<br/>Locations, time zones and local posting hour"]:::ext
+  CH032["CH-032<br/>Local posting hour across DST"]:::ext
   CH037["CH-037<br/>stats: plugin interfaces, registries and helpers"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH043["CH-043<br/>Leaderboards engine"]:::ext
@@ -396,7 +411,7 @@ flowchart TD
 
 ## Longest dependency chain
 
-The longest chain (12 issues) sets the minimum sequence of work:
+The longest chain (15 issues) sets the minimum sequence of work:
 
 1. CH-002 — Set up pnpm workspace and repo layout
 2. CH-011 — Core types and published data contract
@@ -405,8 +420,11 @@ The longest chain (12 issues) sets the minimum sequence of work:
 5. CH-015 — GeoGames family helper and GeoSports
 6. CH-019 — ingest: parse pipeline
 7. CH-020 — ingest: write data/ files
-8. CH-031 — Chat stats
-9. CH-075 — Badge set v1
-10. CH-077 — Badges UI
-11. CH-086 — Player year in review
-12. CH-087 — Group year in review
+8. CH-022 — ingest: CLI command and publish flow
+9. CH-093 — Data files named by kind and year
+10. CH-025 — First real data publish
+11. CH-097 — Game definition checks before more games
+12. CH-070 — Scaffold command for new games
+13. CH-063 — Britannica family helper and Tightrope
+14. CH-064 — Revealed
+15. CH-083 — Game-specific achievements
