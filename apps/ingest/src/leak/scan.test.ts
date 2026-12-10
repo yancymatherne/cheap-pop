@@ -202,7 +202,7 @@ describe("the check", () => {
 
 describe("which files are covered", () => {
   test.each([
-    ["data/results/2026.json", true],
+    ["data/game-results-2026.json", true],
     ["packages/games/src/geosports/fixtures/plain.txt", true],
     ["packages/games/src/geosports/__snapshots__/parse.test.ts.snap", true],
     ["apps/web/src/lib/data/sample-data/manifest.json", true],

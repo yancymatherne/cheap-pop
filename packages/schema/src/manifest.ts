@@ -1,6 +1,6 @@
 import type { Game, Player } from "@cheap-pop/core";
 import { z } from "zod";
-import { gameId, playerId, slug, timeZone } from "./fields";
+import { gameId, playerId, slug, timeZone, year } from "./fields";
 import { SCHEMA_VERSION } from "./version";
 
 /** A published player. See `Player` in `@cheap-pop/core`. */
@@ -41,20 +41,23 @@ function duplicates(values: string[]): string[] {
 }
 
 /**
- * `data/manifest.json`: the players, the games and which result files exist.
+ * `data/manifest.json`: the players, the games and which yearly files exist.
  *
  * Beyond the shape, it checks that IDs and slugs are unique (a slug must lead to one
  * player) and that every `mergedInto` points at a player in the file.
  */
 export const manifestSchema = z
   .strictObject({
+    kind: z.literal("manifest"),
     schemaVersion: z.literal(SCHEMA_VERSION),
     /** When the data was generated, in UTC. */
     lastUpdated: z.iso.datetime(),
     players: z.array(playerSchema),
     games: z.array(gameSchema),
-    /** The years that have a `results/<year>.json` file, so the site knows what to fetch. */
-    resultYears: z.array(z.int().min(2000).max(2200)),
+    /** The years that have a `game-results-<year>.json` file, so the site knows what to fetch. */
+    gameResultYears: z.array(year),
+    /** The years that have a `chat-stats-<year>.json` file. */
+    chatStatsYears: z.array(year),
   })
   .superRefine((manifest, ctx) => {
     const report = (path: string, what: string, values: string[]) => {
@@ -77,7 +80,8 @@ export const manifestSchema = z
       "game ID",
       manifest.games.map((game) => game.id),
     );
-    report("resultYears", "year", manifest.resultYears.map(String));
+    report("gameResultYears", "year", manifest.gameResultYears.map(String));
+    report("chatStatsYears", "year", manifest.chatStatsYears.map(String));
 
     const ids = new Set(manifest.players.map((player) => player.id));
     manifest.players.forEach((player, index) => {

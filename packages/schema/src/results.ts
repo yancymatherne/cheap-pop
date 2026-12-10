@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { z } from "zod";
-import { count, gameId, isoDate, playerId } from "./fields";
+import { count, gameId, isoDate, playerId, year } from "./fields";
 import { SCHEMA_VERSION } from "./version";
 
 /** One step of a result. See `Round` in `@cheap-pop/core`. */
@@ -44,19 +44,28 @@ export const resultSchema = z.strictObject({
 }) satisfies z.ZodType<Result>;
 
 /**
- * `data/results/<year>.json`: every result whose puzzle date falls in that year.
+ * `data/game-results-<year>.json`: every result whose puzzle date falls in that year.
  *
- * Rejects a second result for the same player and puzzle, since each player has at
- * most one.
+ * Rejects a result dated in another year, and a second result for the same player and
+ * puzzle, since each player has at most one.
  */
-export const resultsFileSchema = z
+export const gameResultsFileSchema = z
   .strictObject({
+    kind: z.literal("game-results"),
+    year: year,
     schemaVersion: z.literal(SCHEMA_VERSION),
     results: z.array(resultSchema),
   })
   .superRefine((file, ctx) => {
     const seen = new Set<string>();
     file.results.forEach((result, index) => {
+      if (!result.date.startsWith(`${file.year}-`)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["results", index, "date"],
+          message: `A result dated ${result.date} does not belong in the ${file.year} file`,
+        });
+      }
       const key = `${result.game}|${result.puzzle}|${result.player}`;
       if (seen.has(key)) {
         ctx.addIssue({
@@ -69,5 +78,5 @@ export const resultsFileSchema = z
     });
   });
 
-/** The contents of a `data/results/<year>.json` file. */
-export type ResultsFile = z.infer<typeof resultsFileSchema>;
+/** The contents of a `data/game-results-<year>.json` file. */
+export type GameResultsFile = z.infer<typeof gameResultsFileSchema>;

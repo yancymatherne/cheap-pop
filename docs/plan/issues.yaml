@@ -283,7 +283,7 @@ issues:
     blocked_by: ["CH-019", "CH-020"]
     sub_issues: []
     refs: ["docs/research/02-data-pipeline-and-privacy.md"]
-    body: "Count non-score messages and media per player per day into `chat-stats.json`. Content never stored in `data/`."
+    body: "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Much of the counting already exists from CH-020; this issue checks it against a fixture and fills the gaps."
     done: ["Counts match a fixture", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/", "Leak check passes"]
   - id: CH-032
     title: "Locations, time zones and local posting hour"

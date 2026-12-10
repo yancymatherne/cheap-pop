@@ -94,16 +94,19 @@ players:
 Only nickname-keyed, derived data in `data/`:
 
 ```
-data/
-  manifest.json      # { schemaVersion, lastUpdated, resultYears, players, games }
-                     #   player: id, name, slugs, initials, color, avatar?, city?, tz?, mergedInto?
-                     #   game:   id, name, url, tags
-  results/2026.json  # { schemaVersion, results }
-                     #   result: date, game (id), puzzle, player (id), raw, points, solved, perfect,
-                     #           attempts?, timeSec?, hints?, rounds?, meta?, postedLocalHour?
-  chat-stats.json    # { schemaVersion, days }
-                     #   day:    date, player (id), messages, media
+data/                          # flat; every file is named for what it holds
+  manifest.json                # { kind: "manifest", schemaVersion, lastUpdated, players, games,
+                               #   gameResultYears, chatStatsYears }
+                               #   player: id, name, slugs, initials, color, avatar?, city?, tz?, mergedInto?
+                               #   game:   id, name, url, tags
+  game-results-2026.json       # { kind: "game-results", year, schemaVersion, results }
+                               #   result: date, game (id), puzzle, player (id), raw, points, solved, perfect,
+                               #           attempts?, timeSec?, hints?, rounds?, meta?, postedLocalHour?
+  chat-stats-2026.json         # { kind: "chat-stats", year, schemaVersion, days }
+                               #   day:    date, player (id), messages, media
 ```
+
+Results are filed by their puzzle's year and chat days by their own date, so a yearly file holds only its year. Each file's `kind` and `year` must match its name; validation rejects a file that does not (`schemaForFile` in `packages/schema`). A date range that crosses New Year reads both years' files.
 
 The exact contract, including the limits on every text field, is the zod schemas in `packages/schema`; the matching TypeScript types are in `packages/core`.
 

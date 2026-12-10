@@ -25,8 +25,10 @@ function server(files: Record<string, unknown>) {
 
 const sampleFiles = () => ({
   "manifest.json": sample("manifest.json"),
-  "results/2025.json": sample("results/2025.json"),
-  "results/2026.json": sample("results/2026.json"),
+  "game-results-2025.json": sample("game-results-2025.json"),
+  "game-results-2026.json": sample("game-results-2026.json"),
+  "chat-stats-2025.json": sample("chat-stats-2025.json"),
+  "chat-stats-2026.json": sample("chat-stats-2026.json"),
 });
 
 async function failure(promise: Promise<unknown>): Promise<DataError> {
@@ -74,7 +76,35 @@ describe("reading the sample data", () => {
 
     await client.getResults({ from: "2026-12-03" });
 
-    expect(requests).toEqual(["/base/data/manifest.json", "/base/data/results/2026.json"]);
+    expect(requests).toEqual(["/base/data/manifest.json", "/base/data/game-results-2026.json"]);
+  });
+
+  test("a week across New Year reads both years' files", async () => {
+    const { client, requests } = server(sampleFiles());
+
+    const results = await client.getResults({ from: "2025-12-29", to: "2026-01-04" });
+    const days = await client.getChatDays({ from: "2025-12-29", to: "2026-01-04" });
+
+    expect(new Set(results.map((result) => result.date.slice(0, 4)))).toEqual(new Set(["2025"]));
+    expect(days.map((day) => day.date).every((date) => date >= "2025-12-29" && date <= "2026-01-04")).toBe(true);
+    expect(requests.toSorted()).toEqual([
+      "/base/data/chat-stats-2025.json",
+      "/base/data/chat-stats-2026.json",
+      "/base/data/game-results-2025.json",
+      "/base/data/game-results-2026.json",
+      "/base/data/manifest.json",
+    ]);
+  });
+
+  test("chat days, oldest first, across years and by range", async () => {
+    const { client } = server(sampleFiles());
+
+    const all = await client.getChatDays();
+    const december = await client.getChatDays({ from: "2026-12-07" });
+
+    expect(all[0]?.date).toBe("2025-12-30");
+    expect(all.at(-1)?.date).toBe("2026-12-08");
+    expect(new Set(december.map((day) => day.date))).toEqual(new Set(["2026-12-07", "2026-12-08"]));
   });
 });
 
@@ -87,9 +117,9 @@ describe("caching", () => {
     await client.getManifest();
 
     expect(requests.toSorted()).toEqual([
+      "/base/data/game-results-2025.json",
+      "/base/data/game-results-2026.json",
       "/base/data/manifest.json",
-      "/base/data/results/2025.json",
-      "/base/data/results/2026.json",
     ]);
   });
 
@@ -129,10 +159,10 @@ describe("schema version mismatch", () => {
   });
 
   test("a results file in another format is caught too", async () => {
-    const files = { ...sampleFiles(), "results/2026.json": { schemaVersion: 2, results: [] } };
+    const files = { ...sampleFiles(), "game-results-2026.json": { schemaVersion: 2, results: [] } };
     const error = await failure(server(files).client.getResults());
 
-    expect(error).toMatchObject({ kind: "version", file: "results/2026.json" });
+    expect(error).toMatchObject({ kind: "version", file: "game-results-2026.json" });
   });
 
   test("a file with no version at all", async () => {
@@ -140,6 +170,22 @@ describe("schema version mismatch", () => {
 
     expect(error.kind).toBe("version");
     expect(error.message).toContain("format unknown");
+  });
+});
+
+describe("file identity", () => {
+  test("a yearly file holding another year is rejected", async () => {
+    const files = { ...sampleFiles(), "game-results-2025.json": { ...Object(sample("game-results-2025.json")), year: 2024, results: [] } };
+    const error = await failure(server(files).client.getResults());
+
+    expect(error).toMatchObject({ kind: "invalid", file: "game-results-2025.json" });
+    expect(error.message).toBe("The data file game-results-2025.json holds 2024, not 2025.");
+  });
+
+  test("a chat stats file served under a results name is rejected", async () => {
+    const files = { ...sampleFiles(), "game-results-2026.json": sample("chat-stats-2026.json") };
+
+    expect((await failure(server(files).client.getResults())).kind).toBe("invalid");
   });
 });
 

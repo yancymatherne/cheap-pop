@@ -52,7 +52,7 @@ describe("ingest", () => {
     expect(await ingest(options({ dryRun: true }))).toEqual({ status: "dry-run" });
     expect(git(root, "log", "--oneline").split("\n")).toHaveLength(1);
     expect(git(root, "status", "--porcelain")).toBe(
-      "?? data/chat-stats.json\n?? data/manifest.json\n?? data/results/",
+      "?? data/chat-stats-2026.json\n?? data/game-results-2026.json\n?? data/manifest.json",
     );
     expect(readFileSync(join(home, "aliases.yaml"), "utf8")).toContain("senders:");
     expect(output()).toMatch(/Imported {7}\d+ messages, \d+ new/);
@@ -68,9 +68,9 @@ describe("ingest", () => {
 
     expect(await ingest(options({ yes: true }))).toEqual({ status: "published" });
     expect(git(root, "show", "--name-only", "--format=", "HEAD").split("\n").toSorted()).toEqual([
-      "data/chat-stats.json",
+      "data/chat-stats-2026.json",
+      "data/game-results-2026.json",
       "data/manifest.json",
-      "data/results/2026.json",
     ]);
     expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 3 results");
     expect(git(root, "status", "--porcelain")).toBe("?? notes.txt");
@@ -157,7 +157,7 @@ describe("ingest", () => {
 
     expect(outcome.status).toBe("failed");
     expect(outcome.reason).toContain("Leak check failed; data/ was not changed");
-    expect(outcome.reason).toContain("data/results/2026.json:");
+    expect(outcome.reason).toContain("data/game-results-2026.json:");
     expect(outcome.reason).not.toContain("7946");
     expect(git(root, "status", "--porcelain")).toBe("");
   });

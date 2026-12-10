@@ -8,11 +8,15 @@
  *
  * @see docs/research/04-architecture-and-stack.md
  */
-import type { IsoDate, Result } from "@cheap-pop/core";
+import type { ChatDay, IsoDate, Result } from "@cheap-pop/core";
 import {
+  MANIFEST_FILE,
   SCHEMA_VERSION,
+  chatStatsFileName,
+  chatStatsFileSchema,
+  gameResultsFileName,
+  gameResultsFileSchema,
   manifestSchema,
-  resultsFileSchema,
   type Manifest,
 } from "@cheap-pop/schema";
 
@@ -56,7 +60,8 @@ export interface DataClientOptions {
   fetch?: typeof fetch;
 }
 
-export interface ResultsQuery {
+/** A range of puzzle dates (for results) or days (for chat stats). Both ends included. */
+export interface DateRange {
   /** First puzzle date to include. */
   from?: IsoDate;
   /** Last puzzle date to include. */
@@ -64,10 +69,23 @@ export interface ResultsQuery {
 }
 
 export interface DataClient {
-  /** The players, the games and which result files exist. */
+  /** The players, the games and which yearly files exist. */
   getManifest(): Promise<Manifest>;
   /** Results by puzzle date, oldest first. Fetches only the years the range touches. */
-  getResults(query?: ResultsQuery): Promise<Result[]>;
+  getResults(query?: DateRange): Promise<Result[]>;
+  /** Chat activity per player per day, oldest first. Fetches only the years the range touches. */
+  getChatDays(query?: DateRange): Promise<ChatDay[]>;
+}
+
+/** The years in `years` that a date range touches, oldest first. */
+function yearsIn(years: number[], range: DateRange): number[] {
+  const from = range.from ? Number(range.from.slice(0, 4)) : -Infinity;
+  const to = range.to ? Number(range.to.slice(0, 4)) : Infinity;
+  return years.filter((year) => year >= from && year <= to).toSorted((a, b) => a - b);
+}
+
+function inRange(date: IsoDate, range: DateRange): boolean {
+  return (!range.from || date >= range.from) && (!range.to || date <= range.to);
 }
 
 function versionMessage(found: unknown): string {
@@ -154,27 +172,45 @@ export function createDataClient(options: DataClientOptions): DataClient {
     return pending;
   }
 
-  const getManifest = () => cached("manifest.json", manifestSchema);
+  const getManifest = () => cached(MANIFEST_FILE, manifestSchema);
+
+  /** A yearly file, checked to hold the year its name says. */
+  async function yearly<T extends { year: number }>(
+    file: string,
+    year: number,
+    schema: Parser<T>,
+  ): Promise<T> {
+    const data = await cached(file, schema);
+    if (data.year !== year) {
+      throw new DataError("invalid", file, `The data file ${file} holds ${data.year}, not ${year}.`);
+    }
+    return data;
+  }
 
   return {
     getManifest,
     async getResults(query = {}) {
       const manifest = await getManifest();
-      const fromYear = query.from ? Number(query.from.slice(0, 4)) : -Infinity;
-      const toYear = query.to ? Number(query.to.slice(0, 4)) : Infinity;
-      const years = manifest.resultYears
-        .filter((year) => year >= fromYear && year <= toYear)
-        .toSorted((a, b) => a - b);
-
       const files = await Promise.all(
-        years.map((year) => cached(`results/${year}.json`, resultsFileSchema)),
+        yearsIn(manifest.gameResultYears, query).map((year) =>
+          yearly(gameResultsFileName(year), year, gameResultsFileSchema),
+        ),
       );
       return files
         .flatMap((file) => file.results)
-        .filter(
-          (result) =>
-            (!query.from || result.date >= query.from) && (!query.to || result.date <= query.to),
-        )
+        .filter((result) => inRange(result.date, query))
+        .toSorted((a, b) => a.date.localeCompare(b.date));
+    },
+    async getChatDays(query = {}) {
+      const manifest = await getManifest();
+      const files = await Promise.all(
+        yearsIn(manifest.chatStatsYears, query).map((year) =>
+          yearly(chatStatsFileName(year), year, chatStatsFileSchema),
+        ),
+      );
+      return files
+        .flatMap((file) => file.days)
+        .filter((day) => inRange(day.date, query))
         .toSorted((a, b) => a.date.localeCompare(b.date));
     },
   };
