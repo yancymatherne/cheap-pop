@@ -7,6 +7,7 @@
  * into an issue or a pull request.
  */
 import { games } from "@cheap-pop/games";
+import { MENTION_DIGITS, MENTION_OTHER, MENTION_WRAPPED } from "../leak/patterns";
 import { findShares } from "../parse/shares";
 import {
   ExportFormatError,
@@ -100,13 +101,6 @@ const SHARE_MARKERS: Record<string, RegExp> = {
   "emoji circles": /[🟢🟡🔴⚪]{3}/u,
 };
 const SAMPLE_LIMIT = 10;
-
-// "@" then a name or number wrapped in invisible isolate marks, the form WhatsApp writes.
-const MENTION_WRAPPED = /@[\u2068\u2066\u2067\u202A-\u202E][^\u2069\u202C\n]{1,60}[\u2069\u202C]/gu;
-// "@" then a bare phone number.
-const MENTION_DIGITS = /@\+?\d{7,15}\b/g;
-// Any other "@word" that is not part of an email address or a URL.
-const MENTION_OTHER = /(?<![\p{L}\p{N}._/@-])@[\p{L}][\p{L}\p{N}._-]{1,30}/gu;
 
 const sample = (values: string[]) => [...new Set(values)].slice(0, SAMPLE_LIMIT);
 

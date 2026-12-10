@@ -39,6 +39,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm format:check
 
+      # Pattern rules only: CI has no aliases.yaml or message store.
+      - name: Leak check
+        if: ${{ !cancelled() }}
+        run: pnpm leak-check
+
       - name: Test
         if: ${{ !cancelled() }}
         run: pnpm test

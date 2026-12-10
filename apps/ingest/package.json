@@ -7,7 +7,8 @@
   "scripts": {
     "typecheck": "tsc",
     "inspect-export": "tsx src/export/inspect-cli.ts",
-    "parse-share": "tsx src/parse/parse-share-cli.ts"
+    "parse-share": "tsx src/parse/parse-share-cli.ts",
+    "leak-check": "tsx src/leak/leak-check-cli.ts"
   },
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
