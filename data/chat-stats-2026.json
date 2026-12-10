@@ -1,0 +1,1567 @@
+{
+  "kind": "chat-stats",
+  "year": 2026,
+  "schemaVersion": 1,
+  "days": [
+    {
+      "date": "2026-09-09",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 2
+    },
+    {
+      "date": "2026-09-09",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 3
+    },
+    {
+      "date": "2026-09-09",
+      "player": "p_w0t129",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-09-09",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-10",
+      "player": "p_i9l9ys",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-09-10",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-10",
+      "player": "p_wt5wd9",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-09-11",
+      "player": "p_i9l9ys",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-09-11",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-09-11",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-11",
+      "player": "p_wt5wd9",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-09-12",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-13",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-13",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-09-14",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-14",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-14",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-15",
+      "player": "p_i9l9ys",
+      "messages": 5,
+      "media": 2
+    },
+    {
+      "date": "2026-09-15",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-09-15",
+      "player": "p_w0t129",
+      "messages": 8,
+      "media": 0
+    },
+    {
+      "date": "2026-09-15",
+      "player": "p_wt5wd9",
+      "messages": 10,
+      "media": 0
+    },
+    {
+      "date": "2026-09-16",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-16",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-09-16",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-16",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-17",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-17",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-17",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-18",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-09-18",
+      "player": "p_j7a6c7",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-09-18",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-18",
+      "player": "p_wt5wd9",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-19",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-19",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-19",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-20",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-21",
+      "player": "p_i9l9ys",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-09-21",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-09-21",
+      "player": "p_w0t129",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-09-22",
+      "player": "p_i9l9ys",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-09-22",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-22",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-22",
+      "player": "p_wt5wd9",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-09-23",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-09-23",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-23",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-24",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-25",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-25",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-25",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-26",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-26",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-09-26",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-27",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-28",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-28",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-28",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-28",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-29",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-29",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-09-29",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-09-30",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-02",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-02",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-10-02",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-03",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-03",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-04",
+      "player": "p_i9l9ys",
+      "messages": 9,
+      "media": 2
+    },
+    {
+      "date": "2026-10-04",
+      "player": "p_j7a6c7",
+      "messages": 12,
+      "media": 1
+    },
+    {
+      "date": "2026-10-04",
+      "player": "p_w0t129",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-04",
+      "player": "p_wt5wd9",
+      "messages": 10,
+      "media": 0
+    },
+    {
+      "date": "2026-10-05",
+      "player": "p_i9l9ys",
+      "messages": 5,
+      "media": 1
+    },
+    {
+      "date": "2026-10-05",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-05",
+      "player": "p_w0t129",
+      "messages": 7,
+      "media": 1
+    },
+    {
+      "date": "2026-10-05",
+      "player": "p_wt5wd9",
+      "messages": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-10-06",
+      "player": "p_i9l9ys",
+      "messages": 11,
+      "media": 0
+    },
+    {
+      "date": "2026-10-06",
+      "player": "p_j7a6c7",
+      "messages": 18,
+      "media": 0
+    },
+    {
+      "date": "2026-10-06",
+      "player": "p_w0t129",
+      "messages": 4,
+      "media": 1
+    },
+    {
+      "date": "2026-10-06",
+      "player": "p_wt5wd9",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-10-07",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-07",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-08",
+      "player": "p_i9l9ys",
+      "messages": 4,
+      "media": 1
+    },
+    {
+      "date": "2026-10-08",
+      "player": "p_j7a6c7",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-10-08",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-10-08",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-09",
+      "player": "p_i9l9ys",
+      "messages": 8,
+      "media": 1
+    },
+    {
+      "date": "2026-10-09",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 2
+    },
+    {
+      "date": "2026-10-09",
+      "player": "p_w0t129",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-10-09",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-10",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-10",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-10",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-11",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-11",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-12",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-10-12",
+      "player": "p_j7a6c7",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-12",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-13",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-10-13",
+      "player": "p_j7a6c7",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-13",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 2
+    },
+    {
+      "date": "2026-10-14",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-10-14",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-10-14",
+      "player": "p_w0t129",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-10-15",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-15",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-15",
+      "player": "p_w0t129",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-16",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-16",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-16",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-17",
+      "player": "p_i9l9ys",
+      "messages": 7,
+      "media": 2
+    },
+    {
+      "date": "2026-10-17",
+      "player": "p_j7a6c7",
+      "messages": 8,
+      "media": 0
+    },
+    {
+      "date": "2026-10-17",
+      "player": "p_w0t129",
+      "messages": 6,
+      "media": 1
+    },
+    {
+      "date": "2026-10-18",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-10-18",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-10-18",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-19",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-19",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-10-19",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-20",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-20",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-20",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-21",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-21",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-21",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-22",
+      "player": "p_ckhua4",
+      "messages": 9,
+      "media": 1
+    },
+    {
+      "date": "2026-10-22",
+      "player": "p_i9l9ys",
+      "messages": 9,
+      "media": 2
+    },
+    {
+      "date": "2026-10-22",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-10-22",
+      "player": "p_w0t129",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-10-22",
+      "player": "p_wt5wd9",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-10-23",
+      "player": "p_ckhua4",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-23",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-10-23",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-23",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-24",
+      "player": "p_ckhua4",
+      "messages": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-10-24",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-24",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-10-24",
+      "player": "p_w0t129",
+      "messages": 13,
+      "media": 0
+    },
+    {
+      "date": "2026-10-24",
+      "player": "p_wt5wd9",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-25",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-25",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-25",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-26",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-26",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-26",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-10-27",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-28",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-30",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-30",
+      "player": "p_i9l9ys",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-10-30",
+      "player": "p_j7a6c7",
+      "messages": 5,
+      "media": 1
+    },
+    {
+      "date": "2026-10-30",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-10-31",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-10-31",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-11-01",
+      "player": "p_ckhua4",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-01",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-01",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-01",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-02",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-02",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-02",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-02",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-03",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-03",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-03",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-04",
+      "player": "p_i9l9ys",
+      "messages": 6,
+      "media": 2
+    },
+    {
+      "date": "2026-11-04",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-11-04",
+      "player": "p_w0t129",
+      "messages": 9,
+      "media": 1
+    },
+    {
+      "date": "2026-11-04",
+      "player": "p_wt5wd9",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-11-05",
+      "player": "p_i9l9ys",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-11-05",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-06",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-06",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-07",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-07",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-07",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-08",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-08",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-08",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-09",
+      "player": "p_ckhua4",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-09",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-09",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-10",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-10",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-11",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-11",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-12",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-12",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-12",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-13",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-13",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-13",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-14",
+      "player": "p_ckhua4",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-14",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-14",
+      "player": "p_wt5wd9",
+      "messages": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-11-15",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-15",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-16",
+      "player": "p_i9l9ys",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-11-16",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 0
+    },
+    {
+      "date": "2026-11-16",
+      "player": "p_w0t129",
+      "messages": 5,
+      "media": 0
+    },
+    {
+      "date": "2026-11-16",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-17",
+      "player": "p_ckhua4",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-17",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-17",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-18",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-18",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-18",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-19",
+      "player": "p_ckhua4",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-19",
+      "player": "p_i9l9ys",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-11-19",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 2
+    },
+    {
+      "date": "2026-11-19",
+      "player": "p_w0t129",
+      "messages": 8,
+      "media": 0
+    },
+    {
+      "date": "2026-11-19",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-20",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-20",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-20",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-22",
+      "player": "p_ckhua4",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-11-22",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-22",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 1
+    },
+    {
+      "date": "2026-11-22",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-11-23",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-23",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-24",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-25",
+      "player": "p_ckhua4",
+      "messages": 0,
+      "media": 2
+    },
+    {
+      "date": "2026-11-25",
+      "player": "p_i9l9ys",
+      "messages": 7,
+      "media": 1
+    },
+    {
+      "date": "2026-11-25",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 2
+    },
+    {
+      "date": "2026-11-25",
+      "player": "p_w0t129",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-11-25",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-26",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-11-26",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-11-27",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-11-27",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-11-27",
+      "player": "p_w0t129",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-11-27",
+      "player": "p_wt5wd9",
+      "messages": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-11-28",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-11-28",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 5
+    },
+    {
+      "date": "2026-11-28",
+      "player": "p_w0t129",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-28",
+      "player": "p_wt5wd9",
+      "messages": 3,
+      "media": 0
+    },
+    {
+      "date": "2026-11-29",
+      "player": "p_i9l9ys",
+      "messages": 7,
+      "media": 2
+    },
+    {
+      "date": "2026-11-29",
+      "player": "p_j7a6c7",
+      "messages": 5,
+      "media": 1
+    },
+    {
+      "date": "2026-11-29",
+      "player": "p_w0t129",
+      "messages": 8,
+      "media": 3
+    },
+    {
+      "date": "2026-11-30",
+      "player": "p_i9l9ys",
+      "messages": 10,
+      "media": 4
+    },
+    {
+      "date": "2026-11-30",
+      "player": "p_j7a6c7",
+      "messages": 6,
+      "media": 1
+    },
+    {
+      "date": "2026-12-01",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 3
+    },
+    {
+      "date": "2026-12-01",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-12-02",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 2
+    },
+    {
+      "date": "2026-12-02",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-12-03",
+      "player": "p_i9l9ys",
+      "messages": 1,
+      "media": 2
+    },
+    {
+      "date": "2026-12-03",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-12-03",
+      "player": "p_w0t129",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-12-04",
+      "player": "p_i9l9ys",
+      "messages": 8,
+      "media": 5
+    },
+    {
+      "date": "2026-12-04",
+      "player": "p_j7a6c7",
+      "messages": 2,
+      "media": 1
+    },
+    {
+      "date": "2026-12-04",
+      "player": "p_w0t129",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2026-12-04",
+      "player": "p_wt5wd9",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-12-05",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 2
+    },
+    {
+      "date": "2026-12-05",
+      "player": "p_j7a6c7",
+      "messages": 4,
+      "media": 1
+    },
+    {
+      "date": "2026-12-06",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 2
+    },
+    {
+      "date": "2026-12-06",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 1
+    },
+    {
+      "date": "2026-12-07",
+      "player": "p_i9l9ys",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2026-12-07",
+      "player": "p_j7a6c7",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2026-12-07",
+      "player": "p_w0t129",
+      "messages": 4,
+      "media": 0
+    },
+    {
+      "date": "2026-12-08",
+      "player": "p_i9l9ys",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2026-12-08",
+      "player": "p_j7a6c7",
+      "messages": 3,
+      "media": 1
+    }
+  ]
+}

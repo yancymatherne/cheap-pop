@@ -1,0 +1,69 @@
+{
+  "kind": "manifest",
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-08T18:58:00Z",
+  "players": [
+    {
+      "id": "p_j7a6c7",
+      "name": "Crafty Beaver",
+      "slugs": [
+        "crafty-beaver"
+      ],
+      "initials": "CB",
+      "color": "#0072b2"
+    },
+    {
+      "id": "p_w0t129",
+      "name": "Mellow Narwhal",
+      "slugs": [
+        "mellow-narwhal"
+      ],
+      "initials": "MN",
+      "color": "#e69f00"
+    },
+    {
+      "id": "p_wt5wd9",
+      "name": "Kooky Scone",
+      "slugs": [
+        "kooky-scone"
+      ],
+      "initials": "KS",
+      "color": "#cc79a7"
+    },
+    {
+      "id": "p_i9l9ys",
+      "name": "Humble Bagel",
+      "slugs": [
+        "humble-bagel"
+      ],
+      "initials": "HB",
+      "color": "#009e73"
+    },
+    {
+      "id": "p_ckhua4",
+      "name": "Hasty Nacho",
+      "slugs": [
+        "hasty-nacho"
+      ],
+      "initials": "HN",
+      "color": "#56b4e9"
+    }
+  ],
+  "games": [
+    {
+      "id": "geosports",
+      "name": "GeoSports",
+      "url": "https://www.geosports.app",
+      "tags": [
+        "score",
+        "rounds"
+      ]
+    }
+  ],
+  "gameResultYears": [
+    2026
+  ],
+  "chatStatsYears": [
+    2026
+  ]
+}
