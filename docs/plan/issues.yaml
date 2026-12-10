@@ -433,8 +433,8 @@ issues:
     blocked_by: ["CH-006"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
-    body: "Okabe\u2013Ito-based player palette (light/dark) with avatar ink, \u25b2/\u25bc with blue/orange, System/Light/Dark via next-themes without flash."
-    done: ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default"]
+    body: "Okabe\u2013Ito-based player palette (light/dark) with avatar ink, \u25b2/\u25bc with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex."
+    done: ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"]
   - id: CH-049
     title: "Colorblind-friendly toggle and palette check"
     milestone: M4
@@ -484,7 +484,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games."
-    done: ["Matches the Player mockup", "Charts labeled without relying on color"]
+    done: ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"]
   - id: CH-054
     title: "Calendar heatmap component"
     milestone: M4
@@ -724,7 +724,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Any two players: record, last 14 days, who owns which game, best runs, closest races."
-    done: ["Matches the Rivalry mockup"]
+    done: ["Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"]
   - id: CH-079
     title: "Hall of fame page"
     milestone: M6
@@ -754,7 +754,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans."
-    done: ["Matches the Trends mockup"]
+    done: ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"]
   - id: CH-082
     title: "Streak at risk banner"
     milestone: M6

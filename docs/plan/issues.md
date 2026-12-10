@@ -637,12 +637,13 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent o
 **Blocked by:** CH-006 (Scaffold Next.js static-export app with shadcn)
 **Blocks:** CH-049, CH-050, CH-051, CH-054
 
-Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash.
+Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
 
 **Done when:**
 - [ ] Tokens match docs/design/README
 - [ ] No red/green semantics anywhere
 - [ ] Theme follows the OS by default
+- [ ] Player colors come from the manifest everywhere; no default chart palette is used
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
@@ -717,6 +718,7 @@ Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatm
 **Done when:**
 - [ ] Matches the Player mockup
 - [ ] Charts labeled without relying on color
+- [ ] Per-player series use the player's color from the manifest
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
@@ -1085,6 +1087,7 @@ Any two players: record, last 14 days, who owns which game, best runs, closest r
 
 **Done when:**
 - [ ] Matches the Rivalry mockup
+- [ ] Each player is drawn in their color from the manifest
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
@@ -1124,6 +1127,7 @@ Stacked area of results per month by game (Recharts), rising/fading cards, lifes
 
 **Done when:**
 - [ ] Matches the Trends mockup
+- [ ] Game series use the theme's game colors, not a default chart palette
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 

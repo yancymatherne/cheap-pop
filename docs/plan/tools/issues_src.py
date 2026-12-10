@@ -194,8 +194,8 @@ issue("CH-046", "Records engine", "M3", ["area:stats", "type:feature"],
 # ---------------- M4 Core screens
 epic("CH-047", "M4", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
-      "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash.",
-      ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default"],
+      "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
+      ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
       ["CH-006"], ["ux", "design"])
 issue("CH-049", "Colorblind-friendly toggle and palette check", "M4", ["area:web", "area:infra", "type:feature"],
       "Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI.",
@@ -215,7 +215,7 @@ issue("CH-052", "Home / Boards screen", "M4", ["area:web", "type:feature"],
       ["CH-043", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-053", "Player profile screen", "M4", ["area:web", "type:feature"],
       "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.",
-      ["Matches the Player mockup", "Charts labeled without relying on color"],
+      ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"],
       ["CH-041", "CH-039", "CH-050", "CH-051", "CH-054"], ["ux", "design"])
 issue("CH-054", "Calendar heatmap component", "M4", ["area:web", "type:feature"],
       "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.",
@@ -299,13 +299,13 @@ issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
       ["CH-075", "CH-052", "CH-053"], ["ux"])
 issue("CH-078", "Rivalry page", "M6", ["area:web", "type:feature"],
       "Any two players: record, last 14 days, who owns which game, best runs, closest races.",
-      ["Matches the Rivalry mockup"], ["CH-039", "CH-050", "CH-051"], ["ux", "design"])
+      ["Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"], ["CH-039", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-079", "Hall of fame page", "M6", ["area:web", "type:feature"],
       "Rarest feat, all-time records, recently broken.", ["Matches the Records mockup"], ["CH-046", "CH-051"], ["ux", "design"])
 issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],
       "Puzzles that beat everyone who tried, with each person's result.", ["Matches the Fails mockup"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
-      "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Matches the Trends mockup"], ["CH-044", "CH-051"], ["ux", "design"])
+      "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
       "Countdown to each player's local midnight for streaks of 7+ days.", ["Matches the mockup", "Uses player time zones"], ["CH-044", "CH-032", "CH-052"], ["ux"])
 issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature"],
