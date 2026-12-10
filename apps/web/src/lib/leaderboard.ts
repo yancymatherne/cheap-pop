@@ -15,23 +15,16 @@ export interface Standing {
  * Ranks players by their average points, best first.
  *
  * Deliberately simple: no minimum number of plays and no weighting. The real scoring
- * arrives with the stats package. Results of a merged player count for the player they
- * were merged into, and results for a player the manifest does not know are left out.
+ * arrives with the stats package. Results for a player the manifest does not know are
+ * left out. Merges need no handling here: ingest files a merged player's results under
+ * the player they were merged into.
  */
 export function leaderboard(results: readonly Result[], players: readonly Player[]): Standing[] {
   const byId = new Map(players.map((player) => [player.id, player]));
-  const resolve = (id: string): Player | undefined => {
-    let player = byId.get(id);
-    // Follow merges, with a limit so a bad file cannot loop forever.
-    for (let hops = 0; player?.mergedInto !== undefined && hops < players.length; hops += 1) {
-      player = byId.get(player.mergedInto);
-    }
-    return player;
-  };
 
   const grouped = new Map<string, { player: Player; results: Result[] }>();
   for (const result of results) {
-    const player = resolve(result.player);
+    const player = byId.get(result.player);
     if (!player) continue;
     const entry = grouped.get(player.id) ?? { player, results: [] };
     entry.results.push(result);

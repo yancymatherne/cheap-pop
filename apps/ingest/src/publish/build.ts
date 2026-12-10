@@ -10,7 +10,7 @@
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ChatDay, Player, Result } from "@cheap-pop/core";
+import { LEADERBOARD_TIME_ZONE, type ChatDay, type Player, type Result } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import {
   SCHEMA_VERSION,
@@ -37,8 +37,6 @@ export interface BuildInput {
   messages: readonly StoredMessage[];
   run: ParseRun;
   aliases: Aliases;
-  /** Zone for counting chat days of players with no published time zone: the exporter's. */
-  timeZone: string;
   games?: readonly GameDef[];
 }
 
@@ -144,7 +142,6 @@ export function buildData(input: BuildInput): DataFiles {
   const days = new Map<string, ChatDay>();
   for (const message of input.messages) {
     const player = playerOf(message.sender);
-    const zone = publishedZone(playerById.get(player)) ?? input.timeZone;
     let chat = message.kind === "text";
     if (message.kind === "text") {
       const text = normalizeText(message.text);
@@ -159,7 +156,7 @@ export function buildData(input: BuildInput): DataFiles {
     }
     if (!chat && message.kind !== "media") continue;
 
-    const date = local(message.tsUtc, zone).date;
+    const date = local(message.tsUtc, LEADERBOARD_TIME_ZONE).date;
     const key = `${date}|${player}`;
     const day = days.get(key) ?? { date, player, messages: 0, media: 0 };
     if (message.kind === "media") day.media += message.occurrences;

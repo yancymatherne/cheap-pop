@@ -28,10 +28,9 @@ cheap-pop/
 │        ├─ metrics/  achievements/  records/  stories/   one file each
 │        └─ registry.ts    generic definitions + each game's definitions
 ├─ data/                   Published JSON only, written by ingest
-├─ docs/
-│  ├─ research/            This folder
-│  └─ design/              Mockups
-└─ scripts/                Leak check, new-game scaffold
+└─ docs/
+   ├─ research/            This folder
+   └─ design/              Mockups
 ```
 
 Dependency direction (enforced with Oxlint restricted-import rules in `.oxlintrc.json`):
@@ -110,11 +109,11 @@ Alternatives considered and set aside: Observable Framework (great for reports, 
 
 - **GitHub Pages** project site at `https://<user>.github.io/cheap-pop`. Free on public repos.
 - **Publishing source: GitHub Actions** (Settings → Pages → Source). Not a `gh-pages` branch, so no built files are ever committed.
-- Workflow on push to `main`: install → `next build` → copy `data/` into `out/data/` → `actions/upload-pages-artifact` → `actions/deploy-pages`.
+- Workflow on push to `main`: CI → install → `next build`, which copies `data/` into `out/data/` through the `apps/web/public/data` symlink → `actions/upload-pages-artifact` → `actions/deploy-pages`.
 - Optional: cache the Next build so a data-only push just republishes with new JSON.
 - **GitHub Actions** on standard runners are free and unlimited for public repos (2026 pricing change did not affect public repos). Avoid larger runners, which are always billed.
 - CI also runs: typecheck, lint (including import boundaries), vitest, registry completeness tests and the leak check over `data/` and fixtures.
-- Repo settings: push protection / secret scanning on; branch protection on `main` once CI exists.
+- Repo settings: push protection / secret scanning on; a ruleset on `main` requires the CI check. Ingest's data commits push to `main` directly.
 
 ## Local operation (v1)
 

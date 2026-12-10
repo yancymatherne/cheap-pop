@@ -74,6 +74,7 @@ flowchart TD
   CH023["CH-023<br/>web: data client and first GeoSports page"]
   CH025["CH-025<br/>First real data publish"]
   CH093["CH-093<br/>Data files named by kind and year"]
+  CH094["CH-094<br/>Pre-release fixes from the M1 review"]
   CH002 --> CH011
   CH011 --> CH013
   CH003 --> CH013
@@ -99,6 +100,7 @@ flowchart TD
   CH007 --> CH025
   CH093 --> CH025
   CH022 --> CH093
+  CH025 --> CH094
   CH002["CH-002<br/>Set up pnpm workspace and repo layout"]:::ext
   CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
   CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext
@@ -117,6 +119,10 @@ flowchart TD
   CH032["CH-032<br/>Locations, time zones and local posting hour"]
   CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
   CH035["CH-035<br/>Decision: duplicates, corrections and forwarded results"]
+  CH095["CH-095<br/>Leak check hardening"]
+  CH096["CH-096<br/>Import robustness"]
+  CH097["CH-097<br/>Game definition checks before more games"]
+  CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
   CH016 --> CH027
   CH018 --> CH027
   CH019 --> CH029
@@ -129,11 +135,16 @@ flowchart TD
   CH019 --> CH033
   CH035 --> CH033
   CH008 --> CH035
+  CH025 --> CH095
+  CH027 --> CH096
+  CH025 --> CH097
+  CH025 --> CH098
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
   CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
   CH019["CH-019<br/>ingest: parse pipeline"]:::ext
   CH020["CH-020<br/>ingest: write data/ files"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 

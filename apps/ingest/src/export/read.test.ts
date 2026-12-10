@@ -173,6 +173,20 @@ describe("other layouts", () => {
     expect(read.messages[0]).toMatchObject({ sender: "+1 (555) 010-1234", text: "hi there" });
   });
 
+  test("a WhatsApp line quoting a name with a colon is not a message", () => {
+    const read = readExport(
+      [
+        "12/13/26, 9:14 AM - Dave: morning",
+        '12/13/26, 9:15 AM - Dave changed the subject from "Pals" to "Pals: Year 2"',
+        "12/13/26, 9:16 AM - Dave changed the group name to “Pals: Year 2”",
+      ].join("\n"),
+      UTC,
+    );
+
+    expect(read.messages.map((message) => message.sender)).toEqual(["Dave"]);
+    expect(read.systemLines).toBe(2);
+  });
+
   test("text in angle brackets inside a longer message is still text", () => {
     const read = readExport("12/13/26, 9:14 AM - Dave: fixed it <This message was edited>", UTC);
 

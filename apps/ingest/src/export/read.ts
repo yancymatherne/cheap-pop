@@ -226,6 +226,12 @@ export function readExport(content: string, options: ReadOptions): ExportRead {
       continue;
     }
     const sender = cleanText(split[1] ?? "");
+    // A line from WhatsApp that quotes a name someone typed can hold a colon:
+    // 'Dave changed the subject from "Pals" to "Pals: Year 2"'. Senders have no quotes.
+    if (/["“”]/.test(sender)) {
+      systemLines += 1;
+      continue;
+    }
     const rawText = split[2] ?? "";
     const text = cleanText(rawText);
     const media = isMedia(text);

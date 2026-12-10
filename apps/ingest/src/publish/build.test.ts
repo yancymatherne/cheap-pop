@@ -66,7 +66,6 @@ function build(messages = MESSAGES, list = aliases()) {
     messages,
     run: parseMessages(messages),
     aliases: list,
-    timeZone: "America/Chicago",
   });
 }
 
@@ -153,7 +152,6 @@ describe("buildData", () => {
 
   test("counts chat: commentary around shares once, plain shares never, repeats and media", () => {
     expect(build().chatStats.get(2026)?.days).toEqual([
-      // Dave's day is in his own zone (Los Angeles); Mel's in the exporter's (Chicago).
       { date: "2026-12-08", player: "p_dave01", messages: 2, media: 1 },
       { date: "2026-12-08", player: "p_mel002", messages: 1, media: 0 },
     ]);
@@ -211,6 +209,22 @@ describe("writeData", () => {
       "chat-stats-2026.json",
       "game-results-2026.json",
       "manifest.json",
+    ]);
+  });
+
+  test("chat days are Pacific dates for everyone, whatever their own zone", () => {
+    // 12:30am on Dec 9 in Chicago and 1:30am in New York are still Dec 8 in Los Angeles.
+    const late = [
+      msg("+1 (312) 555-0101", "2026-12-09T06:30Z", "still up?"),
+      msg("Dave Work", "2026-12-09T06:30Z", "yes"),
+      msg("Dave Work", "2026-12-09T08:30Z", "ok now bed"),
+    ];
+    const days = build(late).chatStats.get(2026)?.days;
+
+    expect(days).toEqual([
+      { date: "2026-12-08", player: "p_dave01", messages: 1, media: 0 },
+      { date: "2026-12-08", player: "p_mel002", messages: 1, media: 0 },
+      { date: "2026-12-09", player: "p_dave01", messages: 1, media: 0 },
     ]);
   });
 

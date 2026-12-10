@@ -17,15 +17,15 @@ Without mise, install Node 26 and any recent pnpm; pnpm switches itself to the v
 
 Run these from the repo root.
 
-| Command          | What it does                                                    |
-| ---------------- | --------------------------------------------------------------- |
-| `pnpm dev`       | Starts the web app at http://localhost:3000/cheap-pop           |
-| `pnpm check`     | Everything CI runs: typecheck, lint, format check, tests, build |
-| `pnpm typecheck` | Type-checks every package                                       |
-| `pnpm lint`      | Oxlint, including the package boundary rules                    |
-| `pnpm format`    | Formats with Prettier (`pnpm format:check` only checks)         |
-| `pnpm test`      | Runs the tests once (`pnpm test:watch` to watch)                |
-| `pnpm build`     | Builds the static site into `apps/web/out`                      |
+| Command          | What it does                                                                |
+| ---------------- | --------------------------------------------------------------------------- |
+| `pnpm dev`       | Starts the web app at http://localhost:3000/cheap-pop                       |
+| `pnpm check`     | Everything CI runs: typecheck, lint, format check, tests, leak check, build |
+| `pnpm typecheck` | Type-checks every package                                                   |
+| `pnpm lint`      | Oxlint, including the package boundary rules                                |
+| `pnpm format`    | Formats with Prettier (`pnpm format:check` only checks)                     |
+| `pnpm test`      | Runs the tests once (`pnpm test:watch` to watch)                            |
+| `pnpm build`     | Builds the static site into `apps/web/out`                                  |
 
 ## Privacy: the one rule that cannot bend
 

@@ -22,4 +22,5 @@ export type {
   Scope,
   Story,
 } from "./plugins";
+export { LEADERBOARD_TIME_ZONE } from "./facts";
 export { defineAchievement, defineMetric, defineRecord, defineStory, isValidId } from "./plugins";
