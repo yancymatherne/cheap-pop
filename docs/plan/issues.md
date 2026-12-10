@@ -1230,11 +1230,12 @@ Stacked area of results per month by game (Recharts), rising/fading cards, lifes
 **Epic:** CH-071
 **Blocked by:** CH-044 (Core metrics), CH-032 (Locations, time zones and local posting hour), CH-052 (Home / Boards screen)
 
-Countdown to each player's local midnight for streaks of 7+ days.
+Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.
 
 **Done when:**
 - [ ] Matches the mockup
-- [ ] Uses player time zones
+- [ ] Uses each game's reset, in the player's time zone for local-midnight games
+- [ ] Every registered game has a `reset`
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
@@ -1342,7 +1343,7 @@ d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rival
 **Epic:** CH-084
 **Blocked by:** CH-032 (Locations, time zones and local posting hour), CH-044 (Core metrics), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
 
-Posting-hour strips, score vs time of day, fastest after reset.
+Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).
 
 **Done when:**
 - [ ] Matches the Map mockup sections

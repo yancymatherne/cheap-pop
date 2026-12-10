@@ -331,7 +331,7 @@ issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],
 issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
       "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
-      "Countdown to each player's local midnight for streaks of 7+ days.", ["Matches the mockup", "Uses player time zones"], ["CH-044", "CH-032", "CH-052"], ["ux"])
+      "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-032", "CH-052"], ["ux"])
 issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature"],
       "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.",
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
@@ -355,4 +355,4 @@ issue("CH-090", "Map: reset wave and rivalry arcs", "M7", ["area:web", "type:fea
       "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.",
       ["Matches the Map mockup", "No tiles or API keys"], ["CH-032", "CH-039", "CH-051"], ["ux", "design"])
 issue("CH-091", "Local-time analysis", "M7", ["area:web", "type:feature"],
-      "Posting-hour strips, score vs time of day, fastest after reset.", ["Matches the Map mockup sections"], ["CH-032", "CH-044", "CH-051", "CH-054"], ["ux"])
+      "Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).", ["Matches the Map mockup sections"], ["CH-032", "CH-044", "CH-051", "CH-054"], ["ux"])

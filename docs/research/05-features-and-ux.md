@@ -54,7 +54,7 @@ At least one player has red-green color vision deficiency. Rule: **color is neve
 
 - Hour × weekday heatmap per player (reuses the calendar grid component).
 - 24-hour posting strips (early bird vs night owl).
-- **Time after reset**: median time from local midnight to first post; its own speed leaderboard.
+- **Time after reset**: median time from the game's reset to first post; its own speed leaderboard. Resets differ by game (see the reset table in [07](07-game-catalog.md)).
 - **Score vs time of day**: "are you better with coffee?" The most genuinely interesting one; prioritize it.
 
 ## Fun features
