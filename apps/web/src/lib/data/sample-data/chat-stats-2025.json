@@ -1,0 +1,55 @@
+{
+  "kind": "chat-stats",
+  "year": 2025,
+  "schemaVersion": 1,
+  "days": [
+    {
+      "date": "2025-12-30",
+      "player": "p_dave01",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2025-12-30",
+      "player": "p_mel002",
+      "messages": 4,
+      "media": 1
+    },
+    {
+      "date": "2025-12-30",
+      "player": "p_sam003",
+      "messages": 7,
+      "media": 0
+    },
+    {
+      "date": "2025-12-30",
+      "player": "p_priya4",
+      "messages": 3,
+      "media": 1
+    },
+    {
+      "date": "2025-12-31",
+      "player": "p_dave01",
+      "messages": 2,
+      "media": 0
+    },
+    {
+      "date": "2025-12-31",
+      "player": "p_mel002",
+      "messages": 5,
+      "media": 1
+    },
+    {
+      "date": "2025-12-31",
+      "player": "p_sam003",
+      "messages": 1,
+      "media": 0
+    },
+    {
+      "date": "2025-12-31",
+      "player": "p_priya4",
+      "messages": 4,
+      "media": 1
+    }
+  ]
+}

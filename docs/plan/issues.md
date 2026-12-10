@@ -416,7 +416,7 @@ Slugs from current names plus past slugs; uniqueness across current and past; co
 **Blocked by:** CH-019 (ingest: parse pipeline), CH-020 (ingest: write data/ files)
 **Blocks:** CH-075, CH-087
 
-Count non-score messages and media per player per day into `chat-stats.json`. Content never stored in `data/`.
+Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Much of the counting already exists from CH-020; this issue checks it against a fixture and fills the gaps.
 
 **Done when:**
 - [ ] Counts match a fixture

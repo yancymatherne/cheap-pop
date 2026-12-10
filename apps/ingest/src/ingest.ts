@@ -16,7 +16,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { games as registered, type GameDef } from "@cheap-pop/games";
-import { resultsFileSchema } from "@cheap-pop/schema";
+import { gameResultsFileSchema, parseDataFileName } from "@cheap-pop/schema";
 import { loadAliases } from "./aliases/aliases";
 import { readExport, type DateOrder } from "./export/read";
 import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from "./leak/scan";
@@ -56,13 +56,14 @@ export interface IngestOutcome {
   reason?: string;
 }
 
-/** Result keys (`game|puzzle|player`) in the `data/results` files on disk now. */
+/** Result keys (`game|puzzle|player`) in the `data/game-results-<year>.json` files on disk now. */
 function existingResultKeys(dataDir: string): Set<string> {
   const keys = new Set<string>();
-  const dir = join(dataDir, "results");
-  for (const name of existsSync(dir) ? readdirSync(dir) : []) {
-    if (!/^\d{4}\.json$/.test(name)) continue;
-    const file = resultsFileSchema.safeParse(JSON.parse(readFileSync(join(dir, name), "utf8")));
+  for (const name of existsSync(dataDir) ? readdirSync(dataDir) : []) {
+    if (parseDataFileName(name)?.kind !== "game-results") continue;
+    const file = gameResultsFileSchema.safeParse(
+      JSON.parse(readFileSync(join(dataDir, name), "utf8")),
+    );
     for (const r of file.success ? file.data.results : []) {
       keys.add(`${r.game}|${r.puzzle}|${r.player}`);
     }
@@ -157,7 +158,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     writeData(dataDir, files);
 
     // 5. Summary.
-    const all = [...files.results.values()].flatMap((f) => f.results);
+    const all = [...files.gameResults.values()].flatMap((f) => f.results);
     const perGame = Map.groupBy(all, (r) => r.game);
     summary = [
       "",
@@ -170,7 +171,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
           `Results        ${game}: ${results.length}, ${results.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`)).length} new`,
       ),
       ...(perGame.size === 0 ? ["Results        none"] : []),
-      `Chat days      ${files.chatStats.days.length}`,
+      `Chat days      ${[...files.chatStats.values()].reduce((n, f) => n + f.days.length, 0)}`,
       `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.raw})`).join(", ")}`,
       ...summary,
     ];
@@ -215,7 +216,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     git("reset", "--quiet");
     return fail("Something outside data/ was staged; nothing was committed.");
   }
-  const added = [...files.results.values()].reduce((n, f) => n + f.results.length, 0);
+  const added = [...files.gameResults.values()].reduce((n, f) => n + f.results.length, 0);
   git(
     "commit",
     "--quiet",

@@ -9,7 +9,9 @@ import {
   manifestSchema,
   playerSchema,
   resultSchema,
-  resultsFileSchema,
+  gameResultsFileSchema,
+  parseDataFileName,
+  schemaForFile,
 } from "./index";
 
 // Sample data only: invented players, as in the design mockups.
@@ -38,11 +40,13 @@ const geosports = {
 };
 
 const manifest = {
+  kind: "manifest",
   schemaVersion: SCHEMA_VERSION,
   lastUpdated: "2026-12-08T17:00:00Z",
   players: [dave, otter],
   games: [geosports],
-  resultYears: [2026],
+  gameResultYears: [2026],
+  chatStatsYears: [2026],
 };
 
 const geoResult = {
@@ -71,10 +75,20 @@ const connectionsResult = {
   meta: { groupOrder: ["🟪", "🟨", "🟦", "🟩"], purpleFirst: true },
 };
 
-const resultsFile = { schemaVersion: SCHEMA_VERSION, results: [geoResult, connectionsResult] };
+const resultsFile = {
+  kind: "game-results",
+  year: 2026,
+  schemaVersion: SCHEMA_VERSION,
+  results: [geoResult, connectionsResult],
+};
 
 const chatDay = { date: "2026-12-07", player: "p_7kq2xw", messages: 12, media: 2 };
-const chatStatsFile = { schemaVersion: SCHEMA_VERSION, days: [chatDay] };
+const chatStatsFile = {
+  kind: "chat-stats",
+  year: 2026,
+  schemaVersion: SCHEMA_VERSION,
+  days: [chatDay],
+};
 
 const withMeta = (meta: unknown) => resultSchema.safeParse({ ...geoResult, meta });
 const result = (change: object) => resultSchema.safeParse({ ...geoResult, ...change });
@@ -87,7 +101,7 @@ describe("valid files", () => {
   });
 
   test("results", () => {
-    expect(resultsFileSchema.parse(resultsFile)).toEqual(resultsFile);
+    expect(gameResultsFileSchema.parse(resultsFile)).toEqual(resultsFile);
   });
 
   test("chat stats", () => {
@@ -95,14 +109,16 @@ describe("valid files", () => {
   });
 
   test("empty files", () => {
+    expect(gameResultsFileSchema.safeParse({ ...resultsFile, results: [] }).success).toBe(true);
+    expect(chatStatsFileSchema.safeParse({ ...chatStatsFile, days: [] }).success).toBe(true);
     expect(
-      resultsFileSchema.safeParse({ schemaVersion: SCHEMA_VERSION, results: [] }).success,
-    ).toBe(true);
-    expect(chatStatsFileSchema.safeParse({ schemaVersion: SCHEMA_VERSION, days: [] }).success).toBe(
-      true,
-    );
-    expect(
-      manifestSchema.safeParse({ ...manifest, players: [], games: [], resultYears: [] }).success,
+      manifestSchema.safeParse({
+        ...manifest,
+        players: [],
+        games: [],
+        gameResultYears: [],
+        chatStatsYears: [],
+      }).success,
     ).toBe(true);
   });
 });
@@ -128,15 +144,15 @@ describe("the publish whitelist: unknown fields are rejected", () => {
       { ...manifest, players: [{ ...dave, realName: "David" }] },
     ],
     ["game", manifestSchema, { ...manifest, games: [{ ...geosports, ...leak }] }],
-    ["results file", resultsFileSchema, { ...resultsFile, ...leak }],
+    ["results file", gameResultsFileSchema, { ...resultsFile, ...leak }],
     [
       "result",
-      resultsFileSchema,
+      gameResultsFileSchema,
       { ...resultsFile, results: [{ ...geoResult, text: "nice one Dave" }] },
     ],
     [
       "round",
-      resultsFileSchema,
+      gameResultsFileSchema,
       { ...resultsFile, results: [{ ...geoResult, rounds: [{ tier: "🟢", note: "x" }] }] },
     ],
     ["chat stats file", chatStatsFileSchema, { ...chatStatsFile, ...leak }],
@@ -170,7 +186,7 @@ describe("meta cannot carry free text", () => {
 describe("schemaVersion", () => {
   test.each([
     ["manifest", manifestSchema, manifest],
-    ["results", resultsFileSchema, resultsFile],
+    ["results", gameResultsFileSchema, resultsFile],
     ["chat stats", chatStatsFileSchema, chatStatsFile],
   ])("%s rejects another version and a missing one", (_name, schema, data) => {
     expect(schema.safeParse({ ...data, schemaVersion: SCHEMA_VERSION + 1 }).success).toBe(false);
@@ -206,7 +222,7 @@ describe("result fields", () => {
   });
 
   test("a second result for the same player and puzzle fails", () => {
-    const parsed = resultsFileSchema.safeParse({
+    const parsed = gameResultsFileSchema.safeParse({
       ...resultsFile,
       results: [geoResult, { ...geoResult, points: 90 }],
     });
@@ -220,7 +236,7 @@ describe("result fields", () => {
   test("the same puzzle for two players passes", () => {
     const results = [geoResult, { ...geoResult, player: "p_m3c9da" }];
 
-    expect(resultsFileSchema.safeParse({ ...resultsFile, results }).success).toBe(true);
+    expect(gameResultsFileSchema.safeParse({ ...resultsFile, results }).success).toBe(true);
   });
 });
 
@@ -288,5 +304,52 @@ describe("chat stats fields", () => {
     expect(
       chatStatsFileSchema.safeParse({ ...chatStatsFile, days: [chatDay, chatDay] }).success,
     ).toBe(false);
+  });
+});
+
+describe("file identity", () => {
+  test("each file must say what kind it is", () => {
+    expect(manifestSchema.safeParse({ ...manifest, kind: "game-results" }).success).toBe(false);
+    expect(gameResultsFileSchema.safeParse(chatStatsFile).success).toBe(false);
+    expect(chatStatsFileSchema.safeParse({ ...chatStatsFile, kind: undefined }).success).toBe(
+      false,
+    );
+  });
+
+  test("a yearly file holds only its own year", () => {
+    const lateResult = { ...geoResult, date: "2027-01-01", puzzle: "2027-01-01" };
+    const lateDay = { ...chatDay, date: "2027-01-01" };
+
+    expect(
+      gameResultsFileSchema.safeParse({ ...resultsFile, results: [lateResult] }).error?.issues[0]
+        ?.message,
+    ).toBe("A result dated 2027-01-01 does not belong in the 2026 file");
+    expect(chatStatsFileSchema.safeParse({ ...chatStatsFile, days: [lateDay] }).success).toBe(
+      false,
+    );
+  });
+
+  test.each([
+    ["manifest.json", { kind: "manifest" }],
+    ["game-results-2026.json", { kind: "game-results", year: 2026 }],
+    ["chat-stats-2025.json", { kind: "chat-stats", year: 2025 }],
+    ["results/2026.json", null],
+    ["chat-stats.json", null],
+    ["game-results-26.json", null],
+  ])("parseDataFileName(%s)", (name, expected) => {
+    expect(parseDataFileName(name)).toEqual(expected);
+  });
+
+  test("schemaForFile checks the contents against the name", () => {
+    expect(schemaForFile("manifest.json")?.safeParse(manifest).success).toBe(true);
+    expect(schemaForFile("game-results-2026.json")?.safeParse(resultsFile).success).toBe(true);
+    expect(schemaForFile("chat-stats-2026.json")?.safeParse(chatStatsFile).success).toBe(true);
+
+    expect(
+      schemaForFile("game-results-2025.json")?.safeParse({ ...resultsFile, results: [] }).success,
+    ).toBe(false);
+    expect(schemaForFile("chat-stats-2026.json")?.safeParse(resultsFile).success).toBe(false);
+    expect(schemaForFile("game-results-2026.json")?.safeParse(manifest).success).toBe(false);
+    expect(schemaForFile("notes.json")).toBeNull();
   });
 });

@@ -1,12 +1,12 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chatStatsFileSchema, manifestSchema, resultsFileSchema } from "@cheap-pop/schema";
+import { schemaForFile } from "@cheap-pop/schema";
 import { describe, expect, test } from "vitest";
 import { loadAliases } from "../aliases/aliases";
 import { parseMessages } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
-import { PLAYER_COLORS, UnknownSenderError, buildData, writeData } from "./build";
+import { PLAYER_COLORS, UnknownSenderError, buildData, dataFileNames, writeData } from "./build";
 
 const ALIASES = `# Players for tests. Numbers are from the fictional 555-01xx range.
 players:
@@ -74,15 +74,24 @@ describe("buildData", () => {
   test("output validates against the schema", () => {
     const files = build();
 
-    expect(() => manifestSchema.parse(files.manifest)).not.toThrow();
-    expect(() => chatStatsFileSchema.parse(files.chatStats)).not.toThrow();
-    for (const file of files.results.values()) {
-      expect(() => resultsFileSchema.parse(file)).not.toThrow();
+    const dir = mkdtempSync(join(tmpdir(), "data-"));
+    writeData(dir, files);
+
+    expect(dataFileNames(files)).toEqual([
+      "manifest.json",
+      "game-results-2026.json",
+      "chat-stats-2026.json",
+    ]);
+    for (const name of dataFileNames(files)) {
+      const parsed = schemaForFile(name)?.safeParse(
+        JSON.parse(readFileSync(join(dir, name), "utf8")),
+      );
+      expect({ name, valid: parsed?.success }).toEqual({ name, valid: true });
     }
   });
 
   test("keeps one result per player per puzzle, the first posted, under the surviving player", () => {
-    const results = build().results.get(2026)?.results ?? [];
+    const results = build().gameResults.get(2026)?.results ?? [];
 
     expect(results.map((r) => [r.date, r.player, r.raw])).toEqual([
       ["2026-12-07", "p_dave01", "693 / 1,000"],
@@ -92,7 +101,7 @@ describe("buildData", () => {
   });
 
   test("fills result fields, and the local hour only for players who published a zone", () => {
-    const [dave, mel] = build().results.get(2026)?.results ?? [];
+    const [dave, mel] = build().gameResults.get(2026)?.results ?? [];
 
     expect(dave).toEqual({
       date: "2026-12-07",
@@ -134,12 +143,16 @@ describe("buildData", () => {
       },
     ]);
     expect(manifest.games.map((game) => game.id)).toEqual(["geosports"]);
-    expect(manifest.resultYears).toEqual([2026]);
+    expect(manifest).toMatchObject({
+      kind: "manifest",
+      gameResultYears: [2026],
+      chatStatsYears: [2026],
+    });
     expect(manifest.lastUpdated).toBe("2026-12-08T16:01:00Z");
   });
 
   test("counts chat: commentary around shares once, plain shares never, repeats and media", () => {
-    expect(build().chatStats.days).toEqual([
+    expect(build().chatStats.get(2026)?.days).toEqual([
       // Dave's day is in his own zone (Los Angeles); Mel's in the exporter's (Chicago).
       { date: "2026-12-08", player: "p_dave01", messages: 2, media: 1 },
       { date: "2026-12-08", player: "p_mel002", messages: 1, media: 0 },
@@ -153,11 +166,9 @@ describe("buildData", () => {
 
 function written(dir: string) {
   return Object.fromEntries(
-    [
-      "manifest.json",
-      "chat-stats.json",
-      ...readdirSync(join(dir, "results")).map((f) => `results/${f}`),
-    ].map((name) => [name, readFileSync(join(dir, name), "utf8")]),
+    readdirSync(dir)
+      .toSorted()
+      .map((name) => [name, readFileSync(join(dir, name), "utf8")]),
   );
 }
 
@@ -169,11 +180,16 @@ describe("writeData", () => {
     writeData(dir, build(MESSAGES.toReversed(), aliases()));
 
     expect(written(dir)).toEqual(first);
-    expect(Object.keys(first)).toEqual(["manifest.json", "chat-stats.json", "results/2026.json"]);
+    expect(Object.keys(first)).toEqual([
+      "chat-stats-2026.json",
+      "game-results-2026.json",
+      "manifest.json",
+    ]);
   });
 
-  test("removes a results file for a year that no longer has results", () => {
+  test("removes a yearly file that is no longer produced, and leaves other files alone", () => {
     const dir = mkdtempSync(join(tmpdir(), "data-"));
+    writeFileSync(join(dir, ".gitkeep"), "");
     writeData(
       dir,
       build([
@@ -181,9 +197,32 @@ describe("writeData", () => {
         msg("Dave Work", "2026-01-02T12:00Z", "GeoSports · Dec 31st\n800 / 1,000"),
       ]),
     );
-    expect(readdirSync(join(dir, "results"))).toEqual(["2025.json", "2026.json"]);
+    expect(readdirSync(dir).toSorted()).toEqual([
+      ".gitkeep",
+      "chat-stats-2026.json",
+      "game-results-2025.json",
+      "game-results-2026.json",
+      "manifest.json",
+    ]);
 
     writeData(dir, build());
-    expect(readdirSync(join(dir, "results"))).toEqual(["2026.json"]);
+    expect(readdirSync(dir).toSorted()).toEqual([
+      ".gitkeep",
+      "chat-stats-2026.json",
+      "game-results-2026.json",
+      "manifest.json",
+    ]);
+  });
+
+  test("splits chat stats by year", () => {
+    const files = build([
+      ...MESSAGES,
+      msg("Dave Work", "2026-01-01T20:00Z", "happy new year"),
+      msg("Dave Work", "2025-12-31T20:00Z", "last one of the year"),
+    ]);
+
+    expect([...files.chatStats.keys()]).toEqual([2025, 2026]);
+    expect(files.chatStats.get(2025)?.days.map((d) => d.date)).toEqual(["2025-12-31"]);
+    expect(files.manifest.chatStatsYears).toEqual([2025, 2026]);
   });
 });

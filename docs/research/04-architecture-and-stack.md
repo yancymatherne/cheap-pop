@@ -94,8 +94,8 @@ Alternatives considered and set aside: Observable Framework (great for reports, 
 ## Data loading
 
 - The app **never imports data at build time**. Built HTML/JS is identical whatever the data is.
-- A small **data client** (`api.getResults({ from, to })`, `api.getManifest()`) fetches `data/*.json` at runtime, validates against the shared zod schema, and fails loudly on a `schemaVersion` mismatch.
-- Split files (`manifest.json`, `results/<year>.json`, `chat-stats.json`) act like endpoints and can load lazily.
+- A small **data client** (`api.getResults({ from, to })`, `api.getChatDays({ from, to })`, `api.getManifest()`) fetches `data/*.json` at runtime, validates against the shared zod schema, and fails loudly on a `schemaVersion` mismatch.
+- Split files (`manifest.json`, `game-results-<year>.json`, `chat-stats-<year>.json`) act like endpoints and can load lazily: a query fetches only the years its date range touches.
 - Swapping in a real backend later changes only the data client.
 - Routes use query strings with readable slugs (`/player?p=dave`, `/game?id=wordle`), so new players and games need no rebuild. The data client resolves a player slug (current or past) to the permanent ID; old slugs and merged players land on the right page and the address bar is updated to the current slug. A custom `404.html` is the fallback.
 - Derived stats (leaderboards, badges, records, stories) are computed in the browser from facts by `packages/stats`. Anything heavy can move to the ingest step without code changes, since it is the same package.

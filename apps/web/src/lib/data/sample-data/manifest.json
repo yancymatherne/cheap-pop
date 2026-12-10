@@ -1,4 +1,5 @@
 {
+  "kind": "manifest",
   "schemaVersion": 1,
   "lastUpdated": "2026-12-07T18:30:00Z",
   "players": [
@@ -59,7 +60,11 @@
       ]
     }
   ],
-  "resultYears": [
+  "gameResultYears": [
+    2025,
+    2026
+  ],
+  "chatStatsYears": [
     2025,
     2026
   ]

@@ -136,7 +136,7 @@ issue("CH-030", "Player slugs and merges in the manifest", "M2", ["area:ingest",
       ["Rename keeps the old slug resolvable", "Collision produces a clear error"],
       ["CH-018", "CH-020"], ["pipe"])
 issue("CH-031", "Chat stats", "M2", ["area:ingest", "type:feature"],
-      "Count non-score messages and media per player per day into `chat-stats.json`. Content never stored in `data/`.",
+      "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Much of the counting already exists from CH-020; this issue checks it against a fixture and fills the gaps.",
       ["Counts match a fixture", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/", "Leak check passes"],
       ["CH-019", "CH-020"], ["pipe"])
 issue("CH-032", "Locations, time zones and local posting hour", "M2", ["area:ingest", "type:feature"],

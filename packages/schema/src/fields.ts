@@ -24,6 +24,9 @@ export const slug = z.string().max(40).regex(slugPattern, "Expected a slug like 
 /** A calendar date as `YYYY-MM-DD`. */
 export const isoDate = z.iso.date();
 
+/** A calendar year, as used in the yearly file names. */
+export const year = z.int().min(2000).max(2200);
+
 /** A count of things: a whole number, zero or more. */
 export const count = z.int().min(0);
 

@@ -1,6 +1,6 @@
 /**
- * Building the published files: `data/manifest.json`, `data/results/<year>.json` and
- * `data/chat-stats.json`, keyed by player ID.
+ * Building the published files: `data/manifest.json`, `data/game-results-<year>.json`
+ * and `data/chat-stats-<year>.json`, keyed by player ID.
  *
  * Everything is derived from the store and `aliases.yaml`, in a fixed order, and the
  * timestamp is the newest message's, so the same inputs always give the same bytes.
@@ -8,18 +8,22 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ChatDay, Player, Result } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import {
   SCHEMA_VERSION,
+  MANIFEST_FILE,
+  chatStatsFileName,
   chatStatsFileSchema,
+  gameResultsFileName,
+  gameResultsFileSchema,
   manifestSchema,
-  resultsFileSchema,
+  parseDataFileName,
   type ChatStatsFile,
   type Manifest,
-  type ResultsFile,
+  type GameResultsFile,
 } from "@cheap-pop/schema";
 import type { AliasPlayer, Aliases } from "../aliases/aliases";
 import { initialsOf } from "../aliases/names";
@@ -41,8 +45,9 @@ export interface BuildInput {
 export interface DataFiles {
   manifest: Manifest;
   /** One file per puzzle year. */
-  results: Map<number, ResultsFile>;
-  chatStats: ChatStatsFile;
+  gameResults: Map<number, GameResultsFile>;
+  /** One file per year of chat. */
+  chatStats: Map<number, ChatStatsFile>;
 }
 
 /** Thrown when a sender has no player in `aliases.yaml`. Add unknown senders first. */
@@ -79,6 +84,8 @@ function local(tsUtc: string, timeZone: string): { date: string; hour: number } 
   const zoned = Temporal.Instant.from(tsUtc).toZonedDateTimeISO(timeZone);
   return { date: zoned.toPlainDate().toString(), hour: zoned.hour };
 }
+
+const yearsOf = (files: Map<number, unknown>) => [...files.keys()].toSorted((a, b) => a - b);
 
 const byKey =
   <T>(key: (item: T) => string) =>
@@ -165,16 +172,34 @@ export function buildData(input: BuildInput): DataFiles {
   const sortedResults = [...results.values()].toSorted(
     byKey((r) => `${r.date}|${r.game}|${r.puzzle}|${r.player}`),
   );
-  const byYear = new Map<number, ResultsFile>();
+  const gameResults = new Map<number, GameResultsFile>();
   for (const result of sortedResults) {
     const year = Number(result.date.slice(0, 4));
-    const file = byYear.get(year) ?? { schemaVersion: SCHEMA_VERSION, results: [] };
+    const file = gameResults.get(year) ?? {
+      kind: "game-results",
+      year,
+      schemaVersion: SCHEMA_VERSION,
+      results: [],
+    };
     file.results.push(result);
-    byYear.set(year, file);
+    gameResults.set(year, file);
+  }
+  const chatStats = new Map<number, ChatStatsFile>();
+  for (const day of [...days.values()].toSorted(byKey((d) => `${d.date}|${d.player}`))) {
+    const year = Number(day.date.slice(0, 4));
+    const file = chatStats.get(year) ?? {
+      kind: "chat-stats",
+      year,
+      schemaVersion: SCHEMA_VERSION,
+      days: [],
+    };
+    file.days.push(day);
+    chatStats.set(year, file);
   }
 
   const newest = input.messages.reduce((max, m) => (m.tsUtc > max ? m.tsUtc : max), "");
   const manifest: Manifest = {
+    kind: "manifest",
     schemaVersion: SCHEMA_VERSION,
     // The newest message, not the clock, so a re-run with nothing new changes nothing.
     lastUpdated: newest === "" ? "1970-01-01T00:00:00Z" : newest.replace(/Z$/, ":00Z"),
@@ -185,18 +210,18 @@ export function buildData(input: BuildInput): DataFiles {
       url: game.url,
       tags: game.tags,
     })),
-    resultYears: [...byYear.keys()].toSorted((a, b) => a - b),
+    gameResultYears: yearsOf(gameResults),
+    chatStatsYears: yearsOf(chatStats),
   };
 
   return {
     manifest: manifestSchema.parse(manifest),
-    results: new Map(
-      [...byYear].map(([year, file]) => [year, resultsFileSchema.parse(file)] as const),
+    gameResults: new Map(
+      [...gameResults].map(([year, file]) => [year, gameResultsFileSchema.parse(file)] as const),
     ),
-    chatStats: chatStatsFileSchema.parse({
-      schemaVersion: SCHEMA_VERSION,
-      days: [...days.values()].toSorted(byKey((d) => `${d.date}|${d.player}`)),
-    }),
+    chatStats: new Map(
+      [...chatStats].map(([year, file]) => [year, chatStatsFileSchema.parse(file)] as const),
+    ),
   };
 }
 
@@ -204,19 +229,31 @@ function json(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
+/** Every file `writeData` writes for these files, by name. */
+export function dataFileNames(files: DataFiles): string[] {
+  return [
+    MANIFEST_FILE,
+    ...[...files.gameResults.keys()].map((year) => gameResultsFileName(year)),
+    ...[...files.chatStats.keys()].map((year) => chatStatsFileName(year)),
+  ];
+}
+
 /**
- * Writes the files into a `data/` folder. A results file for a year that no longer has
- * results is removed. Other files (such as `.gitkeep`) are left alone.
+ * Writes the files into a flat `data/` folder. A data file that is no longer produced,
+ * such as a year with no results left, is removed. Files with other names (such as
+ * `.gitkeep`) are left alone.
  */
 export function writeData(dir: string, files: DataFiles): void {
-  mkdirSync(join(dir, "results"), { recursive: true });
-  writeFileSync(join(dir, "manifest.json"), json(files.manifest));
-  writeFileSync(join(dir, "chat-stats.json"), json(files.chatStats));
-  for (const [year, file] of files.results) {
-    writeFileSync(join(dir, "results", `${year}.json`), json(file));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, MANIFEST_FILE), json(files.manifest));
+  for (const [year, file] of files.gameResults) {
+    writeFileSync(join(dir, gameResultsFileName(year)), json(file));
   }
-  for (const name of existsSync(join(dir, "results")) ? readdirSync(join(dir, "results")) : []) {
-    const year = /^(\d{4})\.json$/.exec(name)?.[1];
-    if (year && !files.results.has(Number(year))) rmSync(join(dir, "results", name));
+  for (const [year, file] of files.chatStats) {
+    writeFileSync(join(dir, chatStatsFileName(year)), json(file));
+  }
+  const keep = new Set(dataFileNames(files));
+  for (const name of readdirSync(dir)) {
+    if (parseDataFileName(name) && !keep.has(name)) rmSync(join(dir, name));
   }
 }
