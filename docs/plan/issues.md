@@ -5,7 +5,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | Milestone | Issues |
 |---|---|
 | M0 · Foundations | 7 |
-| M1 · Thin end-to-end (GeoSports) | 13 |
+| M1 · Thin end-to-end (GeoSports) | 14 |
 | M2 · Ingest done properly | 8 |
 | M3 · Scoring and stats engine | 11 |
 | M4 · Core screens | 12 |
@@ -131,7 +131,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 ### CH-010 — Epic: Thin end-to-end (GeoSports)
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-011, CH-013, CH-014, CH-015, CH-016, CH-018, CH-019, CH-020, CH-021, CH-022, CH-023, CH-025
+**Sub-issues:** CH-011, CH-013, CH-014, CH-015, CH-016, CH-018, CH-019, CH-020, CH-021, CH-022, CH-023, CH-093, CH-025
 
 One game all the way from export to a live page, with privacy guardrails in place before any real data is published. Parent of this milestone's issues (sub-issues).
 
@@ -289,7 +289,7 @@ Scan everything to be published, plus test fixtures, for phone-number patterns a
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-020 (ingest: write data/ files), CH-021 (Leak check (local and CI))
-**Blocks:** CH-025, CH-088
+**Blocks:** CH-025, CH-093, CH-088
 
 `pnpm ingest -- <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation.
 
@@ -321,7 +321,7 @@ Data client: fetch `data/*.json` at runtime, validate with the shared schema, re
 
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-010
-**Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages)
+**Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages), CH-093 (Data files named by kind and year)
 **Blocks:** CH-092, CH-069
 
 Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.
@@ -332,6 +332,23 @@ Milestone gate: run ingest on the real export, review the summary and leak check
 - [ ] No raw text, numbers or real names in the repo
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [06-open-questions.md](../research/06-open-questions.md)
+
+### CH-093 — Data files named by kind and year
+
+**Labels:** `area:core`, `area:ingest`, `area:web`, `type:feature`
+**Epic:** CH-010
+**Blocked by:** CH-022 (ingest: CLI command and publish flow)
+**Blocks:** CH-025
+
+Before the first publish, flatten `data/` and name every file for what it holds: `manifest.json`, `game-results-<year>.json`, `chat-stats-<year>.json` (chat stats split by year like results). Each file carries `kind` (`manifest`, `game-results`, `chat-stats`) and, for yearly files, `year`; validation rejects a file whose `kind` or `year` does not match its name. The manifest lists `gameResultYears` and `chatStatsYears`. `schemaVersion` stays 1 (never published). Update core types, schemas, the web data client, sample data, the ingest builder and the docs.
+
+**Done when:**
+- [ ] `data/` holds only `manifest.json`, `game-results-<year>.json` and `chat-stats-<year>.json`
+- [ ] Every file's `kind` and `year` match its name, checked by validation
+- [ ] Chat stats split by year and fetched by date range like results
+- [ ] A date range across New Year reads both years' files
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ## M2 · Ingest done properly
 
@@ -564,11 +581,12 @@ Offsets and multipliers per component, what counts as a botch per game type, and
 **Blocked by:** CH-041 (Puzzler Rating), CH-039 (Same-day head-to-head), CH-044 (Core metrics)
 **Blocks:** CH-052, CH-088
 
-Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period.
+Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range ("Dec 28 – Jan 3"), never by ISO week number.
 
 **Done when:**
 - [ ] Leaderboard for any metric and period
 - [ ] Unqualified players flagged, not dropped
+- [ ] A week spanning New Year (Dec 28 – Jan 3) is one week with one winner
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 

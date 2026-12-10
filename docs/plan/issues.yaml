@@ -101,7 +101,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-025"]
+    sub_issues: ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-093", "CH-025"]
     refs: []
     body: "One game all the way from export to a live page, with privacy guardrails in place before any real data is published. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -220,11 +220,21 @@ issues:
     milestone: M1
     labels: ["area:ingest", "type:chore"]
     epic: "CH-010"
-    blocked_by: ["CH-022", "CH-023", "CH-007"]
+    blocked_by: ["CH-022", "CH-023", "CH-007", "CH-093"]
     sub_issues: []
     refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/06-open-questions.md"]
     body: "Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first."
     done: ["Live site shows real GeoSports data", "Leak check clean", "No raw text, numbers or real names in the repo"]
+  - id: CH-093
+    title: "Data files named by kind and year"
+    milestone: M1
+    labels: ["area:core", "area:ingest", "area:web", "type:feature"]
+    epic: "CH-010"
+    blocked_by: ["CH-022"]
+    sub_issues: []
+    refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/04-architecture-and-stack.md"]
+    body: "Before the first publish, flatten `data/` and name every file for what it holds: `manifest.json`, `game-results-<year>.json`, `chat-stats-<year>.json` (chat stats split by year like results). Each file carries `kind` (`manifest`, `game-results`, `chat-stats`) and, for yearly files, `year`; validation rejects a file whose `kind` or `year` does not match its name. The manifest lists `gameResultYears` and `chatStatsYears`. `schemaVersion` stays 1 (never published). Update core types, schemas, the web data client, sample data, the ingest builder and the docs."
+    done: ["`data/` holds only `manifest.json`, `game-results-<year>.json` and `chat-stats-<year>.json`", "Every file's `kind` and `year` match its name, checked by validation", "Chat stats split by year and fetched by date range like results", "A date range across New Year reads both years' files"]
   - id: CH-026
     title: "Epic: Ingest done properly"
     milestone: M2
@@ -383,8 +393,8 @@ issues:
     blocked_by: ["CH-041", "CH-039", "CH-044"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Every metric \u00d7 period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period."
-    done: ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped"]
+    body: "Every metric \u00d7 period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range (\"Dec 28 \u2013 Jan 3\"), never by ISO week number."
+    done: ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped", "A week spanning New Year (Dec 28 \u2013 Jan 3) is one week with one winner"]
   - id: CH-044
     title: "Core metrics"
     milestone: M3

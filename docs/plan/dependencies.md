@@ -73,6 +73,7 @@ flowchart TD
   CH022["CH-022<br/>ingest: CLI command and publish flow"]
   CH023["CH-023<br/>web: data client and first GeoSports page"]
   CH025["CH-025<br/>First real data publish"]
+  CH093["CH-093<br/>Data files named by kind and year"]
   CH002 --> CH011
   CH011 --> CH013
   CH003 --> CH013
@@ -96,6 +97,8 @@ flowchart TD
   CH022 --> CH025
   CH023 --> CH025
   CH007 --> CH025
+  CH093 --> CH025
+  CH022 --> CH093
   CH002["CH-002<br/>Set up pnpm workspace and repo layout"]:::ext
   CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
   CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext

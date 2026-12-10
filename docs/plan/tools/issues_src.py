@@ -68,7 +68,7 @@ issue("CH-009", "README: quick start and development", "M0", ["area:docs", "type
       ["CH-007", "CH-008"], ["arch"])
 
 # ---------------- M1 Thin end-to-end
-epic("CH-010", "M1", ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-025"])
+epic("CH-010", "M1", ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-093", "CH-025"])
 issue("CH-011", "Core types and published data contract", "M1", ["area:core", "type:feature"],
       "`packages/core`: types for `Result` (incl. `rounds: {value?, max?, tier?}[]`, `meta`), `ChatDay`, `Context`, and `define*` helper signatures. `packages/schema`: strict zod schemas for `manifest.json`, `results/<year>.json`, `chat-stats.json` with `schemaVersion`; unknown fields rejected (the publish whitelist).",
       ["Types and schemas exported with TSDoc", "An extra field fails validation in a test", "Schema version constant", "Unit tests for helpers"],
@@ -115,7 +115,11 @@ issue("CH-023", "web: data client and first GeoSports page", "M1", ["area:web", 
 issue("CH-025", "First real data publish", "M1", ["area:ingest", "type:chore"],
       "Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.",
       ["Live site shows real GeoSports data", "Leak check clean", "No raw text, numbers or real names in the repo"],
-      ["CH-022", "CH-023", "CH-007"], ["pipe", "open"])
+      ["CH-022", "CH-023", "CH-007", "CH-093"], ["pipe", "open"])
+issue("CH-093", "Data files named by kind and year", "M1", ["area:core", "area:ingest", "area:web", "type:feature"],
+      "Before the first publish, flatten `data/` and name every file for what it holds: `manifest.json`, `game-results-<year>.json`, `chat-stats-<year>.json` (chat stats split by year like results). Each file carries `kind` (`manifest`, `game-results`, `chat-stats`) and, for yearly files, `year`; validation rejects a file whose `kind` or `year` does not match its name. The manifest lists `gameResultYears` and `chatStatsYears`. `schemaVersion` stays 1 (never published). Update core types, schemas, the web data client, sample data, the ingest builder and the docs.",
+      ["`data/` holds only `manifest.json`, `game-results-<year>.json` and `chat-stats-<year>.json`", "Every file's `kind` and `year` match its name, checked by validation", "Chat stats split by year and fetched by date range like results", "A date range across New Year reads both years' files"],
+      ["CH-022"], ["pipe", "arch"])
 
 # ---------------- M2 Ingest done properly
 epic("CH-026", "M2", ["CH-027", "CH-029", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035"])
@@ -175,8 +179,8 @@ issue("CH-042", "Decision: Puzzler Rating constants", "M3", ["area:docs", "type:
       ["ADR merged with worked examples"],
       ["CH-008"], ["score", "open"])
 issue("CH-043", "Leaderboards engine", "M3", ["area:stats", "type:feature"],
-      "Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period.",
-      ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped"],
+      "Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range (\"Dec 28 – Jan 3\"), never by ISO week number.",
+      ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
       ["CH-041", "CH-039", "CH-044"], ["score"])
 issue("CH-044", "Core metrics", "M3", ["area:stats", "type:feature"],
       "Games played, active days, solve %, average points, wins, current/longest streak, first to post, time after reset.",
