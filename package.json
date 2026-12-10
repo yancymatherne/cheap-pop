@@ -20,7 +20,8 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "inspect-export": "pnpm -C apps/ingest exec tsx src/export/inspect-cli.ts",
     "parse-share": "pnpm -C apps/ingest exec tsx src/parse/parse-share-cli.ts",
-    "leak-check": "pnpm -C apps/ingest exec tsx src/leak/leak-check-cli.ts"
+    "leak-check": "pnpm -C apps/ingest exec tsx src/leak/leak-check-cli.ts",
+    "ingest": "pnpm -C apps/ingest exec tsx src/ingest-cli.ts"
   },
   "devDependencies": {
     "oxlint": "^1.97.0",

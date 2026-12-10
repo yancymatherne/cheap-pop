@@ -1,0 +1,228 @@
+/**
+ * The ingest command: import an export, rebuild `data/`, check it, and publish it.
+ *
+ * 1. Import the export into the local store (which only grows).
+ * 2. Give new senders a player with a stand-in name in `aliases.yaml`.
+ * 3. Re-parse every stored message with every game. Overlapping claims stop here.
+ * 4. Build `data/` in a temporary folder, validate it and leak-check it, then copy it
+ *    into the repo. A leak never reaches the repo's `data/`.
+ * 5. Print a summary. Unless `dryRun`, commit `data/` (and nothing else) and push it to
+ *    `main` after confirmation.
+ *
+ * @see docs/research/01-overview-and-requirements.md
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { games as registered, type GameDef } from "@cheap-pop/games";
+import { resultsFileSchema } from "@cheap-pop/schema";
+import { loadAliases } from "./aliases/aliases";
+import { readExport, type DateOrder } from "./export/read";
+import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from "./leak/scan";
+import { parseMessages } from "./parse/pipeline";
+import { buildData, writeData, type DataFiles } from "./publish/build";
+import { localDataDir, resolveAliasesPath, resolveStorePath } from "./store/path";
+import { openStore } from "./store/store";
+
+export interface IngestOptions {
+  /** The repo root; `data/` is written inside it. */
+  root: string;
+  /** Path to the WhatsApp export. */
+  exportFile: string;
+  /** The exporting phone's time zone. */
+  timeZone: string;
+  dateOrder?: DateOrder;
+  /** Stop after writing `data/`: no commit, no push. */
+  dryRun?: boolean;
+  /** Commit and push without asking. */
+  yes?: boolean;
+  /** The branch to publish to. */
+  branch?: string;
+  storePath?: string;
+  aliasesPath?: string;
+  /** Folder of raw exports whose mentions the leak check looks for. */
+  exportsDir?: string;
+  games?: readonly GameDef[];
+  /** Asks a yes/no question. Without one, publishing needs `yes`. */
+  confirm?: (question: string) => Promise<boolean>;
+  log?: (line: string) => void;
+}
+
+/** What one run did. */
+export interface IngestOutcome {
+  status: "published" | "dry-run" | "unchanged" | "declined" | "failed";
+  /** Why it failed, when it did. */
+  reason?: string;
+}
+
+/** Result keys (`game|puzzle|player`) in the `data/results` files on disk now. */
+function existingResultKeys(dataDir: string): Set<string> {
+  const keys = new Set<string>();
+  const dir = join(dataDir, "results");
+  for (const name of existsSync(dir) ? readdirSync(dir) : []) {
+    if (!/^\d{4}\.json$/.test(name)) continue;
+    const file = resultsFileSchema.safeParse(JSON.parse(readFileSync(join(dir, name), "utf8")));
+    for (const r of file.success ? file.data.results : []) {
+      keys.add(`${r.game}|${r.puzzle}|${r.player}`);
+    }
+  }
+  return keys;
+}
+
+/** Runs the ingest. Expected failures are reported and returned, not thrown. */
+export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
+  const log = options.log ?? console.log;
+  const fail = (reason: string): IngestOutcome => {
+    log(`\n✗ ${reason}`);
+    return { status: "failed", reason };
+  };
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { cwd: options.root, encoding: "utf8" }).trim();
+  const branch = options.branch ?? "main";
+  const dataDir = join(options.root, "data");
+
+  // Publishing commits on top of whatever is staged, so check that first.
+  if (!options.dryRun) {
+    if (git("rev-parse", "--abbrev-ref", "HEAD") !== branch) {
+      return fail(`Switch to ${branch} to publish, or use --dry-run.`);
+    }
+    if (git("diff", "--cached", "--name-only") !== "") {
+      return fail(
+        "Other changes are staged. Commit or unstage them first: only data/ is published.",
+      );
+    }
+    git("fetch", "--quiet", "origin", branch);
+    if (git("rev-list", "--count", `HEAD..origin/${branch}`) !== "0") {
+      return fail(`${branch} is behind origin. Pull first.`);
+    }
+  }
+
+  // 1. Import.
+  const read = readExport(readFileSync(options.exportFile, "utf8"), {
+    timeZone: options.timeZone,
+    ...(options.dateOrder ? { dateOrder: options.dateOrder } : {}),
+  });
+  const store = openStore(options.storePath ?? resolveStorePath());
+  let files: DataFiles;
+  let newPlayers: string[];
+  let summary: string[];
+  try {
+    const imported = store.importExport(options.exportFile, read);
+    const messages = store.messages();
+
+    // 2. Players for new senders.
+    const aliasesPath = options.aliasesPath ?? resolveAliasesPath();
+    const aliases = loadAliases(aliasesPath);
+    newPlayers = aliases
+      .addUnknownSenders(messages.map((m) => m.sender))
+      .map((p) => `${p.name} (${p.id})`);
+    aliases.save();
+
+    // 3. Parse.
+    const gameList = options.games ?? registered;
+    const run = parseMessages(messages, gameList);
+    if (run.overlaps.length > 0) {
+      const lines = run.overlaps.map((o) => `  message ${o.messageId}: ${o.games.join(" and ")}`);
+      return fail(
+        `Two games claimed the same text, so a result would be counted twice. Fix the parser, then re-run.\n${lines.join("\n")}`,
+      );
+    }
+
+    // 4. Build, then check in a temporary folder before touching the repo.
+    files = buildData({ messages, run, aliases, timeZone: options.timeZone, games: gameList });
+    const staging = mkdtempSync(join(tmpdir(), "cheap-pop-data-"));
+    try {
+      writeData(join(staging, "data"), files);
+      const names = privateNames({
+        aliasesPath,
+        storePath: options.storePath ?? resolveStorePath(),
+        exportsDir: options.exportsDir ?? join(localDataDir(), "exports"),
+      });
+      const rules = leakRules(names);
+      const findings = [
+        ...scanFiles(staging, filesToScan(staging), rules),
+        // The repo too: its fixtures, and any file in data/ that the build does not replace.
+        ...scanFiles(options.root, filesToScan(options.root), rules),
+      ];
+      if (findings.length > 0) {
+        return fail(`Leak check failed; data/ was not changed.\n${formatFindings(findings)}`);
+      }
+      summary = [`Leak check     passed (${names.length} private names)`];
+    } finally {
+      rmSync(staging, { recursive: true, force: true });
+    }
+
+    const before = existingResultKeys(dataDir);
+    writeData(dataDir, files);
+
+    // 5. Summary.
+    const all = [...files.results.values()].flatMap((f) => f.results);
+    const perGame = Map.groupBy(all, (r) => r.game);
+    summary = [
+      "",
+      `Imported       ${imported.read} messages, ${imported.added} new (store: ${messages.reduce((n, m) => n + m.occurrences, 0)})`,
+      `Players        ${files.manifest.players.length}` +
+        (newPlayers.length > 0 ? `, new: ${newPlayers.join(", ")}` : ", none new"),
+      ...(newPlayers.length > 0 ? [`               Rename them in ${aliasesPath}`] : []),
+      ...[...perGame].map(
+        ([game, results]) =>
+          `Results        ${game}: ${results.length}, ${results.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`)).length} new`,
+      ),
+      ...(perGame.size === 0 ? ["Results        none"] : []),
+      `Chat days      ${files.chatStats.days.length}`,
+      `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.raw})`).join(", ")}`,
+      ...summary,
+    ];
+  } finally {
+    store.close();
+  }
+
+  const changed = git("status", "--porcelain", "--", "data");
+  log(
+    [
+      ...summary,
+      `data/ changes  ${
+        changed === ""
+          ? "none"
+          : changed
+              .split("\n")
+              .map((l) => l.slice(3))
+              .join(", ")
+      }`,
+    ].join("\n"),
+  );
+
+  if (options.dryRun) {
+    log("\nDry run: data/ is written but not committed. `pnpm dev` shows it locally.");
+    return { status: "dry-run" };
+  }
+  if (changed === "") {
+    log("\nNothing new to publish.");
+    return { status: "unchanged" };
+  }
+  const go =
+    options.yes === true ||
+    (options.confirm ? await options.confirm(`Commit and push data/ to ${branch}?`) : false);
+  if (!go) {
+    log("\nNot published. data/ is written but not committed.");
+    return { status: "declined" };
+  }
+
+  git("add", "--all", "--", "data");
+  const staged = git("diff", "--cached", "--name-only").split("\n");
+  if (staged.some((path) => !path.startsWith("data/"))) {
+    git("reset", "--quiet");
+    return fail("Something outside data/ was staged; nothing was committed.");
+  }
+  const added = [...files.results.values()].reduce((n, f) => n + f.results.length, 0);
+  git(
+    "commit",
+    "--quiet",
+    "-m",
+    `Update data: ${added} results, through ${files.manifest.lastUpdated.slice(0, 10)}`,
+  );
+  git("push", "--quiet", "origin", `HEAD:${branch}`);
+  log(`\nPublished: ${git("log", "--oneline", "-1")}`);
+  return { status: "published" };
+}
