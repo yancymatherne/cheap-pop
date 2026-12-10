@@ -1,4 +1,6 @@
 export { defineGame } from "./define";
+export { geoGames } from "./_families/geogames";
+export type { GeoGamesConfig, GeoMeta } from "./_families/geogames";
 export type { GameDef, GameFamily, PointsRule, Share } from "./define";
 export { inferYear, isIsoDate, resolvePuzzle } from "./puzzle";
 export type { PuzzleIdentity, PuzzleRef, ResolvedPuzzle } from "./puzzle";

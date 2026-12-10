@@ -13,10 +13,13 @@ export interface FoundShare {
   botch: boolean;
 }
 
-/** Normalizes a message and returns every share any game finds in it, in text order. */
-export function findShares(message: string): FoundShare[] {
+/**
+ * Normalizes a message and returns every share any game finds in it, in text order
+ * (ties by game ID, so the order never depends on the registry's order).
+ */
+export function findShares(message: string, gameList: readonly GameDef[] = games): FoundShare[] {
   const text = normalizeText(message);
-  return games
+  return gameList
     .flatMap((game) =>
       game.parse(text).map((share) => ({
         game,
@@ -26,7 +29,7 @@ export function findShares(message: string): FoundShare[] {
         botch: game.botch(share),
       })),
     )
-    .toSorted((a, b) => a.share.start - b.share.start);
+    .toSorted((a, b) => a.share.start - b.share.start || a.game.id.localeCompare(b.game.id));
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");
