@@ -5,8 +5,8 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | Milestone | Issues |
 |---|---|
 | M0 · Foundations | 7 |
-| M1 · Thin end-to-end (GeoSports) | 14 |
-| M2 · Ingest done properly | 8 |
+| M1 · Thin end-to-end (GeoSports) | 15 |
+| M2 · Ingest done properly | 12 |
 | M3 · Scoring and stats engine | 11 |
 | M4 · Core screens | 12 |
 | M5 · Game coverage | 12 |
@@ -131,7 +131,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 ### CH-010 — Epic: Thin end-to-end (GeoSports)
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-011, CH-013, CH-014, CH-015, CH-016, CH-018, CH-019, CH-020, CH-021, CH-022, CH-023, CH-093, CH-025
+**Sub-issues:** CH-011, CH-013, CH-014, CH-015, CH-016, CH-018, CH-019, CH-020, CH-021, CH-022, CH-023, CH-093, CH-025, CH-094
 
 One game all the way from export to a live page, with privacy guardrails in place before any real data is published. Parent of this milestone's issues (sub-issues).
 
@@ -322,7 +322,7 @@ Data client: fetch `data/*.json` at runtime, validate with the shared schema, re
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-010
 **Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages), CH-093 (Data files named by kind and year)
-**Blocks:** CH-092, CH-069
+**Blocks:** CH-094, CH-095, CH-097, CH-098, CH-092, CH-069
 
 Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.
 
@@ -350,6 +350,26 @@ Before the first publish, flatten `data/` and name every file for what it holds:
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
+### CH-094 — Pre-release fixes from the M1 review
+
+**Labels:** `area:ingest`, `area:web`, `area:docs`, `type:chore`
+**Epic:** CH-010
+**Blocked by:** CH-025 (First real data publish)
+
+Fixes from the review of everything built in M1, before tagging v0.1.0. (1) `pnpm ingest` refuses to start when `main` is ahead of origin, so it never pushes unrelated local commits, and a failed push is reported with what to do instead of a stack trace. (2) `pnpm check` runs the leak check, as CI does. (3) README status and stale research docs and ADR-001 updated to what M1 built. (4) Recent results on phones keeps player names readable at 320-414px. (5) Android system lines that contain a colon ("changed the subject from ... to ...: ...") are not read as messages from a made-up sender. (6) A leaderboard day is a calendar day in `America/Los_Angeles`, one fixed zone set in `@cheap-pop/core`: results go on their puzzle's date, chat on the Pacific date it was sent, so re-runs no longer depend on the laptop's zone. `--tz` only reads export timestamps. Record known game reset times in the game catalog. (7) Merges are resolved once, at ingest: remove the web's second resolve; delete the core example test. Review findings that can wait are added to the M2 plan.
+
+**Done when:**
+- [ ] `pnpm ingest` refuses when `main` is ahead of origin, and reports a failed push clearly
+- [ ] `pnpm check` includes the leak check
+- [ ] README and docs describe M1 as built
+- [ ] Recent results shows player names at 320px
+- [ ] A subject-change line with a colon creates no sender
+- [ ] Chat days follow `America/Los_Angeles`, and a re-run with the laptop in another zone writes identical files
+- [ ] The web no longer resolves merges itself
+- [ ] Deferred review findings are in the M2 plan
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md), [07-game-catalog.md](../research/07-game-catalog.md)
+
 ## M2 · Ingest done properly
 
 Partial exports, IDs and slugs, unknown-score report, chat stats, locations.
@@ -357,7 +377,7 @@ Partial exports, IDs and slugs, unknown-score report, chat stats, locations.
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-029, CH-030, CH-031, CH-032, CH-033, CH-035
+**Sub-issues:** CH-027, CH-029, CH-030, CH-031, CH-032, CH-033, CH-035, CH-095, CH-096, CH-097, CH-098
 
 Partial exports, IDs and slugs, unknown-score report, chat stats, locations. Parent of this milestone's issues (sub-issues).
 
@@ -369,8 +389,9 @@ Partial exports, IDs and slugs, unknown-score report, chat stats, locations. Par
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-026
 **Blocked by:** CH-016 (ingest: export reader and local SQLite store), CH-018 (ingest: aliases, player IDs and anonymous names)
+**Blocks:** CH-096
 
-Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`).
+Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`). The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.
 
 **Done when:**
 - [ ] Fixture: full export then partial post-phone-reset export merges correctly
@@ -468,6 +489,60 @@ Rules for posting the same puzzle twice, correcting a post, and posting someone 
 - [ ] ADR merged
 
 **Refs:** [06-open-questions.md](../research/06-open-questions.md)
+
+### CH-095 — Leak check hardening
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-025 (First real data publish)
+
+From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, and accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.
+
+**Done when:**
+- [ ] Each case above has a test
+- [ ] `pnpm leak-check` covers tests and docs and passes
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-096 — Import robustness
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-027 (Partial and overlapping exports)
+
+From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Leave unplaced share spans out of chat counts. Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.
+
+**Done when:**
+- [ ] Each case above has a test
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-097 — Game definition checks before more games
+
+**Labels:** `area:games`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-025 (First real data publish)
+
+From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Limit `raw` and `meta` strings to digits, punctuation and emoji. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).
+
+**Done when:**
+- [ ] Each case above has a test
+- [ ] Adding a game with an invalid tag fails the registry test
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-098 — Small web and repo fixes from the M1 review
+
+**Labels:** `area:web`, `area:infra`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-025 (First real data publish)
+
+Web: show "Updated" in the visitor's own date, not UTC; give tied players the same rank; fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's "require up to date" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.
+
+**Done when:**
+- [ ] Each item done or consciously declined in the pull request
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ## M3 · Scoring and stats engine
 

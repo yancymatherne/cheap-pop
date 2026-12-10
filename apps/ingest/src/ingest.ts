@@ -30,7 +30,7 @@ export interface IngestOptions {
   root: string;
   /** Path to the WhatsApp export. */
   exportFile: string;
-  /** The exporting phone's time zone. */
+  /** The exporting phone's time zone, for reading the export's timestamps. */
   timeZone: string;
   dateOrder?: DateOrder;
   /** Stop after writing `data/`: no commit, no push. */
@@ -79,7 +79,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     return { status: "failed", reason };
   };
   const git = (...args: string[]) =>
-    execFileSync("git", args, { cwd: options.root, encoding: "utf8" }).trim();
+    execFileSync("git", args, { cwd: options.root, encoding: "utf8", stdio: "pipe" }).trim();
   const branch = options.branch ?? "main";
   const dataDir = join(options.root, "data");
 
@@ -93,9 +93,21 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
         "Other changes are staged. Commit or unstage them first: only data/ is published.",
       );
     }
-    git("fetch", "--quiet", "origin", branch);
+    try {
+      git("fetch", "--quiet", "origin", branch);
+    } catch {
+      return fail("Could not reach origin. Check the connection and run again.");
+    }
     if (git("rev-list", "--count", `HEAD..origin/${branch}`) !== "0") {
       return fail(`${branch} is behind origin. Pull first.`);
+    }
+    // Pushing HEAD would publish these too, without a pull request or CI.
+    const ahead = git("rev-list", "--count", `origin/${branch}..HEAD`);
+    if (ahead !== "0") {
+      return fail(
+        `${branch} has ${ahead} commit(s) that are not on origin. Publish only on top of origin: ` +
+          "move them to a branch and open a pull request, then run again.",
+      );
     }
   }
 
@@ -131,7 +143,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     }
 
     // 4. Build, then check in a temporary folder before touching the repo.
-    files = buildData({ messages, run, aliases, timeZone: options.timeZone, games: gameList });
+    files = buildData({ messages, run, aliases, games: gameList });
     const staging = mkdtempSync(join(tmpdir(), "cheap-pop-data-"));
     try {
       writeData(join(staging, "data"), files);
@@ -216,14 +228,23 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     git("reset", "--quiet");
     return fail("Something outside data/ was staged; nothing was committed.");
   }
-  const added = [...files.gameResults.values()].reduce((n, f) => n + f.results.length, 0);
+  const total = [...files.gameResults.values()].reduce((n, f) => n + f.results.length, 0);
   git(
     "commit",
     "--quiet",
     "-m",
-    `Update data: ${added} results, through ${files.manifest.lastUpdated.slice(0, 10)}`,
+    `Update data: ${total} results, through ${files.manifest.lastUpdated.slice(0, 10)}`,
   );
-  git("push", "--quiet", "origin", `HEAD:${branch}`);
+  try {
+    git("push", "--quiet", "origin", `HEAD:${branch}`);
+  } catch (error) {
+    // Undo the commit so the next run sees data/ as changed and publishes it.
+    git("reset", "--quiet", "HEAD~1");
+    const said = String(Object(error).stderr ?? "").trim();
+    return fail(
+      `The push failed, so the commit was undone. data/ is written; run again.${said ? `\n${said}` : ""}`,
+    );
+  }
   log(`\nPublished: ${git("log", "--oneline", "-1")}`);
   return { status: "published" };
 }

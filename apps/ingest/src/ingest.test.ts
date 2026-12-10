@@ -108,6 +108,35 @@ describe("ingest", () => {
     expect(outcome.reason).toContain("Other changes are staged");
   });
 
+  test("refuses to publish when main has commits that are not on origin", async () => {
+    const { root, origin, options } = setup();
+    writeFileSync(join(root, "wip.txt"), "work in progress\n");
+    git(root, "add", "wip.txt");
+    git(root, "commit", "-q", "-m", "local wip");
+
+    expect(await ingest(options({ yes: true }))).toMatchObject({
+      status: "failed",
+      reason: expect.stringContaining("1 commit(s) that are not on origin"),
+    });
+    expect(git(origin, "log", "--oneline", "main").split("\n")).toHaveLength(1);
+  });
+
+  test("a failed push undoes the commit, and the next run publishes", async () => {
+    const { root, origin, options } = setup();
+    const hook = join(origin, "hooks", "pre-receive");
+    writeFileSync(hook, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+
+    expect(await ingest(options({ yes: true }))).toMatchObject({
+      status: "failed",
+      reason: expect.stringContaining("The push failed"),
+    });
+    expect(git(root, "log", "--oneline").split("\n")).toHaveLength(1);
+
+    writeFileSync(hook, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    expect(await ingest(options({ yes: true }))).toEqual({ status: "published" });
+    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data");
+  });
+
   test("refuses to publish from another branch", async () => {
     const { root, options } = setup();
     git(root, "checkout", "-q", "-b", "feature");

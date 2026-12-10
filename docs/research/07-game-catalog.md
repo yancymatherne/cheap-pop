@@ -235,6 +235,20 @@ Krillion #145 🦐
 |------|--------------------|--------|
 | (none yet) | Every game the group mentioned so far has at least one real sample. New games will surface in the Falls Count Anywhere report. | |
 
+## Reset times
+
+When each game's new puzzle appears. Results never depend on it, since every share names its puzzle; it matters later for countdowns ("streak at risk", "time after reset", the map's reset wave), which is when it becomes a game setting. Checked December 2026.
+
+| Reset | Games | Source |
+| --- | --- | --- |
+| Midnight, the player's local time | Wordle, Connections, Strands, Quordle | NYT guides; Quordle from secondary sources |
+| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion | [GeoSports](https://geosports.app/how-it-works) states it; Krillion from a guide |
+| 3am Eastern | Spelling Bee (and Letter Boxed) | NYT guides |
+| 10pm Eastern the evening before; 6pm on weekends | The Mini | NYT guides, which disagree on the exact days |
+| Not published | Tightrope, Revealed, The Loop, MapTap, digit.party | One unofficial source says midnight for Tightrope |
+
+In the group's export (Dec 2026), none of about 1,100 shares from the seven dated games was posted before Central midnight of its printed date, so none of them opens early (for example at midnight UTC).
+
 ## Data model implications
 
 - `rounds: { value?: number; max?: number; tier?: string }[]`, so it covers numeric round scores (MapTap), tier emojis (GeoGames, Krillion, The Loop), correct/wrong (Tightrope) and grid rows (Connections).

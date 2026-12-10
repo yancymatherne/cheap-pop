@@ -68,7 +68,7 @@ issue("CH-009", "README: quick start and development", "M0", ["area:docs", "type
       ["CH-007", "CH-008"], ["arch"])
 
 # ---------------- M1 Thin end-to-end
-epic("CH-010", "M1", ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-093", "CH-025"])
+epic("CH-010", "M1", ["CH-011", "CH-013", "CH-014", "CH-015", "CH-016", "CH-018", "CH-019", "CH-020", "CH-021", "CH-022", "CH-023", "CH-093", "CH-025", "CH-094"])
 issue("CH-011", "Core types and published data contract", "M1", ["area:core", "type:feature"],
       "`packages/core`: types for `Result` (incl. `rounds: {value?, max?, tier?}[]`, `meta`), `ChatDay`, `Context`, and `define*` helper signatures. `packages/schema`: strict zod schemas for `manifest.json`, `results/<year>.json`, `chat-stats.json` with `schemaVersion`; unknown fields rejected (the publish whitelist).",
       ["Types and schemas exported with TSDoc", "An extra field fails validation in a test", "Schema version constant", "Unit tests for helpers"],
@@ -120,11 +120,15 @@ issue("CH-093", "Data files named by kind and year", "M1", ["area:core", "area:i
       "Before the first publish, flatten `data/` and name every file for what it holds: `manifest.json`, `game-results-<year>.json`, `chat-stats-<year>.json` (chat stats split by year like results). Each file carries `kind` (`manifest`, `game-results`, `chat-stats`) and, for yearly files, `year`; validation rejects a file whose `kind` or `year` does not match its name. The manifest lists `gameResultYears` and `chatStatsYears`. `schemaVersion` stays 1 (never published). Update core types, schemas, the web data client, sample data, the ingest builder and the docs.",
       ["`data/` holds only `manifest.json`, `game-results-<year>.json` and `chat-stats-<year>.json`", "Every file's `kind` and `year` match its name, checked by validation", "Chat stats split by year and fetched by date range like results", "A date range across New Year reads both years' files"],
       ["CH-022"], ["pipe", "arch"])
+issue("CH-094", "Pre-release fixes from the M1 review", "M1", ["area:ingest", "area:web", "area:docs", "type:chore"],
+      "Fixes from the review of everything built in M1, before tagging v0.1.0. (1) `pnpm ingest` refuses to start when `main` is ahead of origin, so it never pushes unrelated local commits, and a failed push is reported with what to do instead of a stack trace. (2) `pnpm check` runs the leak check, as CI does. (3) README status and stale research docs and ADR-001 updated to what M1 built. (4) Recent results on phones keeps player names readable at 320-414px. (5) Android system lines that contain a colon (\"changed the subject from ... to ...: ...\") are not read as messages from a made-up sender. (6) A leaderboard day is a calendar day in `America/Los_Angeles`, one fixed zone set in `@cheap-pop/core`: results go on their puzzle's date, chat on the Pacific date it was sent, so re-runs no longer depend on the laptop's zone. `--tz` only reads export timestamps. Record known game reset times in the game catalog. (7) Merges are resolved once, at ingest: remove the web's second resolve; delete the core example test. Review findings that can wait are added to the M2 plan.",
+      ["`pnpm ingest` refuses when `main` is ahead of origin, and reports a failed push clearly", "`pnpm check` includes the leak check", "README and docs describe M1 as built", "Recent results shows player names at 320px", "A subject-change line with a colon creates no sender", "Chat days follow `America/Los_Angeles`, and a re-run with the laptop in another zone writes identical files", "The web no longer resolves merges itself", "Deferred review findings are in the M2 plan"],
+      ["CH-025"], ["pipe", "arch", "cat"])
 
 # ---------------- M2 Ingest done properly
-epic("CH-026", "M2", ["CH-027", "CH-029", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035"])
+epic("CH-026", "M2", ["CH-027", "CH-029", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-095", "CH-096", "CH-097", "CH-098"])
 issue("CH-027", "Partial and overlapping exports", "M2", ["area:ingest", "type:feature"],
-      "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`).",
+      "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`). The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
       ["CH-016", "CH-018"], ["pipe"])
 issue("CH-029", "Unknown-score report (Falls Count Anywhere)", "M2", ["area:ingest", "type:feature"],
@@ -151,6 +155,22 @@ issue("CH-035", "Decision: duplicates, corrections and forwarded results", "M2",
       "Rules for posting the same puzzle twice, correcting a post, and posting someone else's result.",
       ["ADR merged"],
       ["CH-008"], ["open"])
+issue("CH-095", "Leak check hardening", "M2", ["area:ingest", "type:chore"],
+      "From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, and accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.",
+      ["Each case above has a test", "`pnpm leak-check` covers tests and docs and passes"],
+      ["CH-025"], ["pipe"])
+issue("CH-096", "Import robustness", "M2", ["area:ingest", "type:chore"],
+      "From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Leave unplaced share spans out of chat counts. Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.",
+      ["Each case above has a test"],
+      ["CH-027"], ["pipe"])
+issue("CH-097", "Game definition checks before more games", "M2", ["area:games", "type:chore"],
+      "From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Limit `raw` and `meta` strings to digits, punctuation and emoji. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).",
+      ["Each case above has a test", "Adding a game with an invalid tag fails the registry test"],
+      ["CH-025"], ["cat", "score"])
+issue("CH-098", "Small web and repo fixes from the M1 review", "M2", ["area:web", "area:infra", "type:chore"],
+      "Web: show \"Updated\" in the visitor's own date, not UTC; give tied players the same rank; fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.",
+      ["Each item done or consciously declined in the pull request"],
+      ["CH-025"], ["arch"])
 
 # ---------------- M3 Scoring and stats engine
 epic("CH-036", "M3", ["CH-037", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-043", "CH-044", "CH-045", "CH-046"])

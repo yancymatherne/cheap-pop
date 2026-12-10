@@ -52,7 +52,7 @@ Elo was considered and dropped: a black box to the friends and slow to settle.
 
 A grid of **category × period**.
 
-- **Periods:** day, week, month, all-time. Bucketed by **puzzle date**, not posting time.
+- **Periods:** day, week, month, all-time. Bucketed by **puzzle date**, not posting time; chat by the Pacific date it was sent (see "Days" in [02](02-data-pipeline-and-privacy.md)).
 - **Calendar periods, not rolling windows:** a week runs **Monday to Sunday**, a month is the calendar month, a year the calendar year. Rolling windows were rejected because they never close, so nobody can win one, and week-based badges ("Undisputed", "Cutting a Promo") need fixed weeks. Puzzle dates are plain dates, so no time zone is involved.
 - **Weeks are keyed by their Monday's date and labeled by date range** ("Dec 28 – Jan 3"), never by ISO week number, which mislabels weeks around New Year (Dec 28, 2026 – Jan 3, 2027 is ISO week 53 of 2026). A week that spans New Year is one week, read from both years' files.
 - **Categories:** Puzzler Rating, average daily score, games played, days active, wins, solve rate, longest streak, first to post, plus one board per game.

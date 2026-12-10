@@ -10,7 +10,7 @@ Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsAp
 
 ## Status
 
-The foundations are in place: the workspace, tooling, CI and the deploy pipeline. The live site is a placeholder page for now. Parsing, scoring and the real screens are being built milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+The first milestone works end to end for one game: `pnpm ingest` reads a WhatsApp export into a local store, parses GeoSports results, and publishes `data/` behind a schema whitelist and a leak check, and the live site shows a GeoSports leaderboard and the latest results. The other games, scoring and the real screens come milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
 
 ## Quick start
 
@@ -40,7 +40,7 @@ Run these from the repo root.
 | `pnpm test`                      | Runs the tests once                                                                                                                       |
 | `pnpm typecheck`                 | Type-checks every package                                                                                                                 |
 | `pnpm format`                    | Formats the code with Prettier                                                                                                            |
-| `pnpm check`                     | Everything CI runs: typecheck, lint, format check, tests, build                                                                           |
+| `pnpm check`                     | Everything CI runs: typecheck, lint, format check, tests, leak check, build                                                               |
 | `pnpm ingest <file> [--dry-run]` | Imports a WhatsApp export, rebuilds `data/`, checks it, and commits and pushes `data/` after asking (`--dry-run` stops before committing) |
 | `pnpm inspect-export <file>`     | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                        |
 | `pbpaste \| pnpm parse-share`    | Shows what the game parsers read from a pasted message                                                                                    |
@@ -55,8 +55,6 @@ Run these from the repo root.
 
 Raw messages, phone numbers, WhatsApp IDs and real names are never committed or published.
 
-Steps 1 to 3 are not built yet; the plan for them is in [`docs/research`](docs/research/README.md).
-
 ## Layout
 
 ```
@@ -67,7 +65,6 @@ packages/schema  zod contracts for facts and published files
 packages/games   One folder per game: parser, points, metadata
 packages/stats   Metrics, leaderboards, achievements, records
 data/            Published JSON only, written by ingest
-scripts/         Repo scripts
 docs/            Research, design mockups, plan and decisions
 ```
 

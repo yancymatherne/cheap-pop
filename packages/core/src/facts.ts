@@ -25,6 +25,17 @@ export type GameId = string;
 export type IsoDate = string;
 
 /**
+ * The zone that defines a leaderboard day: midnight to midnight here.
+ *
+ * Results go on their puzzle's own date, whatever its reset time. Anything that only
+ * has a moment, such as a chat message, goes on the date it was sent in this zone. One
+ * fixed zone keeps the days the same for everyone and for every run of ingest. Pacific
+ * midnight is late evening or early morning for the rest of North America, so a late
+ * message still counts for the day it belongs to.
+ */
+export const LEADERBOARD_TIME_ZONE = "America/Los_Angeles";
+
+/**
  * One step of a result, for games that report more than a single score.
  *
  * It covers numeric round scores (`value`, `max`), tier emojis (`tier`),
@@ -93,7 +104,10 @@ export interface Result<Meta extends ResultMeta = ResultMeta> {
   postedLocalHour?: number;
 }
 
-/** How much one player said in the chat on one day. Counts only; never any text. */
+/**
+ * How much one player said in the chat on one leaderboard day (see
+ * {@link LEADERBOARD_TIME_ZONE}). Counts only; never any text.
+ */
 export interface ChatDay {
   date: IsoDate;
   player: PlayerId;

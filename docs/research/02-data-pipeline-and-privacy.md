@@ -79,7 +79,15 @@ players:
 - Names are **random, not derived from a hash of the number**: phone numbers are a small space, so a hash could be brute-forced back.
 - To merge, move the senders into the surviving player's list and set the absorbed entry's `mergedInto` to the survivor's ID. The survivor keeps their ID; the absorbed ID is published as merged so old links still resolve. History follows on the next rebuild.
 - The same sender listed under two players is a **hard error**.
-- Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates.
+- Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates. It is used only for posting-hour stats, and only when the player agreed to publish it.
+
+## Days
+
+- A **leaderboard day** runs midnight to midnight in one fixed zone, `America/Los_Angeles` (`LEADERBOARD_TIME_ZONE` in `@cheap-pop/core`).
+- A **result** goes on its puzzle's own date, read from the share (a printed date, or a puzzle number counted from the game's epoch). When the game resets does not matter: puzzle #123 for Dec 8 is on Dec 8.
+- A **chat message** goes on the Pacific date it was sent, for every player. Pacific midnight is 2am Central and 3am Eastern, so late-night chat still counts for its day, and the group rarely posts before then. One zone keeps days the same for everyone and makes a rebuild give the same files wherever ingest runs.
+- `--tz` is only the zone of the phone that made the export, needed to read its timestamps.
+- "Today" in the site is the visitor's own date. It never affects scoring.
 
 ## Identifiers
 
@@ -117,7 +125,8 @@ The exact contract, including the limits on every text field, is the zod schemas
 3. **Leak check** before commit: scan everything to be published for phone-number-like strings and for every real name/sender in `aliases.yaml`; abort on any match.
 4. The leak check also scans **test fixtures** (they must be anonymized real messages) and runs in CI.
    - Implemented as `pnpm leak-check` (`apps/ingest/src/leak`). It covers `data/` and every `fixtures`, `sample-data` and `__snapshots__` folder. Pattern rules: phone-number-like digits (numbers that cannot be real, such as US 555-01xx, area code 555 and UK 07700 900xxx, are allowed), WhatsApp mentions (`@` plus invisible marks, or `@` plus a number) and hex strings of 32 or more characters. Locally it adds every sender in `aliases.yaml` and the store, and every name mentioned in the raw exports, except published names and names under three letters. Findings are printed masked.
-   - It runs in CI, in a pre-commit hook (`.githooks/pre-commit`; `pnpm install` sets `core.hooksPath` through the `prepare` script), and publishing calls `assertNoLeaks` before writing anything. The hook scans the staged version of each file (`pnpm leak-check --staged`), so it checks exactly what the commit will hold; `git commit --no-verify` skips it.
+   - It runs in CI, in `pnpm check`, in a pre-commit hook (`.githooks/pre-commit`; `pnpm install` sets `core.hooksPath` through the `prepare` script), and in `pnpm ingest`, which scans the built files and the repo before it changes `data/`. The hook scans the staged version of each file (`pnpm leak-check --staged`), so it checks exactly what the commit will hold; `git commit --no-verify` skips it.
+   - **Real names are only checked on the owner's laptop** (the hook, `pnpm check` and ingest), because the names live in `~/.cheap-pop` and CI does not have them. CI runs the pattern rules only. So a commit that skips the laptop's checks (`--no-verify`, an edit in GitHub's web editor, another machine) is checked for patterns but not names. Accepted for a one-owner repo; giving CI the names through an Actions secret is the fix if that changes.
 5. Location is published only at the configured precision (city at most) with rounded coordinates. Confirm with friends before publishing locations.
 6. The site is **public** (free Pages requires a public repo), so assume everything in `data/` is world-readable.
 7. Git history is hard to scrub, so the checks run **before** every commit, not after.

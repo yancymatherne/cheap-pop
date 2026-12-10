@@ -32,7 +32,7 @@ Decisions still to make before or during implementation.
 - [ ] Krillion: emoji → rarity tier → points mapping, and the meaning of the title emoji (🦐).
 - [ ] Points mapping for 0–1,000 score games: linear (÷10) or a table, plus perfect and botch rules per game.
 - [ ] How far back the chat goes and whether old formats differ.
-- [ ] Confirm `whatsapp-chat-parser` handles the exporting phone's locale.
+- [x] Reading the exporting phone's locale: our own reader replaced `whatsapp-chat-parser` (see [02](02-data-pipeline-and-privacy.md)).
 
 ## Privacy and people
 

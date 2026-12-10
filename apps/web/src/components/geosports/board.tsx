@@ -34,13 +34,13 @@ function Notice({ title, children }: { title: string; children: React.ReactNode 
 function PlayerName({ player }: { player: Player | undefined }) {
   if (!player) return <span className="text-muted-foreground">Unknown</span>;
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="flex min-w-0 items-center gap-2">
       <span
         aria-hidden="true"
         className="size-2.5 shrink-0 rounded-full"
         style={{ backgroundColor: player.color }}
       />
-      {player.name}
+      <span className="truncate">{player.name}</span>
     </span>
   );
 }
@@ -88,13 +88,13 @@ export function GeoSportsBoard() {
               <th scope="col" className="py-2 font-normal">
                 Player
               </th>
-              <th scope="col" className="py-2 text-right font-normal">
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
                 Played
               </th>
-              <th scope="col" className="py-2 text-right font-normal">
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
                 Best
               </th>
-              <th scope="col" className="py-2 text-right font-normal">
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
                 Average
               </th>
             </tr>
@@ -102,7 +102,7 @@ export function GeoSportsBoard() {
           <tbody>
             {standings.map((row, index) => (
               <tr key={row.player.id} className="border-b last:border-0">
-                <td className="py-2 text-muted-foreground tabular-nums">{index + 1}</td>
+                <td className="py-2 pr-2 text-muted-foreground tabular-nums">{index + 1}</td>
                 <td className="py-2 font-medium">
                   <PlayerName player={row.player} />
                 </td>
@@ -125,13 +125,14 @@ export function GeoSportsBoard() {
           {recent.map((result) => (
             <li key={`${result.puzzle}|${result.player}`} className="flex items-center gap-3 py-2">
               <span className="w-14 shrink-0 text-muted-foreground">{formatDay(result.date)}</span>
-              <span className="min-w-0 flex-1 truncate font-medium">
+              <span className="min-w-0 flex-1 font-medium">
                 <PlayerName player={players.get(result.player)} />
               </span>
-              <span className="shrink-0 tracking-tight" aria-hidden="true">
+              {/* Decorative, and the first thing to go on a narrow screen. */}
+              <span className="hidden shrink-0 tracking-tight sm:inline" aria-hidden="true">
                 {result.rounds?.map((round) => round.tier).join("")}
               </span>
-              <span className="w-24 shrink-0 text-right tabular-nums">{result.raw}</span>
+              <span className="shrink-0 text-right tabular-nums sm:w-24">{result.raw}</span>
             </li>
           ))}
         </ul>

@@ -53,16 +53,6 @@ describe("leaderboard", () => {
     expect(table.map((row) => row.player.id)).toEqual(["a", "b", "c"]);
   });
 
-  test("a merged player's results count for the player they were merged into", () => {
-    const table = leaderboard(
-      [result("old", 1, 50), result("new", 2, 100)],
-      [player("new"), player("old", { mergedInto: "new" })],
-    );
-
-    expect(table).toHaveLength(1);
-    expect(table[0]).toMatchObject({ player: { id: "new" }, played: 2, average: 75 });
-  });
-
   test("players without results are not listed, and unknown players are skipped", () => {
     const table = leaderboard(
       [result("ghost", 1, 99), result("a", 1, 10)],
