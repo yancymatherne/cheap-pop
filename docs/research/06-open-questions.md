@@ -12,7 +12,7 @@ Decisions still to make before or during implementation.
 - [ ] Puzzler Rating offsets/multipliers per component, and what counts as a bottom-tier "botch" per game type.
 - [ ] Fourth component: Botch % (current choice) vs head-to-head win rate.
 - [ ] Minimum games for skill boards per period.
-- [ ] Which group time zone defines "week" boundaries, or purely puzzle dates?
+- [x] Which group time zone defines "week" boundaries, or purely puzzle dates? **Puzzle dates; calendar weeks, Monday to Sunday** (see [03](03-scoring-stats-achievements.md#leaderboards)).
 
 ## Title belt
 
