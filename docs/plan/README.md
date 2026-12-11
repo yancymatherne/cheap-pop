@@ -26,7 +26,7 @@ python3 docs/plan/tools/generate.py docs/plan
 |-----------|------|
 | M0 Foundations | Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene |
 | M1 Thin end-to-end (GeoSports) | One game from export to a live page, privacy guardrails before any real data |
-| M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first |
+| M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first: GeoHistory and GeoScreen (#55), Tightrope (#58), Revealed (#62), MapTap (#57), Connections (#56), digit.party (#59), The Loop (#63), Krillion (#60), then Discover (#61) |
 | M3 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results |
 | M4 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
 | M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |

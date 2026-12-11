@@ -231,9 +231,12 @@ Krillion #145 🦐
 
 ### Not yet sampled
 
+Unparsed games still turn up in `pnpm unknown-scores` (Falls Count Anywhere). Posts per game in the real export, Sep–Dec 2026, which set the parser order: GeoHistory 163, GeoScreen 123, MapTap 175, Revealed 157, Connections 148, Tightrope 136, a share that opens with a grid (likely digit.party) about 127, The Loop 78, Krillion 33.
+
 | Game | What we know (web) | Needed |
 |------|--------------------|--------|
-| (none yet) | Every game the group mentioned so far has at least one real sample. New games will surface in the Falls Count Anywhere report. | |
+| Time Machine | Seen in the Falls Count Anywhere report (about 11 posts, Sep–Nov 2026, 2 players) | A sample; part of Discover (CH-069) |
+| catfishing.net | Seen in the report (5 posts, Nov–Dec 2026, 2 players) | A sample; part of Discover (CH-069) |
 
 ## Reset times
 
