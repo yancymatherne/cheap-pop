@@ -163,6 +163,7 @@ describe("ingest", () => {
           perfect: false,
         })),
       points: { v: 1, of: () => 0 },
+      score: { label: "score", of: () => undefined },
       botch: () => false,
     });
 

@@ -115,5 +115,6 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
     better: "higher",
     parse: (text) => parseGeoGames(config, text),
     points: { v: 1, of: (share) => (share.meta?.score ?? 0) / 10 },
+    score: { label: "score", max: MAX, of: (result) => result.meta?.score },
     botch: (share) => (share.meta?.score ?? 0) < 600,
   });

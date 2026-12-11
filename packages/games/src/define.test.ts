@@ -10,6 +10,7 @@ const base: GameDef = {
   better: "lower",
   parse: () => [],
   points: { v: 1, of: () => 50 },
+  score: { label: "guesses", of: (result) => result.attempts },
   botch: () => false,
 };
 
@@ -25,6 +26,7 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
     better: "higher",
     parse: () => [],
     points: { v: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
+    score: { label: "score", max: config.max, of: () => undefined },
     botch: (share) => Number(share.raw) < config.max * 0.4,
   });
 

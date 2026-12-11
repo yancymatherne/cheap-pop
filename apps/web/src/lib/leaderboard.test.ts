@@ -1,6 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { leaderboard } from "./leaderboard";
+import { leaderboard, type Scale } from "./leaderboard";
 
 const player = (id: string, extra: Partial<Player> = {}): Player => ({
   id,
@@ -19,6 +19,12 @@ const result = (who: string, day: number, points: number): Result => ({
   points,
   solved: true,
   perfect: false,
+});
+
+// A result with a guess count, or a fail with none.
+const withGuesses = (who: string, day: number, attempts?: number): Result => ({
+  ...result(who, day, 50),
+  ...(attempts === undefined ? { solved: false } : { attempts }),
 });
 
 describe("leaderboard", () => {
@@ -64,5 +70,29 @@ describe("leaderboard", () => {
 
   test("nothing in, nothing out", () => {
     expect(leaderboard([], [player("a")])).toEqual([]);
+  });
+
+  test("ranks on a game's own scale, lower is better, skipping results without a value", () => {
+    // A fail has no guess count: it counts as played but not in the average.
+    const guesses: Scale = { of: (r) => r.attempts, better: "lower" };
+    const table = leaderboard(
+      [
+        withGuesses("a", 1, 4),
+        withGuesses("a", 2, 3),
+        withGuesses("b", 1, 5),
+        withGuesses("b", 2),
+        withGuesses("c", 1),
+      ],
+      [player("a"), player("b"), player("c")],
+      guesses,
+    );
+
+    expect(table.map((row) => [row.player.id, row.played, row.average, row.best.attempts])).toEqual(
+      [
+        ["a", 2, 3.5, 3],
+        ["b", 2, 5, 5],
+        ["c", 1, undefined, undefined],
+      ],
+    );
   });
 });
