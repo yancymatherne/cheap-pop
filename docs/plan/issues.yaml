@@ -581,7 +581,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-099", "CH-097", "CH-095", "CH-029", "CH-070", "CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069"]
+    sub_issues: ["CH-099", "CH-097", "CH-095", "CH-029", "CH-070", "CH-059", "CH-063", "CH-064", "CH-062", "CH-061", "CH-066", "CH-065", "CH-067", "CH-068", "CH-069"]
     refs: []
     body: "A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -645,26 +645,6 @@ issues:
     refs: ["docs/research/07-game-catalog.md"]
     body: "Two GeoGames family configs: GeoHistory (\ud83d\udcdc theme tier, geohistory.gg) and GeoScreen (\ud83c\udfac theme tier, geoscreen.gg)."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
-  - id: CH-061
-    title: "NYT family helper and Connections"
-    milestone: M2
-    labels: ["area:games", "type:feature"]
-    epic: "CH-058"
-    blocked_by: ["CH-014", "CH-070", "CH-099"]
-    sub_issues: []
-    refs: ["docs/research/07-game-catalog.md"]
-    body: "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first."
-    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
-  - id: CH-062
-    title: "MapTap"
-    milestone: M2
-    labels: ["area:games", "type:feature"]
-    epic: "CH-058"
-    blocked_by: ["CH-014", "CH-070", "CH-099"]
-    sub_issues: []
-    refs: ["docs/research/07-game-catalog.md"]
-    body: "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears."
-    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
   - id: CH-063
     title: "Britannica family helper and Tightrope"
     milestone: M2
@@ -685,15 +665,25 @@ issues:
     refs: ["docs/research/07-game-catalog.md"]
     body: "Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
-  - id: CH-065
-    title: "The Loop"
+  - id: CH-062
+    title: "MapTap"
     milestone: M2
     labels: ["area:games", "type:feature"]
     epic: "CH-058"
-    blocked_by: ["CH-063", "CH-068"]
+    blocked_by: ["CH-014", "CH-070", "CH-099"]
     sub_issues: []
     refs: ["docs/research/07-game-catalog.md"]
-    body: "Subject and date line, \u2705 result, five circles (meaning from CH-068)."
+    body: "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
+  - id: CH-061
+    title: "NYT family helper and Connections"
+    milestone: M2
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-014", "CH-070", "CH-099"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
   - id: CH-066
     title: "digit.party"
@@ -704,6 +694,16 @@ issues:
     sub_issues: []
     refs: ["docs/research/07-game-catalog.md"]
     body: "Numbered by day; raw points and percent of the daily max; points from percent."
+    done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
+  - id: CH-065
+    title: "The Loop"
+    milestone: M2
+    labels: ["area:games", "type:feature"]
+    epic: "CH-058"
+    blocked_by: ["CH-063", "CH-068"]
+    sub_issues: []
+    refs: ["docs/research/07-game-catalog.md"]
+    body: "Subject and date line, \u2705 result, five circles (meaning from CH-068)."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
   - id: CH-067
     title: "Krillion"

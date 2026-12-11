@@ -118,12 +118,12 @@ flowchart TD
   CH029["CH-029<br/>Unknown-score report (Falls Count Anywhere)"]
   CH070["CH-070<br/>Scaffold command for new games"]
   CH059["CH-059<br/>GeoHistory and GeoScreen"]
-  CH061["CH-061<br/>NYT family helper and Connections"]
-  CH062["CH-062<br/>MapTap"]
   CH063["CH-063<br/>Britannica family helper and Tightrope"]
   CH064["CH-064<br/>Revealed"]
-  CH065["CH-065<br/>The Loop"]
+  CH062["CH-062<br/>MapTap"]
+  CH061["CH-061<br/>NYT family helper and Connections"]
   CH066["CH-066<br/>digit.party"]
+  CH065["CH-065<br/>The Loop"]
   CH067["CH-067<br/>Krillion"]
   CH068["CH-068<br/>Decision: game-specific constants"]
   CH069["CH-069<br/>Discover games from the full export"]
@@ -140,21 +140,21 @@ flowchart TD
   CH015 --> CH059
   CH070 --> CH059
   CH099 --> CH059
-  CH014 --> CH061
-  CH070 --> CH061
-  CH099 --> CH061
-  CH014 --> CH062
-  CH070 --> CH062
-  CH099 --> CH062
   CH014 --> CH063
   CH070 --> CH063
   CH099 --> CH063
   CH063 --> CH064
-  CH063 --> CH065
-  CH068 --> CH065
+  CH014 --> CH062
+  CH070 --> CH062
+  CH099 --> CH062
+  CH014 --> CH061
+  CH070 --> CH061
+  CH099 --> CH061
   CH014 --> CH066
   CH070 --> CH066
   CH099 --> CH066
+  CH063 --> CH065
+  CH068 --> CH065
   CH014 --> CH067
   CH070 --> CH067
   CH099 --> CH067

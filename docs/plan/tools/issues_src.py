@@ -259,7 +259,11 @@ issue("CH-092", "README: screenshots, how it works and ingest guide", "M5", ["ar
       ["CH-009", "CH-025", "CH-057"], ["req", "pipe", "ux"])
 
 # ---------------- M2 Every game, visible
-epic("CH-058", "M2", ["CH-099", "CH-097", "CH-095", "CH-029", "CH-070", "CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069"])
+# Parsers in the order of the unknown-score report on the real export (Sep-Dec 2026),
+# most posts first, after their blockers: GeoHistory + GeoScreen 286, Tightrope 136 which
+# unlocks Revealed 157, MapTap 175, Connections 148, digit.party ~127, The Loop 78,
+# Krillion 33. Discover (CH-069) last.
+epic("CH-058", "M2", ["CH-099", "CH-097", "CH-095", "CH-029", "CH-070", "CH-059", "CH-063", "CH-064", "CH-062", "CH-061", "CH-066", "CH-065", "CH-067", "CH-068", "CH-069"])
 issue("CH-099", "Basic page for any game", "M2", ["area:web", "type:feature"],
       "The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.",
       ["Check: `pnpm dev`, open the home page, see every game in the manifest listed with its result count, and open each one's page", "A game with no results shows an empty state; an unknown `?id=` shows a not-found message", "Works at 320 px and on desktop"],
@@ -282,24 +286,24 @@ issue("CH-070", "Scaffold command for new games", "M2", ["area:games", "type:cho
       ["CH-013", "CH-008", "CH-097", "CH-095", "CH-029"], ["arch"])
 issue("CH-059", "GeoHistory and GeoScreen", "M2", ["area:games", "type:feature"],
       "Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).", PARSER_DONE, ["CH-015", "CH-070", "CH-099"], ["cat"])
-issue("CH-061", "NYT family helper and Connections", "M2", ["area:games", "type:feature"],
-      "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.",
-      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
-issue("CH-062", "MapTap", "M2", ["area:games", "type:feature"],
-      "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.",
-      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
 issue("CH-063", "Britannica family helper and Tightrope", "M2", ["area:games", "type:feature"],
       "Title/date/letter header handling; nine ✅/💔 rounds; total score with time decay.",
       PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
 issue("CH-064", "Revealed", "M2", ["area:games", "type:feature"],
       "Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline.",
       PARSER_DONE, ["CH-063"], ["cat"])
-issue("CH-065", "The Loop", "M2", ["area:games", "type:feature"],
-      "Subject and date line, ✅ result, five circles (meaning from CH-068).",
-      PARSER_DONE, ["CH-063", "CH-068"], ["cat"])
+issue("CH-062", "MapTap", "M2", ["area:games", "type:feature"],
+      "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.",
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-061", "NYT family helper and Connections", "M2", ["area:games", "type:feature"],
+      "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.",
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
 issue("CH-066", "digit.party", "M2", ["area:games", "type:feature"],
       "Numbered by day; raw points and percent of the daily max; points from percent.",
       PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-065", "The Loop", "M2", ["area:games", "type:feature"],
+      "Subject and date line, ✅ result, five circles (meaning from CH-068).",
+      PARSER_DONE, ["CH-063", "CH-068"], ["cat"])
 issue("CH-067", "Krillion", "M2", ["area:games", "type:feature"],
       "Numbered; total out of 700; seven tier emojis stored raw until the mapping is confirmed.",
       PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])

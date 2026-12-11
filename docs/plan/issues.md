@@ -176,7 +176,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 **Labels:** `area:games`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-013 (games: defineGame, registry and puzzle identity)
-**Blocks:** CH-015, CH-061, CH-062, CH-063, CH-066, CH-067
+**Blocks:** CH-015, CH-063, CH-062, CH-061, CH-066, CH-067
 
 Shared helpers: whitespace and emoji normalization (strip U+FE0F, base code points), the five date shapes seen in samples, keycap digit decoding, high-contrast emoji equivalence.
 
@@ -377,7 +377,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 ### CH-058 — Epic: Every game, visible
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-099, CH-097, CH-095, CH-029, CH-070, CH-059, CH-061, CH-062, CH-063, CH-064, CH-065, CH-066, CH-067, CH-068, CH-069
+**Sub-issues:** CH-099, CH-097, CH-095, CH-029, CH-070, CH-059, CH-063, CH-064, CH-062, CH-061, CH-066, CH-065, CH-067, CH-068, CH-069
 
 A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page. Parent of this milestone's issues (sub-issues).
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-055, CH-100, CH-059, CH-061, CH-062, CH-063, CH-066, CH-067
+**Blocks:** CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -452,7 +452,7 @@ Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, ti
 **Labels:** `area:games`, `type:chore`
 **Epic:** CH-058
 **Blocked by:** CH-013 (games: defineGame, registry and puzzle identity), CH-008 (Repo hygiene, ADRs and ADR-001), CH-097 (Game definition checks before more games), CH-095 (Leak check hardening), CH-029 (Unknown-score report (Falls Count Anywhere))
-**Blocks:** CH-059, CH-061, CH-062, CH-063, CH-066, CH-067, CH-069
+**Blocks:** CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-069
 
 `pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.
 
@@ -469,41 +469,6 @@ Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, ti
 **Blocked by:** CH-015 (GeoGames family helper and GeoSports), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
 
 Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-061 — NYT family helper and Connections
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
-**Blocks:** CH-083
-
-Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-062 — MapTap
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-058
-**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
-
-Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.
 
 **Done when:**
 - [ ] Real samples added as fixtures (anonymized), including edge cases
@@ -550,13 +515,31 @@ Result from the tagline with keycap digits (reveals, hints); lower is better; fa
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
 
-### CH-065 — The Loop
+### CH-062 — MapTap
 
 **Labels:** `area:games`, `type:feature`
 **Epic:** CH-058
-**Blocked by:** CH-063 (Britannica family helper and Tightrope), CH-068 (Decision: game-specific constants)
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
 
-Subject and date line, ✅ result, five circles (meaning from CH-068).
+Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-061 — NYT family helper and Connections
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+**Blocks:** CH-083
+
+Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.
 
 **Done when:**
 - [ ] Real samples added as fixtures (anonymized), including edge cases
@@ -574,6 +557,23 @@ Subject and date line, ✅ result, five circles (meaning from CH-068).
 **Blocked by:** CH-014 (Parsing utilities: normalization, dates, keycaps), CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
 
 Numbered by day; raw points and percent of the daily max; points from percent.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-065 — The Loop
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-058
+**Blocked by:** CH-063 (Britannica family helper and Tightrope), CH-068 (Decision: game-specific constants)
+
+Subject and date line, ✅ result, five circles (meaning from CH-068).
 
 **Done when:**
 - [ ] Real samples added as fixtures (anonymized), including edge cases
