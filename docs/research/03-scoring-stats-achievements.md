@@ -103,7 +103,7 @@ Everything is computed from a small set of **normalized facts** by small plugin 
 ### Facts
 
 - **Result:** player, game, puzzle key, puzzle date, posted time (UTC + player-local hour), raw score, points, `solved`, `perfect`, optional `attempts` / `timeSec` / `hints`, optional `rounds: { value?, max?, tier? }[]` for games with per-question results (numeric round scores, tier emojis, correct/wrong, grid rows; see [07](07-game-catalog.md)), and a typed game-specific `meta` object (e.g. Connections group order, Spelling Bee `queenBee`).
-- `perfect` is defined per game (e.g. all rounds `hit` for geo games, not necessarily the maximum score). The botch cutoff is also per game (e.g. below 400 / 1,000).
+- `perfect` is defined per game (e.g. 0 mistakes for Connections; a score of 1,000 for geo games, since the score each round tier stands for is unknown). The botch cutoff is also per game (e.g. below 400 / 1,000).
 - **ChatDay:** player, date, messages, media.
 - **Context:** players (with time zones) and games (with tags like `timed`, `guesses`, `hints`).
 
