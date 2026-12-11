@@ -180,7 +180,7 @@ describe("ingest", () => {
     const leaky = defineGame({
       ...games[0]!,
       parse: (text) =>
-        games[0]!.parse(text).map((share) => Object.assign(share, { raw: "+44 20 7946 0123" })),
+        games[0]!.parse(text).map((share) => Object.assign(share, { raw: "+44 20 7946 0123" })), // leak-check: fake
     });
 
     const outcome = await ingest(options({ dryRun: true, games: [leaky] }));
@@ -204,5 +204,33 @@ describe("ingest", () => {
     const outcome = await ingest(options({ dryRun: true }));
 
     expect(outcome.reason).toContain("data/notes.json:1  private-name");
+  });
+
+  test("finds names mentioned in the export being ingested, even outside ~/.cheap-pop", async () => {
+    const { root, options } = setup();
+    const exportFile = join(mkdtempSync(join(tmpdir(), "export-")), "chat.txt");
+    writeFileSync(
+      exportFile,
+      `${readFileSync(EXPORT, "utf8")}12/5/26, 9:20 AM - Mel: hi @\u2068~Robin Hale\u2069\n`,
+    );
+    writeFileSync(join(root, "data", "notes.json"), '{"note": "Robin Hale"}');
+
+    const outcome = await ingest(options({ dryRun: true, exportFile }));
+
+    expect(outcome.reason).toContain("data/notes.json:1  private-name  aaaaa aaaa");
+  });
+
+  test("publishes over a data file that holds a name which is now private", async () => {
+    const { root, home, options } = setup();
+    // The last publish used a name that has since become private (it is now mentioned).
+    mkdirSync(join(home, "exports"));
+    writeFileSync(
+      join(home, "exports", "chat.txt"),
+      "12/5/26, 9:16 AM - Mel: hi @\u2068~Priya Shah\u2069",
+    );
+    writeFileSync(join(root, "data", "manifest.json"), '{"name": "Priya Shah"}');
+
+    expect(await ingest(options({ dryRun: true }))).toEqual({ status: "dry-run" });
+    expect(readFileSync(join(root, "data", "manifest.json"), "utf8")).not.toContain("Priya Shah");
   });
 });

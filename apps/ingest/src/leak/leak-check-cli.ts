@@ -1,5 +1,6 @@
 /**
- * Scans what gets published, and the test fixtures, for personal details.
+ * Scans every text file in the repo for personal details (see `isScanned` for the few
+ * it skips).
  *
  *   pnpm leak-check            scans the files on disk
  *   pnpm leak-check --staged   scans what the next commit would hold (the pre-commit hook)
@@ -21,9 +22,10 @@ const root = join(import.meta.dirname, "../../../..");
 const names = privateNames();
 const staged = process.argv.includes("--staged");
 const rules = leakRules(names);
-const findings = staged ? scanStaged(root, rules) : scanFiles(root, filesToScan(root), rules);
+const files = staged ? [] : filesToScan(root);
+const findings = staged ? scanStaged(root, rules) : scanFiles(root, files, rules);
 
-const what = staged ? "staged files" : `${filesToScan(root).length} files`;
+const what = staged ? "staged files" : `${files.length} files`;
 const scope = `${what}, ${names.length} private names from ~/.cheap-pop`;
 if (findings.length > 0) {
   console.error(`Leak check failed (${scope}):\n${formatFindings(findings)}`);

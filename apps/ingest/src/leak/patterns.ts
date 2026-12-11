@@ -23,22 +23,29 @@ export interface LeakRule {
 
 /**
  * Numbers that cannot be real, which tests and fixtures may use: US 555-0100 to
- * 555-0199 in any area code, anything in the unassigned US area code 555, and UK
- * mobile 07700 900000 to 900999.
+ * 555-0199 with or without an area code (`+1 555 0101`), anything in the unassigned US
+ * area code 555, and UK mobile 07700 900000 to 900999.
  */
 export function isFictionalNumber(text: string): boolean {
   const digits = text.replace(/\D/g, "");
   return (
-    /^1?\d{3}55501\d{2}$/.test(digits) ||
+    /^1?(?:\d{3})?55501\d{2}$/.test(digits) ||
     /^1?555\d{7}$/.test(digits) ||
     /^(?:44|0)7700900\d{3}$/.test(digits)
   );
 }
 
-/** A run of digits and separators long enough to be a phone number, and not a date. */
+/**
+ * A run of digits and separators long enough to be a phone number, and not a date or a
+ * row of scores. Scores in a row, as MapTap shares them (`97 93 100 96 95`), are groups
+ * of up to three digits with no leading zero; a phone number has a longer group, a
+ * leading zero or a `+`.
+ */
 function looksLikePhone(match: string): boolean {
   const digits = match.replace(/\D/g, "").length;
-  if (/^\d{4}-\d{2}-\d{2}/.test(match.trim())) return false;
+  const text = match.trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) return false;
+  if (/^[1-9]\d{0,2}(?: (?:0|[1-9]\d{0,2}))+$/.test(text)) return false;
   return match.trimStart().startsWith("+") ? digits >= 7 : digits >= 10;
 }
 
@@ -47,7 +54,9 @@ export const PATTERN_RULES: LeakRule[] = [
   {
     id: "phone-number",
     description: "phone-number-like digits",
-    pattern: /(?<![\w.,])\+?\(?\d[\d ().-]{5,}\d(?![\w,])/g,
+    // Separators: spaces of any kind (no-break and narrow ones too), brackets, dots,
+    // slashes and every dash. The text is NFKC-normalized first (see `scanText`).
+    pattern: /(?<![\w.,])\+?\(?\d[\d\s()./\u2010-\u2015-]{5,}\d(?![\w,])/g,
     allow: (match) => !looksLikePhone(match) || isFictionalNumber(match),
   },
   {
@@ -62,17 +71,23 @@ export const PATTERN_RULES: LeakRule[] = [
   },
 ];
 
-/** Builds a rule matching one private name as a whole word, ignoring case and spacing. */
+/**
+ * Builds a rule matching one private name as a whole word, ignoring case and how its
+ * words are joined: `Mel Jones`, `mel-jones`, `Mel.Jones` and `mel_jones` all match.
+ * The name is NFKC-normalized like the text it is matched against, so a decomposed
+ * `José` matches a composed one.
+ */
 export function nameRule(name: string): LeakRule {
   const words = name
-    .trim()
-    .split(/\s+/)
+    .normalize("NFKC")
+    .split(/[\s._-]+/)
+    .filter((word) => word !== "")
     .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`));
   return {
     id: "private-name",
     description: "a name or number from aliases.yaml or the message store",
     pattern: new RegExp(
-      String.raw`(?<![\p{L}\p{N}])${words.join(String.raw`\s+`)}(?![\p{L}\p{N}])`,
+      String.raw`(?<![\p{L}\p{N}])${words.join(String.raw`[\s._-]+`)}(?![\p{L}\p{N}])`,
       "giu",
     ),
   };

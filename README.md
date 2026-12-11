@@ -44,7 +44,7 @@ Run these from the repo root.
 | `pnpm ingest <file> [--dry-run]` | Imports a WhatsApp export, rebuilds `data/`, checks it, and commits and pushes `data/` after asking (`--dry-run` stops before committing) |
 | `pnpm inspect-export <file>`     | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                        |
 | `pbpaste \| pnpm parse-share`    | Shows what the game parsers read from a pasted message                                                                                    |
-| `pnpm leak-check`                | Scans `data/` and test fixtures for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit   |
+| `pnpm leak-check`                | Scans the repo's text files for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit       |
 
 ## How it works
 

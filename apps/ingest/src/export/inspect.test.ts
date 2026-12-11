@@ -11,7 +11,7 @@ const android = () =>
 describe("mask", () => {
   test("hides letters and digits, keeps the shape", () => {
     expect(mask("Dave Smith")).toBe("aaaa aaaaa");
-    expect(mask("+1 (555) 010-1234")).toBe("+9 (999) 999-9999");
+    expect(mask("+1 (555) 010-1234")).toBe("+9 (999) 999-9999"); // leak-check: fake
     expect(mask("12/5/26, 9:14 AM - José: ok")).toBe("99/9/99, 9:99 aa - aaaa: aa");
   });
 
@@ -55,7 +55,7 @@ describe("summarizeExport", () => {
     );
 
     expect(summary.senders.map((sender) => [sender.kind, sender.shape])).toEqual([
-      ["number", "+9 (999) 999-9999"],
+      ["number", "+9 (999) 999-9999"], // leak-check: fake
       ["name", "aaaa"],
     ]);
   });
@@ -93,7 +93,7 @@ describe("mentions", () => {
   test("are counted by form and shown only as masked shapes", () => {
     const content = [
       "12/13/26, 9:14 AM - Dave: nice one @\u2068Mel Jones\u2069 and @\u2068+1 (555) 010-1234\u2069",
-      "12/13/26, 9:15 AM - Mel: thanks @15550101234",
+      "12/13/26, 9:15 AM - Mel: thanks @15550101234", // leak-check: fake
       "12/13/26, 9:16 AM - Sam: @dave you too, mail me at sam@example.com or see https://x.example/@sam",
     ].join("\n");
     const summary = summarizeExport(content, { timeZone: "UTC" });
@@ -102,7 +102,7 @@ describe("mentions", () => {
       wrapped: 2,
       digits: 1,
       other: 1,
-      shapes: ["@·aaa aaaaa·", "@·+9 (999) 999-9999·", "@99999999999", "@aaaa"],
+      shapes: ["@·aaa aaaaa·", "@·+9 (999) 999-9999·", "@99999999999", "@aaaa"], // leak-check: fake
     });
     expect(formatSummary(summary)).not.toMatch(/Mel Jones|555|dave/);
   });
