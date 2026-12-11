@@ -14,7 +14,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { games as registered, type GameDef } from "@cheap-pop/games";
 import { gameResultsFileSchema, parseDataFileName } from "@cheap-pop/schema";
 import { loadAliases } from "./aliases/aliases";
@@ -57,6 +57,14 @@ export interface IngestOutcome {
 }
 
 /** Result keys (`game|puzzle|player`) in the `data/game-results-<year>.json` files on disk now. */
+/** Whether `path` is a data file that `writeData` replaces or removes: `data/<data file name>`. */
+function isReplacedDataFile(root: string, path: string): boolean {
+  const [dir, name, ...rest] = relative(root, path).split(/[\\/]/);
+  return (
+    dir === "data" && rest.length === 0 && name !== undefined && parseDataFileName(name) !== null
+  );
+}
+
 function existingResultKeys(dataDir: string): Set<string> {
   const keys = new Set<string>();
   for (const name of existsSync(dataDir) ? readdirSync(dataDir) : []) {
@@ -151,12 +159,18 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
         aliasesPath,
         storePath: options.storePath ?? resolveStorePath(),
         exportsDir: options.exportsDir ?? join(localDataDir(), "exports"),
+        exportFiles: [options.exportFile],
       });
       const rules = leakRules(names);
       const findings = [
         ...scanFiles(staging, filesToScan(staging), rules),
-        // The repo too: its fixtures, and any file in data/ that the build does not replace.
-        ...scanFiles(options.root, filesToScan(options.root), rules),
+        // The repo too, except the data files the build replaces or removes (writeData
+        // does both), so renaming a player can publish over the file with their old name.
+        ...scanFiles(
+          options.root,
+          filesToScan(options.root).filter((path) => !isReplacedDataFile(options.root, path)),
+          rules,
+        ),
       ];
       if (findings.length > 0) {
         return fail(`Leak check failed; data/ was not changed.\n${formatFindings(findings)}`);
