@@ -28,7 +28,7 @@ describe("GeoSports fixtures", () => {
 });
 
 describe("GeoSports", () => {
-  test("reads the shared fields, meta, points and botch", () => {
+  test("reads the shared fields, meta, points, score and botch", () => {
     const [share] = parseFixture("plain.txt").shares;
 
     expect(share).toMatchObject({
@@ -40,6 +40,8 @@ describe("GeoSports", () => {
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🟢🟡🟢🔴🟡");
     expect(share && geosports.points.of(share)).toBe(69.3);
+    expect(share && geosports.score.of(share)).toBe(693);
+    expect(geosports.score).toMatchObject({ label: "score", max: 1000 });
     expect(share && geosports.botch(share)).toBe(false);
   });
 

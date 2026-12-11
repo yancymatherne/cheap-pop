@@ -118,6 +118,7 @@ describe("parseMessages", () => {
           perfect: false,
         })),
       points: { v: 1, of: () => 0 },
+      score: { label: "score", of: () => undefined },
       botch: () => false,
     });
     const run = parseMessages([message("GeoSports · Dec 8th\n719 / 1,000")], [...games, greedy]);

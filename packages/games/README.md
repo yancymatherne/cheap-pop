@@ -36,6 +36,11 @@ This package runs in the browser as well as in the ingest CLI, so game code must
      better: "lower",
      parse,
      points: { v: 1, of: (share) => (share.solved ? 100 - ((share.attempts ?? 1) - 1) * 15 : 0) },
+     score: {
+       label: "guesses",
+       max: 6,
+       of: (result) => (result.solved ? result.attempts : undefined),
+     },
      botch: (share) => !share.solved,
    });
    ```
@@ -48,15 +53,16 @@ To remove a game, delete its folder and its registry line.
 
 ## What a definition holds
 
-| Field                       | What it is                                                                                       |
-| --------------------------- | ------------------------------------------------------------------------------------------------ |
-| `id`, `name`, `url`, `tags` | What gets published about the game                                                               |
-| `puzzle`                    | How the game identifies its puzzles (below)                                                      |
-| `better`                    | Whether a higher or a lower raw score is better                                                  |
-| `parse(text)`               | Returns every share of this game found in a message, each with its `start` and `end` in the text |
-| `points`                    | `{ v, of(share) }`: the share's 0 to 100 points, and a version to raise when the mapping changes |
-| `botch(share)`              | Whether the share is a fail or a bottom-tier result                                              |
-| `achievements`              | Optional badges that only make sense for this game                                               |
+| Field                       | What it is                                                                                                                                                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `name`, `url`, `tags` | What gets published about the game                                                                                                                                                                              |
+| `puzzle`                    | How the game identifies its puzzles (below)                                                                                                                                                                     |
+| `better`                    | Whether a higher or a lower raw score is better                                                                                                                                                                 |
+| `parse(text)`               | Returns every share of this game found in a message, each with its `start` and `end` in the text                                                                                                                |
+| `points`                    | `{ v, of(share) }`: the share's 0 to 100 points, and a version to raise when the mapping changes                                                                                                                |
+| `score`                     | `{ label, max?, of(result) }`: the game's own number (GeoSports' 0 to 1,000, a Wordle's guesses). The game's page ranks and averages on it, in the direction of `better`; points are for comparing across games |
+| `botch(share)`              | Whether the share is a fail or a bottom-tier result                                                                                                                                                             |
+| `achievements`              | Optional badges that only make sense for this game                                                                                                                                                              |
 
 `parse` scans the whole message, because one message can hold several shares mixed with chat. It should match only on the game's strong anchors, such as a header line or a domain, and end each share where the share format ends. A share says what the text says; the player, the resolved date and the points are added by ingest.
 
@@ -96,6 +102,7 @@ export const scoreOutOf: GameFamily<Config> = (config) =>
     better: "higher",
     parse: (text) => parseScoreOutOf(text, config), // the shared parser
     points: { v: 1, of: (share) => (Number(share.meta?.score) / config.max) * 100 },
+    score: { label: "score", max: config.max, of: (result) => Number(result.meta?.score) },
     botch: (share) => Number(share.meta?.score) < config.max * 0.4,
   });
 ```

@@ -49,6 +49,22 @@ export interface PointsRule<Meta extends ResultMeta = ResultMeta> {
 }
 
 /**
+ * The game's own score: the number its players talk about, on the game's own scale.
+ * GeoSports' 0 to 1,000, a Wordle's guesses, Connections' mistakes. A game's page ranks
+ * and averages on this; points (0 to 100) are only for comparing across games.
+ */
+export interface ScoreRule<Meta extends ResultMeta = ResultMeta> {
+  /** What the number counts, as it reads after "average": `"score"`, `"guesses"`. */
+  label: string;
+  /** The best possible value, when the scale has one: 1,000 for GeoSports. */
+  max?: number;
+  /** The number for a share or a published result, or `undefined` when it has none. */
+  of(
+    result: Pick<Share<Meta>, "solved" | "attempts" | "timeSec" | "hints" | "meta">,
+  ): number | undefined;
+}
+
+/**
  * Everything about one game: what it is, how to read its shares and how to score them.
  *
  * @typeParam Meta - The game's own extras, carried on each share and result.
@@ -76,6 +92,8 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
    */
   parse(text: string): Share<Meta>[];
   points: PointsRule<Meta>;
+  /** The game's own score, which its page ranks on, in the direction of `better`. */
+  score: ScoreRule<Meta>;
   /** Whether a share is a botch: a fail or a bottom-tier result. Feeds the Puzzler Rating. */
   botch(share: Share<Meta>): boolean;
   /** Badges that only make sense for this game. */
