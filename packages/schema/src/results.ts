@@ -22,26 +22,35 @@ export const metaSchema = z.record(
   z.union([metaPrimitive, z.array(metaPrimitive).max(20)]),
 );
 
-/** One player's result for one puzzle. See `Result` in `@cheap-pop/core`. */
-export const resultSchema = z.strictObject({
-  date: isoDate,
-  game: gameId,
-  /** A puzzle number as text, or the puzzle date for dated games. */
-  puzzle: z
-    .string()
-    .regex(/^(?:[0-9]{1,6}|[0-9]{4}-[0-9]{2}-[0-9]{2})$/, "Expected a number or a date"),
-  player: playerId,
-  raw: z.string().min(1).max(40),
-  points: z.number().min(0).max(100),
-  solved: z.boolean(),
-  perfect: z.boolean(),
-  attempts: count.optional(),
-  timeSec: z.number().min(0).optional(),
-  hints: count.optional(),
-  rounds: z.array(roundSchema).max(50).optional(),
-  meta: metaSchema.optional(),
-  postedLocalHour: z.int().min(0).max(23).optional(),
-}) satisfies z.ZodType<Result>;
+/**
+ * One player's result for one puzzle. See `Result` in `@cheap-pop/core`.
+ *
+ * A dated game's puzzle is its date, so a date-shaped `puzzle` must equal `date`.
+ */
+export const resultSchema = z
+  .strictObject({
+    date: isoDate,
+    game: gameId,
+    /** A puzzle number as text, or the puzzle date for dated games. */
+    puzzle: z
+      .string()
+      .regex(/^(?:[0-9]{1,6}|[0-9]{4}-[0-9]{2}-[0-9]{2})$/, "Expected a number or a date"),
+    player: playerId,
+    raw: z.string().min(1).max(40),
+    points: z.number().min(0).max(100),
+    solved: z.boolean(),
+    perfect: z.boolean(),
+    attempts: count.optional(),
+    timeSec: z.number().min(0).optional(),
+    hints: count.optional(),
+    rounds: z.array(roundSchema).max(50).optional(),
+    meta: metaSchema.optional(),
+    postedLocalHour: z.int().min(0).max(23).optional(),
+  })
+  .refine((result) => !result.puzzle.includes("-") || result.puzzle === result.date, {
+    path: ["puzzle"],
+    message: "A puzzle written as a date must equal the result's date",
+  }) satisfies z.ZodType<Result>;
 
 /**
  * `data/game-results-<year>.json`: every result whose puzzle date falls in that year.

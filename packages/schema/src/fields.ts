@@ -30,7 +30,13 @@ export const year = z.int().min(2000).max(2200);
 /** A count of things: a whole number, zero or more. */
 export const count = z.int().min(0);
 
-function isTimeZone(value: string): boolean {
+/**
+ * Whether `value` is an IANA zone the runtime knows, named for a place (`Europe/London`)
+ * or `UTC`. `Intl` also accepts abbreviations such as `EST`, which are not places, so a
+ * name without a region is refused.
+ */
+function isIanaZone(value: string): boolean {
+  if (value !== "UTC" && !value.includes("/")) return false;
   try {
     // Throws a RangeError for a zone the runtime does not know.
     return new Intl.DateTimeFormat("en", { timeZone: value }).resolvedOptions().timeZone.length > 0;
@@ -39,8 +45,5 @@ function isTimeZone(value: string): boolean {
   }
 }
 
-/** An IANA time zone name, such as `Europe/London`. */
-export const timeZone = z
-  .string()
-  .max(64)
-  .refine((value) => value.includes("/") && isTimeZone(value), "Expected an IANA time zone");
+/** An IANA time zone name, such as `Europe/London`, or `UTC`. */
+export const timeZone = z.string().max(64).refine(isIanaZone, "Expected an IANA time zone");

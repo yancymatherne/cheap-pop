@@ -44,7 +44,8 @@ function duplicates(values: string[]): string[] {
  * `data/manifest.json`: the players, the games and which yearly files exist.
  *
  * Beyond the shape, it checks that IDs and slugs are unique (a slug must lead to one
- * player) and that every `mergedInto` points at a player in the file.
+ * player) and that every `mergedInto` points at another player in the file who is not
+ * merged themselves, so a merge resolves in one step.
  */
 export const manifestSchema = z
   .strictObject({
@@ -83,15 +84,18 @@ export const manifestSchema = z
     report("gameResultYears", "year", manifest.gameResultYears.map(String));
     report("chatStatsYears", "year", manifest.chatStatsYears.map(String));
 
-    const ids = new Set(manifest.players.map((player) => player.id));
+    const byId = new Map(manifest.players.map((player) => [player.id, player]));
     manifest.players.forEach((player, index) => {
       if (player.mergedInto === undefined) return;
-      if (player.mergedInto === player.id || !ids.has(player.mergedInto)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["players", index, "mergedInto"],
-          message: `mergedInto must name another player in the manifest: ${player.mergedInto}`,
-        });
+      const target = byId.get(player.mergedInto);
+      const problem =
+        player.mergedInto === player.id || !target
+          ? `mergedInto must name another player in the manifest: ${player.mergedInto}`
+          : target.mergedInto === undefined
+            ? undefined
+            : `mergedInto must name a player who is not merged: ${player.mergedInto} is merged into ${target.mergedInto}`;
+      if (problem) {
+        ctx.addIssue({ code: "custom", path: ["players", index, "mergedInto"], message: problem });
       }
     });
   });

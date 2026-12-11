@@ -48,8 +48,10 @@ function utcDate(year: number, month: number, day: number): Date | null {
   return real ? date : null;
 }
 
-function toIsoDate(date: Date): IsoDate {
-  return date.toISOString().slice(0, 10);
+/** The date as `YYYY-MM-DD`, or `null` when it has no four-digit year or is not a date. */
+function toIsoDate(date: Date): IsoDate | null {
+  const year = date.getUTCFullYear();
+  return year >= 0 && year <= 9999 ? date.toISOString().slice(0, 10) : null;
 }
 
 function parseIsoDate(value: IsoDate): Date | null {
@@ -96,7 +98,8 @@ export function inferYear(month: number, day: number, postedAt: Date): number | 
  * @param ref - What the parser read from the share.
  * @param postedAt - When the message was posted; used only to infer a missing year.
  * @returns The puzzle, or `null` when the reference cannot be a real puzzle: the wrong
- *   kind for the game, a number before the game's first, or a date that does not exist.
+ *   kind for the game, a number before the game's first or so far past it that its date
+ *   cannot be written, or a date that does not exist.
  */
 export function resolvePuzzle(
   identity: PuzzleIdentity,
@@ -108,14 +111,15 @@ export function resolvePuzzle(
     const epochNumber = identity.epochNumber ?? 0;
     const epoch = parseIsoDate(identity.epoch);
     if (!epoch || ref.number < epochNumber) return null;
-    const date = new Date(epoch.getTime() + (ref.number - epochNumber) * DAY_MS);
-    return { puzzle: String(ref.number), date: toIsoDate(date) };
+    // A misread number can put the date past year 9999, or past what Date can hold.
+    const date = toIsoDate(new Date(epoch.getTime() + (ref.number - epochNumber) * DAY_MS));
+    return date ? { puzzle: String(ref.number), date } : null;
   }
 
   if (!("month" in ref)) return null;
   const year = ref.year ?? inferYear(ref.month, ref.day, postedAt);
   if (year === null) return null;
   const date = utcDate(year, ref.month, ref.day);
-  if (!date) return null;
-  return { puzzle: toIsoDate(date), date: toIsoDate(date) };
+  const iso = date && toIsoDate(date);
+  return iso ? { puzzle: iso, date: iso } : null;
 }

@@ -1,0 +1,35 @@
+/**
+ * The checks every registered game must pass, run by `registry.test.ts`.
+ *
+ * What gets published about a game is checked against the published `gameSchema`, so
+ * the rules live in one place. Points and the game's own score are checked on every
+ * share its fixtures produce.
+ */
+import { gameSchema } from "@cheap-pop/schema";
+import type { GameDef } from "./define";
+
+/**
+ * Lists what is wrong with a game, or nothing.
+ *
+ * @param texts - Normalized message texts to parse, usually the game's fixtures.
+ */
+export function gameProblems(game: GameDef, texts: readonly string[]): string[] {
+  const { id, name, url, tags } = game;
+  const problems = (gameSchema.safeParse({ id, name, url, tags }).error?.issues ?? []).map(
+    (issue) => `${issue.path.join(".")}: ${issue.message}`,
+  );
+
+  for (const text of texts) {
+    for (const share of game.parse(text)) {
+      const points = game.points.of(share);
+      if (!(points >= 0 && points <= 100)) {
+        problems.push(`points must be 0 to 100, got ${points} for "${share.raw}"`);
+      }
+      const score = game.score.of(share);
+      if (score !== undefined && !Number.isFinite(score)) {
+        problems.push(`score must be a number or undefined, got ${score} for "${share.raw}"`);
+      }
+    }
+  }
+  return problems;
+}
