@@ -64,7 +64,7 @@ www.geoscreen.gg
 - **Status:** GeoSports implemented (`packages/games/src/geosports`, family parser in `_families/geogames.ts`). GeoHistory and GeoScreen are later configs of the same family.
 - **Puzzle identity:** dated, no year. Month abbreviated (`Dec 7th`) or in full (`September 22nd`).
 - **Score:** 0–1,000, higher is better, always written with a comma (`1,000`). Points = score ÷ 10 (provisional until the scoring decision).
-- **Rounds:** 5, one emoji each. Tier order (best first): **themed emoji** → 🟢 → 🟡 → 🔴. Themed emoji per game: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen (each game has its own; higher scores carry more of them, consistent across samples). Exact point bands per tier unknown.
+- **Rounds:** 5, one emoji each. Tier order (best first): **themed emoji** → 🟢 → 🟡 → 🔴. Themed emoji per game: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen (each game has its own; higher scores carry more of them, consistent across samples). Exact point bands per tier unknown, so a perfect result is a score of 1,000, whether or not the rounds line was posted.
 - **Perfect:** all rounds at the top tier (provisional). None seen yet; the best so far had four themed rounds (994).
 - **Botch:** score under 600 (provisional), about the bottom 2% of the chat's results.
 - **Domains differ** (`.app` vs `.gg`), so detection keys on the `Geo<Name> ·` header followed by the `/ 1,000` line, not the URL.

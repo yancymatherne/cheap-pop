@@ -50,6 +50,8 @@ describe("numbered puzzles", () => {
     ["a fraction", { number: 12.5 }],
     ["not a number", { number: Number.NaN }],
     ["a date, for a numbered game", { month: 12, day: 7 }],
+    ["a number whose date is past year 9999", { number: 3_000_000 }],
+    ["a number too large for a date", { number: 1e12 }],
   ])("%s does not resolve", (_what, ref) => {
     expect(resolvePuzzle(connections, ref, posted)).toBeNull();
   });

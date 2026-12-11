@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
+import { gameProblems } from "./_check";
 import { defineGame, type GameDef, type GameFamily, type Share } from "./define";
 
 const base: GameDef = {
@@ -31,11 +32,6 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
   });
 
 const invalid: [string, Partial<GameDef>, string][] = [
-  ["an id with capitals", { id: "ExampleGame" }, "the id must be"],
-  ["an id with an underscore", { id: "example_game" }, "the id must be"],
-  ["an empty name", { name: "  " }, "the name is empty"],
-  ["an http link", { url: "http://example.com" }, "the url must be an https link"],
-  ["a link that is not a URL", { url: "example.com" }, "the url must be an https link"],
   [
     "an epoch that is not a date",
     { puzzle: { kind: "numbered", epoch: "June 19" } },
@@ -69,7 +65,7 @@ describe("defineGame", () => {
   });
 
   test("the error names the game", () => {
-    expect(() => defineGame({ ...base, url: "ftp://example.com" })).toThrow(
+    expect(() => defineGame({ ...base, points: { v: 0, of: () => 0 } })).toThrow(
       'Invalid game "example-game"',
     );
   });
@@ -132,8 +128,8 @@ describe("a game family", () => {
   });
 
   test("a family game is checked like any other", () => {
-    expect(() => scoreOutOf({ id: "Bad ID", name: "x", url: "https://x.example", max: 1 })).toThrow(
-      "Invalid game",
-    );
+    const game = scoreOutOf({ id: "Bad ID", name: "x", url: "https://x.example", max: 1 });
+
+    expect(gameProblems(game, []).join("\n")).toContain("id:");
   });
 });

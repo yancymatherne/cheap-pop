@@ -4,13 +4,7 @@
  * Each game lives in its own folder and default-exports one definition from its
  * `index.ts`. See the package README for the layout and how to add a game.
  */
-import {
-  isValidId,
-  type Achievement,
-  type GameId,
-  type ResultMeta,
-  type Round,
-} from "@cheap-pop/core";
+import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -42,7 +36,11 @@ export interface Share<Meta extends ResultMeta = ResultMeta> {
 
 /** How a game turns a share into 0 to 100 points. */
 export interface PointsRule<Meta extends ResultMeta = ResultMeta> {
-  /** Version of this rule. Raise it when the mapping changes, so recomputed history is traceable. */
+  /**
+   * Version of this rule. Raise it when the mapping changes, so recomputed history is
+   * traceable. Not published yet; it joins the other algorithm versions in the data
+   * (see doc 03).
+   */
   v: number;
   /** The points for a share, from 0 to 100. */
   of(share: Share<Meta>): number;
@@ -78,7 +76,7 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   /** Traits used to group games, such as `timed`, `guesses` or `hints`. */
   tags: string[];
   puzzle: PuzzleIdentity;
-  /** Whether a higher or a lower raw score is the better one. */
+  /** Whether a higher or a lower score is the better one. The game's page ranks by it. */
   better: "higher" | "lower";
   /**
    * Finds every share of this game in a message.
@@ -96,7 +94,7 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   score: ScoreRule<Meta>;
   /** Whether a share is a botch: a fail or a bottom-tier result. Feeds the Puzzler Rating. */
   botch(share: Share<Meta>): boolean;
-  /** Badges that only make sense for this game. */
+  /** Badges that only make sense for this game. None yet: the first arrive with CH-083. */
   achievements?: Achievement[];
 }
 
@@ -110,17 +108,10 @@ export type GameFamily<Config, Meta extends ResultMeta = ResultMeta> = (
   config: Config,
 ) => GameDef<Meta>;
 
-function isHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
 /**
- * Declares a game. Returns the definition unchanged, after checking the parts that are
- * permanent or published: the ID, the play link, the puzzle epoch and the points version.
+ * Declares a game. Returns the definition unchanged, after checking the puzzle epoch and
+ * the points version. What gets published (ID, name, link, tags) is checked against the
+ * published schema by the registry test, with each game's points and score.
  *
  * @throws If any of those is invalid, naming the game and the problem.
  */
@@ -131,10 +122,6 @@ export function defineGame<Meta extends ResultMeta = ResultMeta>(
     throw new Error(`Invalid game "${def.id}": ${problem}`);
   };
 
-  if (!isValidId(def.id))
-    fail("the id must be lowercase letters and digits in hyphen-separated words.");
-  if (def.name.trim() === "") fail("the name is empty.");
-  if (!isHttpsUrl(def.url)) fail(`the url must be an https link, got "${def.url}".`);
   if (def.puzzle.kind === "numbered") {
     if (!isIsoDate(def.puzzle.epoch))
       fail(`the epoch must be a date as YYYY-MM-DD, got "${def.puzzle.epoch}".`);

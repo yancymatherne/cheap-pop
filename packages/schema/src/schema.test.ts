@@ -211,8 +211,13 @@ describe("result fields", () => {
     ["hour 24", { postedLocalHour: 24 }],
     ["a long tier", { rounds: [{ tier: "x".repeat(17) }] }],
     ["a missing required field", { solved: undefined }],
+    ["a puzzle date that is not the result's date", { puzzle: "2026-12-06" }],
   ])("%s fails", (_what, change) => {
     expect(result(change).success).toBe(false);
+  });
+
+  test("a numbered puzzle can differ from the date", () => {
+    expect(result({ puzzle: "1650" }).success).toBe(true);
   });
 
   test("optional fields can be left out", () => {
@@ -247,6 +252,7 @@ describe("manifest fields", () => {
     ["a slug with capitals", { slugs: ["Dave"] }],
     ["a time zone that does not exist", { tz: "Mars/Olympus" }],
     ["a time zone given as an offset", { tz: "+08:00" }],
+    ["a time zone abbreviation", { tz: "EST" }],
     ["long initials", { initials: "DAVE" }],
     ["an avatar that is a URL", { avatar: "https://example.com/dave.png" }],
     ["a slug another player has", { slugs: ["sleepy-otter"] }],
@@ -258,6 +264,22 @@ describe("manifest fields", () => {
 
   test("a player merged into another player passes", () => {
     expect(withPlayer({ mergedInto: "p_m3c9da" }).success).toBe(true);
+  });
+
+  test("a player in UTC passes", () => {
+    expect(withPlayer({ tz: "UTC" }).success).toBe(true);
+  });
+
+  test("a merge into a player who is merged themselves fails", () => {
+    const third = { ...otter, id: "p_q8n4tb", slugs: ["third"], mergedInto: "p_m3c9da" };
+    const parsed = manifestSchema.safeParse({
+      ...manifest,
+      players: [{ ...dave, mergedInto: "p_q8n4tb" }, otter, third],
+    });
+
+    expect(parsed.error?.issues.map((issue) => issue.message)).toEqual([
+      "mergedInto must name a player who is not merged: p_q8n4tb is merged into p_m3c9da",
+    ]);
   });
 
   test("two players with the same ID fail", () => {

@@ -36,12 +36,18 @@ export type GeoMeta = {
 };
 
 const MAX = 1000;
-const SCORE = String.raw`(\d{1,3}(?:,\d{3})?) / 1,000`;
+/** Regex source for the score line, as the game writes it: `1,000` or up to three digits. */
+const SCORE_PATTERN = String.raw`(1,000|\d{1,3}) / 1,000`;
 /** Round tiers below the themed one, best first. */
 const CIRCLES = ["🟢", "🟡", "🔴"];
 
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+}
+
+/** A host without a leading `www.`, so the domain line matches written either way. */
+function withoutWww(host: string): string {
+  return host.replace(/^www\./, "");
 }
 
 /** The line that starts at `start`, without its line break. */
@@ -53,18 +59,18 @@ function lineAt(text: string, start: number): string {
 /** Finds every share of one GeoGame in normalized message text. */
 function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
   const header = new RegExp(
-    `^${escapeRegExp(config.name)} · ${SHARE_DATE_PATTERN}\n${SCORE}$`,
+    `^${escapeRegExp(config.name)} · ${SHARE_DATE_PATTERN}\n${SCORE_PATTERN}$`,
     "gimu",
   );
   const tiers = new Set([config.theme, ...CIRCLES]);
-  const domain = new URL(config.url).host.toLowerCase();
+  const domain = withoutWww(new URL(config.url).host.toLowerCase());
   const shares: Share<GeoMeta>[] = [];
 
   for (const match of text.matchAll(header)) {
     const date = toShareDate(match[1], match[2], match[3]);
     const scoreText = match[4] ?? "";
     const score = Number(scoreText.replace(",", ""));
-    if (!date || score > MAX) continue;
+    if (!date) continue;
 
     let end = match.index + match[0].length;
     let rounds: string[] | undefined;
@@ -76,10 +82,12 @@ function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
     }
     const domainLine = text[end] === "\n" ? lineAt(text, end + 1) : "";
     if (
-      domainLine
-        .replace(/^https?:\/\//i, "")
-        .replace(/\/$/, "")
-        .toLowerCase() === domain
+      withoutWww(
+        domainLine
+          .replace(/^https?:\/\//i, "")
+          .replace(/\/$/, "")
+          .toLowerCase(),
+      ) === domain
     ) {
       end += 1 + domainLine.length;
     }
@@ -90,7 +98,7 @@ function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
       puzzle: date,
       raw: `${scoreText} / 1,000`,
       solved: true,
-      perfect: rounds ? rounds.every((tier) => tier === config.theme) : score === MAX,
+      perfect: score === MAX,
       ...(rounds && { rounds: rounds.map((tier) => ({ tier })) }),
       meta: { score },
     });
@@ -102,8 +110,11 @@ function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
  * Defines one GeoGame.
  *
  * Points, perfect and botch rules are provisional until the scoring decision (CH-040):
- * points are the score divided by 10, perfect is every round at the themed tier, and a
- * botch is a score under 600, about the bottom 2% of the group's results so far.
+ * points are the score divided by 10 and a botch is a score under 600, about the bottom
+ * 2% of the group's results so far.
+ *
+ * Perfect is a score of 1,000. It does not look at the rounds: the line is often left
+ * out, and the score each round tier stands for is unknown.
  */
 export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
   defineGame<GeoMeta>({

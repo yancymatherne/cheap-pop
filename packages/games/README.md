@@ -7,6 +7,7 @@ src/
   define.ts        defineGame() and the GameDef type
   puzzle.ts        Puzzle identity: numbered or dated, and year inference
   registry.ts      The explicit list of all games
+  _check.ts        The checks every registered game must pass
   _families/       Shared parsers for games built on one engine
   _text/           Shared text helpers: normalization, dates, emoji, keycap digits
   <game-id>/
@@ -47,7 +48,7 @@ This package runs in the browser as well as in the ingest CLI, so game code must
 
 3. Add it to the list in `registry.ts`.
 
-`registry.test.ts` fails if a folder is not in the list, if the list names a game with no folder, or if a definition's `id` differs from its folder name. Folders whose names start with `_` are not games and are skipped.
+`registry.test.ts` fails if a folder is not in the list, if the list names a game with no folder, or if a definition's `id` differs from its folder name. It also runs every game through `_check.ts`: the published fields (`id`, `name`, `url`, `tags`) must pass the published `gameSchema`, and every share in the game's fixtures must get points from 0 to 100 and a score that is a number or `undefined`. `defineGame` itself checks only what the schema cannot: the puzzle epoch and the points version. Folders whose names start with `_` are not games and are skipped.
 
 To remove a game, delete its folder and its registry line.
 

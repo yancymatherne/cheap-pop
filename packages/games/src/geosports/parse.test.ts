@@ -72,13 +72,31 @@ describe("GeoSports", () => {
   });
 
   // Invented: no perfect GeoSports share has been seen yet.
-  test("five 🏆 rounds is perfect, any other tier is not", () => {
+  test("perfect is a score of 1,000, with or without the rounds line", () => {
     expect(withRounds("🏆🏆🏆🏆🏆")?.perfect).toBe(true);
-    expect(withRounds("🏆🏆🏆🏆🟢")?.perfect).toBe(false);
+    expect(geosports.parse("GeoSports · Dec 9th\n1,000 / 1,000")[0]?.perfect).toBe(true);
+    expect(geosports.parse("GeoSports · Dec 9th\n999 / 1,000\n🏆🏆🏆🏆🏆")[0]?.perfect).toBe(false);
   });
 
-  test("rejects a score over 1,000, an impossible date and another game's round emoji", () => {
-    expect(geosports.parse("GeoSports · Dec 9th\n1,200 / 1,000")).toEqual([]);
+  test("reads the score only as the game writes it", () => {
+    const read = ["1,200", "12,345", "0,500", "1000", "1,0000"].filter(
+      (score) => geosports.parse(`GeoSports · Dec 9th\n${score} / 1,000`).length > 0,
+    );
+
+    expect(read).toEqual([]);
+    expect(geosports.parse("GeoSports · Dec 9th\n7 / 1,000")[0]?.meta).toEqual({ score: 7 });
+  });
+
+  test("takes the domain line with or without www.", () => {
+    const ends = ["www.geosports.app", "geosports.app", "https://geosports.app/"].map((domain) => {
+      const text = `GeoSports · Dec 9th\n700 / 1,000\n${domain}`;
+      return geosports.parse(text)[0]?.end === text.length;
+    });
+
+    expect(ends).toEqual([true, true, true]);
+  });
+
+  test("rejects an impossible date and another game's round emoji", () => {
     expect(geosports.parse("GeoSports · Feb 30th\n700 / 1,000")).toEqual([]);
     expect(
       geosports.parse("GeoSports · Dec 9th\n700 / 1,000\n📜🟢🟢🟢🟢")[0]?.rounds,
