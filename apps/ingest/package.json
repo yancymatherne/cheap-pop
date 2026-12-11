@@ -8,6 +8,7 @@
     "typecheck": "tsc",
     "inspect-export": "tsx src/export/inspect-cli.ts",
     "parse-share": "tsx src/parse/parse-share-cli.ts",
+    "unknown-scores": "tsx src/parse/unknown-cli.ts",
     "leak-check": "tsx src/leak/leak-check-cli.ts",
     "ingest": "tsx src/ingest-cli.ts"
   },

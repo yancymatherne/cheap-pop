@@ -9,4 +9,6 @@ Invented chats in the layouts WhatsApp's "Export chat" produces. Nothing here co
 
 Both are exports of the same chat. The iPhone one starts part-way through, overlaps the first and continues past it, the way an export does after a phone is replaced.
 
+`unknown-games.txt` (Android layout) is a separate chat for the unknown-score report: shares of games that have no parser yet (Connections, MapTap, Tightrope and Revealed, from the catalog samples), one GeoSports share, and comments that hold numbers.
+
 The files contain characters that are easy to lose in an editor: a narrow no-break space before `AM`/`PM` in the Android file, and left-to-right marks in the iPhone one.
