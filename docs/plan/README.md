@@ -29,7 +29,7 @@ python3 docs/plan/tools/generate.py docs/plan
 | M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first |
 | M3 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results |
 | M4 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
-| M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game, The Card |
+| M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
 | M6 Fun features | Belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
 | M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis |
 

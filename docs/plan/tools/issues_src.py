@@ -206,7 +206,7 @@ issue("CH-046", "Records engine", "M4", ["area:stats", "type:feature"],
       ["CH-037", "CH-044"], ["score"])
 
 # ---------------- M5 Core screens
-epic("CH-047", "M5", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"])
+epic("CH-047", "M5", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-100", "CH-056", "CH-057", "CH-092"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M5", ["area:web", "type:feature"],
       "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
       ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
@@ -239,6 +239,12 @@ issue("CH-055", "Game detail screen", "M5", ["area:web", "type:feature"],
       "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
       ["Matches the Game mockup", "Result always readable as text"],
       ["CH-038", "CH-051", "CH-099"], ["ux", "design"])
+issue("CH-100", "Round breakdown on the game page", "M5", ["area:web", "type:feature"],
+      "For games whose results have `rounds`, a section on the game page showing each round position across all results: the mix of tiers (GeoGames, Krillion, The Loop), the average value (MapTap), the hit rate (Tightrope) or which group is solved in which row (Connections). Group by default, with a player picker to compare one player against the group. One component driven by the shared `rounds` shape, not one per game; tiers show in the game's own order and colors, with the counts as text. Needs only the published results, so it can be built any time after CH-099.",
+      ["Check: `pnpm dev`, open GeoSports, see each of the five rounds' tier mix for the group, pick a player and see theirs beside it",
+       "A game without rounds shows no section",
+       "Every bar's counts are readable as text, and it works at 320 px"],
+      ["CH-099"], ["ux"])
 issue("CH-056", "The Card screen", "M5", ["area:web", "type:feature"],
       "Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.",
       ["Matches The Card mockup", "Picker highlights remaining games"],
