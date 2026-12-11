@@ -38,7 +38,7 @@ At least one player has red-green color vision deficiency. Rule: **color is neve
 |--------|----------|
 | Home / Boards | Today card (who leads, who has posted), period tabs (Day/Week/Month/All), category chips, leaderboard with deltas and min-games note, badges this week, latest results feed, bottom nav |
 | Player profile | Stat tiles, Puzzler Rating breakdown, rating over time vs group, calendar heatmap, head-to-head records, best games |
-| Game detail | Play button (links to the game), today's results with result shapes, guess distributions per player, points table, game stats, other games |
+| Game detail | Play button (links to the game), today's results with result shapes, guess distributions per player, round breakdown (each round position for the group and one player, for games with rounds), points table, game stats, other games |
 | The Card | Quick links to play every game: active games sorted by recent popularity, a play button each (from the game's `url`), initials of who has played today, an optional "I'm…" picker saved in the browser that highlights games you haven't played today, and a collapsed retired section. Replaces the Games tab in the bottom nav (Boards, Card, Players, Map); tapping a game opens its detail page. Good to save to a phone home screen |
 | Map / local time | Puzzle reset wave with rivalry arcs, local clocks, posting-hour strips per player, score vs time of day, fastest after reset |
 

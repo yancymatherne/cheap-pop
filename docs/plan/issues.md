@@ -9,7 +9,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M2 · Every game, visible | 16 |
 | M3 · Ingest done properly | 9 |
 | M4 · Scoring and stats engine | 11 |
-| M5 · Core screens | 12 |
+| M5 · Core screens | 13 |
 | M6 · Fun features | 12 |
 | M7 · Year in review and later | 7 |
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-055, CH-059, CH-061, CH-062, CH-063, CH-066, CH-067
+**Blocks:** CH-055, CH-100, CH-059, CH-061, CH-062, CH-063, CH-066, CH-067
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -939,7 +939,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-056, CH-057, CH-092
+**Sub-issues:** CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-100, CH-056, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -1067,6 +1067,21 @@ Grows the basic game page (CH-099): play link, today's results (tiles in the gam
 - [ ] Result always readable as text
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-100 — Round breakdown on the game page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-099 (Basic page for any game)
+
+For games whose results have `rounds`, a section on the game page showing each round position across all results: the mix of tiers (GeoGames, Krillion, The Loop), the average value (MapTap), the hit rate (Tightrope) or which group is solved in which row (Connections). Group by default, with a player picker to compare one player against the group. One component driven by the shared `rounds` shape, not one per game; tiers show in the game's own order and colors, with the counts as text. Needs only the published results, so it can be built any time after CH-099.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open GeoSports, see each of the five rounds' tier mix for the group, pick a player and see theirs beside it
+- [ ] A game without rounds shows no section
+- [ ] Every bar's counts are readable as text, and it works at 320 px
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-056 — The Card screen
 
