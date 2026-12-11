@@ -1,6 +1,6 @@
 # Cheap Pop — project plan
 
-The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub and done (released as v0.0.0 and v0.1.0); M2 onward are still plan-only.
+The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub and done (released as v0.0.0 and v0.1.0); M2 is on GitHub (issues #48 to #63); M3 onward are still plan-only.
 
 | File | What it is |
 |------|------------|
@@ -77,6 +77,6 @@ For the milestones named, the script:
 
 1. Creates any missing labels and the milestone.
 2. Creates the epic, then each issue in dependency order, as a sub-issue of its epic with its blocked-by links, and rewrites `CH-xxx` references to real numbers where they exist.
-3. Records each number in `issue-numbers.json` as it goes, so a re-run skips what already exists. Commit that file afterwards.
+3. Records each number in `issue-numbers.json` as it goes, so a re-run skips what already exists. Commit that file in its own pull request when starting a milestone, not inside an issue's pull request.
 
 Blockers must already be on GitHub or part of the same run, so create milestones roughly in order. It does not add issues to a Projects board.
