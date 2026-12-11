@@ -87,6 +87,13 @@ for i in todo:
     if e and e not in numbers and e not in ids:
         raise SystemExit('%s has epic %s, which is not created and not in this run' % (i['id'], e))
 
+# Every issue says how to see it working (CONTRIBUTING, "Every issue can be checked").
+# Epics and decisions are exempt: their check is their sub-issues or their ADR.
+unchecked = [i['id'] for i in todo if is_issue(i) and 'type:decision' not in i['labels']
+             and not any(item.startswith('Check: ') for item in i['done'])]
+if unchecked:
+    raise SystemExit('No "Check: " item in Done when: ' + ', '.join(unchecked))
+
 print('%d to create, %d already created' % (len(todo), sum(1 for i in I if i['milestone'] in args) - len(todo)))
 if DRY:
     for i in todo:

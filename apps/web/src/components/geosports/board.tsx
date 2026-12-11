@@ -45,7 +45,7 @@ function PlayerName({ player }: { player: Player | undefined }) {
   );
 }
 
-/** A bare-bones GeoSports page: a leaderboard and the latest results. Replaced by the real Home in M4. */
+/** A bare-bones GeoSports page: a leaderboard and the latest results. Replaced by the game page (M2) and the real Home (M5). */
 export function GeoSportsBoard() {
   const state = useData(loadBoard);
 

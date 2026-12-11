@@ -2,10 +2,10 @@
 MILESTONES = [
     ("M0", "Foundations", "Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene."),
     ("M1", "Thin end-to-end (GeoSports)", "One game all the way from export to a live page, with privacy guardrails in place before any real data is published."),
-    ("M2", "Ingest done properly", "Partial exports, IDs and slugs, unknown-score report, chat stats, locations."),
-    ("M3", "Scoring and stats engine", "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records."),
-    ("M4", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
-    ("M5", "Game coverage", "Discovery from the real export plus one issue per known game and family helper."),
+    ("M2", "Every game, visible", "A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page."),
+    ("M3", "Ingest done properly", "Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results, small fixes from the M1 review."),
+    ("M4", "Scoring and stats engine", "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records."),
+    ("M5", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
     ("M6", "Fun features", "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
     ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, map and local-time analysis."),
 ]
@@ -39,6 +39,8 @@ def epic(id, m, children):
 GAME_DONE = ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules",
              "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`",
              "Snapshot tests pass; catalog entry in docs/research/07 updated"]
+# Games from M2 on are also checked on the game page (CH-099) with the real export.
+PARSER_DONE = GAME_DONE + ["Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
 
 # ---------------- M0 Foundations
 epic("CH-001", "M0", ["CH-002", "CH-003", "CH-006", "CH-007", "CH-008", "CH-009"])
@@ -125,179 +127,183 @@ issue("CH-094", "Pre-release fixes from the M1 review", "M1", ["area:ingest", "a
       ["`pnpm ingest` refuses when `main` is ahead of origin, and reports a failed push clearly", "`pnpm check` includes the leak check", "README and docs describe M1 as built", "Recent results shows player names at 320px", "A subject-change line with a colon creates no sender", "Chat days follow `America/Los_Angeles`, and a re-run with the laptop in another zone writes identical files", "The web no longer resolves merges itself", "Deferred review findings are in the M2 plan"],
       ["CH-025"], ["pipe", "arch", "cat"])
 
-# ---------------- M2 Ingest done properly
-epic("CH-026", "M2", ["CH-027", "CH-029", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-095", "CH-096", "CH-097", "CH-098"])
-issue("CH-027", "Partial and overlapping exports", "M2", ["area:ingest", "type:feature"],
-      "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers; exporter time zone recorded per import (`--tz`). The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
-      ["Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
+# ---------------- M3 Ingest done properly
+epic("CH-026", "M3", ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-096", "CH-098"])
+issue("CH-027", "Partial and overlapping exports", "M3", ["area:ingest", "type:feature"],
+      "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
+      ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
       ["CH-016", "CH-018"], ["pipe"])
-issue("CH-029", "Unknown-score report (Falls Count Anywhere)", "M2", ["area:ingest", "type:feature"],
-      "Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, times) printed locally, grouped by first line with digits stripped, with counts and first/last seen.",
-      ["Report shows unparsed games from a fixture export", "Minimum-evidence threshold keeps score-like commentary out of the report", "Never published"],
-      ["CH-019"], ["pipe"])
-issue("CH-030", "Player slugs and merges in the manifest", "M2", ["area:ingest", "type:feature"],
-      "Slugs from current names plus past slugs; uniqueness across current and past; collision stops ingest; merges set `mergedInto` and move slugs.",
-      ["Rename keeps the old slug resolvable", "Collision produces a clear error"],
+issue("CH-030", "Player slugs and merges in the manifest", "M3", ["area:ingest", "type:feature"],
+      "Slug collisions already stop ingest, and a merged player's old links already redirect through `mergedInto`. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.",
+      ["Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`", "Rename keeps the old slug resolvable", "Collision produces a clear error"],
       ["CH-018", "CH-020"], ["pipe"])
-issue("CH-031", "Chat stats", "M2", ["area:ingest", "type:feature"],
-      "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Much of the counting already exists from CH-020; this issue checks it against a fixture and fills the gaps.",
-      ["Counts match a fixture", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/", "Leak check passes"],
+issue("CH-031", "Chat stats", "M3", ["area:ingest", "type:feature"],
+      "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Counting, yearly files and Pacific days exist from M1. Left: check the counts against a fixture, and leave share-like text that no parser placed (unplaced spans) out of chat counts.",
+      ["Check: `pnpm ingest <export> --dry-run` shows chat days and message totals that match a hand count on a fixture export", "Unplaced share text is not counted as chat", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/"],
       ["CH-019", "CH-020"], ["pipe"])
-issue("CH-032", "Locations, time zones and local posting hour", "M2", ["area:ingest", "type:feature"],
-      "IANA zone and city (precision-limited) per player in `aliases.yaml`; published at configured precision; `postedLocalHour` on results.",
-      ["DST weeks handled (US/EU switch on different dates)", "City only published at or above configured precision"],
+issue("CH-032", "Local posting hour across DST", "M3", ["area:ingest", "type:feature"],
+      "A player's zone and city in `aliases.yaml`, publishing them only at `precision: city`, and `postedLocalHour` on results were built in M1. Left: prove `postedLocalHour` across the DST weeks, when the US and Europe switch on different dates.",
+      ["Check: a test with posts in the March and November DST weeks gives the right local hour for a US and a UK player", "City only published at `precision: city`"],
       ["CH-018", "CH-020"], ["pipe", "ux"])
-issue("CH-033", "Duplicate, corrected and forwarded results", "M2", ["area:ingest", "type:feature"],
-      "One result per player per puzzle (first post wins); rules from CH-035 for corrections and forwarded results.",
-      ["Fixtures for each case", "Rules documented in the catalog"],
+issue("CH-033", "Duplicate, corrected and forwarded results", "M3", ["area:ingest", "type:feature"],
+      "One result per player per puzzle (first post wins, already built); rules from CH-035 for corrections and forwarded results.",
+      ["Check: `pnpm ingest <export> --dry-run` on a fixture with a repost, a correction and a forwarded result counts each the way CH-035 decided", "Fixtures for each case", "Rules documented in the catalog"],
       ["CH-019", "CH-035"], ["pipe"])
-issue("CH-035", "Decision: duplicates, corrections and forwarded results", "M2", ["area:docs", "type:decision"],
+issue("CH-035", "Decision: duplicates, corrections and forwarded results", "M3", ["area:docs", "type:decision"],
       "Rules for posting the same puzzle twice, correcting a post, and posting someone else's result.",
       ["ADR merged"],
       ["CH-008"], ["open"])
-issue("CH-095", "Leak check hardening", "M2", ["area:ingest", "type:chore"],
-      "From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, and accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.",
-      ["Each case above has a test", "`pnpm leak-check` covers tests and docs and passes"],
-      ["CH-025"], ["pipe"])
-issue("CH-096", "Import robustness", "M2", ["area:ingest", "type:chore"],
-      "From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Leave unplaced share spans out of chat counts. Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.",
-      ["Each case above has a test"],
+issue("CH-096", "Import robustness", "M3", ["area:ingest", "type:chore"],
+      "From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports.",
+      ["Check: importing a fixture export with the wrong `--tz` warns, and removing that import brings the dry-run counts back", "Each case above has a test"],
       ["CH-027"], ["pipe"])
-issue("CH-097", "Game definition checks before more games", "M2", ["area:games", "type:chore"],
-      "From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Limit `raw` and `meta` strings to digits, punctuation and emoji. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).",
-      ["Each case above has a test", "Adding a game with an invalid tag fails the registry test"],
-      ["CH-025"], ["cat", "score"])
-issue("CH-098", "Small web and repo fixes from the M1 review", "M2", ["area:web", "area:infra", "type:chore"],
-      "Web: show \"Updated\" in the visitor's own date, not UTC; give tied players the same rank; fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.",
-      ["Each item done or consciously declined in the pull request"],
+issue("CH-098", "Small web and repo fixes from the M1 review", "M3", ["area:web", "area:infra", "type:chore"],
+      "Web: fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the \"Updated\" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; lint `window.fetch` and `globalThis.fetch` outside the data client; keep one Node/pnpm version pin; delete GitHub's default labels.",
+      ["Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`", "Each item done or consciously declined in the pull request"],
       ["CH-025"], ["arch"])
 
-# ---------------- M3 Scoring and stats engine
-epic("CH-036", "M3", ["CH-037", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-043", "CH-044", "CH-045", "CH-046"])
-issue("CH-037", "stats: plugin interfaces, registries and helpers", "M3", ["area:stats", "type:feature"],
+# ---------------- M4 Scoring and stats engine
+epic("CH-036", "M4", ["CH-037", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-043", "CH-044", "CH-045", "CH-046"])
+issue("CH-037", "stats: plugin interfaces, registries and helpers", "M4", ["area:stats", "type:feature"],
       "`Metric`, `Achievement`, `RecordDef`, `Story` interfaces; explicit registries combining generic and per-game definitions with completeness tests; shared helpers (`streaks`, `countWhere`, `firstPostOfDay`) in `core`.",
       ["Registries and completeness tests", "Helpers unit-tested", "Games can contribute definitions without importing stats"],
       ["CH-011", "CH-013"], ["score", "arch"])
-issue("CH-038", "Points per game and scoringVersion", "M3", ["area:stats", "type:feature"],
+issue("CH-038", "Points per game and scoringVersion", "M4", ["area:stats", "type:feature"],
       "Apply each game's points mapping (tables, linear, percent, lower-is-better) with versioning; per-game perfect and botch rules.",
       ["Every registered game produces 0–100 points", "Version recorded in published data"],
       ["CH-037", "CH-040"], ["score"])
-issue("CH-039", "Same-day head-to-head", "M3", ["area:stats", "type:feature"],
+issue("CH-039", "Same-day head-to-head", "M4", ["area:stats", "type:feature"],
       "Matchups between players who played the same game and puzzle.",
       ["Wins/losses/ties per pair per day", "Single-player game-days produce no matchups"],
       ["CH-037", "CH-019"], ["score"])
-issue("CH-040", "Decision: points mappings, perfect and botch rules", "M3", ["area:docs", "type:decision"],
+issue("CH-040", "Decision: points mappings, perfect and botch rules", "M4", ["area:docs", "type:decision"],
       "Approach per game type (hand-tuned tables vs calibrated-then-frozen vs linear), fail handling, hard mode and hints.",
       ["ADR merged", "Defaults per game type documented"],
       ["CH-008"], ["score", "open"])
-issue("CH-041", "Puzzler Rating", "M3", ["area:stats", "type:feature"],
+issue("CH-041", "Puzzler Rating", "M4", ["area:stats", "type:feature"],
       "Passer-rating style from totals over any span: solve %, points per result, perfect %, botch % (inverted), each clamped 0–2.375; (sum ÷ 6) × 100.",
       ["Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"],
       ["CH-038", "CH-042"], ["score"])
-issue("CH-042", "Decision: Puzzler Rating constants", "M3", ["area:docs", "type:decision"],
+issue("CH-042", "Decision: Puzzler Rating constants", "M4", ["area:docs", "type:decision"],
       "Offsets and multipliers per component, what counts as a botch per game type, and botch % vs win rate as the fourth component.",
       ["ADR merged with worked examples"],
       ["CH-008"], ["score", "open"])
-issue("CH-043", "Leaderboards engine", "M3", ["area:stats", "type:feature"],
+issue("CH-043", "Leaderboards engine", "M4", ["area:stats", "type:feature"],
       "Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range (\"Dec 28 – Jan 3\"), never by ISO week number.",
-      ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
+      ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped", "Tied players share a rank", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
       ["CH-041", "CH-039", "CH-044"], ["score"])
-issue("CH-044", "Core metrics", "M3", ["area:stats", "type:feature"],
+issue("CH-044", "Core metrics", "M4", ["area:stats", "type:feature"],
       "Games played, active days, solve %, average points, wins, current/longest streak, first to post, time after reset.",
       ["Each metric is one file with tests"],
       ["CH-037"], ["score"])
-issue("CH-045", "Achievements engine", "M3", ["area:stats", "type:feature"],
+issue("CH-045", "Achievements engine", "M4", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once / per-period / tiered kinds.",
       ["New data never revokes an old award (test)", "Tiered thresholds supported"],
       ["CH-037"], ["score"])
-issue("CH-046", "Records engine", "M3", ["area:stats", "type:feature"],
+issue("CH-046", "Records engine", "M4", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Records derived from metrics automatically where possible", "Recently broken records available"],
       ["CH-037", "CH-044"], ["score"])
 
-# ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"])
-issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
+# ---------------- M5 Core screens
+epic("CH-047", "M5", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-056", "CH-057", "CH-092"])
+issue("CH-048", "Theme tokens, player colors and dark mode", "M5", ["area:web", "type:feature"],
       "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
       ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
       ["CH-006"], ["ux", "design"])
-issue("CH-049", "Colorblind-friendly toggle and palette check", "M4", ["area:web", "area:infra", "type:feature"],
+issue("CH-049", "Colorblind-friendly toggle and palette check", "M5", ["area:web", "area:infra", "type:feature"],
       "Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI.",
       ["Toggle persists", "CI fails on a palette that breaks distinguishability"],
       ["CH-048", "CH-003"], ["ux"])
-issue("CH-050", "Avatar component with champion belt", "M4", ["area:web", "type:feature"],
+issue("CH-050", "Avatar component with champion belt", "M5", ["area:web", "type:feature"],
       "Initials from nickname (override supported), player color, sizes 20–64 px, champion belt overlay that simplifies at small sizes, accessible name.",
       ["Matches the mockups at every size", "Screen readers announce the champion"],
       ["CH-048"], ["ux", "design"])
-issue("CH-051", "App shell, navigation and routing", "M4", ["area:web", "type:feature"],
+issue("CH-051", "App shell, navigation and routing", "M5", ["area:web", "type:feature"],
       "Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.",
       ["Old slugs land on the right page", "Usable at 360 px and 1440 px"],
       ["CH-023", "CH-048"], ["ux", "arch"])
-issue("CH-052", "Home / Boards screen", "M4", ["area:web", "type:feature"],
-      "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed.",
+issue("CH-052", "Home / Boards screen", "M5", ["area:web", "type:feature"],
+      "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.",
       ["Matches the Home mockup", "Every category × period works"],
       ["CH-043", "CH-050", "CH-051"], ["ux", "design"])
-issue("CH-053", "Player profile screen", "M4", ["area:web", "type:feature"],
+issue("CH-053", "Player profile screen", "M5", ["area:web", "type:feature"],
       "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.",
       ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"],
       ["CH-041", "CH-039", "CH-050", "CH-051", "CH-054"], ["ux", "design"])
-issue("CH-054", "Calendar heatmap component", "M4", ["area:web", "type:feature"],
+issue("CH-054", "Calendar heatmap component", "M5", ["area:web", "type:feature"],
       "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.",
       ["Keyboard and screen-reader accessible", "Works in light and dark"],
       ["CH-048"], ["ux"])
-issue("CH-055", "Game detail screen", "M4", ["area:web", "type:feature"],
-      "Play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
+issue("CH-055", "Game detail screen", "M5", ["area:web", "type:feature"],
+      "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
       ["Matches the Game mockup", "Result always readable as text"],
-      ["CH-038", "CH-051"], ["ux", "design"])
-issue("CH-056", "The Card screen", "M4", ["area:web", "type:feature"],
+      ["CH-038", "CH-051", "CH-099"], ["ux", "design"])
+issue("CH-056", "The Card screen", "M5", ["area:web", "type:feature"],
       "Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.",
       ["Matches The Card mockup", "Picker highlights remaining games"],
       ["CH-050", "CH-051"], ["ux", "design"])
-issue("CH-057", "Accessibility and responsive pass", "M4", ["area:web", "type:chore"],
+issue("CH-057", "Accessibility and responsive pass", "M5", ["area:web", "type:chore"],
       "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.",
       ["Issues found are fixed or filed", "Checklist recorded in the PR"],
       ["CH-052", "CH-053", "CH-055", "CH-056"], ["ux"])
-issue("CH-092", "README: screenshots, how it works and ingest guide", "M4", ["area:docs", "type:chore"],
+issue("CH-092", "README: screenshots, how it works and ingest guide", "M5", ["area:docs", "type:chore"],
       "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.",
       ["Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"],
       ["CH-009", "CH-025", "CH-057"], ["req", "pipe", "ux"])
 
-# ---------------- M5 Game coverage
-epic("CH-058", "M5", ["CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069", "CH-070"])
-issue("CH-070", "Scaffold command for new games", "M5", ["area:games", "type:chore"],
+# ---------------- M2 Every game, visible
+epic("CH-058", "M2", ["CH-099", "CH-097", "CH-095", "CH-029", "CH-070", "CH-059", "CH-061", "CH-062", "CH-063", "CH-064", "CH-065", "CH-066", "CH-067", "CH-068", "CH-069"])
+issue("CH-099", "Basic page for any game", "M2", ["area:web", "type:feature"],
+      "The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.",
+      ["Check: `pnpm dev`, open the home page, see every game in the manifest listed with its result count, and open each one's page", "A game with no results shows an empty state; an unknown `?id=` shows a not-found message", "Works at 320 px and on desktop"],
+      ["CH-023", "CH-025"], ["arch", "ux"])
+issue("CH-097", "Game definition checks before more games", "M2", ["area:games", "type:chore"],
+      "From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`).",
+      ["Check: `pnpm test` fails when a game is given an invalid tag or a points mapping above 100, and passes again when it is fixed", "Each case above has a test"],
+      ["CH-025"], ["cat", "score"])
+issue("CH-095", "Leak check hardening", "M2", ["area:ingest", "type:chore"],
+      "From the M1 review. Phone rule: normalize (NFKC) and accept non-ASCII separators (no-break spaces, U+2011, slashes). Name rules: join words with `[\\s._-]+` and NFC-normalize names and text, so `mel-jones` and a decomposed `José` match. Read mentions from the export being ingested, not only `~/.cheap-pop/exports`. Scan every tracked text file (tests and docs too), not only data and fixtures, except files that are numbers by nature: the design mockups in `docs/design`, CSS and the lockfile. Accept the short `+1 555 0101` test form as fictional. Skip only a file named exactly `.gitkeep`. The repo scan skips `data/` files the build is about to replace, so a rename that makes an old name private can still publish. Either use `assertNoLeaks` in ingest or delete it.",
+      ["Check: `pnpm leak-check` reports how many files it scanned (now including tests and docs) and passes; a seeded fake number with a no-break space in a test file makes it fail", "Each case above has a test"],
+      ["CH-025"], ["pipe"])
+issue("CH-029", "Unknown-score report (Falls Count Anywhere)", "M2", ["area:ingest", "type:feature"],
+      "Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, times) printed locally, grouped by first line with digits stripped, with counts and first/last seen. Its order sets the order of the parser issues: most-posted games first.",
+      ["Check: run the report on the real export and see the unparsed games, most-posted first, with counts and first/last seen, and no names or chat text", "Report shows unparsed games from a fixture export", "Minimum-evidence threshold keeps score-like commentary out of the report", "Never published"],
+      ["CH-019"], ["pipe"])
+issue("CH-070", "Scaffold command for new games", "M2", ["area:games", "type:chore"],
       "`pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.",
-      ["Scaffolded game passes lint and an empty test", "Documented in CONTRIBUTING"],
-      ["CH-013", "CH-008"], ["arch"])
-issue("CH-059", "GeoHistory and GeoScreen", "M5", ["area:games", "type:feature"],
-      "Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).", GAME_DONE, ["CH-015", "CH-070"], ["cat"])
-issue("CH-061", "NYT family helper and Connections", "M5", ["area:games", "type:feature"],
+      ["Check: `pnpm new:game example` creates a game that passes `pnpm check`, then delete it", "Documented in CONTRIBUTING"],
+      ["CH-013", "CH-008", "CH-097", "CH-095", "CH-029"], ["arch"])
+issue("CH-059", "GeoHistory and GeoScreen", "M2", ["area:games", "type:feature"],
+      "Two GeoGames family configs: GeoHistory (📜 theme tier, geohistory.gg) and GeoScreen (🎬 theme tier, geoscreen.gg).", PARSER_DONE, ["CH-015", "CH-070", "CH-099"], ["cat"])
+issue("CH-061", "NYT family helper and Connections", "M2", ["area:games", "type:feature"],
       "Derive mistakes, solved, attempts and group order from the grid; `meta.groupOrder` for purple-first.",
-      GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-062", "MapTap", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-062", "MapTap", "M2", ["area:games", "type:feature"],
       "Final score plus five round scores; tolerate per-round emoji (old and new formats); `maptap-challenge` as a separate game if it appears.",
-      GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-063", "Britannica family helper and Tightrope", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-063", "Britannica family helper and Tightrope", "M2", ["area:games", "type:feature"],
       "Title/date/letter header handling; nine ✅/💔 rounds; total score with time decay.",
-      GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-064", "Revealed", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-064", "Revealed", "M2", ["area:games", "type:feature"],
       "Result from the tagline with keycap digits (reveals, hints); lower is better; fail tagline.",
-      GAME_DONE, ["CH-063"], ["cat"])
-issue("CH-065", "The Loop", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-063"], ["cat"])
+issue("CH-065", "The Loop", "M2", ["area:games", "type:feature"],
       "Subject and date line, ✅ result, five circles (meaning from CH-068).",
-      GAME_DONE, ["CH-063", "CH-068"], ["cat"])
-issue("CH-066", "digit.party", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-063", "CH-068"], ["cat"])
+issue("CH-066", "digit.party", "M2", ["area:games", "type:feature"],
       "Numbered by day; raw points and percent of the daily max; points from percent.",
-      GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-067", "Krillion", "M5", ["area:games", "type:feature"],
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-067", "Krillion", "M2", ["area:games", "type:feature"],
       "Numbered; total out of 700; seven tier emojis stored raw until the mapping is confirmed.",
-      GAME_DONE, ["CH-014", "CH-070"], ["cat"])
-issue("CH-068", "Decision: game-specific constants", "M5", ["area:docs", "type:decision"],
+      PARSER_DONE, ["CH-014", "CH-070", "CH-099"], ["cat"])
+issue("CH-068", "Decision: game-specific constants", "M2", ["area:docs", "type:decision"],
       "Confirm with the group: GeoGames tier bands, MapTap round emoji, Tightrope per-question max, The Loop circles, Krillion tier emoji and title emoji.",
       ["Answers recorded in docs/research/07", "Affected game issues updated"],
       ["CH-008"], ["cat", "open"])
-issue("CH-069", "Discover games from the full export", "M5", ["area:games", "type:discover"],
+issue("CH-069", "Discover games from the full export", "M2", ["area:games", "type:discover"],
       "Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports.",
-      ["One issue per discovered game, each with samples", "Catalog updated with each new format", "Report shows nothing unexplained"],
+      ["Check: the unknown-score report on the real export shows nothing unexplained", "One issue per discovered game, each with samples", "Catalog updated with each new format"],
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M6 Fun features
