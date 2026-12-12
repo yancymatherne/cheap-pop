@@ -21,7 +21,6 @@ describe("the unknown-score report", () => {
   test("shows the unparsed games in a fixture export, most posted first", () => {
     expect(unknownScores(messages)).toEqual([
       { label: "Connections", count: 3, senders: 3, first: "2026-12-07", last: "2026-12-08" },
-      { label: "REVEALED: ‹date›", count: 3, senders: 3, first: "2026-12-06", last: "2026-12-08" },
       {
         label: "www.maptap.gg ‹date›",
         count: 3,
@@ -45,11 +44,10 @@ describe("the unknown-score report", () => {
     const both =
       "REVEALED: Dec 7, 2026\n\nPlace:\n⬜⬜⬜⬜⬜\n\nI solved it in 1⃣ Reveals & 0⃣ Hints!\n\nTHE LOOP\n🔵🔵🟢🔴\n\nREVEALED: Dec 8, 2026\n\nPerson:\n⬜⬜⬜⬜⬜";
 
-    expect(unknownScores(posts(both)).map((group) => group.label)).toEqual([
-      "REVEALED: ‹date›",
-      "THE LOOP",
-    ]);
-    expect(unknownScores(posts(both))[0]?.count).toBe(6);
+    // With no games registered, so Revealed counts as unknown.
+    const groups = unknownScores(posts(both), { games: [] });
+    expect(groups.map((group) => group.label)).toEqual(["REVEALED: ‹date›", "THE LOOP"]);
+    expect(groups[0]?.count).toBe(6);
   });
 
   test("two unparsed shares in one message count as two", () => {
