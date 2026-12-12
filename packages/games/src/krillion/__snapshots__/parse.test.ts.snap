@@ -1,0 +1,325 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`krillion > fixture after-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 49,
+      "meta": {
+        "score": 335,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 145,
+      },
+      "raw": "335",
+      "rounds": [
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🏮",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🐟",
+        },
+      ],
+      "solved": true,
+      "start": 13,
+    },
+  ],
+  "texts": [
+    "Krillion #145 🦐
+335
+
+🫧🐟🏮🦑🦑🦑🐟",
+  ],
+}
+`;
+
+exports[`krillion > fixture clown.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 36,
+      "meta": {
+        "score": 245,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 131,
+      },
+      "raw": "245",
+      "rounds": [
+        {
+          "tier": "🤡",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🦑",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #131 🦐
+245
+
+🤡🦑🫧🫧🦑🐟🦑",
+  ],
+}
+`;
+
+exports[`krillion > fixture highest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 36,
+      "meta": {
+        "score": 415,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 138,
+      },
+      "raw": "415",
+      "rounds": [
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🏮",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🦑",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #138 🦐
+415
+
+🦑🦑🏮🦑🦑🐟🦑",
+  ],
+}
+`;
+
+exports[`krillion > fixture lowest-no-blank-comment-under.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 33,
+      "meta": {
+        "score": 120,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 127,
+      },
+      "raw": "120",
+      "rounds": [
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "⬛",
+        },
+        {
+          "tier": "⬛",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🦑",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #127 🦐
+120
+🫧🫧⬛⬛🐟🫧🦑",
+  ],
+}
+`;
+
+exports[`krillion > fixture no-answer.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 35,
+      "meta": {
+        "score": 180,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 125,
+      },
+      "raw": "180",
+      "rounds": [
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "⬛",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #125 🦐
+180
+
+🫧🐟🫧🫧🦑🦑⬛",
+  ],
+}
+`;
+
+exports[`krillion > fixture no-tiers.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 20,
+      "meta": {
+        "score": 335,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 145,
+      },
+      "raw": "335",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #145 🦐
+335",
+  ],
+}
+`;
+
+exports[`krillion > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`krillion > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 36,
+      "meta": {
+        "score": 265,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 126,
+      },
+      "raw": "265",
+      "rounds": [
+        {
+          "tier": "🏮",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🦑",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🫧",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🦑",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Krillion #126 🦐
+265
+
+🏮🫧🦑🫧🫧🐟🦑",
+  ],
+}
+`;
