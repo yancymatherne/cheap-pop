@@ -14,6 +14,7 @@ import geoscreen from "./geoscreen";
 import geosports from "./geosports";
 import maptap from "./maptap";
 import revealed from "./revealed";
+import theLoop from "./the-loop";
 import tightrope from "./tightrope";
 
 /** All registered games. Order is the order they are tried when parsing a message. */
@@ -25,6 +26,7 @@ export const games: readonly GameDef[] = [
   geosports,
   maptap,
   revealed,
+  theLoop,
   tightrope,
 ];
 

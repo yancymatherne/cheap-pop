@@ -1,0 +1,317 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the-loop > fixture between-comment-and-connections.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 58,
+      "meta": {
+        "subject": "Container Ship",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 16,
+        "month": 9,
+      },
+      "raw": "4 tries",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": true,
+      "start": 17,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Container Ship: Sep 16 ✅
+🟢🟢⚪⚪⚪",
+  ],
+}
+`;
+
+exports[`the-loop > fixture comment-on-circles-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 3,
+      "end": 35,
+      "meta": {
+        "subject": "Ladybug",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 12,
+        "month": 9,
+      },
+      "raw": "3 tries",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Ladybug: Sep 12 ✅
+🟢🟢🟢⚪⚪",
+  ],
+}
+`;
+
+exports[`the-loop > fixture failed.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 32,
+      "meta": {
+        "subject": "Harpoon",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 12,
+        "month": 12,
+      },
+      "raw": "not solved",
+      "rounds": [
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Harpoon: Dec 12 ❌
+⚪⚪⚪⚪⚪",
+  ],
+}
+`;
+
+exports[`the-loop > fixture fifth-try-then-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 72,
+      "meta": {
+        "subject": "Knothole",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 25,
+        "month": 9,
+      },
+      "raw": "5 tries",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Knothole: Sep 25 ✅
+🟢⚪⚪⚪⚪ https://www.britannica.com/games/loop",
+  ],
+}
+`;
+
+exports[`the-loop > fixture first-try-link-same-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 1,
+      "end": 80,
+      "meta": {
+        "subject": "Scissors",
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 13,
+        "month": 9,
+      },
+      "raw": "1st try",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Scissors: Sep 13 ✅
+🟢🟢🟢🟢🟢 https://www.britannica.com/games/loop/265",
+  ],
+}
+`;
+
+exports[`the-loop > fixture link-next-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 75,
+      "meta": {
+        "subject": "Bullwhip",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 15,
+        "month": 9,
+      },
+      "raw": "2 tries",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Bullwhip: Sep 15 ✅
+🟢🟢🟢🟢⚪
+https://www.britannica.com/games/loop",
+  ],
+}
+`;
+
+exports[`the-loop > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`the-loop > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 42,
+      "meta": {
+        "subject": "Space Shuttle",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 17,
+        "month": 9,
+      },
+      "raw": "2 tries",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "⚪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "THE LOOP
+Space Shuttle: Sep 17 ✅
+🟢🟢🟢🟢⚪",
+  ],
+}
+`;
