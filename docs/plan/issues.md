@@ -11,7 +11,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M4 · Scoring and stats engine | 11 |
 | M5 · Core screens | 13 |
 | M6 · Fun features | 12 |
-| M7 · Year in review and later | 7 |
+| M7 · Year in review and later | 10 |
 
 ## M0 · Foundations
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067
+**Blocks:** CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -452,7 +452,7 @@ Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, ti
 **Labels:** `area:games`, `type:chore`
 **Epic:** CH-058
 **Blocked by:** CH-013 (games: defineGame, registry and puzzle identity), CH-008 (Repo hygiene, ADRs and ADR-001), CH-097 (Game definition checks before more games), CH-095 (Leak check hardening), CH-029 (Unknown-score report (Falls Count Anywhere))
-**Blocks:** CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-069
+**Blocks:** CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-069, CH-101, CH-102, CH-103
 
 `pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.
 
@@ -622,11 +622,11 @@ Confirm with the group: GeoGames tier bands, MapTap round emoji, Tightrope per-q
 **Epic:** CH-058
 **Blocked by:** CH-025 (First real data publish), CH-029 (Unknown-score report (Falls Count Anywhere)), CH-070 (Scaffold command for new games)
 
-Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports.
+Run ingest on the full real export, review the Falls Count Anywhere report, and plan a parser for each unparsed game: a new-game issue (template) with anonymized samples for a game the group plays often, or an item at the end of the plan for one it rarely plays. Repeat with the discover template after future exports.
 
 **Done when:**
 - [ ] Check: the unknown-score report on the real export shows nothing unexplained
-- [ ] One issue per discovered game, each with samples
+- [ ] Each discovered game has a new-game issue or a plan item, with samples in the catalog
 - [ ] Catalog updated with each new format
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
@@ -1304,14 +1304,14 @@ Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope),
 
 ## M7 · Year in review and later
 
-Stories, year in review, recap image, link previews, map and local-time analysis.
+Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays.
 
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-091
+**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-091, CH-101, CH-102, CH-103
 
-Stories, year in review, recap image, link previews, map and local-time analysis. Parent of this milestone's issues (sub-issues).
+Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
@@ -1399,3 +1399,54 @@ Posting-hour strips, score vs time of day, fastest after reset (measured from ea
 - [ ] Matches the Map mockup sections
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-101 — Time Machine
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Dated (ISO date in the header); guesses out of 6, lower is better; one row per guess (🟥 with ⬆ or ⬇, then 🟩). Rarely played: 10 shares from 2 players, Sep-Oct 2026. Confirm the arrows' meaning and the play link first; samples in the catalog.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-102 — catfishing.net
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, 🐈 right and 🐟 wrong. Rarely played: 5 shares from 2 players, Nov-Dec 2026. Samples in the catalog.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-103 — Stat Sharks
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of 🟢 ending at the first 🔴. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)

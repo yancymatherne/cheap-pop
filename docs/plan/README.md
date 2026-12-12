@@ -31,7 +31,7 @@ python3 docs/plan/tools/generate.py docs/plan
 | M4 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
 | M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
 | M6 Fun features | Belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
-| M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis |
+| M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks |
 
 Milestones overlap: an issue can start as soon as its blockers close. M3's ingest work can slot in between M2's parsers.
 
@@ -46,7 +46,7 @@ Why this order: every pull request should have something to run and look at. The
 - **Epics** become parent issues with sub-issues, so progress shows on each epic.
 - **Decisions** (`type:decision`) are closed by merging an ADR in `docs/adr/`. They block the issues that need their answer.
 - **Games** use the new-game template: samples → parser → tests → points, perfect and botch rules → catalog update.
-- **Discovery** (`type:discover`): after the first full export (and any later export), review the Falls Count Anywhere report and open one new-game issue per unparsed game.
+- **Discovery** (`type:discover`): after the first full export (and any later export), review the Falls Count Anywhere report and plan each unparsed game: a new-game issue for a game the group plays often, an item at the end of the plan for one it rarely plays.
 
 ### Labels
 
