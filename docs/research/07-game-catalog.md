@@ -201,8 +201,8 @@ I solved it in 1️⃣ Reveals & 0️⃣ Hints!
 - **Puzzle identity:** dated, with year. The link sometimes carries the site's puzzle number (`britannica.com/games/revealed/609`); the date stays the identity.
 - **Format:** header, a category line (`Person:`, `Place:`, `Animals & Nature:`, `Science & Tech:`, `Arts & Culture:`, `History & Society:`), then one row of ⬜ per word of the answer. The grid is **identical for solved and failed runs**, so it carries no result. The result is the last line.
 - **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps). `I couldn’t solve it.  Can you?` = fail. A britannica.com link may follow on the same line or the next.
-- **Score:** lower is better: reveals + hints, as the game page's number. A fail has none (it counts as played, not in the average). Reveals in `meta.reveals`, hints in the shared `hints` field, the category in `meta.category`.
-- **Points (provisional):** 100 − 7.5 per reveal or hint, never under 10 for a solve; a fail is 0. **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail (7 of 172).
+- **Score:** lower is better: reveals + 2 × hints, as the game page's number (hints come only after several reveals, so they weigh more). A fail has none (it counts as played, not in the average): with no time limit, players who miss tend not to post, so fails are patchy. Reveals in `meta.reveals`, hints in the shared `hints` field, the category in `meta.category`.
+- **Points (provisional):** 100 − 6 per unit of that number, never under 10 for a solve (the worst real solve, 7 reveals and 4 hints, is 15 and scores 10); a fail is 0. **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail (7 of 172).
 - **Seen in the chat** (172 shares, Sep–Dec 2026): every one parses. Up to 7 reveals and 4 hints; hints only after reveals. 22 carry the link. Some have no blank lines; one result line ended `Hint`, with no `s!`.
 
 ### digit.party

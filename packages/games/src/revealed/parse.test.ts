@@ -37,9 +37,9 @@ describe("revealed", () => {
       hints: 4,
       meta: { reveals: 7, category: "Animals & Nature" },
     });
-    expect(share && game.points.of(share)).toBe(17.5);
-    expect(share && game.score.of(share)).toBe(11);
-    expect(game).toMatchObject({ better: "lower", score: { label: "reveals + hints" } });
+    expect(share && game.points.of(share)).toBe(10);
+    expect(share && game.score.of(share)).toBe(15);
+    expect(game).toMatchObject({ better: "lower", score: { label: "reveals + 2 × hints" } });
     expect(share && game.botch(share)).toBe(false);
   });
 

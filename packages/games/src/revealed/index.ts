@@ -2,11 +2,15 @@ import { defineGame } from "../define";
 import { parse, type RevealedMeta } from "./parse";
 
 /**
- * Lower is better: the game's number is reveals plus hints, and a failed puzzle has none
- * (it counts as played, not in the average). Points, perfect and botch are provisional
- * until the scoring decision (CH-040): each reveal or hint costs 7.5 points, a solve never
- * scores under 10, and a fail scores 0 and is a botch. Perfect is a solve with neither.
+ * Lower is better: the game's number is a cost, reveals plus twice the hints, since players
+ * take hints only after several reveals. A failed puzzle has no cost (it counts as played,
+ * not in the average): with no time limit, a player who misses tends not to post at all, so
+ * fails are too patchy to rank on. Points, perfect and botch are provisional until the
+ * scoring decision (CH-040): each cost unit is 6 points, a solve never scores under 10, and
+ * a fail scores 0 and is a botch. Perfect is a solve with no reveals or hints.
  */
+const cost = (reveals = 0, hints = 0): number => reveals + 2 * hints;
+
 export default defineGame<RevealedMeta>({
   id: "revealed",
   name: "Revealed",
@@ -18,13 +22,11 @@ export default defineGame<RevealedMeta>({
   points: {
     v: 1,
     of: (share) =>
-      share.solved
-        ? Math.max(10, 100 - 7.5 * ((share.meta?.reveals ?? 0) + (share.hints ?? 0)))
-        : 0,
+      share.solved ? Math.max(10, 100 - 6 * cost(share.meta?.reveals, share.hints)) : 0,
   },
   score: {
-    label: "reveals + hints",
-    of: (result) => (result.solved ? (result.meta?.reveals ?? 0) + (result.hints ?? 0) : undefined),
+    label: "reveals + 2 × hints",
+    of: (result) => (result.solved ? cost(result.meta?.reveals, result.hints) : undefined),
   },
   botch: (share) => !share.solved,
 });
