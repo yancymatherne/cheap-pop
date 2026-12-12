@@ -88,8 +88,48 @@ describe("parseMessages", () => {
 
     expect(run.shares).toEqual([]);
     expect(run.unplaced).toEqual([
-      { messageId: expect.any(Number), game: "geosports", raw: "800 / 1,000" },
+      {
+        messageId: expect.any(Number),
+        game: "geosports",
+        raw: "800 / 1,000",
+        reason: "no such puzzle",
+      },
     ]);
+  });
+
+  test("drops a puzzle far from its post date, such as a mistyped number", () => {
+    // Posted 2026-12-08: Connections #1276 is that day, #1450 would be in 2027.
+    const run = parseMessages([
+      message("Connections\nPuzzle #1450\n🟨🟨🟨🟨\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪"),
+      message("Connections\nPuzzle #1276\n🟨🟨🟨🟨\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪"),
+    ]);
+
+    expect(run.shares.map((s) => s.puzzle)).toEqual(["1276"]);
+    expect(run.unplaced).toEqual([
+      expect.objectContaining({ game: "connections", reason: "far from the post date" }),
+    ]);
+  });
+
+  test("drops a share whose points fall outside 0–100, instead of failing the publish", () => {
+    const broken = defineGame({
+      id: "broken",
+      name: "Broken",
+      url: "https://example.com",
+      tags: [],
+      puzzle: { kind: "dated" },
+      better: "higher",
+      score: { label: "score", of: () => 1 },
+      points: { v: 1, of: () => 101 },
+      botch: () => false,
+      parse: (text) =>
+        text === "broken"
+          ? [{ start: 0, end: 6, puzzle: { posted: true }, raw: "x", solved: true, perfect: false }]
+          : [],
+    });
+    const run = parseMessages([message("broken")], [broken]);
+
+    expect(run.shares).toEqual([]);
+    expect(run.unplaced).toEqual([expect.objectContaining({ reason: "points out of range" })]);
   });
 
   test("flags two games claiming the same text, and keeps both", () => {

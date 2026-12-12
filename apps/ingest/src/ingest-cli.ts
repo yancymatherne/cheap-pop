@@ -28,7 +28,8 @@ const { values, positionals } = parseArgs({
 const ORDERS: DateOrder[] = ["DMY", "MDY", "YMD"];
 const order = ORDERS.find((known) => known === values.order?.toUpperCase());
 const [file] = positionals;
-if (!file || (values.order !== undefined && !order)) {
+// One file only: `pnpm ingest -- file --dry-run` would pass the flag as a second file.
+if (!file || positionals.length > 1 || (values.order !== undefined && !order)) {
   console.error(USAGE);
   process.exit(2);
 }

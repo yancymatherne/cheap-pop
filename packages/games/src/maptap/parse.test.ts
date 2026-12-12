@@ -55,6 +55,14 @@ describe("maptap", () => {
     expect(parseFixture("no-final.txt").shares[0]?.meta).toEqual({ score: 719 });
   });
 
+  test("ignores a typed final score: the rounds decide", () => {
+    const text = "www.maptap.gg December 7\n87🎓 87🎓 75😂 91👑 85💫\nfinal score: 9999";
+    const [share] = game.parse(text);
+
+    expect(share?.meta).toEqual({ score: 852 });
+    expect(share?.end).toBe(text.length);
+  });
+
   test("a score under 650 is a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 

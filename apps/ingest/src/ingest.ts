@@ -83,6 +83,24 @@ function publishedResultKeys(git: (...args: string[]) => string): Set<string> {
   return keys;
 }
 
+/**
+ * Lines for published results that this run no longer has, per game. Every ingest
+ * re-parses the whole store, so a parser change can take results away: say so.
+ */
+function removedSummary(
+  before: ReadonlySet<string>,
+  results: readonly { game: string; puzzle: string; player: string }[],
+): string[] {
+  const now = new Set(results.map((r) => `${r.game}|${r.puzzle}|${r.player}`));
+  const removed = Map.groupBy(
+    [...before].filter((key) => !now.has(key)),
+    (key) => key.split("|")[0] ?? "",
+  );
+  return [...removed].map(
+    ([game, keys]) => `Removed        ${game}: ${keys.length} published before, gone now`,
+  );
+}
+
 /** Runs the ingest. Expected failures are reported and returned, not thrown. */
 export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
   const log = options.log ?? console.log;
@@ -200,9 +218,10 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
         ([game, results]) =>
           `Results        ${game}: ${results.length}, ${results.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`)).length} new`,
       ),
+      ...removedSummary(before, all),
       ...(perGame.size === 0 ? ["Results        none"] : []),
       `Chat days      ${[...files.chatStats.values()].reduce((n, f) => n + f.days.length, 0)}`,
-      `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.raw})`).join(", ")}`,
+      `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.raw}: ${u.reason})`).join(", ")}`,
       ...summary,
     ];
   } finally {

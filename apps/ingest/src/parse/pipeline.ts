@@ -34,11 +34,34 @@ export interface Overlap {
   games: [GameId, GameId];
 }
 
-/** A share whose puzzle could not be placed on a day, such as "Feb 30th". It is dropped. */
+/**
+ * A share that is dropped rather than published: its puzzle names no real day ("Feb 30th"),
+ * a day far from when it was posted (a mistyped number), or its points fall outside 0–100.
+ * One bad share must not stop the rest from publishing.
+ */
 export interface Unplaced {
   messageId: number;
   game: GameId;
   raw: string;
+  reason: "no such puzzle" | "far from the post date" | "points out of range";
+}
+
+/** How far a puzzle's day may be from the day it was posted: a day ahead, 180 days back. */
+const DAYS_AHEAD = 1;
+const DAYS_BEHIND = 180;
+const DAY_MS = 86_400_000;
+
+/** Why a placed share cannot be published, or null when it can. */
+function problem(
+  date: IsoDate,
+  postedAt: Date,
+  points: number,
+): Exclude<Unplaced["reason"], "no such puzzle"> | null {
+  if (!(points >= 0 && points <= 100)) return "points out of range";
+  const postDay = resolvePuzzle({ kind: "dated" }, { posted: true }, postedAt)?.date;
+  if (!postDay) return "far from the post date";
+  const days = (Date.parse(date) - Date.parse(postDay)) / DAY_MS;
+  return days > DAYS_AHEAD || days < -DAYS_BEHIND ? "far from the post date" : null;
 }
 
 export interface ParseRun {
@@ -79,9 +102,16 @@ export function parseMessages(
     }
 
     for (const { game, share, points, botch } of found) {
-      const placed = resolvePuzzle(game.puzzle, share.puzzle, new Date(message.tsUtc));
-      if (!placed) {
-        run.unplaced.push({ messageId: message.id, game: game.id, raw: share.raw });
+      const postedAt = new Date(message.tsUtc);
+      const placed = resolvePuzzle(game.puzzle, share.puzzle, postedAt);
+      const reason = placed ? problem(placed.date, postedAt, points) : "no such puzzle";
+      if (!placed || reason) {
+        run.unplaced.push({
+          messageId: message.id,
+          game: game.id,
+          raw: share.raw,
+          reason: reason ?? "no such puzzle",
+        });
         continue;
       }
       run.shares.push({

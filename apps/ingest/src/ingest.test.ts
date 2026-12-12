@@ -94,6 +94,16 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(output()).toContain("Results        geosports: 3, 0 new");
   });
 
+  test("says when published results are gone, as when a parser stops reading them", async () => {
+    const { options, output } = setup();
+    await ingest(options({ yes: true }));
+
+    await ingest(options({ dryRun: true, games: games.filter((g) => g.id !== "geosports") }));
+
+    expect(output()).toContain("Removed        geosports: 3 published before, gone now");
+    expect(output()).not.toContain("Removed        connections");
+  });
+
   test("asks before publishing, and a no leaves data/ uncommitted", async () => {
     const { root, options } = setup();
     const questions: string[] = [];

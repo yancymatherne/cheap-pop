@@ -118,7 +118,7 @@ Alternatives considered and set aside: Observable Framework (great for reports, 
 ## Local operation (v1)
 
 ```
-pnpm ingest -- <export.txt> [--dry-run] [--yes]
+pnpm ingest <export.txt> [--dry-run] [--yes]
 ```
 
 Reads the export, updates `~/.cheap-pop/raw.sqlite`, re-parses everything, writes `data/`, validates, leak-checks, summarizes, and commits/pushes `data/` only after confirmation.

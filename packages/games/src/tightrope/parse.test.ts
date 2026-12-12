@@ -104,4 +104,10 @@ describe("tightrope", () => {
     expect(withRounds("✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅")).toEqual([]);
     expect(withRounds("✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉")).toHaveLength(1);
   });
+
+  test("points stop at 100 if a score beats the assumed maximum", () => {
+    const [share] = game.parse("T I G H T R O P E\n✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉\nMy Score: 2800");
+
+    expect(share && game.points.of(share)).toBe(100);
+  });
 });
