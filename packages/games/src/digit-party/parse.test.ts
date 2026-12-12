@@ -1,0 +1,60 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, test } from "vitest";
+import { normalizeText } from "../_text";
+import game from ".";
+
+const dir = join(import.meta.dirname, "fixtures");
+const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
+
+function parseFixture(name: string) {
+  const text = normalizeText(readFileSync(join(dir, name), "utf8"));
+  return { text, shares: game.parse(text) };
+}
+
+describe("digit-party", () => {
+  // One snapshot per fixture: the shares found and the exact text each one covers.
+  test.each(fixtures)("fixture %s", (name) => {
+    const { text, shares } = parseFixture(name);
+
+    expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
+  });
+
+  test("reads the shared fields, meta, points, score and botch", () => {
+    const [share] = parseFixture("most-points.txt").shares;
+
+    expect(share).toMatchObject({
+      puzzle: { number: 1326 },
+      raw: "96%",
+      solved: true,
+      perfect: false,
+      meta: { points: 255, percent: 96 },
+    });
+    expect(share && game.points.of(share)).toBe(96);
+    expect(share && game.score.of(share)).toBe(96);
+    expect(share && game.botch(share)).toBe(false);
+  });
+
+  test("100% is perfect, and under 70% is a botch", () => {
+    const [perfect] = parseFixture("perfect.txt").shares;
+    const [low] = parseFixture("low-then-comment.txt").shares;
+
+    expect(perfect?.perfect).toBe(true);
+    expect(low && game.botch(low)).toBe(true);
+  });
+
+  test("starts at the grid, and only at rows straight above the day line", () => {
+    const { text, shares } = parseFixture("after-connections.txt");
+
+    expect(text.slice(shares[0]?.start).startsWith("🟩🟩🟦🟧🟧\n")).toBe(true);
+  });
+
+  test("needs the grid or the link beside the day line", () => {
+    expect(game.parse("day 1302: 128 points 90%")).toEqual([]);
+    expect(game.parse("🟪🟪🟫🟫🟦\nday 1302: 128 points 90%")).toHaveLength(1);
+  });
+
+  test("refuses a percent over 100", () => {
+    expect(game.parse("day 1302: 128 points 190%\nhttps://digit.party/")).toEqual([]);
+  });
+});
