@@ -42,8 +42,10 @@ export function formatShares(found: FoundShare[]): string {
       const date =
         "number" in share.puzzle
           ? `#${share.puzzle.number}`
-          : `${share.puzzle.year ?? "????"}-${pad(share.puzzle.month)}-${pad(share.puzzle.day)}` +
-            (share.puzzle.year === undefined ? "  (year comes from the post date)" : "");
+          : "posted" in share.puzzle
+            ? "the day it was posted  (the share names no date)"
+            : `${share.puzzle.year ?? "????"}-${pad(share.puzzle.month)}-${pad(share.puzzle.day)}` +
+              (share.puzzle.year === undefined ? "  (year comes from the post date)" : "");
       return [
         `${game.name} (${game.id})`,
         `  puzzle   ${date}`,

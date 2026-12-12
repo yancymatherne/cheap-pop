@@ -183,8 +183,56 @@ https://www.britannica.com/quiz/tightrope",
 
 exports[`tightrope > fixture no-date.txt 1`] = `
 {
-  "shares": [],
-  "texts": [],
+  "shares": [
+    {
+      "end": 55,
+      "meta": {
+        "score": 2160,
+      },
+      "perfect": false,
+      "puzzle": {
+        "posted": true,
+      },
+      "raw": "2160",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "T I G H T R O P E
+✅ ✅ ✅ ✅ ✅ ✅ ✅ 💔 ✅ 🎉
+
+My Score: 2160",
+  ],
 }
 `;
 

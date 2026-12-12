@@ -175,7 +175,7 @@ https://www.britannica.com/quiz/tightrope
 - **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica's page could not be read. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points = score ÷ 27, provisional until the scoring decision.
 - **Rounds:** the questions answered, ✅ or 💔; ⎵ (not reached) is not a round. 🎉 = finished, 🤕 = lost, which can happen on the last question.
 - **Perfect:** all nine ✅. **Botch:** a lost game (provisional), 14 of 171 shares.
-- **Seen in the chat** (180 shares, Sep–Dec 2026): 158 have every part. Some have no title or no blank lines; 13 end with the link. 9 posts have only the letters, rounds and score, with no date: they are skipped, since the date is the puzzle. One player posted the same result twice.
+- **Seen in the chat** (180 shares, Sep–Dec 2026): 158 have every part. Some have no title or no blank lines; 13 end with the link. 9 posts, all from one player, have only the letters, rounds and score, with no date: they count for the day they were posted (in the leaderboard's zone). One player posted the same result twice.
 - **Speed estimate:** shortfall between total and (correct × per-question max) hints at answer speed. Badge idea: "Fastest on the Wire".
 
 ### Revealed (Britannica)
