@@ -49,7 +49,7 @@ export function formatShares(found: FoundShare[]): string {
         `  puzzle   ${date}`,
         `  score    ${share.raw}`,
         `  points   ${Math.round(points * 100) / 100}${share.perfect ? "  perfect" : ""}${botch ? "  botch" : ""}`,
-        `  rounds   ${share.rounds?.map((round) => round.tier ?? round.value).join(" ") ?? "(none)"}`,
+        `  rounds   ${share.rounds?.map((round) => `${round.value ?? ""}${round.tier ?? ""}`).join(" ") ?? "(none)"}`,
         `  meta     ${JSON.stringify(share.meta ?? {})}`,
         "  text",
         ...text.split("\n").map((line) => `    | ${line}`),

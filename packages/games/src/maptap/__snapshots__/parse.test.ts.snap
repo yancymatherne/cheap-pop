@@ -1,0 +1,522 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maptap > fixture after-geohistory.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 139,
+      "meta": {
+        "score": 884,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 10,
+        "month": 9,
+      },
+      "raw": "884",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 97,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "tier": "🎯",
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 78,
+        },
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 85,
+        },
+      ],
+      "solved": true,
+      "start": 70,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg September 10
+97🔥 98🔥 100🎯 78😁 85😁
+Final score: 884",
+  ],
+}
+`;
+
+exports[`maptap > fixture comment-same-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 68,
+      "meta": {
+        "score": 709,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 29,
+        "month": 9,
+      },
+      "raw": "709",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🏅",
+          "value": 95,
+        },
+        {
+          "max": 100,
+          "tier": "🎓",
+          "value": 87,
+        },
+        {
+          "max": 100,
+          "tier": "🌟",
+          "value": 82,
+        },
+        {
+          "max": 100,
+          "tier": "🤫",
+          "value": 60,
+        },
+        {
+          "max": 100,
+          "tier": "🤨",
+          "value": 61,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg September 29
+95🏅 87🎓 82🌟 60🤫 61🤨
+Final score: 709",
+  ],
+}
+`;
+
+exports[`maptap > fixture highest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 69,
+      "meta": {
+        "score": 991,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 27,
+        "month": 11,
+      },
+      "raw": "991",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "tier": "🎯",
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "tier": "🎯",
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 99,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg November 27
+98🔥 100🎯 98🔥 100🎯 99🔥
+Final score: 991",
+  ],
+}
+`;
+
+exports[`maptap > fixture lowest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 66,
+      "meta": {
+        "score": 559,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 4,
+        "month": 12,
+      },
+      "raw": "559",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🤫",
+          "value": 60,
+        },
+        {
+          "max": 100,
+          "tier": "🌟",
+          "value": 83,
+        },
+        {
+          "max": 100,
+          "tier": "🙈",
+          "value": 40,
+        },
+        {
+          "max": 100,
+          "tier": "🤗",
+          "value": 80,
+        },
+        {
+          "max": 100,
+          "tier": "🙈",
+          "value": 32,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg December 4
+60🤫 83🌟 40🙈 80🤗 32🙈
+Final score: 559",
+  ],
+}
+`;
+
+exports[`maptap > fixture no-final.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 49,
+      "meta": {
+        "score": 719,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 1,
+        "month": 11,
+      },
+      "raw": "719",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🏆",
+          "value": 93,
+        },
+        {
+          "max": 100,
+          "tier": "🌟",
+          "value": 83,
+        },
+        {
+          "max": 100,
+          "tier": "🎓",
+          "value": 87,
+        },
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 73,
+        },
+        {
+          "max": 100,
+          "tier": "🫣",
+          "value": 50,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg November 1
+93🏆 83🌟 87🎓 73😁 50🫣",
+  ],
+}
+`;
+
+exports[`maptap > fixture no-final-comment-next-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 49,
+      "meta": {
+        "score": 862,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 15,
+        "month": 10,
+      },
+      "raw": "862",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 85,
+        },
+        {
+          "max": 100,
+          "tier": "🏅",
+          "value": 95,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "tier": "🎓",
+          "value": 87,
+        },
+        {
+          "max": 100,
+          "tier": "🌞",
+          "value": 75,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg October 15
+85😁 95🏅 98🔥 87🎓 75🌞",
+  ],
+}
+`;
+
+exports[`maptap > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`maptap > fixture old-format.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 57,
+      "meta": {
+        "score": 963,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 27,
+        "month": 10,
+      },
+      "raw": "963",
+      "rounds": [
+        {
+          "max": 100,
+          "value": 97,
+        },
+        {
+          "max": 100,
+          "value": 93,
+        },
+        {
+          "max": 100,
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "value": 96,
+        },
+        {
+          "max": 100,
+          "value": 95,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg October 27
+97 93 100 96 95
+Final score: 963",
+  ],
+}
+`;
+
+exports[`maptap > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 66,
+      "meta": {
+        "score": 878,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 10,
+      },
+      "raw": "878",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 84,
+        },
+        {
+          "max": 100,
+          "tier": "🎓",
+          "value": 87,
+        },
+        {
+          "max": 100,
+          "tier": "👑",
+          "value": 91,
+        },
+        {
+          "max": 100,
+          "tier": "🌞",
+          "value": 78,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 97,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg October 23
+84😁 87🎓 91👑 78🌞 97🔥
+Final score: 878",
+  ],
+}
+`;
+
+exports[`maptap > fixture two-shares.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 64,
+      "meta": {
+        "score": 784,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 1,
+        "month": 10,
+      },
+      "raw": "784",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "👏",
+          "value": 80,
+        },
+        {
+          "max": 100,
+          "tier": "😁",
+          "value": 84,
+        },
+        {
+          "max": 100,
+          "tier": "🎉",
+          "value": 88,
+        },
+        {
+          "max": 100,
+          "tier": "✨",
+          "value": 80,
+        },
+        {
+          "max": 100,
+          "tier": "🫢",
+          "value": 68,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+    {
+      "end": 149,
+      "meta": {
+        "score": 907,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 2,
+        "month": 10,
+      },
+      "raw": "907",
+      "rounds": [
+        {
+          "max": 100,
+          "tier": "🎯",
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "tier": "🎉",
+          "value": 88,
+        },
+        {
+          "max": 100,
+          "tier": "🔥",
+          "value": 97,
+        },
+        {
+          "max": 100,
+          "tier": "🎉",
+          "value": 88,
+        },
+        {
+          "max": 100,
+          "tier": "🎓",
+          "value": 87,
+        },
+      ],
+      "solved": true,
+      "start": 83,
+    },
+  ],
+  "texts": [
+    "www.maptap.gg October 1
+80👏 84😁 88🎉 80✨ 68🫢
+Final score: 784",
+    "www.maptap.gg October 2
+100🎯 88🎉 97🔥 88🎉 87🎓
+Final score: 907",
+  ],
+}
+`;

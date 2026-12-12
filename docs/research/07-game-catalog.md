@@ -93,10 +93,11 @@ www.maptap.gg/challenge
 Score: 992 in 22.5s (2.5s to spare!)
 ```
 
-- **Puzzle identity:** dated, no year.
-- **Score:** `Final score` (0–1,000, higher is better). Five round scores 0–100 each; the final score is not simply their sum (87+87+75+91+85 = 425 vs 852), so store both.
-- **Round emoji** (🎓 😂 👑 💫): meaning unknown, possibly a reaction by score band. Store in `rounds[].tier` raw; don't score on it. **To confirm.**
-- **Perfect:** to decide (e.g. all rounds ≥ 98).
+- **Puzzle identity:** dated, no year. Every share in the group's history writes `www.maptap.gg <full month> <day>`.
+- **Score:** `Final score` (0–1,000, higher is better). Five round scores 0–100 each, weighted 1, 1, 2, 3, 3 (87+87+2·75+3·91+3·85 = 852; true of all 179 shares with a final line). Stored as `meta.score`, rounds as `rounds[].value`. Two shares leave the final line out; the score is then worked out from the rounds. A comment on the final line is not part of the share.
+- **Round emoji** (🎓 😂 👑 💫 …): the game's reaction to the round's score, in overlapping bands (🎯 98–100, 🔥 96–99, … 😱 11). Stored in `rounds[].tier`; not scored on.
+- **Points (provisional):** score ÷ 10. **Perfect:** 100 in every round (none yet; the best is 991). **Botch:** a score under 650 (4 of 179, about 2%).
+- **Challenge mode:** not seen in the chat (0 shares), so not parsed.
 
 ### Connections (NYT)
 

@@ -5,10 +5,12 @@
  *
  *   pnpm new:game <id>
  *
- * Uses only Node's built-ins, so Node runs it directly.
+ * Node runs it directly. What it writes goes through Prettier with the repo's own config,
+ * so it matches whatever the format check expects.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { format, resolveConfig } from "prettier";
 
 /** Lowercase letters and digits in hyphen-separated words, as `isValidId` in core. */
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -122,12 +124,17 @@ function register(registry: string, id: string): string {
   );
 }
 
+/** Formats a file's content as Prettier would with the repo's config. */
+async function prettier(path: string, content: string): Promise<string> {
+  return format(content, { ...(await resolveConfig(path)), filepath: path });
+}
+
 /**
  * Creates a game under `src` and registers it.
  *
  * @throws If the id is not a valid game id, or the game already exists.
  */
-export function newGame(src: string, id: string): string[] {
+export async function newGame(src: string, id: string): Promise<string[]> {
   if (!ID.test(id) || id.length > 40) {
     throw new Error(
       `"${id}" is not a game id: use lowercase letters and digits in hyphen-separated words, like nyt-mini.`,
@@ -137,17 +144,17 @@ export function newGame(src: string, id: string): string[] {
   if (existsSync(dir)) throw new Error(`${id} already exists: ${dir}`);
 
   const registryPath = join(src, "registry.ts");
-  const registry = register(readFileSync(registryPath, "utf8"), id);
-  mkdirSync(join(dir, "fixtures"), { recursive: true });
   const files: [string, string][] = [
     [join(dir, "index.ts"), indexFile(id)],
     [join(dir, "parse.ts"), PARSE],
     [join(dir, "parse.test.ts"), testFile(id)],
     [join(dir, "fixtures", "README.md"), fixturesReadme(id)],
+    [registryPath, register(readFileSync(registryPath, "utf8"), id)],
   ];
-  for (const [path, content] of files) writeFileSync(path, content);
-  writeFileSync(registryPath, registry);
-  return [...files.map(([path]) => path), registryPath];
+  const formatted = await Promise.all(files.map(([path, content]) => prettier(path, content)));
+  mkdirSync(join(dir, "fixtures"), { recursive: true });
+  files.forEach(([path], i) => writeFileSync(path, formatted[i] ?? ""));
+  return files.map(([path]) => path);
 }
 
 if (import.meta.main) {
@@ -158,7 +165,7 @@ if (import.meta.main) {
   }
   try {
     const src = join(import.meta.dirname, "..", "src");
-    for (const path of newGame(src, id)) console.log(`  wrote ${path.slice(src.length + 1)}`);
+    for (const path of await newGame(src, id)) console.log(`  wrote ${path.slice(src.length + 1)}`);
     console.log(
       `\nNext: fill in src/${id}/index.ts, add fixtures and write the parser. See packages/games/README.md.`,
     );

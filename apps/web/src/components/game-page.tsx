@@ -151,9 +151,22 @@ export function GamePage() {
                   <span className="min-w-0 flex-1 font-medium">
                     <PlayerName player={players.get(result.player)} />
                   </span>
-                  {/* Decorative, and the first thing to go on a narrow screen. */}
+                  {/* Round detail, the first thing to go on a narrow screen. A round with a
+                      score shows the score, its emoji on hover; one without shows its emoji. */}
                   <span className="hidden shrink-0 tracking-tight sm:inline" aria-hidden="true">
-                    {result.rounds?.map((round) => round.tier).join("")}
+                    {result.rounds?.some((round) => round.value !== undefined) ? (
+                      <span className="flex gap-1 text-muted-foreground tabular-nums">
+                        {result.rounds.map((round, i) => (
+                          // A round is its position: the list is fixed and never reordered.
+                          // oxlint-disable-next-line react/no-array-index-key
+                          <span key={i} title={round.tier} className="w-7 text-right">
+                            {round.value ?? round.tier}
+                          </span>
+                        ))}
+                      </span>
+                    ) : (
+                      result.rounds?.map((round) => round.tier).join("")
+                    )}
                   </span>
                   <span className="shrink-0 text-right whitespace-nowrap tabular-nums">
                     {result.raw}
