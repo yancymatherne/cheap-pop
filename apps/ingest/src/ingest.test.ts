@@ -59,6 +59,7 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(output()).toMatch(/Imported {7}\d+ messages, \d+ new/);
     expect(output()).toMatch(/Players {8}4, new: /);
     expect(output()).toContain("Results        geosports: 3, 3 new");
+    expect(output()).toContain("Results        connections: 1, 1 new");
     expect(output()).toContain("Leak check     passed");
     expect(output()).toContain("Dry run");
     expect(output()).toContain(
@@ -86,7 +87,7 @@ describe("ingest", { timeout: 30_000 }, () => {
       "data/game-results-2026.json",
       "data/manifest.json",
     ]);
-    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 4 results");
+    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 5 results");
     expect(git(root, "status", "--porcelain")).toBe("?? notes.txt");
 
     expect(await ingest(options({ yes: true }))).toEqual({ status: "unchanged" });

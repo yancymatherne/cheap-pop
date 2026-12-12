@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
+import { games as registered } from "@cheap-pop/games";
 import { readExport } from "../export/read";
 import { unknownScores, type ReportMessage } from "./unknown";
 
@@ -19,9 +20,13 @@ const label = (text: string) => unknownScores(posts(text), { names: ["Mel Jones"
 
 describe("the unknown-score report", () => {
   test("shows the unparsed games in a fixture export, most posted first", () => {
-    expect(unknownScores(messages)).toEqual([
+    // Every game in the fixture export has a parser now, so take Connections' away.
+    const games = registered.filter((game) => game.id !== "connections");
+
+    expect(unknownScores(messages, { games })).toEqual([
       { label: "Connections", count: 3, senders: 3, first: "2026-12-07", last: "2026-12-08" },
     ]);
+    expect(unknownScores(messages)).toEqual([]);
   });
 
   test("reads a share with blank lines as one: header above, score line below", () => {
@@ -54,7 +59,9 @@ describe("the unknown-score report", () => {
 
   test("a comment just above a share becomes its label, which the threshold drops", () => {
     // Dave's Connections in the fixture sits under "morning. two today": not counted.
-    expect(unknownScores(messages)[0]).toMatchObject({ label: "Connections", count: 3 });
+    expect(unknownScores(messages, { games: [] })).toContainEqual(
+      expect.objectContaining({ label: "Connections", count: 3 }),
+    );
     const shares = [
       ...posts("Connections\nPuzzle #12", [5, 6]),
       ...posts("morning. two today\n\nConnections\nPuzzle #13", [7]),

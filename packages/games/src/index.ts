@@ -4,4 +4,4 @@ export { geoGames } from "./_families/geogames";
 export type { GameDef, Share } from "./define";
 export { resolvePuzzle } from "./puzzle";
 export { games, getGame } from "./registry";
-export { normalizeText } from "./_text";
+export { normalizeText, splitEmoji } from "./_text";
