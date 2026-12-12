@@ -36,13 +36,13 @@
     {
       "date": "2026-09-10",
       "player": "p_j7a6c7",
-      "messages": 2,
+      "messages": 1,
       "media": 0
     },
     {
       "date": "2026-09-10",
       "player": "p_wt5wd9",
-      "messages": 7,
+      "messages": 6,
       "media": 0
     },
     {
@@ -138,7 +138,7 @@
     {
       "date": "2026-09-16",
       "player": "p_j7a6c7",
-      "messages": 4,
+      "messages": 3,
       "media": 0
     },
     {
@@ -426,7 +426,7 @@
     {
       "date": "2026-10-04",
       "player": "p_wt5wd9",
-      "messages": 10,
+      "messages": 9,
       "media": 0
     },
     {
@@ -462,7 +462,7 @@
     {
       "date": "2026-10-06",
       "player": "p_j7a6c7",
-      "messages": 18,
+      "messages": 17,
       "media": 0
     },
     {
@@ -522,19 +522,13 @@
     {
       "date": "2026-10-09",
       "player": "p_j7a6c7",
-      "messages": 6,
+      "messages": 5,
       "media": 2
     },
     {
       "date": "2026-10-09",
       "player": "p_w0t129",
       "messages": 6,
-      "media": 0
-    },
-    {
-      "date": "2026-10-09",
-      "player": "p_wt5wd9",
-      "messages": 1,
       "media": 0
     },
     {
@@ -588,7 +582,7 @@
     {
       "date": "2026-10-13",
       "player": "p_i9l9ys",
-      "messages": 2,
+      "messages": 1,
       "media": 1
     },
     {
@@ -750,7 +744,7 @@
     {
       "date": "2026-10-22",
       "player": "p_ckhua4",
-      "messages": 9,
+      "messages": 7,
       "media": 1
     },
     {
@@ -786,7 +780,7 @@
     {
       "date": "2026-10-23",
       "player": "p_i9l9ys",
-      "messages": 3,
+      "messages": 2,
       "media": 0
     },
     {
@@ -1218,7 +1212,7 @@
     {
       "date": "2026-11-18",
       "player": "p_i9l9ys",
-      "messages": 3,
+      "messages": 2,
       "media": 0
     },
     {
@@ -1308,7 +1302,7 @@
     {
       "date": "2026-11-23",
       "player": "p_j7a6c7",
-      "messages": 3,
+      "messages": 2,
       "media": 0
     },
     {
@@ -1398,7 +1392,7 @@
     {
       "date": "2026-11-28",
       "player": "p_j7a6c7",
-      "messages": 4,
+      "messages": 3,
       "media": 5
     },
     {
@@ -1410,7 +1404,7 @@
     {
       "date": "2026-11-28",
       "player": "p_wt5wd9",
-      "messages": 3,
+      "messages": 2,
       "media": 0
     },
     {
@@ -1428,7 +1422,7 @@
     {
       "date": "2026-11-29",
       "player": "p_w0t129",
-      "messages": 8,
+      "messages": 7,
       "media": 3
     },
     {

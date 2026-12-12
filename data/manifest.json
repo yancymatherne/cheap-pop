@@ -5,51 +5,69 @@
   "players": [
     {
       "id": "p_j7a6c7",
-      "name": "Crafty Beaver",
+      "name": "Nifty Llama",
       "slugs": [
-        "crafty-beaver"
+        "nifty-llama"
       ],
-      "initials": "CB",
+      "initials": "NL",
       "color": "#0072b2"
     },
     {
       "id": "p_w0t129",
-      "name": "Mellow Narwhal",
+      "name": "Ultimate Scone",
       "slugs": [
-        "mellow-narwhal"
+        "ultimate-scone"
       ],
-      "initials": "MN",
+      "initials": "US",
       "color": "#e69f00"
     },
     {
       "id": "p_wt5wd9",
-      "name": "Kooky Scone",
+      "name": "Fancy Pants",
       "slugs": [
-        "kooky-scone"
+        "fancy-pants"
       ],
-      "initials": "KS",
+      "initials": "FP",
       "color": "#cc79a7"
     },
     {
       "id": "p_i9l9ys",
-      "name": "Humble Bagel",
+      "name": "Salty Jackal",
       "slugs": [
-        "humble-bagel"
+        "salty-jackal"
       ],
-      "initials": "HB",
+      "initials": "SJ",
       "color": "#009e73"
     },
     {
       "id": "p_ckhua4",
-      "name": "Hasty Nacho",
+      "name": "Breezy Moose",
       "slugs": [
-        "hasty-nacho"
+        "breezy-moose"
       ],
-      "initials": "HN",
+      "initials": "BM",
       "color": "#56b4e9"
     }
   ],
   "games": [
+    {
+      "id": "geohistory",
+      "name": "GeoHistory",
+      "url": "https://www.geohistory.gg",
+      "tags": [
+        "score",
+        "rounds"
+      ]
+    },
+    {
+      "id": "geoscreen",
+      "name": "GeoScreen",
+      "url": "https://www.geoscreen.gg",
+      "tags": [
+        "score",
+        "rounds"
+      ]
+    },
     {
       "id": "geosports",
       "name": "GeoSports",

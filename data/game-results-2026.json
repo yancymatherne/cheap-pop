@@ -4,6 +4,186 @@
   "schemaVersion": 1,
   "results": [
     {
+      "date": "2026-09-10",
+      "game": "geohistory",
+      "puzzle": "2026-09-10",
+      "player": "p_i9l9ys",
+      "raw": "750 / 1,000",
+      "points": 75,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 750
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "geohistory",
+      "puzzle": "2026-09-10",
+      "player": "p_j7a6c7",
+      "raw": "708 / 1,000",
+      "points": 70.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 708
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "geohistory",
+      "puzzle": "2026-09-10",
+      "player": "p_wt5wd9",
+      "raw": "806 / 1,000",
+      "points": 80.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 806
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "geohistory",
+      "puzzle": "2026-09-11",
+      "player": "p_i9l9ys",
+      "raw": "903 / 1,000",
+      "points": 90.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 903
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "geohistory",
+      "puzzle": "2026-09-11",
+      "player": "p_j7a6c7",
+      "raw": "703 / 1,000",
+      "points": 70.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 703
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "geohistory",
+      "puzzle": "2026-09-11",
+      "player": "p_wt5wd9",
+      "raw": "725 / 1,000",
+      "points": 72.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 725
+      }
+    },
+    {
       "date": "2026-09-11",
       "game": "geosports",
       "puzzle": "2026-09-11",
@@ -95,6 +275,36 @@
     },
     {
       "date": "2026-09-12",
+      "game": "geohistory",
+      "puzzle": "2026-09-12",
+      "player": "p_i9l9ys",
+      "raw": "770 / 1,000",
+      "points": 77,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 770
+      }
+    },
+    {
+      "date": "2026-09-12",
       "game": "geosports",
       "puzzle": "2026-09-12",
       "player": "p_i9l9ys",
@@ -125,6 +335,36 @@
     },
     {
       "date": "2026-09-13",
+      "game": "geohistory",
+      "puzzle": "2026-09-13",
+      "player": "p_i9l9ys",
+      "raw": "957 / 1,000",
+      "points": 95.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 957
+      }
+    },
+    {
+      "date": "2026-09-13",
       "game": "geosports",
       "puzzle": "2026-09-13",
       "player": "p_i9l9ys",
@@ -151,6 +391,66 @@
       ],
       "meta": {
         "score": 888
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "geohistory",
+      "puzzle": "2026-09-14",
+      "player": "p_i9l9ys",
+      "raw": "782 / 1,000",
+      "points": 78.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 782
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "geohistory",
+      "puzzle": "2026-09-14",
+      "player": "p_wt5wd9",
+      "raw": "558 / 1,000",
+      "points": 55.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 558
       }
     },
     {
@@ -211,6 +511,96 @@
       ],
       "meta": {
         "score": 516
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "geohistory",
+      "puzzle": "2026-09-15",
+      "player": "p_i9l9ys",
+      "raw": "835 / 1,000",
+      "points": 83.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 835
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "geohistory",
+      "puzzle": "2026-09-15",
+      "player": "p_w0t129",
+      "raw": "700 / 1,000",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 700
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "geohistory",
+      "puzzle": "2026-09-15",
+      "player": "p_wt5wd9",
+      "raw": "648 / 1,000",
+      "points": 64.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 648
       }
     },
     {
@@ -301,6 +691,126 @@
       ],
       "meta": {
         "score": 716
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "geohistory",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "884 / 1,000",
+      "points": 88.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 884
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "geohistory",
+      "puzzle": "2026-09-16",
+      "player": "p_j7a6c7",
+      "raw": "838 / 1,000",
+      "points": 83.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 838
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "geohistory",
+      "puzzle": "2026-09-16",
+      "player": "p_w0t129",
+      "raw": "804 / 1,000",
+      "points": 80.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 804
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "geohistory",
+      "puzzle": "2026-09-16",
+      "player": "p_wt5wd9",
+      "raw": "807 / 1,000",
+      "points": 80.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 807
       }
     },
     {
@@ -425,6 +935,96 @@
     },
     {
       "date": "2026-09-17",
+      "game": "geohistory",
+      "puzzle": "2026-09-17",
+      "player": "p_i9l9ys",
+      "raw": "934 / 1,000",
+      "points": 93.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 934
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "geohistory",
+      "puzzle": "2026-09-17",
+      "player": "p_w0t129",
+      "raw": "820 / 1,000",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 820
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "geohistory",
+      "puzzle": "2026-09-17",
+      "player": "p_wt5wd9",
+      "raw": "896 / 1,000",
+      "points": 89.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 896
+      }
+    },
+    {
+      "date": "2026-09-17",
       "game": "geosports",
       "puzzle": "2026-09-17",
       "player": "p_i9l9ys",
@@ -511,6 +1111,96 @@
       ],
       "meta": {
         "score": 781
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "geohistory",
+      "puzzle": "2026-09-18",
+      "player": "p_i9l9ys",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "geohistory",
+      "puzzle": "2026-09-18",
+      "player": "p_j7a6c7",
+      "raw": "818 / 1,000",
+      "points": 81.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 818
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "geohistory",
+      "puzzle": "2026-09-18",
+      "player": "p_wt5wd9",
+      "raw": "864 / 1,000",
+      "points": 86.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 864
       }
     },
     {
@@ -605,6 +1295,96 @@
     },
     {
       "date": "2026-09-19",
+      "game": "geohistory",
+      "puzzle": "2026-09-19",
+      "player": "p_i9l9ys",
+      "raw": "931 / 1,000",
+      "points": 93.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 931
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "geohistory",
+      "puzzle": "2026-09-19",
+      "player": "p_j7a6c7",
+      "raw": "776 / 1,000",
+      "points": 77.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 776
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "geohistory",
+      "puzzle": "2026-09-19",
+      "player": "p_wt5wd9",
+      "raw": "771 / 1,000",
+      "points": 77.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 771
+      }
+    },
+    {
+      "date": "2026-09-19",
       "game": "geosports",
       "puzzle": "2026-09-19",
       "player": "p_i9l9ys",
@@ -695,6 +1475,66 @@
     },
     {
       "date": "2026-09-20",
+      "game": "geohistory",
+      "puzzle": "2026-09-20",
+      "player": "p_i9l9ys",
+      "raw": "956 / 1,000",
+      "points": 95.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 956
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "geohistory",
+      "puzzle": "2026-09-20",
+      "player": "p_j7a6c7",
+      "raw": "744 / 1,000",
+      "points": 74.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 744
+      }
+    },
+    {
+      "date": "2026-09-20",
       "game": "geosports",
       "puzzle": "2026-09-20",
       "player": "p_i9l9ys",
@@ -751,6 +1591,96 @@
       ],
       "meta": {
         "score": 679
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "geohistory",
+      "puzzle": "2026-09-21",
+      "player": "p_i9l9ys",
+      "raw": "929 / 1,000",
+      "points": 92.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 929
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "geohistory",
+      "puzzle": "2026-09-21",
+      "player": "p_j7a6c7",
+      "raw": "948 / 1,000",
+      "points": 94.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 948
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "geohistory",
+      "puzzle": "2026-09-21",
+      "player": "p_w0t129",
+      "raw": "737 / 1,000",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 737
       }
     },
     {
@@ -845,6 +1775,96 @@
     },
     {
       "date": "2026-09-22",
+      "game": "geohistory",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "geohistory",
+      "puzzle": "2026-09-22",
+      "player": "p_j7a6c7",
+      "raw": "800 / 1,000",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 800
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "geohistory",
+      "puzzle": "2026-09-22",
+      "player": "p_w0t129",
+      "raw": "757 / 1,000",
+      "points": 75.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 757
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "geosports",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -931,6 +1951,96 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "geohistory",
+      "puzzle": "2026-09-23",
+      "player": "p_i9l9ys",
+      "raw": "805 / 1,000",
+      "points": 80.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 805
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "geohistory",
+      "puzzle": "2026-09-23",
+      "player": "p_j7a6c7",
+      "raw": "776 / 1,000",
+      "points": 77.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 776
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "geohistory",
+      "puzzle": "2026-09-23",
+      "player": "p_w0t129",
+      "raw": "848 / 1,000",
+      "points": 84.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 848
       }
     },
     {
@@ -1025,6 +2135,36 @@
     },
     {
       "date": "2026-09-24",
+      "game": "geohistory",
+      "puzzle": "2026-09-24",
+      "player": "p_i9l9ys",
+      "raw": "958 / 1,000",
+      "points": 95.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 958
+      }
+    },
+    {
+      "date": "2026-09-24",
       "game": "geosports",
       "puzzle": "2026-09-24",
       "player": "p_i9l9ys",
@@ -1055,6 +2195,36 @@
     },
     {
       "date": "2026-09-25",
+      "game": "geohistory",
+      "puzzle": "2026-09-25",
+      "player": "p_i9l9ys",
+      "raw": "818 / 1,000",
+      "points": 81.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 818
+      }
+    },
+    {
+      "date": "2026-09-25",
       "game": "geosports",
       "puzzle": "2026-09-25",
       "player": "p_i9l9ys",
@@ -1081,6 +2251,66 @@
       ],
       "meta": {
         "score": 883
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "geohistory",
+      "puzzle": "2026-09-26",
+      "player": "p_i9l9ys",
+      "raw": "684 / 1,000",
+      "points": 68.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 684
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "geohistory",
+      "puzzle": "2026-09-26",
+      "player": "p_j7a6c7",
+      "raw": "746 / 1,000",
+      "points": 74.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 746
       }
     },
     {
@@ -1145,6 +2375,36 @@
     },
     {
       "date": "2026-09-27",
+      "game": "geohistory",
+      "puzzle": "2026-09-27",
+      "player": "p_i9l9ys",
+      "raw": "756 / 1,000",
+      "points": 75.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 756
+      }
+    },
+    {
+      "date": "2026-09-27",
       "game": "geosports",
       "puzzle": "2026-09-27",
       "player": "p_i9l9ys",
@@ -1175,6 +2435,36 @@
     },
     {
       "date": "2026-09-28",
+      "game": "geohistory",
+      "puzzle": "2026-09-28",
+      "player": "p_i9l9ys",
+      "raw": "814 / 1,000",
+      "points": 81.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 814
+      }
+    },
+    {
+      "date": "2026-09-28",
       "game": "geosports",
       "puzzle": "2026-09-28",
       "player": "p_i9l9ys",
@@ -1201,6 +2491,96 @@
       ],
       "meta": {
         "score": 825
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "geohistory",
+      "puzzle": "2026-09-29",
+      "player": "p_i9l9ys",
+      "raw": "919 / 1,000",
+      "points": 91.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 919
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "geohistory",
+      "puzzle": "2026-09-29",
+      "player": "p_j7a6c7",
+      "raw": "808 / 1,000",
+      "points": 80.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 808
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "geohistory",
+      "puzzle": "2026-09-29",
+      "player": "p_w0t129",
+      "raw": "646 / 1,000",
+      "points": 64.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 646
       }
     },
     {
@@ -1295,6 +2675,36 @@
     },
     {
       "date": "2026-09-30",
+      "game": "geohistory",
+      "puzzle": "2026-09-30",
+      "player": "p_i9l9ys",
+      "raw": "905 / 1,000",
+      "points": 90.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 905
+      }
+    },
+    {
+      "date": "2026-09-30",
       "game": "geosports",
       "puzzle": "2026-09-30",
       "player": "p_i9l9ys",
@@ -1321,6 +2731,96 @@
       ],
       "meta": {
         "score": 857
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "game": "geohistory",
+      "puzzle": "2026-10-01",
+      "player": "p_i9l9ys",
+      "raw": "922 / 1,000",
+      "points": 92.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 922
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "geohistory",
+      "puzzle": "2026-10-02",
+      "player": "p_i9l9ys",
+      "raw": "743 / 1,000",
+      "points": 74.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 743
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "geohistory",
+      "puzzle": "2026-10-02",
+      "player": "p_j7a6c7",
+      "raw": "733 / 1,000",
+      "points": 73.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 733
       }
     },
     {
@@ -1385,6 +2885,66 @@
     },
     {
       "date": "2026-10-03",
+      "game": "geohistory",
+      "puzzle": "2026-10-03",
+      "player": "p_i9l9ys",
+      "raw": "809 / 1,000",
+      "points": 80.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 809
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "geohistory",
+      "puzzle": "2026-10-03",
+      "player": "p_j7a6c7",
+      "raw": "683 / 1,000",
+      "points": 68.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 683
+      }
+    },
+    {
+      "date": "2026-10-03",
       "game": "geosports",
       "puzzle": "2026-10-03",
       "player": "p_i9l9ys",
@@ -1441,6 +3001,96 @@
       ],
       "meta": {
         "score": 738
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "geohistory",
+      "puzzle": "2026-10-04",
+      "player": "p_i9l9ys",
+      "raw": "769 / 1,000",
+      "points": 76.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 769
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "geohistory",
+      "puzzle": "2026-10-04",
+      "player": "p_j7a6c7",
+      "raw": "739 / 1,000",
+      "points": 73.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 739
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "geohistory",
+      "puzzle": "2026-10-04",
+      "player": "p_wt5wd9",
+      "raw": "716 / 1,000",
+      "points": 71.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 716
       }
     },
     {
@@ -1535,6 +3185,96 @@
     },
     {
       "date": "2026-10-05",
+      "game": "geohistory",
+      "puzzle": "2026-10-05",
+      "player": "p_i9l9ys",
+      "raw": "908 / 1,000",
+      "points": 90.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 908
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "geohistory",
+      "puzzle": "2026-10-05",
+      "player": "p_j7a6c7",
+      "raw": "773 / 1,000",
+      "points": 77.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 773
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "geohistory",
+      "puzzle": "2026-10-05",
+      "player": "p_w0t129",
+      "raw": "829 / 1,000",
+      "points": 82.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 829
+      }
+    },
+    {
+      "date": "2026-10-05",
       "game": "geosports",
       "puzzle": "2026-10-05",
       "player": "p_i9l9ys",
@@ -1621,6 +3361,126 @@
       ],
       "meta": {
         "score": 694
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "geohistory",
+      "puzzle": "2026-10-06",
+      "player": "p_i9l9ys",
+      "raw": "916 / 1,000",
+      "points": 91.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 916
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "geohistory",
+      "puzzle": "2026-10-06",
+      "player": "p_j7a6c7",
+      "raw": "962 / 1,000",
+      "points": 96.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 962
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "geohistory",
+      "puzzle": "2026-10-06",
+      "player": "p_w0t129",
+      "raw": "810 / 1,000",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 810
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "geohistory",
+      "puzzle": "2026-10-06",
+      "player": "p_wt5wd9",
+      "raw": "857 / 1,000",
+      "points": 85.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 857
       }
     },
     {
@@ -1715,6 +3575,66 @@
     },
     {
       "date": "2026-10-07",
+      "game": "geohistory",
+      "puzzle": "2026-10-07",
+      "player": "p_i9l9ys",
+      "raw": "872 / 1,000",
+      "points": 87.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 872
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "geohistory",
+      "puzzle": "2026-10-07",
+      "player": "p_j7a6c7",
+      "raw": "888 / 1,000",
+      "points": 88.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 888
+      }
+    },
+    {
+      "date": "2026-10-07",
       "game": "geosports",
       "puzzle": "2026-10-07",
       "player": "p_i9l9ys",
@@ -1771,6 +3691,126 @@
       ],
       "meta": {
         "score": 701
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "geohistory",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "802 / 1,000",
+      "points": 80.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 802
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "geohistory",
+      "puzzle": "2026-10-08",
+      "player": "p_j7a6c7",
+      "raw": "767 / 1,000",
+      "points": 76.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 767
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "geoscreen",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "994 / 1,000",
+      "points": 99.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 994
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "geoscreen",
+      "puzzle": "2026-10-08",
+      "player": "p_j7a6c7",
+      "raw": "744 / 1,000",
+      "points": 74.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 744
       }
     },
     {
@@ -1835,6 +3875,156 @@
     },
     {
       "date": "2026-10-09",
+      "game": "geohistory",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "978 / 1,000",
+      "points": 97.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 978
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "geohistory",
+      "puzzle": "2026-10-09",
+      "player": "p_j7a6c7",
+      "raw": "752 / 1,000",
+      "points": 75.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 752
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "geoscreen",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "949 / 1,000",
+      "points": 94.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 949
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "geoscreen",
+      "puzzle": "2026-10-09",
+      "player": "p_j7a6c7",
+      "raw": "958 / 1,000",
+      "points": 95.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 958
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "geoscreen",
+      "puzzle": "2026-10-09",
+      "player": "p_wt5wd9",
+      "raw": "908 / 1,000",
+      "points": 90.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 908
+      }
+    },
+    {
+      "date": "2026-10-09",
       "game": "geosports",
       "puzzle": "2026-10-09",
       "player": "p_i9l9ys",
@@ -1891,6 +4081,139 @@
       ],
       "meta": {
         "score": 619
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "geohistory",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "633 / 1,000",
+      "points": 63.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 633
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "geohistory",
+      "puzzle": "2026-10-10",
+      "player": "p_j7a6c7",
+      "raw": "561 / 1,000",
+      "points": 56.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 561
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "geoscreen",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "941 / 1,000",
+      "points": 94.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 941
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "geoscreen",
+      "puzzle": "2026-10-10",
+      "player": "p_j7a6c7",
+      "raw": "933 / 1,000",
+      "points": 93.3,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "score": 933
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "geoscreen",
+      "puzzle": "2026-10-10",
+      "player": "p_w0t129",
+      "raw": "760 / 1,000",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 760
       }
     },
     {
@@ -1955,6 +4278,96 @@
     },
     {
       "date": "2026-10-11",
+      "game": "geohistory",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "926 / 1,000",
+      "points": 92.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 926
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "geoscreen",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "994 / 1,000",
+      "points": 99.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 994
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "geoscreen",
+      "puzzle": "2026-10-11",
+      "player": "p_j7a6c7",
+      "raw": "949 / 1,000",
+      "points": 94.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 949
+      }
+    },
+    {
+      "date": "2026-10-11",
       "game": "geosports",
       "puzzle": "2026-10-11",
       "player": "p_i9l9ys",
@@ -1981,6 +4394,186 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geohistory",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "841 / 1,000",
+      "points": 84.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 841
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geohistory",
+      "puzzle": "2026-10-12",
+      "player": "p_j7a6c7",
+      "raw": "862 / 1,000",
+      "points": 86.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 862
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geohistory",
+      "puzzle": "2026-10-12",
+      "player": "p_w0t129",
+      "raw": "810 / 1,000",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 810
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geoscreen",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "811 / 1,000",
+      "points": 81.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 811
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geoscreen",
+      "puzzle": "2026-10-12",
+      "player": "p_j7a6c7",
+      "raw": "807 / 1,000",
+      "points": 80.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 807
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "geoscreen",
+      "puzzle": "2026-10-12",
+      "player": "p_w0t129",
+      "raw": "785 / 1,000",
+      "points": 78.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 785
       }
     },
     {
@@ -2075,6 +4668,126 @@
     },
     {
       "date": "2026-10-13",
+      "game": "geohistory",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "871 / 1,000",
+      "points": 87.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 871
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "geohistory",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "854 / 1,000",
+      "points": 85.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 854
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "geoscreen",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "geoscreen",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "916 / 1,000",
+      "points": 91.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 916
+      }
+    },
+    {
+      "date": "2026-10-13",
       "game": "geosports",
       "puzzle": "2026-10-13",
       "player": "p_i9l9ys",
@@ -2131,6 +4844,186 @@
       ],
       "meta": {
         "score": 590
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geohistory",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "819 / 1,000",
+      "points": 81.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 819
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geohistory",
+      "puzzle": "2026-10-14",
+      "player": "p_j7a6c7",
+      "raw": "564 / 1,000",
+      "points": 56.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 564
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geohistory",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "646 / 1,000",
+      "points": 64.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 646
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geoscreen",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "790 / 1,000",
+      "points": 79,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 790
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geoscreen",
+      "puzzle": "2026-10-14",
+      "player": "p_j7a6c7",
+      "raw": "872 / 1,000",
+      "points": 87.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 872
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "geoscreen",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "917 / 1,000",
+      "points": 91.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 917
       }
     },
     {
@@ -2225,6 +5118,186 @@
     },
     {
       "date": "2026-10-15",
+      "game": "geohistory",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "936 / 1,000",
+      "points": 93.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 936
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "geohistory",
+      "puzzle": "2026-10-15",
+      "player": "p_j7a6c7",
+      "raw": "812 / 1,000",
+      "points": 81.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 812
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "geohistory",
+      "puzzle": "2026-10-15",
+      "player": "p_w0t129",
+      "raw": "913 / 1,000",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 913
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "geoscreen",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "geoscreen",
+      "puzzle": "2026-10-15",
+      "player": "p_j7a6c7",
+      "raw": "934 / 1,000",
+      "points": 93.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 934
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "geoscreen",
+      "puzzle": "2026-10-15",
+      "player": "p_w0t129",
+      "raw": "746 / 1,000",
+      "points": 74.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 746
+      }
+    },
+    {
+      "date": "2026-10-15",
       "game": "geosports",
       "puzzle": "2026-10-15",
       "player": "p_i9l9ys",
@@ -2311,6 +5384,186 @@
       ],
       "meta": {
         "score": 764
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geohistory",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "954 / 1,000",
+      "points": 95.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 954
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geohistory",
+      "puzzle": "2026-10-16",
+      "player": "p_j7a6c7",
+      "raw": "792 / 1,000",
+      "points": 79.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 792
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geohistory",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "777 / 1,000",
+      "points": 77.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 777
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geoscreen",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "884 / 1,000",
+      "points": 88.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 884
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geoscreen",
+      "puzzle": "2026-10-16",
+      "player": "p_j7a6c7",
+      "raw": "834 / 1,000",
+      "points": 83.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 834
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "geoscreen",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "815 / 1,000",
+      "points": 81.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 815
       }
     },
     {
@@ -2405,6 +5658,126 @@
     },
     {
       "date": "2026-10-17",
+      "game": "geohistory",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "880 / 1,000",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 880
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "geohistory",
+      "puzzle": "2026-10-17",
+      "player": "p_j7a6c7",
+      "raw": "892 / 1,000",
+      "points": 89.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 892
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "geoscreen",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "985 / 1,000",
+      "points": 98.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 985
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "geoscreen",
+      "puzzle": "2026-10-17",
+      "player": "p_j7a6c7",
+      "raw": "866 / 1,000",
+      "points": 86.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 866
+      }
+    },
+    {
+      "date": "2026-10-17",
       "game": "geosports",
       "puzzle": "2026-10-17",
       "player": "p_i9l9ys",
@@ -2465,6 +5838,126 @@
     },
     {
       "date": "2026-10-18",
+      "game": "geohistory",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "764 / 1,000",
+      "points": 76.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 764
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "geohistory",
+      "puzzle": "2026-10-18",
+      "player": "p_j7a6c7",
+      "raw": "690 / 1,000",
+      "points": 69,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 690
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "geoscreen",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "956 / 1,000",
+      "points": 95.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 956
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "geoscreen",
+      "puzzle": "2026-10-18",
+      "player": "p_j7a6c7",
+      "raw": "913 / 1,000",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 913
+      }
+    },
+    {
+      "date": "2026-10-18",
       "game": "geosports",
       "puzzle": "2026-10-18",
       "player": "p_i9l9ys",
@@ -2521,6 +6014,186 @@
       ],
       "meta": {
         "score": 862
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geohistory",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "912 / 1,000",
+      "points": 91.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 912
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geohistory",
+      "puzzle": "2026-10-19",
+      "player": "p_j7a6c7",
+      "raw": "869 / 1,000",
+      "points": 86.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 869
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geohistory",
+      "puzzle": "2026-10-19",
+      "player": "p_w0t129",
+      "raw": "856 / 1,000",
+      "points": 85.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 856
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geoscreen",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "949 / 1,000",
+      "points": 94.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 949
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geoscreen",
+      "puzzle": "2026-10-19",
+      "player": "p_j7a6c7",
+      "raw": "921 / 1,000",
+      "points": 92.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 921
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "geoscreen",
+      "puzzle": "2026-10-19",
+      "player": "p_w0t129",
+      "raw": "935 / 1,000",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 935
       }
     },
     {
@@ -2615,6 +6288,169 @@
     },
     {
       "date": "2026-10-20",
+      "game": "geohistory",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "858 / 1,000",
+      "points": 85.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 858
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "geohistory",
+      "puzzle": "2026-10-20",
+      "player": "p_j7a6c7",
+      "raw": "793 / 1,000",
+      "points": 79.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 793
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "geohistory",
+      "puzzle": "2026-10-20",
+      "player": "p_w0t129",
+      "raw": "714 / 1,000",
+      "points": 71.4,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "score": 714
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "geoscreen",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "964 / 1,000",
+      "points": 96.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 964
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "geoscreen",
+      "puzzle": "2026-10-20",
+      "player": "p_j7a6c7",
+      "raw": "935 / 1,000",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "geoscreen",
+      "puzzle": "2026-10-20",
+      "player": "p_w0t129",
+      "raw": "939 / 1,000",
+      "points": 93.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 939
+      }
+    },
+    {
+      "date": "2026-10-20",
       "game": "geosports",
       "puzzle": "2026-10-20",
       "player": "p_i9l9ys",
@@ -2701,6 +6537,186 @@
       ],
       "meta": {
         "score": 939
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geohistory",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "934 / 1,000",
+      "points": 93.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 934
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geohistory",
+      "puzzle": "2026-10-21",
+      "player": "p_j7a6c7",
+      "raw": "845 / 1,000",
+      "points": 84.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 845
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geohistory",
+      "puzzle": "2026-10-21",
+      "player": "p_w0t129",
+      "raw": "706 / 1,000",
+      "points": 70.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 706
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geoscreen",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "883 / 1,000",
+      "points": 88.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 883
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geoscreen",
+      "puzzle": "2026-10-21",
+      "player": "p_j7a6c7",
+      "raw": "931 / 1,000",
+      "points": 93.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 931
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "geoscreen",
+      "puzzle": "2026-10-21",
+      "player": "p_w0t129",
+      "raw": "884 / 1,000",
+      "points": 88.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 884
       }
     },
     {
@@ -2795,6 +6811,126 @@
     },
     {
       "date": "2026-10-22",
+      "game": "geohistory",
+      "puzzle": "2026-10-22",
+      "player": "p_ckhua4",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "geohistory",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "993 / 1,000",
+      "points": 99.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 993
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "geoscreen",
+      "puzzle": "2026-10-22",
+      "player": "p_ckhua4",
+      "raw": "955 / 1,000",
+      "points": 95.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 955
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "geoscreen",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "882 / 1,000",
+      "points": 88.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 882
+      }
+    },
+    {
+      "date": "2026-10-22",
       "game": "geosports",
       "puzzle": "2026-10-22",
       "player": "p_i9l9ys",
@@ -2821,6 +6957,186 @@
       ],
       "meta": {
         "score": 691
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geohistory",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "978 / 1,000",
+      "points": 97.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 978
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geohistory",
+      "puzzle": "2026-10-23",
+      "player": "p_j7a6c7",
+      "raw": "857 / 1,000",
+      "points": 85.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 857
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geohistory",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "762 / 1,000",
+      "points": 76.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 762
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geoscreen",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "930 / 1,000",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 930
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geoscreen",
+      "puzzle": "2026-10-23",
+      "player": "p_j7a6c7",
+      "raw": "911 / 1,000",
+      "points": 91.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 911
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "geoscreen",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 910
       }
     },
     {
@@ -2915,6 +7231,126 @@
     },
     {
       "date": "2026-10-24",
+      "game": "geohistory",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "923 / 1,000",
+      "points": 92.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 923
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "geohistory",
+      "puzzle": "2026-10-24",
+      "player": "p_j7a6c7",
+      "raw": "866 / 1,000",
+      "points": 86.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 866
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "geoscreen",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "846 / 1,000",
+      "points": 84.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 846
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "geoscreen",
+      "puzzle": "2026-10-24",
+      "player": "p_j7a6c7",
+      "raw": "790 / 1,000",
+      "points": 79,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 790
+      }
+    },
+    {
+      "date": "2026-10-24",
       "game": "geosports",
       "puzzle": "2026-10-24",
       "player": "p_i9l9ys",
@@ -2975,6 +7411,66 @@
     },
     {
       "date": "2026-10-25",
+      "game": "geohistory",
+      "puzzle": "2026-10-25",
+      "player": "p_i9l9ys",
+      "raw": "941 / 1,000",
+      "points": 94.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 941
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "game": "geoscreen",
+      "puzzle": "2026-10-25",
+      "player": "p_i9l9ys",
+      "raw": "785 / 1,000",
+      "points": 78.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 785
+      }
+    },
+    {
+      "date": "2026-10-25",
       "game": "geosports",
       "puzzle": "2026-10-25",
       "player": "p_i9l9ys",
@@ -3001,6 +7497,126 @@
       ],
       "meta": {
         "score": 810
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "geohistory",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "808 / 1,000",
+      "points": 80.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 808
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "geohistory",
+      "puzzle": "2026-10-26",
+      "player": "p_j7a6c7",
+      "raw": "701 / 1,000",
+      "points": 70.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 701
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "geoscreen",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "984 / 1,000",
+      "points": 98.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 984
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "geoscreen",
+      "puzzle": "2026-10-26",
+      "player": "p_j7a6c7",
+      "raw": "885 / 1,000",
+      "points": 88.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 885
       }
     },
     {
@@ -3065,6 +7681,66 @@
     },
     {
       "date": "2026-10-27",
+      "game": "geohistory",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "844 / 1,000",
+      "points": 84.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 844
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "game": "geoscreen",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "959 / 1,000",
+      "points": 95.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 959
+      }
+    },
+    {
+      "date": "2026-10-27",
       "game": "geosports",
       "puzzle": "2026-10-27",
       "player": "p_i9l9ys",
@@ -3091,6 +7767,66 @@
       ],
       "meta": {
         "score": 760
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "game": "geohistory",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "game": "geoscreen",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "922 / 1,000",
+      "points": 92.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 922
       }
     },
     {
@@ -3125,6 +7861,66 @@
     },
     {
       "date": "2026-10-29",
+      "game": "geohistory",
+      "puzzle": "2026-10-29",
+      "player": "p_i9l9ys",
+      "raw": "835 / 1,000",
+      "points": 83.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 835
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "game": "geoscreen",
+      "puzzle": "2026-10-29",
+      "player": "p_i9l9ys",
+      "raw": "829 / 1,000",
+      "points": 82.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 829
+      }
+    },
+    {
+      "date": "2026-10-29",
       "game": "geosports",
       "puzzle": "2026-10-29",
       "player": "p_i9l9ys",
@@ -3151,6 +7947,126 @@
       ],
       "meta": {
         "score": 979
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "geohistory",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "962 / 1,000",
+      "points": 96.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 962
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "geohistory",
+      "puzzle": "2026-10-30",
+      "player": "p_j7a6c7",
+      "raw": "861 / 1,000",
+      "points": 86.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 861
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "geoscreen",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "961 / 1,000",
+      "points": 96.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 961
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "geoscreen",
+      "puzzle": "2026-10-30",
+      "player": "p_j7a6c7",
+      "raw": "913 / 1,000",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 913
       }
     },
     {
@@ -3211,6 +8127,186 @@
       ],
       "meta": {
         "score": 783
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geohistory",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "942 / 1,000",
+      "points": 94.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 942
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geohistory",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "931 / 1,000",
+      "points": 93.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 931
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geohistory",
+      "puzzle": "2026-10-31",
+      "player": "p_w0t129",
+      "raw": "840 / 1,000",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 840
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geoscreen",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "921 / 1,000",
+      "points": 92.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 921
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geoscreen",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "907 / 1,000",
+      "points": 90.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 907
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "geoscreen",
+      "puzzle": "2026-10-31",
+      "player": "p_w0t129",
+      "raw": "712 / 1,000",
+      "points": 71.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 712
       }
     },
     {
@@ -3305,6 +8401,186 @@
     },
     {
       "date": "2026-11-01",
+      "game": "geohistory",
+      "puzzle": "2026-11-01",
+      "player": "p_i9l9ys",
+      "raw": "923 / 1,000",
+      "points": 92.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 923
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "geohistory",
+      "puzzle": "2026-11-01",
+      "player": "p_j7a6c7",
+      "raw": "780 / 1,000",
+      "points": 78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 780
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "geohistory",
+      "puzzle": "2026-11-01",
+      "player": "p_w0t129",
+      "raw": "643 / 1,000",
+      "points": 64.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 643
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "geoscreen",
+      "puzzle": "2026-11-01",
+      "player": "p_i9l9ys",
+      "raw": "942 / 1,000",
+      "points": 94.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 942
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "geoscreen",
+      "puzzle": "2026-11-01",
+      "player": "p_j7a6c7",
+      "raw": "935 / 1,000",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "geoscreen",
+      "puzzle": "2026-11-01",
+      "player": "p_w0t129",
+      "raw": "795 / 1,000",
+      "points": 79.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 795
+      }
+    },
+    {
+      "date": "2026-11-01",
       "game": "geosports",
       "puzzle": "2026-11-01",
       "player": "p_i9l9ys",
@@ -3395,6 +8671,156 @@
     },
     {
       "date": "2026-11-02",
+      "game": "geohistory",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "847 / 1,000",
+      "points": 84.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 847
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "geohistory",
+      "puzzle": "2026-11-02",
+      "player": "p_j7a6c7",
+      "raw": "848 / 1,000",
+      "points": 84.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 848
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "geoscreen",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "970 / 1,000",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 970
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "geoscreen",
+      "puzzle": "2026-11-02",
+      "player": "p_j7a6c7",
+      "raw": "882 / 1,000",
+      "points": 88.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 882
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "geoscreen",
+      "puzzle": "2026-11-02",
+      "player": "p_w0t129",
+      "raw": "944 / 1,000",
+      "points": 94.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 944
+      }
+    },
+    {
+      "date": "2026-11-02",
       "game": "geosports",
       "puzzle": "2026-11-02",
       "player": "p_i9l9ys",
@@ -3455,6 +8881,126 @@
     },
     {
       "date": "2026-11-03",
+      "game": "geohistory",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "820 / 1,000",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 820
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "geohistory",
+      "puzzle": "2026-11-03",
+      "player": "p_j7a6c7",
+      "raw": "860 / 1,000",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 860
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "geoscreen",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "688 / 1,000",
+      "points": 68.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 688
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "geoscreen",
+      "puzzle": "2026-11-03",
+      "player": "p_j7a6c7",
+      "raw": "646 / 1,000",
+      "points": 64.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 646
+      }
+    },
+    {
+      "date": "2026-11-03",
       "game": "geosports",
       "puzzle": "2026-11-03",
       "player": "p_i9l9ys",
@@ -3511,6 +9057,186 @@
       ],
       "meta": {
         "score": 877
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geohistory",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "967 / 1,000",
+      "points": 96.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 967
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geohistory",
+      "puzzle": "2026-11-04",
+      "player": "p_j7a6c7",
+      "raw": "906 / 1,000",
+      "points": 90.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 906
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geohistory",
+      "puzzle": "2026-11-04",
+      "player": "p_w0t129",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geoscreen",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "713 / 1,000",
+      "points": 71.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 713
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geoscreen",
+      "puzzle": "2026-11-04",
+      "player": "p_j7a6c7",
+      "raw": "865 / 1,000",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "geoscreen",
+      "puzzle": "2026-11-04",
+      "player": "p_w0t129",
+      "raw": "762 / 1,000",
+      "points": 76.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 762
       }
     },
     {
@@ -3605,6 +9331,126 @@
     },
     {
       "date": "2026-11-05",
+      "game": "geohistory",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "903 / 1,000",
+      "points": 90.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 903
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "geohistory",
+      "puzzle": "2026-11-05",
+      "player": "p_j7a6c7",
+      "raw": "788 / 1,000",
+      "points": 78.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 788
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "geoscreen",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "972 / 1,000",
+      "points": 97.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 972
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "geoscreen",
+      "puzzle": "2026-11-05",
+      "player": "p_j7a6c7",
+      "raw": "970 / 1,000",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 970
+      }
+    },
+    {
+      "date": "2026-11-05",
       "game": "geosports",
       "puzzle": "2026-11-05",
       "player": "p_i9l9ys",
@@ -3661,6 +9507,126 @@
       ],
       "meta": {
         "score": 707
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "geohistory",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "957 / 1,000",
+      "points": 95.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 957
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "geohistory",
+      "puzzle": "2026-11-06",
+      "player": "p_j7a6c7",
+      "raw": "873 / 1,000",
+      "points": 87.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 873
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "geoscreen",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "907 / 1,000",
+      "points": 90.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 907
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "geoscreen",
+      "puzzle": "2026-11-06",
+      "player": "p_j7a6c7",
+      "raw": "782 / 1,000",
+      "points": 78.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 782
       }
     },
     {
@@ -3725,6 +9691,126 @@
     },
     {
       "date": "2026-11-07",
+      "game": "geohistory",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "853 / 1,000",
+      "points": 85.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 853
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "geohistory",
+      "puzzle": "2026-11-07",
+      "player": "p_j7a6c7",
+      "raw": "799 / 1,000",
+      "points": 79.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 799
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "geoscreen",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "886 / 1,000",
+      "points": 88.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 886
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "geoscreen",
+      "puzzle": "2026-11-07",
+      "player": "p_j7a6c7",
+      "raw": "842 / 1,000",
+      "points": 84.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 842
+      }
+    },
+    {
+      "date": "2026-11-07",
       "game": "geosports",
       "puzzle": "2026-11-07",
       "player": "p_i9l9ys",
@@ -3781,6 +9867,126 @@
       ],
       "meta": {
         "score": 897
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "geohistory",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "890 / 1,000",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 890
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "geohistory",
+      "puzzle": "2026-11-08",
+      "player": "p_j7a6c7",
+      "raw": "870 / 1,000",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 870
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "geoscreen",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "936 / 1,000",
+      "points": 93.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 936
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "geoscreen",
+      "puzzle": "2026-11-08",
+      "player": "p_j7a6c7",
+      "raw": "954 / 1,000",
+      "points": 95.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 954
       }
     },
     {
@@ -3845,6 +10051,126 @@
     },
     {
       "date": "2026-11-09",
+      "game": "geohistory",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "801 / 1,000",
+      "points": 80.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 801
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "geohistory",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "791 / 1,000",
+      "points": 79.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 791
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "geoscreen",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "914 / 1,000",
+      "points": 91.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 914
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "geoscreen",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "715 / 1,000",
+      "points": 71.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 715
+      }
+    },
+    {
+      "date": "2026-11-09",
       "game": "geosports",
       "puzzle": "2026-11-09",
       "player": "p_i9l9ys",
@@ -3901,6 +10227,126 @@
       ],
       "meta": {
         "score": 901
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "geohistory",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "873 / 1,000",
+      "points": 87.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 873
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "geohistory",
+      "puzzle": "2026-11-10",
+      "player": "p_j7a6c7",
+      "raw": "783 / 1,000",
+      "points": 78.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 783
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "geoscreen",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "894 / 1,000",
+      "points": 89.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 894
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "geoscreen",
+      "puzzle": "2026-11-10",
+      "player": "p_j7a6c7",
+      "raw": "935 / 1,000",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 935
       }
     },
     {
@@ -3965,6 +10411,126 @@
     },
     {
       "date": "2026-11-11",
+      "game": "geohistory",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "geohistory",
+      "puzzle": "2026-11-11",
+      "player": "p_j7a6c7",
+      "raw": "688 / 1,000",
+      "points": 68.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 688
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "geoscreen",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "862 / 1,000",
+      "points": 86.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 862
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "geoscreen",
+      "puzzle": "2026-11-11",
+      "player": "p_j7a6c7",
+      "raw": "741 / 1,000",
+      "points": 74.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 741
+      }
+    },
+    {
+      "date": "2026-11-11",
       "game": "geosports",
       "puzzle": "2026-11-11",
       "player": "p_i9l9ys",
@@ -4021,6 +10587,186 @@
       ],
       "meta": {
         "score": 880
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geohistory",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "933 / 1,000",
+      "points": 93.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 933
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geohistory",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "625 / 1,000",
+      "points": 62.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 625
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geohistory",
+      "puzzle": "2026-11-12",
+      "player": "p_w0t129",
+      "raw": "664 / 1,000",
+      "points": 66.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 664
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geoscreen",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "899 / 1,000",
+      "points": 89.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 899
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geoscreen",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "891 / 1,000",
+      "points": 89.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 891
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "geoscreen",
+      "puzzle": "2026-11-12",
+      "player": "p_w0t129",
+      "raw": "707 / 1,000",
+      "points": 70.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 707
       }
     },
     {
@@ -4115,6 +10861,126 @@
     },
     {
       "date": "2026-11-13",
+      "game": "geohistory",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "935 / 1,000",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "geohistory",
+      "puzzle": "2026-11-13",
+      "player": "p_w0t129",
+      "raw": "811 / 1,000",
+      "points": 81.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 811
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "geoscreen",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "960 / 1,000",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 960
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "geoscreen",
+      "puzzle": "2026-11-13",
+      "player": "p_w0t129",
+      "raw": "838 / 1,000",
+      "points": 83.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 838
+      }
+    },
+    {
+      "date": "2026-11-13",
       "game": "geosports",
       "puzzle": "2026-11-13",
       "player": "p_i9l9ys",
@@ -4175,6 +11041,66 @@
     },
     {
       "date": "2026-11-14",
+      "game": "geohistory",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "974 / 1,000",
+      "points": 97.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 974
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "geoscreen",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "943 / 1,000",
+      "points": 94.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 943
+      }
+    },
+    {
+      "date": "2026-11-14",
       "game": "geosports",
       "puzzle": "2026-11-14",
       "player": "p_i9l9ys",
@@ -4201,6 +11127,126 @@
       ],
       "meta": {
         "score": 946
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "geohistory",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "927 / 1,000",
+      "points": 92.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 927
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "geohistory",
+      "puzzle": "2026-11-15",
+      "player": "p_j7a6c7",
+      "raw": "742 / 1,000",
+      "points": 74.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 742
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "geoscreen",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "924 / 1,000",
+      "points": 92.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 924
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "geoscreen",
+      "puzzle": "2026-11-15",
+      "player": "p_j7a6c7",
+      "raw": "862 / 1,000",
+      "points": 86.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 862
       }
     },
     {
@@ -4265,6 +11311,66 @@
     },
     {
       "date": "2026-11-16",
+      "game": "geohistory",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "864 / 1,000",
+      "points": 86.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 864
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "game": "geoscreen",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "826 / 1,000",
+      "points": 82.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 826
+      }
+    },
+    {
+      "date": "2026-11-16",
       "game": "geosports",
       "puzzle": "2026-11-16",
       "player": "p_i9l9ys",
@@ -4295,6 +11401,66 @@
     },
     {
       "date": "2026-11-17",
+      "game": "geohistory",
+      "puzzle": "2026-11-17",
+      "player": "p_i9l9ys",
+      "raw": "979 / 1,000",
+      "points": 97.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 979
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "geoscreen",
+      "puzzle": "2026-11-17",
+      "player": "p_i9l9ys",
+      "raw": "846 / 1,000",
+      "points": 84.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 846
+      }
+    },
+    {
+      "date": "2026-11-17",
       "game": "geosports",
       "puzzle": "2026-11-17",
       "player": "p_i9l9ys",
@@ -4321,6 +11487,126 @@
       ],
       "meta": {
         "score": 947
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "geohistory",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "848 / 1,000",
+      "points": 84.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 848
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "geohistory",
+      "puzzle": "2026-11-18",
+      "player": "p_j7a6c7",
+      "raw": "731 / 1,000",
+      "points": 73.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 731
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "geoscreen",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "930 / 1,000",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 930
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "geoscreen",
+      "puzzle": "2026-11-18",
+      "player": "p_j7a6c7",
+      "raw": "918 / 1,000",
+      "points": 91.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 918
       }
     },
     {
@@ -4381,6 +11667,186 @@
       ],
       "meta": {
         "score": 863
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geohistory",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "666 / 1,000",
+      "points": 66.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 666
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geohistory",
+      "puzzle": "2026-11-19",
+      "player": "p_j7a6c7",
+      "raw": "709 / 1,000",
+      "points": 70.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 709
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geohistory",
+      "puzzle": "2026-11-19",
+      "player": "p_w0t129",
+      "raw": "676 / 1,000",
+      "points": 67.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 676
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geoscreen",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "656 / 1,000",
+      "points": 65.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 656
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geoscreen",
+      "puzzle": "2026-11-19",
+      "player": "p_j7a6c7",
+      "raw": "907 / 1,000",
+      "points": 90.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 907
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "geoscreen",
+      "puzzle": "2026-11-19",
+      "player": "p_w0t129",
+      "raw": "736 / 1,000",
+      "points": 73.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 736
       }
     },
     {
@@ -4475,6 +11941,66 @@
     },
     {
       "date": "2026-11-20",
+      "game": "geohistory",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "860 / 1,000",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 860
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "geoscreen",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "948 / 1,000",
+      "points": 94.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 948
+      }
+    },
+    {
+      "date": "2026-11-20",
       "game": "geosports",
       "puzzle": "2026-11-20",
       "player": "p_i9l9ys",
@@ -4501,6 +12027,126 @@
       ],
       "meta": {
         "score": 963
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "geohistory",
+      "puzzle": "2026-11-23",
+      "player": "p_j7a6c7",
+      "raw": "921 / 1,000",
+      "points": 92.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 921
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "geohistory",
+      "puzzle": "2026-11-23",
+      "player": "p_w0t129",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "geoscreen",
+      "puzzle": "2026-11-23",
+      "player": "p_j7a6c7",
+      "raw": "814 / 1,000",
+      "points": 81.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 814
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "geoscreen",
+      "puzzle": "2026-11-23",
+      "player": "p_w0t129",
+      "raw": "856 / 1,000",
+      "points": 85.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 856
       }
     },
     {
@@ -4565,6 +12211,66 @@
     },
     {
       "date": "2026-11-24",
+      "game": "geohistory",
+      "puzzle": "2026-11-24",
+      "player": "p_j7a6c7",
+      "raw": "710 / 1,000",
+      "points": 71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 710
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "game": "geoscreen",
+      "puzzle": "2026-11-24",
+      "player": "p_j7a6c7",
+      "raw": "961 / 1,000",
+      "points": 96.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 961
+      }
+    },
+    {
+      "date": "2026-11-24",
       "game": "geosports",
       "puzzle": "2026-11-24",
       "player": "p_j7a6c7",
@@ -4591,6 +12297,126 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "geohistory",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "775 / 1,000",
+      "points": 77.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 775
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "geohistory",
+      "puzzle": "2026-11-25",
+      "player": "p_j7a6c7",
+      "raw": "934 / 1,000",
+      "points": 93.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 934
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "geoscreen",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "984 / 1,000",
+      "points": 98.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 984
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "geoscreen",
+      "puzzle": "2026-11-25",
+      "player": "p_j7a6c7",
+      "raw": "967 / 1,000",
+      "points": 96.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 967
       }
     },
     {
@@ -4647,6 +12473,126 @@
         },
         {
           "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 709
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "geohistory",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "951 / 1,000",
+      "points": 95.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 951
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "geohistory",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "968 / 1,000",
+      "points": 96.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 968
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "geoscreen",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "794 / 1,000",
+      "points": 79.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 794
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "geoscreen",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "709 / 1,000",
+      "points": 70.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
         }
       ],
       "meta": {
@@ -4715,6 +12661,126 @@
     },
     {
       "date": "2026-11-27",
+      "game": "geohistory",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "913 / 1,000",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 913
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "geohistory",
+      "puzzle": "2026-11-27",
+      "player": "p_j7a6c7",
+      "raw": "870 / 1,000",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 870
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "geoscreen",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "707 / 1,000",
+      "points": 70.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 707
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "geoscreen",
+      "puzzle": "2026-11-27",
+      "player": "p_j7a6c7",
+      "raw": "801 / 1,000",
+      "points": 80.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 801
+      }
+    },
+    {
+      "date": "2026-11-27",
       "game": "geosports",
       "puzzle": "2026-11-27",
       "player": "p_i9l9ys",
@@ -4775,6 +12841,186 @@
     },
     {
       "date": "2026-11-28",
+      "game": "geohistory",
+      "puzzle": "2026-11-28",
+      "player": "p_i9l9ys",
+      "raw": "982 / 1,000",
+      "points": 98.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 982
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "geohistory",
+      "puzzle": "2026-11-28",
+      "player": "p_j7a6c7",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "geoscreen",
+      "puzzle": "2026-11-28",
+      "player": "p_i9l9ys",
+      "raw": "976 / 1,000",
+      "points": 97.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 976
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "geoscreen",
+      "puzzle": "2026-11-28",
+      "player": "p_j7a6c7",
+      "raw": "973 / 1,000",
+      "points": 97.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 973
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "geoscreen",
+      "puzzle": "2026-11-28",
+      "player": "p_w0t129",
+      "raw": "782 / 1,000",
+      "points": 78.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 782
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "geoscreen",
+      "puzzle": "2026-11-28",
+      "player": "p_wt5wd9",
+      "raw": "953 / 1,000",
+      "points": 95.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 953
+      }
+    },
+    {
+      "date": "2026-11-28",
       "game": "geosports",
       "puzzle": "2026-11-28",
       "player": "p_i9l9ys",
@@ -4831,6 +13077,186 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geohistory",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "957 / 1,000",
+      "points": 95.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 957
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geohistory",
+      "puzzle": "2026-11-29",
+      "player": "p_j7a6c7",
+      "raw": "777 / 1,000",
+      "points": 77.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 777
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geohistory",
+      "puzzle": "2026-11-29",
+      "player": "p_w0t129",
+      "raw": "737 / 1,000",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 737
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geoscreen",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "828 / 1,000",
+      "points": 82.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 828
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geoscreen",
+      "puzzle": "2026-11-29",
+      "player": "p_j7a6c7",
+      "raw": "802 / 1,000",
+      "points": 80.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 802
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "geoscreen",
+      "puzzle": "2026-11-29",
+      "player": "p_w0t129",
+      "raw": "698 / 1,000",
+      "points": 69.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 698
       }
     },
     {
@@ -4925,6 +13351,126 @@
     },
     {
       "date": "2026-11-30",
+      "game": "geohistory",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "852 / 1,000",
+      "points": 85.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 852
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "geohistory",
+      "puzzle": "2026-11-30",
+      "player": "p_j7a6c7",
+      "raw": "840 / 1,000",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 840
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "geoscreen",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "824 / 1,000",
+      "points": 82.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 824
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "geoscreen",
+      "puzzle": "2026-11-30",
+      "player": "p_j7a6c7",
+      "raw": "788 / 1,000",
+      "points": 78.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 788
+      }
+    },
+    {
+      "date": "2026-11-30",
       "game": "geosports",
       "puzzle": "2026-11-30",
       "player": "p_i9l9ys",
@@ -4981,6 +13527,126 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "geohistory",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "877 / 1,000",
+      "points": 87.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 877
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "geohistory",
+      "puzzle": "2026-12-01",
+      "player": "p_j7a6c7",
+      "raw": "861 / 1,000",
+      "points": 86.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 861
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "geoscreen",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "798 / 1,000",
+      "points": 79.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 798
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "geoscreen",
+      "puzzle": "2026-12-01",
+      "player": "p_j7a6c7",
+      "raw": "832 / 1,000",
+      "points": 83.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 832
       }
     },
     {
@@ -5045,6 +13711,126 @@
     },
     {
       "date": "2026-12-02",
+      "game": "geohistory",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "863 / 1,000",
+      "points": 86.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 863
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "geohistory",
+      "puzzle": "2026-12-02",
+      "player": "p_j7a6c7",
+      "raw": "937 / 1,000",
+      "points": 93.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 937
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "geoscreen",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "623 / 1,000",
+      "points": 62.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 623
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "geoscreen",
+      "puzzle": "2026-12-02",
+      "player": "p_j7a6c7",
+      "raw": "784 / 1,000",
+      "points": 78.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 784
+      }
+    },
+    {
+      "date": "2026-12-02",
       "game": "geosports",
       "puzzle": "2026-12-02",
       "player": "p_i9l9ys",
@@ -5101,6 +13887,126 @@
       ],
       "meta": {
         "score": 912
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "geohistory",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "865 / 1,000",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "geohistory",
+      "puzzle": "2026-12-03",
+      "player": "p_j7a6c7",
+      "raw": "769 / 1,000",
+      "points": 76.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 769
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "geoscreen",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "987 / 1,000",
+      "points": 98.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 987
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "geoscreen",
+      "puzzle": "2026-12-03",
+      "player": "p_j7a6c7",
+      "raw": "977 / 1,000",
+      "points": 97.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 977
       }
     },
     {
@@ -5165,6 +14071,126 @@
     },
     {
       "date": "2026-12-04",
+      "game": "geohistory",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "797 / 1,000",
+      "points": 79.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 797
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "geohistory",
+      "puzzle": "2026-12-04",
+      "player": "p_j7a6c7",
+      "raw": "857 / 1,000",
+      "points": 85.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 857
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "geoscreen",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "980 / 1,000",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        }
+      ],
+      "meta": {
+        "score": 980
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "geoscreen",
+      "puzzle": "2026-12-04",
+      "player": "p_j7a6c7",
+      "raw": "857 / 1,000",
+      "points": 85.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 857
+      }
+    },
+    {
+      "date": "2026-12-04",
       "game": "geosports",
       "puzzle": "2026-12-04",
       "player": "p_i9l9ys",
@@ -5221,6 +14247,126 @@
       ],
       "meta": {
         "score": 709
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "geohistory",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "895 / 1,000",
+      "points": 89.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 895
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "geohistory",
+      "puzzle": "2026-12-05",
+      "player": "p_j7a6c7",
+      "raw": "682 / 1,000",
+      "points": 68.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 682
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "geoscreen",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "676 / 1,000",
+      "points": 67.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🔴"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 676
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "geoscreen",
+      "puzzle": "2026-12-05",
+      "player": "p_j7a6c7",
+      "raw": "899 / 1,000",
+      "points": 89.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 899
       }
     },
     {
@@ -5285,6 +14431,126 @@
     },
     {
       "date": "2026-12-06",
+      "game": "geohistory",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "891 / 1,000",
+      "points": 89.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 891
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "geohistory",
+      "puzzle": "2026-12-06",
+      "player": "p_j7a6c7",
+      "raw": "857 / 1,000",
+      "points": 85.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 857
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "geoscreen",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "895 / 1,000",
+      "points": 89.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 895
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "geoscreen",
+      "puzzle": "2026-12-06",
+      "player": "p_j7a6c7",
+      "raw": "910 / 1,000",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-12-06",
       "game": "geosports",
       "puzzle": "2026-12-06",
       "player": "p_i9l9ys",
@@ -5341,6 +14607,186 @@
       ],
       "meta": {
         "score": 887
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geohistory",
+      "puzzle": "2026-12-07",
+      "player": "p_i9l9ys",
+      "raw": "987 / 1,000",
+      "points": 98.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 987
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geohistory",
+      "puzzle": "2026-12-07",
+      "player": "p_j7a6c7",
+      "raw": "967 / 1,000",
+      "points": 96.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 967
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geohistory",
+      "puzzle": "2026-12-07",
+      "player": "p_w0t129",
+      "raw": "916 / 1,000",
+      "points": 91.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 916
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geoscreen",
+      "puzzle": "2026-12-07",
+      "player": "p_i9l9ys",
+      "raw": "960 / 1,000",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 960
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geoscreen",
+      "puzzle": "2026-12-07",
+      "player": "p_j7a6c7",
+      "raw": "844 / 1,000",
+      "points": 84.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 844
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "geoscreen",
+      "puzzle": "2026-12-07",
+      "player": "p_w0t129",
+      "raw": "919 / 1,000",
+      "points": 91.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 919
       }
     },
     {
@@ -5431,6 +14877,126 @@
       ],
       "meta": {
         "score": 637
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "geohistory",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "951 / 1,000",
+      "points": 95.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 951
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "geohistory",
+      "puzzle": "2026-12-08",
+      "player": "p_j7a6c7",
+      "raw": "883 / 1,000",
+      "points": 88.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 883
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "geoscreen",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "882 / 1,000",
+      "points": 88.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 882
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "geoscreen",
+      "puzzle": "2026-12-08",
+      "player": "p_j7a6c7",
+      "raw": "940 / 1,000",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 940
       }
     },
     {
