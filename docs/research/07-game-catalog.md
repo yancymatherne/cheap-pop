@@ -64,7 +64,7 @@ www.geoscreen.gg
 - **Status:** all three implemented as configs of the family parser in `_families/geogames.ts` (`packages/games/src/geosports`, `geohistory`, `geoscreen`).
 - **Puzzle identity:** dated, no year. Month abbreviated (`Dec 7th`) or in full (`September 22nd`).
 - **Score:** 0–1,000, higher is better, always written with a comma (`1,000`). Points = score ÷ 10 (provisional until the scoring decision).
-- **Rounds:** 5, one emoji each. Tier order (best first): **themed emoji** → 🟢 → 🟡 → 🔴. Themed emoji per game: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen (each game has its own; higher scores carry more of them, consistent across samples). Exact point bands per tier unknown, so a perfect result is a score of 1,000, whether or not the rounds line was posted.
+- **Rounds:** 5, one emoji each, for one tap. Each question is worth up to 100, weighted 1, 1, 2, 3, 3 to make 1,000 (GeoSports' "How it works" page). Tiers by that question's points: **themed emoji** = 100 (the page's "Perfect — glows on results"; the share writes it as the game's emoji: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen), 🟢 90–99, 🟡 50–89, 🔴 1–49, ⚫ 0 (antipodal). The themed emoji meaning 100 is inferred: the page names only the glowing green, and the themed emoji is the best tier in every share. A perfect result is a score of 1,000, whether or not the rounds line was posted.
 - **Perfect:** a score of 1,000 (see Rounds). None seen yet; the best so far had four themed rounds (994).
 - **Botch:** score under 600 (provisional), about the bottom 2% of the chat's results. Per game the spread differs: 3 of 191 GeoHistory results are under 600, and no GeoScreen result is (its lowest is 623).
 - **Domains differ** (`.app` vs `.gg`), so detection keys on the `Geo<Name> ·` header followed by the `/ 1,000` line, not the URL.
@@ -95,7 +95,7 @@ Score: 992 in 22.5s (2.5s to spare!)
 
 - **Puzzle identity:** dated, no year. Every share in the group's history writes `www.maptap.gg <full month> <day>`.
 - **Score:** `Final score` (0–1,000, higher is better). Five round scores 0–100 each, weighted 1, 1, 2, 3, 3 (87+87+2·75+3·91+3·85 = 852; true of all 179 shares with a final line). Stored as `meta.score`, rounds as `rounds[].value`. Two shares leave the final line out; the score is then worked out from the rounds. A comment on the final line is not part of the share.
-- **Round emoji** (🎓 😂 👑 💫 …): the game's reaction to the round's score, in overlapping bands (🎯 98–100, 🔥 96–99, … 😱 11). Stored in `rounds[].tier`; not scored on.
+- **Round emoji** (🎓 😂 👑 💫 …): the game's reaction to the round's score, in overlapping bands (🎯 98–100, 🔥 96–99, … 😱 11). Stored in `rounds[].tier`; not scored on. MapTap documents no key; posts elsewhere show the same pattern (December 2026).
 - **Points (provisional):** score ÷ 10. **Perfect:** 100 in every round (none yet; the best is 991). **Botch:** a score under 650 (4 of 179, about 2%).
 - **Challenge mode:** not seen in the chat (0 shares), so not parsed.
 
@@ -172,7 +172,7 @@ https://www.britannica.com/quiz/tightrope
 - **Status:** implemented (`packages/games/src/tightrope`, line helpers shared with the other Britannica games in `_families/britannica.ts`).
 - **Puzzle identity:** dated, with year (`Sep. 17, 2026`).
 - **Score:** total, higher is better, always a multiple of 10. Nine questions, 15 seconds each; each question's points fall the longer the answer takes. Two 8/9 runs on the same day scored 1940 and 2090.
-- **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica's page could not be read. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points = score ÷ 27, provisional until the scoring decision.
+- **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica publishes no scoring rules, and its page could not be read. Third-party sites claim 2,050 or about 2,400, both below a 2,440 seen in the chat. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points = score ÷ 27, provisional until the scoring decision.
 - **Rounds:** the questions answered, ✅ or 💔; ⎵ (not reached) is not a round. 🎉 = finished, 🤕 = lost, which can happen on the last question.
 - **Perfect:** all nine ✅. **Botch:** a lost game (provisional), 14 of 171 shares.
 - **Seen in the chat** (180 shares, Sep–Dec 2026): 158 have every part. Some have no title or no blank lines; 13 end with the link. 9 posts have only the letters, rounds and score, with no date: they are skipped, since the date is the puzzle. One player posted the same result twice.
@@ -259,8 +259,8 @@ Krillion #145 🦐
 
 - **Puzzle identity:** numbered (`#145`); #1 was 2026-07-16, which the chat's post dates confirm. Play link: https://krillion.io.
 - **Score:** total points (`meta.score`), higher is better. Seven prompts, each scored by answer rarity, so the max is 700 and points = total ÷ 7.
-- **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Worked out from the group's 36 shares (every total exact): ⬛ 0 (no answer), 🫧 10, 🤡 15 (seen once), 🐟 30, 🦑 60, 🏮 85. The top tier (100, One in a Krillion) has not been seen. For #49 to confirm.
-- **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. Not stored.
+- **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Tiers, worked out from the group's 36 shares (every total exact) and matching the tier names and points in Krillion guides (December 2026): ⬛ 0 (no answer, or one the game rejects), 🫧 Plankton 10, 🤡 Too Clever 15, 🐟 Schooler 30, 🦑 Rare 60, 🏮 Deep Cut 85, and One in a Krillion 100, whose emoji is not yet known: no one in the chat has had one.
+- **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. The game does rank a day's total (0–150 plankton up to 450+ one in a krillion), but shares from 120 to 415 all show 🦐. Not stored.
 - **Perfect (provisional):** 700. **Botch (provisional):** under 150 (1 of 36; the lowest is 120, the highest 415).
 
 ### Not yet sampled

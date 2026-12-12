@@ -38,8 +38,11 @@ export type GeoMeta = {
 const MAX = 1000;
 /** Regex source for the score line, as the game writes it: `1,000` or up to three digits. */
 const SCORE_PATTERN = String.raw`(1,000|\d{1,3}) / 1,000`;
-/** Round tiers below the themed one, best first. */
-const CIRCLES = ["🟢", "🟡", "🔴"];
+/**
+ * Round tiers below the themed one (100), best first: 🟢 90–99, 🟡 50–89, 🔴 1–49 and
+ * ⚫ 0, a tap on the far side of the globe.
+ */
+const CIRCLES = ["🟢", "🟡", "🔴", "⚫"];
 
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
@@ -113,8 +116,8 @@ function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
  * points are the score divided by 10 and a botch is a score under 600, about the bottom
  * 2% of the group's results so far.
  *
- * Perfect is a score of 1,000. It does not look at the rounds: the line is often left
- * out, and the score each round tier stands for is unknown.
+ * Perfect is a score of 1,000. It does not look at the rounds, since the line is often
+ * left out; five themed emoji (100 each) is the same thing.
  */
 export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
   defineGame<GeoMeta>({

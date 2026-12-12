@@ -103,6 +103,12 @@ describe("GeoSports", () => {
     ).toBeUndefined();
   });
 
+  test("reads ⚫, a round that scored 0, as a tier", () => {
+    const [share] = geosports.parse("GeoSports · Dec 7th\n512 / 1,000\n🟢⚫🟡🏆🟡");
+
+    expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🟢⚫🟡🏆🟡");
+  });
+
   test("finds two shares in one message", () => {
     const text = "GeoSports · Dec 8th\n719 / 1,000\n\nGeoSports · Dec 9th\n801 / 1,000";
 
