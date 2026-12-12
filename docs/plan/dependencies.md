@@ -27,6 +27,7 @@ flowchart LR
   M1 --> M7
   M2 --> M5
   M2 --> M6
+  M2 --> M7
   M3 --> M6
   M3 --> M7
   M4 --> M5
@@ -372,6 +373,9 @@ flowchart TD
   CH088["CH-088<br/>Sunday recap image, paste text and link preview"]
   CH090["CH-090<br/>Map: reset wave and rivalry arcs"]
   CH091["CH-091<br/>Local-time analysis"]
+  CH101["CH-101<br/>Time Machine"]
+  CH102["CH-102<br/>catfishing.net"]
+  CH103["CH-103<br/>Stat Sharks"]
   CH037 --> CH085
   CH044 --> CH085
   CH046 --> CH085
@@ -393,6 +397,12 @@ flowchart TD
   CH044 --> CH091
   CH051 --> CH091
   CH054 --> CH091
+  CH070 --> CH101
+  CH099 --> CH101
+  CH070 --> CH102
+  CH099 --> CH102
+  CH070 --> CH103
+  CH099 --> CH103
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
   CH032["CH-032<br/>Local posting hour across DST"]:::ext
@@ -406,8 +416,10 @@ flowchart TD
   CH053["CH-053<br/>Player profile screen"]:::ext
   CH054["CH-054<br/>Calendar heatmap component"]:::ext
   CH055["CH-055<br/>Game detail screen"]:::ext
+  CH070["CH-070<br/>Scaffold command for new games"]:::ext
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]:::ext
   CH077["CH-077<br/>Badges UI"]:::ext
+  CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 

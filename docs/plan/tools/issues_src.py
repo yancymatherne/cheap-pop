@@ -7,7 +7,7 @@ MILESTONES = [
     ("M4", "Scoring and stats engine", "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records."),
     ("M5", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
     ("M6", "Fun features", "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
-    ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, map and local-time analysis."),
+    ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays."),
 ]
 
 R = {  # doc refs
@@ -312,8 +312,8 @@ issue("CH-068", "Decision: game-specific constants", "M2", ["area:docs", "type:d
       ["Answers recorded in docs/research/07", "Affected game issues updated"],
       ["CH-008"], ["cat", "open"])
 issue("CH-069", "Discover games from the full export", "M2", ["area:games", "type:discover"],
-      "Run ingest on the full real export, review the Falls Count Anywhere report, and open one new-game issue (template) per unparsed game with anonymized samples. Repeat with the discover template after future exports.",
-      ["Check: the unknown-score report on the real export shows nothing unexplained", "One issue per discovered game, each with samples", "Catalog updated with each new format"],
+      "Run ingest on the full real export, review the Falls Count Anywhere report, and plan a parser for each unparsed game: a new-game issue (template) with anonymized samples for a game the group plays often, or an item at the end of the plan for one it rarely plays. Repeat with the discover template after future exports.",
+      ["Check: the unknown-score report on the real export shows nothing unexplained", "Each discovered game has a new-game issue or a plan item, with samples in the catalog", "Catalog updated with each new format"],
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M6 Fun features
@@ -353,7 +353,7 @@ issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-091"])
+epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-091", "CH-101", "CH-102", "CH-103"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
@@ -372,3 +372,15 @@ issue("CH-090", "Map: reset wave and rivalry arcs", "M7", ["area:web", "type:fea
       ["Matches the Map mockup", "No tiles or API keys"], ["CH-032", "CH-039", "CH-051"], ["ux", "design"])
 issue("CH-091", "Local-time analysis", "M7", ["area:web", "type:feature"],
       "Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).", ["Matches the Map mockup sections"], ["CH-032", "CH-044", "CH-051", "CH-054"], ["ux"])
+
+# Games found by Discover (CH-069) that the group rarely plays (Sep-Dec 2026 export): last
+# in the plan, and worth doing only if they are still being played by then.
+issue("CH-101", "Time Machine", "M7", ["area:games", "type:feature"],
+      "Dated (ISO date in the header); guesses out of 6, lower is better; one row per guess (🟥 with ⬆ or ⬇, then 🟩). Rarely played: 10 shares from 2 players, Sep-Oct 2026. Confirm the arrows' meaning and the play link first; samples in the catalog.",
+      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
+issue("CH-102", "catfishing.net", "M7", ["area:games", "type:feature"],
+      "Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, 🐈 right and 🐟 wrong. Rarely played: 5 shares from 2 players, Nov-Dec 2026. Samples in the catalog.",
+      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
+issue("CH-103", "Stat Sharks", "M7", ["area:games", "type:feature"],
+      "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of 🟢 ending at the first 🔴. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog.",
+      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])

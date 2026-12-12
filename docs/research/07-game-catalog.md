@@ -263,14 +263,52 @@ Krillion #145 🦐
 - **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. Not stored.
 - **Perfect (provisional):** 700. **Botch (provisional):** under 150 (1 of 36; the lowest is 120, the highest 415).
 
-### Not yet sampled
+### Time Machine
 
-Unparsed games still turn up in `pnpm unknown-scores` (Falls Count Anywhere). Posts per game in the real export, Sep–Dec 2026, which set the parser order: GeoHistory 163, GeoScreen 123, MapTap 175, Revealed 157, Connections 148, Tightrope 136, a share that opens with a grid (likely digit.party) about 127, The Loop 78, Krillion 33.
+```
+Time Machine (2026-09-22)
+4/6 ✨
 
-| Game | What we know (web) | Needed |
-|------|--------------------|--------|
-| Time Machine | Seen in the Falls Count Anywhere report (about 11 posts, Sep–Nov 2026, 2 players) | A sample; part of Discover (CH-069) |
-| catfishing.net | Seen in the report (5 posts, Nov–Dec 2026, 2 players) | A sample; part of Discover (CH-069) |
+🟥⬆
+🟥⬇
+🟥⬆
+🟩
+```
+
+- **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`).
+- **Score:** guesses out of 6, lower is better. Each row is a guess: 🟥 wrong with ⬆ or ⬇ (presumably later or earlier, **to confirm**), 🟩 right. The blank line after the score is sometimes left out.
+- **Fail:** not seen. ✨ follows every score seen; meaning unknown.
+- **Play link:** unknown. One link in the chat, `timequest.fun`, may be a different game.
+- **In the chat:** 10 shares, 2 players, Sep 22 – Oct 24, 2026. Planned last (CH-101).
+
+### Stat Sharks
+
+```
+Stat Sharks (2026-09-22)
+Statistic: Home Runs
+
+4/10
+🟢🟢🟢🟢🔴
+```
+
+- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) would go in `meta`.
+- **Score:** out of 10, higher is better. The circles are a run of 🟢 ending at the first 🔴, so the score looks like a streak (`0/10` is a lone 🔴). Perfect is presumably 10/10 with no 🔴.
+- **Play link:** unknown.
+- **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Planned last (CH-103), if still played.
+
+### catfishing.net
+
+```
+catfishing.net
+#889 - 3/10
+🐟🐈🐟🐟🐟
+🐈🐟🐟🐟🐈
+```
+
+- **Puzzle identity:** numbered (`#889`).
+- **Score:** out of 10, higher is better. Two rows of five, one per question: 🐈 right, 🐟 wrong (the 🐈 count equals the score in every share).
+- **Play link:** https://catfishing.net.
+- **In the chat:** 5 shares, 2 players, Nov 30 – Dec 1, 2026. Planned last (CH-102).
 
 ## Reset times
 
