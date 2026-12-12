@@ -94,6 +94,120 @@
       }
     },
     {
+      "date": "2026-09-10",
+      "game": "revealed",
+      "puzzle": "2026-09-10",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "revealed",
+      "puzzle": "2026-09-10",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "tightrope",
+      "puzzle": "2026-09-10",
+      "player": "p_i9l9ys",
+      "raw": "2030",
+      "points": 75.19,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2030
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "tightrope",
+      "puzzle": "2026-09-10",
+      "player": "p_wt5wd9",
+      "raw": "1730",
+      "points": 64.07,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1730
+      }
+    },
+    {
       "date": "2026-09-11",
       "game": "geohistory",
       "puzzle": "2026-09-11",
@@ -274,6 +388,135 @@
       }
     },
     {
+      "date": "2026-09-11",
+      "game": "revealed",
+      "puzzle": "2026-09-11",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "revealed",
+      "puzzle": "2026-09-11",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "revealed",
+      "puzzle": "2026-09-11",
+      "player": "p_wt5wd9",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "tightrope",
+      "puzzle": "2026-09-11",
+      "player": "p_i9l9ys",
+      "raw": "2160",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2160
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "tightrope",
+      "puzzle": "2026-09-11",
+      "player": "p_j7a6c7",
+      "raw": "1990",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1990
+      }
+    },
+    {
       "date": "2026-09-12",
       "game": "geohistory",
       "puzzle": "2026-09-12",
@@ -334,6 +577,63 @@
       }
     },
     {
+      "date": "2026-09-12",
+      "game": "revealed",
+      "puzzle": "2026-09-12",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "game": "tightrope",
+      "puzzle": "2026-09-12",
+      "player": "p_i9l9ys",
+      "raw": "1910",
+      "points": 70.74,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1910
+      }
+    },
+    {
       "date": "2026-09-13",
       "game": "geohistory",
       "puzzle": "2026-09-13",
@@ -391,6 +691,120 @@
       ],
       "meta": {
         "score": 888
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "revealed",
+      "puzzle": "2026-09-13",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "revealed",
+      "puzzle": "2026-09-13",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "tightrope",
+      "puzzle": "2026-09-13",
+      "player": "p_i9l9ys",
+      "raw": "1240",
+      "points": 45.93,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1240
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "tightrope",
+      "puzzle": "2026-09-13",
+      "player": "p_j7a6c7",
+      "raw": "2100",
+      "points": 77.78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2100
       }
     },
     {
@@ -511,6 +925,120 @@
       ],
       "meta": {
         "score": 516
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "revealed",
+      "puzzle": "2026-09-14",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "revealed",
+      "puzzle": "2026-09-14",
+      "player": "p_wt5wd9",
+      "raw": "2 reveals & 1 hint",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "tightrope",
+      "puzzle": "2026-09-14",
+      "player": "p_i9l9ys",
+      "raw": "2340",
+      "points": 86.67,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2340
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "tightrope",
+      "puzzle": "2026-09-14",
+      "player": "p_wt5wd9",
+      "raw": "1970",
+      "points": 72.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1970
       }
     },
     {
@@ -691,6 +1219,204 @@
       ],
       "meta": {
         "score": 716
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "revealed",
+      "puzzle": "2026-09-15",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "revealed",
+      "puzzle": "2026-09-15",
+      "player": "p_wt5wd9",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "tightrope",
+      "puzzle": "2026-09-15",
+      "player": "p_i9l9ys",
+      "raw": "2100",
+      "points": 77.78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2100
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "tightrope",
+      "puzzle": "2026-09-15",
+      "player": "p_j7a6c7",
+      "raw": "1860",
+      "points": 68.89,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1860
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "tightrope",
+      "puzzle": "2026-09-15",
+      "player": "p_w0t129",
+      "raw": "1600",
+      "points": 59.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1600
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "tightrope",
+      "puzzle": "2026-09-15",
+      "player": "p_wt5wd9",
+      "raw": "2050",
+      "points": 75.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2050
       }
     },
     {
@@ -934,6 +1660,219 @@
       }
     },
     {
+      "date": "2026-09-16",
+      "game": "revealed",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "revealed",
+      "puzzle": "2026-09-16",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "revealed",
+      "puzzle": "2026-09-16",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "tightrope",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "2310",
+      "points": 85.56,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2310
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "tightrope",
+      "puzzle": "2026-09-16",
+      "player": "p_j7a6c7",
+      "raw": "1770",
+      "points": 65.56,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1770
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "tightrope",
+      "puzzle": "2026-09-16",
+      "player": "p_w0t129",
+      "raw": "2170",
+      "points": 80.37,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2170
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "tightrope",
+      "puzzle": "2026-09-16",
+      "player": "p_wt5wd9",
+      "raw": "1550",
+      "points": 57.41,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1550
+      }
+    },
+    {
       "date": "2026-09-17",
       "game": "geohistory",
       "puzzle": "2026-09-17",
@@ -1111,6 +2050,156 @@
       ],
       "meta": {
         "score": 781
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "revealed",
+      "puzzle": "2026-09-17",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 1 hint",
+      "points": 58,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 5,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "revealed",
+      "puzzle": "2026-09-17",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "tightrope",
+      "puzzle": "2026-09-17",
+      "player": "p_i9l9ys",
+      "raw": "2170",
+      "points": 80.37,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2170
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "tightrope",
+      "puzzle": "2026-09-17",
+      "player": "p_w0t129",
+      "raw": "1060",
+      "points": 39.26,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1060
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "tightrope",
+      "puzzle": "2026-09-17",
+      "player": "p_wt5wd9",
+      "raw": "990",
+      "points": 36.67,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 990
       }
     },
     {
@@ -1294,6 +2383,120 @@
       }
     },
     {
+      "date": "2026-09-18",
+      "game": "revealed",
+      "puzzle": "2026-09-18",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "revealed",
+      "puzzle": "2026-09-18",
+      "player": "p_j7a6c7",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "tightrope",
+      "puzzle": "2026-09-18",
+      "player": "p_i9l9ys",
+      "raw": "2150",
+      "points": 79.63,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2150
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "tightrope",
+      "puzzle": "2026-09-18",
+      "player": "p_j7a6c7",
+      "raw": "1980",
+      "points": 73.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1980
+      }
+    },
+    {
       "date": "2026-09-19",
       "game": "geohistory",
       "puzzle": "2026-09-19",
@@ -1474,6 +2677,135 @@
       }
     },
     {
+      "date": "2026-09-19",
+      "game": "revealed",
+      "puzzle": "2026-09-19",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "revealed",
+      "puzzle": "2026-09-19",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "revealed",
+      "puzzle": "2026-09-19",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "tightrope",
+      "puzzle": "2026-09-19",
+      "player": "p_i9l9ys",
+      "raw": "2340",
+      "points": 86.67,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2340
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "tightrope",
+      "puzzle": "2026-09-19",
+      "player": "p_j7a6c7",
+      "raw": "2000",
+      "points": 74.07,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2000
+      }
+    },
+    {
       "date": "2026-09-20",
       "game": "geohistory",
       "puzzle": "2026-09-20",
@@ -1591,6 +2923,105 @@
       ],
       "meta": {
         "score": 679
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "revealed",
+      "puzzle": "2026-09-20",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "tightrope",
+      "puzzle": "2026-09-20",
+      "player": "p_i9l9ys",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "tightrope",
+      "puzzle": "2026-09-20",
+      "player": "p_j7a6c7",
+      "raw": "1870",
+      "points": 69.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1870
       }
     },
     {
@@ -1774,6 +3205,162 @@
       }
     },
     {
+      "date": "2026-09-21",
+      "game": "revealed",
+      "puzzle": "2026-09-21",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "revealed",
+      "puzzle": "2026-09-21",
+      "player": "p_j7a6c7",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "tightrope",
+      "puzzle": "2026-09-21",
+      "player": "p_i9l9ys",
+      "raw": "2410",
+      "points": 89.26,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2410
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "tightrope",
+      "puzzle": "2026-09-21",
+      "player": "p_j7a6c7",
+      "raw": "1860",
+      "points": 68.89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1860
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "tightrope",
+      "puzzle": "2026-09-21",
+      "player": "p_w0t129",
+      "raw": "1970",
+      "points": 72.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1970
+      }
+    },
+    {
       "date": "2026-09-22",
       "game": "geohistory",
       "puzzle": "2026-09-22",
@@ -1951,6 +3538,120 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "revealed",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "revealed",
+      "puzzle": "2026-09-22",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "tightrope",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "tightrope",
+      "puzzle": "2026-09-22",
+      "player": "p_j7a6c7",
+      "raw": "2050",
+      "points": 75.93,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2050
       }
     },
     {
@@ -2134,6 +3835,105 @@
       }
     },
     {
+      "date": "2026-09-23",
+      "game": "revealed",
+      "puzzle": "2026-09-23",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 4 hints",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "hints": 4,
+      "meta": {
+        "reveals": 7,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "tightrope",
+      "puzzle": "2026-09-23",
+      "player": "p_i9l9ys",
+      "raw": "2350",
+      "points": 87.04,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2350
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "tightrope",
+      "puzzle": "2026-09-23",
+      "player": "p_j7a6c7",
+      "raw": "1480",
+      "points": 54.81,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1480
+      }
+    },
+    {
       "date": "2026-09-24",
       "game": "geohistory",
       "puzzle": "2026-09-24",
@@ -2194,6 +3994,63 @@
       }
     },
     {
+      "date": "2026-09-24",
+      "game": "revealed",
+      "puzzle": "2026-09-24",
+      "player": "p_i9l9ys",
+      "raw": "6 reveals & 3 hints",
+      "points": 28,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 6,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "game": "tightrope",
+      "puzzle": "2026-09-24",
+      "player": "p_i9l9ys",
+      "raw": "2040",
+      "points": 75.56,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2040
+      }
+    },
+    {
       "date": "2026-09-25",
       "game": "geohistory",
       "puzzle": "2026-09-25",
@@ -2251,6 +4108,63 @@
       ],
       "meta": {
         "score": 883
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "revealed",
+      "puzzle": "2026-09-25",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "tightrope",
+      "puzzle": "2026-09-25",
+      "player": "p_i9l9ys",
+      "raw": "1920",
+      "points": 71.11,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1920
       }
     },
     {
@@ -2374,6 +4288,120 @@
       }
     },
     {
+      "date": "2026-09-26",
+      "game": "revealed",
+      "puzzle": "2026-09-26",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 2 hints",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "revealed",
+      "puzzle": "2026-09-26",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "tightrope",
+      "puzzle": "2026-09-26",
+      "player": "p_i9l9ys",
+      "raw": "2250",
+      "points": 83.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2250
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "tightrope",
+      "puzzle": "2026-09-26",
+      "player": "p_j7a6c7",
+      "raw": "1870",
+      "points": 69.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1870
+      }
+    },
+    {
       "date": "2026-09-27",
       "game": "geohistory",
       "puzzle": "2026-09-27",
@@ -2434,6 +4462,63 @@
       }
     },
     {
+      "date": "2026-09-27",
+      "game": "revealed",
+      "puzzle": "2026-09-27",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-27",
+      "game": "tightrope",
+      "puzzle": "2026-09-27",
+      "player": "p_i9l9ys",
+      "raw": "2160",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2160
+      }
+    },
+    {
       "date": "2026-09-28",
       "game": "geohistory",
       "puzzle": "2026-09-28",
@@ -2491,6 +4576,45 @@
       ],
       "meta": {
         "score": 825
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "revealed",
+      "puzzle": "2026-09-28",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 4 hints",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "hints": 4,
+      "meta": {
+        "reveals": 7,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "tightrope",
+      "puzzle": "2026-09-28",
+      "player": "p_i9l9ys",
+      "raw": "0",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 0
       }
     },
     {
@@ -2674,6 +4798,120 @@
       }
     },
     {
+      "date": "2026-09-29",
+      "game": "revealed",
+      "puzzle": "2026-09-29",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "revealed",
+      "puzzle": "2026-09-29",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "tightrope",
+      "puzzle": "2026-09-29",
+      "player": "p_i9l9ys",
+      "raw": "2380",
+      "points": 88.15,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2380
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "tightrope",
+      "puzzle": "2026-09-29",
+      "player": "p_j7a6c7",
+      "raw": "1960",
+      "points": 72.59,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1960
+      }
+    },
+    {
       "date": "2026-09-30",
       "game": "geohistory",
       "puzzle": "2026-09-30",
@@ -2731,6 +4969,63 @@
       ],
       "meta": {
         "score": 857
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "game": "revealed",
+      "puzzle": "2026-09-30",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "game": "tightrope",
+      "puzzle": "2026-09-30",
+      "player": "p_i9l9ys",
+      "raw": "2040",
+      "points": 75.56,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2040
       }
     },
     {
@@ -2884,6 +5179,135 @@
       }
     },
     {
+      "date": "2026-10-02",
+      "game": "revealed",
+      "puzzle": "2026-10-02",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "revealed",
+      "puzzle": "2026-10-02",
+      "player": "p_j7a6c7",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "revealed",
+      "puzzle": "2026-10-02",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "tightrope",
+      "puzzle": "2026-10-02",
+      "player": "p_i9l9ys",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "tightrope",
+      "puzzle": "2026-10-02",
+      "player": "p_j7a6c7",
+      "raw": "1760",
+      "points": 65.19,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1760
+      }
+    },
+    {
       "date": "2026-10-03",
       "game": "geohistory",
       "puzzle": "2026-10-03",
@@ -3001,6 +5425,120 @@
       ],
       "meta": {
         "score": 738
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "revealed",
+      "puzzle": "2026-10-03",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "revealed",
+      "puzzle": "2026-10-03",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 1 hint",
+      "points": 58,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "tightrope",
+      "puzzle": "2026-10-03",
+      "player": "p_i9l9ys",
+      "raw": "2030",
+      "points": 75.19,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2030
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "tightrope",
+      "puzzle": "2026-10-03",
+      "player": "p_j7a6c7",
+      "raw": "1820",
+      "points": 67.41,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1820
       }
     },
     {
@@ -3184,6 +5722,135 @@
       }
     },
     {
+      "date": "2026-10-04",
+      "game": "revealed",
+      "puzzle": "2026-10-04",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "revealed",
+      "puzzle": "2026-10-04",
+      "player": "p_j7a6c7",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "revealed",
+      "puzzle": "2026-10-04",
+      "player": "p_wt5wd9",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "tightrope",
+      "puzzle": "2026-10-04",
+      "player": "p_i9l9ys",
+      "raw": "1850",
+      "points": 68.52,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1850
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "tightrope",
+      "puzzle": "2026-10-04",
+      "player": "p_j7a6c7",
+      "raw": "1910",
+      "points": 70.74,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1910
+      }
+    },
+    {
       "date": "2026-10-05",
       "game": "geohistory",
       "puzzle": "2026-10-05",
@@ -3361,6 +6028,162 @@
       ],
       "meta": {
         "score": 694
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "revealed",
+      "puzzle": "2026-10-05",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "revealed",
+      "puzzle": "2026-10-05",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "tightrope",
+      "puzzle": "2026-10-05",
+      "player": "p_i9l9ys",
+      "raw": "2380",
+      "points": 88.15,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2380
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "tightrope",
+      "puzzle": "2026-10-05",
+      "player": "p_j7a6c7",
+      "raw": "2180",
+      "points": 80.74,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2180
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "tightrope",
+      "puzzle": "2026-10-05",
+      "player": "p_w0t129",
+      "raw": "1950",
+      "points": 72.22,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1950
       }
     },
     {
@@ -3574,6 +6397,177 @@
       }
     },
     {
+      "date": "2026-10-06",
+      "game": "revealed",
+      "puzzle": "2026-10-06",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "revealed",
+      "puzzle": "2026-10-06",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "revealed",
+      "puzzle": "2026-10-06",
+      "player": "p_w0t129",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "tightrope",
+      "puzzle": "2026-10-06",
+      "player": "p_i9l9ys",
+      "raw": "2320",
+      "points": 85.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2320
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "tightrope",
+      "puzzle": "2026-10-06",
+      "player": "p_j7a6c7",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "tightrope",
+      "puzzle": "2026-10-06",
+      "player": "p_w0t129",
+      "raw": "1590",
+      "points": 58.89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1590
+      }
+    },
+    {
       "date": "2026-10-07",
       "game": "geohistory",
       "puzzle": "2026-10-07",
@@ -3691,6 +6685,119 @@
       ],
       "meta": {
         "score": 701
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "revealed",
+      "puzzle": "2026-10-07",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "revealed",
+      "puzzle": "2026-10-07",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "tightrope",
+      "puzzle": "2026-10-07",
+      "player": "p_i9l9ys",
+      "raw": "2300",
+      "points": 85.19,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2300
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "tightrope",
+      "puzzle": "2026-10-07",
+      "player": "p_j7a6c7",
+      "raw": "1940",
+      "points": 71.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1940
       }
     },
     {
@@ -3871,6 +6978,120 @@
       ],
       "meta": {
         "score": 760
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "revealed",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "revealed",
+      "puzzle": "2026-10-08",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "tightrope",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "2160",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2160
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "tightrope",
+      "puzzle": "2026-10-08",
+      "player": "p_j7a6c7",
+      "raw": "2060",
+      "points": 76.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2060
       }
     },
     {
@@ -4084,6 +7305,120 @@
       }
     },
     {
+      "date": "2026-10-09",
+      "game": "revealed",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "revealed",
+      "puzzle": "2026-10-09",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "tightrope",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "tightrope",
+      "puzzle": "2026-10-09",
+      "player": "p_j7a6c7",
+      "raw": "1740",
+      "points": 64.44,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1740
+      }
+    },
+    {
       "date": "2026-10-10",
       "game": "geohistory",
       "puzzle": "2026-10-10",
@@ -4277,6 +7612,120 @@
       }
     },
     {
+      "date": "2026-10-10",
+      "game": "revealed",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 3 hints",
+      "points": 22,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 7,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "revealed",
+      "puzzle": "2026-10-10",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "tightrope",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "1700",
+      "points": 62.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1700
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "tightrope",
+      "puzzle": "2026-10-10",
+      "player": "p_j7a6c7",
+      "raw": "1940",
+      "points": 71.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1940
+      }
+    },
+    {
       "date": "2026-10-11",
       "game": "geohistory",
       "puzzle": "2026-10-11",
@@ -4394,6 +7843,93 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "revealed",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "revealed",
+      "puzzle": "2026-10-11",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "revealed",
+      "puzzle": "2026-10-11",
+      "player": "p_w0t129",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "tightrope",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "1910",
+      "points": 70.74,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1910
       }
     },
     {
@@ -4667,6 +8203,162 @@
       }
     },
     {
+      "date": "2026-10-12",
+      "game": "revealed",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 2 hints",
+      "points": 34,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 7,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "revealed",
+      "puzzle": "2026-10-12",
+      "player": "p_j7a6c7",
+      "raw": "7 reveals & 4 hints",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "hints": 4,
+      "meta": {
+        "reveals": 7,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "tightrope",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "2070",
+      "points": 76.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2070
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "tightrope",
+      "puzzle": "2026-10-12",
+      "player": "p_j7a6c7",
+      "raw": "1990",
+      "points": 73.7,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1990
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "tightrope",
+      "puzzle": "2026-10-12",
+      "player": "p_w0t129",
+      "raw": "2050",
+      "points": 75.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2050
+      }
+    },
+    {
       "date": "2026-10-13",
       "game": "geohistory",
       "puzzle": "2026-10-13",
@@ -4844,6 +8536,161 @@
       ],
       "meta": {
         "score": 590
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "revealed",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "revealed",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "tightrope",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "2290",
+      "points": 84.81,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2290
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "tightrope",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "2170",
+      "points": 80.37,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2170
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "tightrope",
+      "puzzle": "2026-10-13",
+      "player": "p_w0t129",
+      "raw": "1860",
+      "points": 68.89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1860
       }
     },
     {
@@ -5117,6 +8964,177 @@
       }
     },
     {
+      "date": "2026-10-14",
+      "game": "revealed",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "revealed",
+      "puzzle": "2026-10-14",
+      "player": "p_j7a6c7",
+      "raw": "7 reveals & 4 hints",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "hints": 4,
+      "meta": {
+        "reveals": 7,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "revealed",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "5 reveals & 2 hints",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 5,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "tightrope",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "2340",
+      "points": 86.67,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2340
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "tightrope",
+      "puzzle": "2026-10-14",
+      "player": "p_j7a6c7",
+      "raw": "2050",
+      "points": 75.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2050
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "tightrope",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "2210",
+      "points": 81.85,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2210
+      }
+    },
+    {
       "date": "2026-10-15",
       "game": "geohistory",
       "puzzle": "2026-10-15",
@@ -5384,6 +9402,135 @@
       ],
       "meta": {
         "score": 764
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "revealed",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "revealed",
+      "puzzle": "2026-10-15",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "revealed",
+      "puzzle": "2026-10-15",
+      "player": "p_w0t129",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "tightrope",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "2070",
+      "points": 76.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2070
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "tightrope",
+      "puzzle": "2026-10-15",
+      "player": "p_j7a6c7",
+      "raw": "1920",
+      "points": 71.11,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1920
       }
     },
     {
@@ -5657,6 +9804,135 @@
       }
     },
     {
+      "date": "2026-10-16",
+      "game": "revealed",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "revealed",
+      "puzzle": "2026-10-16",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "revealed",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "4 reveals & 1 hint",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "tightrope",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "tightrope",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "1590",
+      "points": 58.89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1590
+      }
+    },
+    {
       "date": "2026-10-17",
       "game": "geohistory",
       "puzzle": "2026-10-17",
@@ -5837,6 +10113,120 @@
       }
     },
     {
+      "date": "2026-10-17",
+      "game": "revealed",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "revealed",
+      "puzzle": "2026-10-17",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "tightrope",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "tightrope",
+      "puzzle": "2026-10-17",
+      "player": "p_j7a6c7",
+      "raw": "1760",
+      "points": 65.19,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1760
+      }
+    },
+    {
       "date": "2026-10-18",
       "game": "geohistory",
       "puzzle": "2026-10-18",
@@ -6014,6 +10404,120 @@
       ],
       "meta": {
         "score": 862
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "revealed",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "revealed",
+      "puzzle": "2026-10-18",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "tightrope",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "1990",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1990
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "tightrope",
+      "puzzle": "2026-10-18",
+      "player": "p_j7a6c7",
+      "raw": "1740",
+      "points": 64.44,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1740
       }
     },
     {
@@ -6287,6 +10791,135 @@
       }
     },
     {
+      "date": "2026-10-19",
+      "game": "revealed",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "revealed",
+      "puzzle": "2026-10-19",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 1 hint",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 2,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "revealed",
+      "puzzle": "2026-10-19",
+      "player": "p_w0t129",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "tightrope",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "2400",
+      "points": 88.89,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2400
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "tightrope",
+      "puzzle": "2026-10-19",
+      "player": "p_j7a6c7",
+      "raw": "1890",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1890
+      }
+    },
+    {
       "date": "2026-10-20",
       "game": "geohistory",
       "puzzle": "2026-10-20",
@@ -6537,6 +11170,177 @@
       ],
       "meta": {
         "score": 939
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "revealed",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "revealed",
+      "puzzle": "2026-10-20",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "revealed",
+      "puzzle": "2026-10-20",
+      "player": "p_w0t129",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "tightrope",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "tightrope",
+      "puzzle": "2026-10-20",
+      "player": "p_j7a6c7",
+      "raw": "2040",
+      "points": 75.56,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2040
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "tightrope",
+      "puzzle": "2026-10-20",
+      "player": "p_w0t129",
+      "raw": "1730",
+      "points": 64.07,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1730
       }
     },
     {
@@ -6810,6 +11614,92 @@
       }
     },
     {
+      "date": "2026-10-21",
+      "game": "revealed",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "revealed",
+      "puzzle": "2026-10-21",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 0 hints",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 6,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "revealed",
+      "puzzle": "2026-10-21",
+      "player": "p_w0t129",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "tightrope",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "2160",
+      "points": 80,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2160
+      }
+    },
+    {
       "date": "2026-10-22",
       "game": "geohistory",
       "puzzle": "2026-10-22",
@@ -6957,6 +11847,63 @@
       ],
       "meta": {
         "score": 691
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "revealed",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "tightrope",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "2320",
+      "points": 85.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2320
       }
     },
     {
@@ -7230,6 +12177,177 @@
       }
     },
     {
+      "date": "2026-10-23",
+      "game": "revealed",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "revealed",
+      "puzzle": "2026-10-23",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "revealed",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "tightrope",
+      "puzzle": "2026-10-23",
+      "player": "p_ckhua4",
+      "raw": "1930",
+      "points": 71.48,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1930
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "tightrope",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "1920",
+      "points": 71.11,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1920
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "tightrope",
+      "puzzle": "2026-10-23",
+      "player": "p_j7a6c7",
+      "raw": "1770",
+      "points": 65.56,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1770
+      }
+    },
+    {
       "date": "2026-10-24",
       "game": "geohistory",
       "puzzle": "2026-10-24",
@@ -7410,6 +12528,189 @@
       }
     },
     {
+      "date": "2026-10-24",
+      "game": "revealed",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "revealed",
+      "puzzle": "2026-10-24",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "tightrope",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "2370",
+      "points": 87.78,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2370
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "tightrope",
+      "puzzle": "2026-10-24",
+      "player": "p_j7a6c7",
+      "raw": "1840",
+      "points": 68.15,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1840
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "tightrope",
+      "puzzle": "2026-10-24",
+      "player": "p_w0t129",
+      "raw": "410",
+      "points": 15.19,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 410
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "tightrope",
+      "puzzle": "2026-10-24",
+      "player": "p_wt5wd9",
+      "raw": "1050",
+      "points": 38.89,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1050
+      }
+    },
+    {
       "date": "2026-10-25",
       "game": "geohistory",
       "puzzle": "2026-10-25",
@@ -7497,6 +12798,63 @@
       ],
       "meta": {
         "score": 810
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "game": "revealed",
+      "puzzle": "2026-10-25",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "game": "tightrope",
+      "puzzle": "2026-10-25",
+      "player": "p_i9l9ys",
+      "raw": "2440",
+      "points": 90.37,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2440
       }
     },
     {
@@ -7680,6 +13038,120 @@
       }
     },
     {
+      "date": "2026-10-26",
+      "game": "revealed",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "revealed",
+      "puzzle": "2026-10-26",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "tightrope",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "2280",
+      "points": 84.44,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2280
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "tightrope",
+      "puzzle": "2026-10-26",
+      "player": "p_j7a6c7",
+      "raw": "1900",
+      "points": 70.37,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1900
+      }
+    },
+    {
       "date": "2026-10-27",
       "game": "geohistory",
       "puzzle": "2026-10-27",
@@ -7767,6 +13239,63 @@
       ],
       "meta": {
         "score": 760
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "game": "revealed",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "game": "tightrope",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "2100",
+      "points": 77.78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2100
       }
     },
     {
@@ -7860,6 +13389,63 @@
       }
     },
     {
+      "date": "2026-10-28",
+      "game": "revealed",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "game": "tightrope",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "2230",
+      "points": 82.59,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2230
+      }
+    },
+    {
       "date": "2026-10-29",
       "game": "geohistory",
       "puzzle": "2026-10-29",
@@ -7947,6 +13533,63 @@
       ],
       "meta": {
         "score": 979
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "game": "revealed",
+      "puzzle": "2026-10-29",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "game": "tightrope",
+      "puzzle": "2026-10-29",
+      "player": "p_i9l9ys",
+      "raw": "2380",
+      "points": 88.15,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2380
       }
     },
     {
@@ -8127,6 +13770,120 @@
       ],
       "meta": {
         "score": 783
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "revealed",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "revealed",
+      "puzzle": "2026-10-30",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "tightrope",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "2310",
+      "points": 85.56,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2310
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "tightrope",
+      "puzzle": "2026-10-30",
+      "player": "p_j7a6c7",
+      "raw": "1650",
+      "points": 61.11,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1650
       }
     },
     {
@@ -8400,6 +14157,171 @@
       }
     },
     {
+      "date": "2026-10-31",
+      "game": "revealed",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "revealed",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "revealed",
+      "puzzle": "2026-10-31",
+      "player": "p_w0t129",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "tightrope",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "1830",
+      "points": 67.78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1830
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "tightrope",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "1930",
+      "points": 71.48,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1930
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "tightrope",
+      "puzzle": "2026-10-31",
+      "player": "p_w0t129",
+      "raw": "790",
+      "points": 29.26,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 790
+      }
+    },
+    {
       "date": "2026-11-01",
       "game": "geohistory",
       "puzzle": "2026-11-01",
@@ -8670,6 +14592,120 @@
       }
     },
     {
+      "date": "2026-11-01",
+      "game": "revealed",
+      "puzzle": "2026-11-01",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "revealed",
+      "puzzle": "2026-11-01",
+      "player": "p_w0t129",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "tightrope",
+      "puzzle": "2026-11-01",
+      "player": "p_ckhua4",
+      "raw": "1840",
+      "points": 68.15,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1840
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "tightrope",
+      "puzzle": "2026-11-01",
+      "player": "p_i9l9ys",
+      "raw": "2210",
+      "points": 81.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2210
+      }
+    },
+    {
       "date": "2026-11-02",
       "game": "geohistory",
       "puzzle": "2026-11-02",
@@ -8880,6 +14916,177 @@
       }
     },
     {
+      "date": "2026-11-02",
+      "game": "revealed",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "revealed",
+      "puzzle": "2026-11-02",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "revealed",
+      "puzzle": "2026-11-02",
+      "player": "p_w0t129",
+      "raw": "5 reveals & 2 hints",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 5,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "tightrope",
+      "puzzle": "2026-11-02",
+      "player": "p_ckhua4",
+      "raw": "1900",
+      "points": 70.37,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1900
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "tightrope",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "2290",
+      "points": 84.81,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2290
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "tightrope",
+      "puzzle": "2026-11-02",
+      "player": "p_j7a6c7",
+      "raw": "2050",
+      "points": 75.93,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2050
+      }
+    },
+    {
       "date": "2026-11-03",
       "game": "geohistory",
       "puzzle": "2026-11-03",
@@ -9057,6 +15264,162 @@
       ],
       "meta": {
         "score": 877
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "revealed",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "revealed",
+      "puzzle": "2026-11-03",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "tightrope",
+      "puzzle": "2026-11-03",
+      "player": "p_ckhua4",
+      "raw": "2270",
+      "points": 84.07,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2270
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "tightrope",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "2380",
+      "points": 88.15,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2380
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "tightrope",
+      "puzzle": "2026-11-03",
+      "player": "p_j7a6c7",
+      "raw": "1630",
+      "points": 60.37,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1630
       }
     },
     {
@@ -9330,6 +15693,126 @@
       }
     },
     {
+      "date": "2026-11-04",
+      "game": "revealed",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "revealed",
+      "puzzle": "2026-11-04",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "revealed",
+      "puzzle": "2026-11-04",
+      "player": "p_w0t129",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "tightrope",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "690",
+      "points": 25.56,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 690
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "tightrope",
+      "puzzle": "2026-11-04",
+      "player": "p_j7a6c7",
+      "raw": "1830",
+      "points": 67.78,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1830
+      }
+    },
+    {
       "date": "2026-11-05",
       "game": "geohistory",
       "puzzle": "2026-11-05",
@@ -9507,6 +15990,120 @@
       ],
       "meta": {
         "score": 707
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "revealed",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "revealed",
+      "puzzle": "2026-11-05",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "tightrope",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "2340",
+      "points": 86.67,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2340
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "tightrope",
+      "puzzle": "2026-11-05",
+      "player": "p_j7a6c7",
+      "raw": "1670",
+      "points": 61.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1670
       }
     },
     {
@@ -9690,6 +16287,120 @@
       }
     },
     {
+      "date": "2026-11-06",
+      "game": "revealed",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "revealed",
+      "puzzle": "2026-11-06",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 1 hint",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 4,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "tightrope",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "2290",
+      "points": 84.81,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2290
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "tightrope",
+      "puzzle": "2026-11-06",
+      "player": "p_j7a6c7",
+      "raw": "1790",
+      "points": 66.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1790
+      }
+    },
+    {
       "date": "2026-11-07",
       "game": "geohistory",
       "puzzle": "2026-11-07",
@@ -9867,6 +16578,108 @@
       ],
       "meta": {
         "score": 897
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "revealed",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 2 hints",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 5,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "revealed",
+      "puzzle": "2026-11-07",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 0 hints",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 6,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "tightrope",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "1380",
+      "points": 51.11,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1380
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "tightrope",
+      "puzzle": "2026-11-07",
+      "player": "p_j7a6c7",
+      "raw": "420",
+      "points": 15.56,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 420
       }
     },
     {
@@ -10050,6 +16863,78 @@
       }
     },
     {
+      "date": "2026-11-08",
+      "game": "revealed",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "revealed",
+      "puzzle": "2026-11-08",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 0 hints",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 4,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "tightrope",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "2110",
+      "points": 78.15,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2110
+      }
+    },
+    {
       "date": "2026-11-09",
       "game": "geohistory",
       "puzzle": "2026-11-09",
@@ -10227,6 +17112,120 @@
       ],
       "meta": {
         "score": 901
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "revealed",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "revealed",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "tightrope",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "2290",
+      "points": 84.81,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2290
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "tightrope",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "1980",
+      "points": 73.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1980
       }
     },
     {
@@ -10410,6 +17409,119 @@
       }
     },
     {
+      "date": "2026-11-10",
+      "game": "revealed",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "revealed",
+      "puzzle": "2026-11-10",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 3 hints",
+      "points": 28,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 6,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "tightrope",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "1900",
+      "points": 70.37,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1900
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "tightrope",
+      "puzzle": "2026-11-10",
+      "player": "p_j7a6c7",
+      "raw": "1790",
+      "points": 66.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1790
+      }
+    },
+    {
       "date": "2026-11-11",
       "game": "geohistory",
       "puzzle": "2026-11-11",
@@ -10587,6 +17699,120 @@
       ],
       "meta": {
         "score": 880
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "revealed",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "6 reveals & 3 hints",
+      "points": 28,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 6,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "revealed",
+      "puzzle": "2026-11-11",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 0 hints",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 6,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "tightrope",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "2290",
+      "points": 84.81,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2290
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "tightrope",
+      "puzzle": "2026-11-11",
+      "player": "p_j7a6c7",
+      "raw": "2260",
+      "points": 83.7,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2260
       }
     },
     {
@@ -10860,6 +18086,111 @@
       }
     },
     {
+      "date": "2026-11-12",
+      "game": "revealed",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 1 hint",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 3,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "revealed",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "tightrope",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "2300",
+      "points": 85.19,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2300
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "tightrope",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "640",
+      "points": 23.7,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 640
+      }
+    },
+    {
       "date": "2026-11-13",
       "game": "geohistory",
       "puzzle": "2026-11-13",
@@ -11040,6 +18371,105 @@
       }
     },
     {
+      "date": "2026-11-13",
+      "game": "revealed",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "tightrope",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "2210",
+      "points": 81.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2210
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "tightrope",
+      "puzzle": "2026-11-13",
+      "player": "p_w0t129",
+      "raw": "1680",
+      "points": 62.22,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1680
+      }
+    },
+    {
       "date": "2026-11-14",
       "game": "geohistory",
       "puzzle": "2026-11-14",
@@ -11127,6 +18557,63 @@
       ],
       "meta": {
         "score": 946
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "revealed",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 1 hint",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 3,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "tightrope",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "2300",
+      "points": 85.19,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2300
       }
     },
     {
@@ -11310,6 +18797,120 @@
       }
     },
     {
+      "date": "2026-11-15",
+      "game": "revealed",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "revealed",
+      "puzzle": "2026-11-15",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "tightrope",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "1910",
+      "points": 70.74,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1910
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "tightrope",
+      "puzzle": "2026-11-15",
+      "player": "p_j7a6c7",
+      "raw": "1700",
+      "points": 62.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1700
+      }
+    },
+    {
       "date": "2026-11-16",
       "game": "geohistory",
       "puzzle": "2026-11-16",
@@ -11400,6 +19001,63 @@
       }
     },
     {
+      "date": "2026-11-16",
+      "game": "revealed",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "6 reveals & 1 hint",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 6,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "game": "tightrope",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "2120",
+      "points": 78.52,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2120
+      }
+    },
+    {
       "date": "2026-11-17",
       "game": "geohistory",
       "puzzle": "2026-11-17",
@@ -11487,6 +19145,63 @@
       ],
       "meta": {
         "score": 947
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "revealed",
+      "puzzle": "2026-11-17",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "tightrope",
+      "puzzle": "2026-11-17",
+      "player": "p_i9l9ys",
+      "raw": "2350",
+      "points": 87.04,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2350
       }
     },
     {
@@ -11667,6 +19382,120 @@
       ],
       "meta": {
         "score": 863
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "revealed",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "revealed",
+      "puzzle": "2026-11-18",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "tightrope",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "2070",
+      "points": 76.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2070
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "tightrope",
+      "puzzle": "2026-11-18",
+      "player": "p_j7a6c7",
+      "raw": "1940",
+      "points": 71.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1940
       }
     },
     {
@@ -11940,6 +19769,135 @@
       }
     },
     {
+      "date": "2026-11-19",
+      "game": "revealed",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 1 hint",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 4,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "revealed",
+      "puzzle": "2026-11-19",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "revealed",
+      "puzzle": "2026-11-19",
+      "player": "p_w0t129",
+      "raw": "2 reveals & 1 hint",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "tightrope",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "2410",
+      "points": 89.26,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2410
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "tightrope",
+      "puzzle": "2026-11-19",
+      "player": "p_j7a6c7",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
       "date": "2026-11-20",
       "game": "geohistory",
       "puzzle": "2026-11-20",
@@ -12027,6 +19985,78 @@
       ],
       "meta": {
         "score": 963
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "revealed",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 1 hint",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 7,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "revealed",
+      "puzzle": "2026-11-20",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 0 hints",
+      "points": 64,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 6,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "tightrope",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "1810",
+      "points": 67.04,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1810
       }
     },
     {
@@ -12210,6 +20240,63 @@
       }
     },
     {
+      "date": "2026-11-23",
+      "game": "revealed",
+      "puzzle": "2026-11-23",
+      "player": "p_w0t129",
+      "raw": "6 reveals & 3 hints",
+      "points": 28,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 6,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "tightrope",
+      "puzzle": "2026-11-23",
+      "player": "p_w0t129",
+      "raw": "1970",
+      "points": 72.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1970
+      }
+    },
+    {
       "date": "2026-11-24",
       "game": "geohistory",
       "puzzle": "2026-11-24",
@@ -12297,6 +20384,63 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "game": "revealed",
+      "puzzle": "2026-11-24",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "game": "tightrope",
+      "puzzle": "2026-11-24",
+      "player": "p_j7a6c7",
+      "raw": "2150",
+      "points": 79.63,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2150
       }
     },
     {
@@ -12480,6 +20624,120 @@
       }
     },
     {
+      "date": "2026-11-25",
+      "game": "revealed",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "revealed",
+      "puzzle": "2026-11-25",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "tightrope",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "tightrope",
+      "puzzle": "2026-11-25",
+      "player": "p_j7a6c7",
+      "raw": "1850",
+      "points": 68.52,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1850
+      }
+    },
+    {
       "date": "2026-11-26",
       "game": "geohistory",
       "puzzle": "2026-11-26",
@@ -12660,6 +20918,120 @@
       }
     },
     {
+      "date": "2026-11-26",
+      "game": "revealed",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "revealed",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 1 hint",
+      "points": 58,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "tightrope",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "1890",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1890
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "tightrope",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "2010",
+      "points": 74.44,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2010
+      }
+    },
+    {
       "date": "2026-11-27",
       "game": "geohistory",
       "puzzle": "2026-11-27",
@@ -12837,6 +21209,120 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "revealed",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "revealed",
+      "puzzle": "2026-11-27",
+      "player": "p_j7a6c7",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "tightrope",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "2070",
+      "points": 76.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2070
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "tightrope",
+      "puzzle": "2026-11-27",
+      "player": "p_j7a6c7",
+      "raw": "2070",
+      "points": 76.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2070
       }
     },
     {
@@ -13077,6 +21563,63 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "revealed",
+      "puzzle": "2026-11-28",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "tightrope",
+      "puzzle": "2026-11-28",
+      "player": "p_j7a6c7",
+      "raw": "1940",
+      "points": 71.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1940
       }
     },
     {
@@ -13350,6 +21893,87 @@
       }
     },
     {
+      "date": "2026-11-29",
+      "game": "revealed",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "revealed",
+      "puzzle": "2026-11-29",
+      "player": "p_j7a6c7",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "revealed",
+      "puzzle": "2026-11-29",
+      "player": "p_w0t129",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "tightrope",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "850",
+      "points": 31.48,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 850
+      }
+    },
+    {
       "date": "2026-11-30",
       "game": "geohistory",
       "puzzle": "2026-11-30",
@@ -13527,6 +22151,120 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "revealed",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "revealed",
+      "puzzle": "2026-11-30",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "tightrope",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "2210",
+      "points": 81.85,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2210
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "tightrope",
+      "puzzle": "2026-11-30",
+      "player": "p_j7a6c7",
+      "raw": "2150",
+      "points": 79.63,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2150
       }
     },
     {
@@ -13710,6 +22448,120 @@
       }
     },
     {
+      "date": "2026-12-01",
+      "game": "revealed",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "4 reveals & 2 hints",
+      "points": 52,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 4,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "revealed",
+      "puzzle": "2026-12-01",
+      "player": "p_j7a6c7",
+      "raw": "6 reveals & 3 hints",
+      "points": 28,
+      "solved": true,
+      "perfect": false,
+      "hints": 3,
+      "meta": {
+        "reveals": 6,
+        "category": "Place"
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "tightrope",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "2260",
+      "points": 83.7,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2260
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "tightrope",
+      "puzzle": "2026-12-01",
+      "player": "p_j7a6c7",
+      "raw": "2160",
+      "points": 80,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2160
+      }
+    },
+    {
       "date": "2026-12-02",
       "game": "geohistory",
       "puzzle": "2026-12-02",
@@ -13887,6 +22739,116 @@
       ],
       "meta": {
         "score": 912
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "revealed",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "revealed",
+      "puzzle": "2026-12-02",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "tightrope",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "1120",
+      "points": 41.48,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1120
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "tightrope",
+      "puzzle": "2026-12-02",
+      "player": "p_j7a6c7",
+      "raw": "1550",
+      "points": 57.41,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1550
       }
     },
     {
@@ -14070,6 +23032,63 @@
       }
     },
     {
+      "date": "2026-12-03",
+      "game": "revealed",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "tightrope",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "2090",
+      "points": 77.41,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2090
+      }
+    },
+    {
       "date": "2026-12-04",
       "game": "geohistory",
       "puzzle": "2026-12-04",
@@ -14247,6 +23266,120 @@
       ],
       "meta": {
         "score": 709
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "revealed",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "revealed",
+      "puzzle": "2026-12-04",
+      "player": "p_j7a6c7",
+      "raw": "2 reveals & 0 hints",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "tightrope",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "2390",
+      "points": 88.52,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2390
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "tightrope",
+      "puzzle": "2026-12-04",
+      "player": "p_j7a6c7",
+      "raw": "1880",
+      "points": 69.63,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1880
       }
     },
     {
@@ -14430,6 +23563,120 @@
       }
     },
     {
+      "date": "2026-12-05",
+      "game": "revealed",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "revealed",
+      "puzzle": "2026-12-05",
+      "player": "p_j7a6c7",
+      "raw": "7 reveals & 2 hints",
+      "points": 34,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 7,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "tightrope",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "2250",
+      "points": 83.33,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2250
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "tightrope",
+      "puzzle": "2026-12-05",
+      "player": "p_j7a6c7",
+      "raw": "2230",
+      "points": 82.59,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2230
+      }
+    },
+    {
       "date": "2026-12-06",
       "game": "geohistory",
       "puzzle": "2026-12-06",
@@ -14607,6 +23854,119 @@
       ],
       "meta": {
         "score": 887
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "revealed",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "0 reveals & 0 hints",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "hints": 0,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "revealed",
+      "puzzle": "2026-12-06",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "tightrope",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "2140",
+      "points": 79.26,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2140
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "tightrope",
+      "puzzle": "2026-12-06",
+      "player": "p_j7a6c7",
+      "raw": "1760",
+      "points": 65.19,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1760
       }
     },
     {
@@ -14880,6 +24240,161 @@
       }
     },
     {
+      "date": "2026-12-07",
+      "game": "revealed",
+      "puzzle": "2026-12-07",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "revealed",
+      "puzzle": "2026-12-07",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "reveals": 0,
+        "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "tightrope",
+      "puzzle": "2026-12-07",
+      "player": "p_i9l9ys",
+      "raw": "2090",
+      "points": 77.41,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2090
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "tightrope",
+      "puzzle": "2026-12-07",
+      "player": "p_j7a6c7",
+      "raw": "1940",
+      "points": 71.85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1940
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "tightrope",
+      "puzzle": "2026-12-07",
+      "player": "p_w0t129",
+      "raw": "2040",
+      "points": 75.56,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2040
+      }
+    },
+    {
       "date": "2026-12-08",
       "game": "geohistory",
       "puzzle": "2026-12-08",
@@ -15057,6 +24572,120 @@
       ],
       "meta": {
         "score": 719
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "revealed",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "5 reveals & 2 hints",
+      "points": 46,
+      "solved": true,
+      "perfect": false,
+      "hints": 2,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "revealed",
+      "puzzle": "2026-12-08",
+      "player": "p_j7a6c7",
+      "raw": "5 reveals & 0 hints",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 5,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "tightrope",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "2360",
+      "points": 87.41,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2360
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "tightrope",
+      "puzzle": "2026-12-08",
+      "player": "p_j7a6c7",
+      "raw": "1980",
+      "points": 73.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1980
       }
     }
   ]

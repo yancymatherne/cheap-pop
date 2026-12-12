@@ -76,6 +76,25 @@
         "score",
         "rounds"
       ]
+    },
+    {
+      "id": "revealed",
+      "name": "Revealed",
+      "url": "https://www.britannica.com/games/revealed",
+      "tags": [
+        "picture",
+        "clues"
+      ]
+    },
+    {
+      "id": "tightrope",
+      "name": "Tightrope",
+      "url": "https://www.britannica.com/quiz/tightrope",
+      "tags": [
+        "trivia",
+        "score",
+        "rounds"
+      ]
     }
   ],
   "gameResultYears": [
