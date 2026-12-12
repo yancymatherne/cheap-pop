@@ -12,7 +12,7 @@
  * @see docs/research/01-overview-and-requirements.md
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { games as registered, type GameDef } from "@cheap-pop/games";
@@ -65,13 +65,17 @@ function isReplacedDataFile(root: string, path: string): boolean {
   );
 }
 
-function existingResultKeys(dataDir: string): Set<string> {
+/**
+ * Result keys in the game-results files committed at HEAD: what is already published (a
+ * publish requires HEAD to equal origin). Files on disk are not used, so a dry run does
+ * not make the next run's results look old.
+ */
+function publishedResultKeys(git: (...args: string[]) => string): Set<string> {
   const keys = new Set<string>();
-  for (const name of existsSync(dataDir) ? readdirSync(dataDir) : []) {
-    if (parseDataFileName(name)?.kind !== "game-results") continue;
-    const file = gameResultsFileSchema.safeParse(
-      JSON.parse(readFileSync(join(dataDir, name), "utf8")),
-    );
+  const names = git("ls-tree", "--name-only", "HEAD", "data/").split("\n");
+  for (const path of names) {
+    if (parseDataFileName(path.replace(/^data\//, ""))?.kind !== "game-results") continue;
+    const file = gameResultsFileSchema.safeParse(JSON.parse(git("show", `HEAD:${path}`)));
     for (const r of file.success ? file.data.results : []) {
       keys.add(`${r.game}|${r.puzzle}|${r.player}`);
     }
@@ -180,7 +184,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
       rmSync(staging, { recursive: true, force: true });
     }
 
-    const before = existingResultKeys(dataDir);
+    const before = publishedResultKeys(git);
     writeData(dataDir, files);
 
     // 5. Summary.

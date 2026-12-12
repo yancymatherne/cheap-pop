@@ -45,7 +45,8 @@ function setup() {
   return { root, origin, home, lines, options, output: () => lines.join("\n") };
 }
 
-describe("ingest", () => {
+// These tests run real git commands and pushes; a slow CI runner once took 26s for the file.
+describe("ingest", { timeout: 30_000 }, () => {
   test("--dry-run writes data/ and the aliases, prints a summary, and commits nothing", async () => {
     const { root, home, options, output } = setup();
 
@@ -63,6 +64,16 @@ describe("ingest", () => {
     expect(output()).toContain(
       "data/ changes  data/chat-stats-2026.json, data/game-results-2026.json, data/manifest.json",
     );
+  });
+
+  test("counts results as new against what is committed, not an earlier dry run", async () => {
+    const { options, lines, output } = setup();
+
+    await ingest(options({ dryRun: true }));
+    lines.length = 0;
+    await ingest(options({ dryRun: true }));
+
+    expect(output()).toContain("Results        geosports: 3, 3 new");
   });
 
   test("publishes only data/, then has nothing new on a second run", async () => {
