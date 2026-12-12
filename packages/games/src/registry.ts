@@ -10,9 +10,10 @@ import type { GameDef } from "./define";
 import geohistory from "./geohistory";
 import geoscreen from "./geoscreen";
 import geosports from "./geosports";
+import tightrope from "./tightrope";
 
 /** All registered games. Order is the order they are tried when parsing a message. */
-export const games: readonly GameDef[] = [geohistory, geoscreen, geosports];
+export const games: readonly GameDef[] = [geohistory, geoscreen, geosports, tightrope];
 
 /** The game with this ID, or `undefined` when there is none. */
 export function getGame(id: GameId): GameDef | undefined {

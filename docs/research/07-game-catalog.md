@@ -153,11 +153,26 @@ Dec. 7, 2026
 My Score: 2090
 ```
 
-- **Puzzle identity:** dated, with year.
-- **Score:** total, higher is better. Nine questions; each has a maximum that decays the longer the answer takes. The share shows only ✅ / 💔 per question and the total.
-- **Theoretical max** = 9 × per-question max (**unknown**). Two 8/9 runs on the same day scored 1940 and 2090, confirming the speed component; 2090 ÷ 8 implies at least ~262 per question. Points = total ÷ max once known.
-- **Rounds:** 9, correct / wrong only, no per-question value. 🎉 appears even with misses (likely "finished").
-- **Perfect:** all nine ✅.
+Lost (three 💔 end the game; questions not reached show ⎵, and 🤕 replaces 🎉):
+```
+Tightrope, a daily trivia game | Britannica
+
+Sep. 17, 2026
+
+ T   I   G   H   T   R   O   P   E
+✅ ✅ ✅ ✅ 💔 💔 ✅ 💔 ⎵ 🤕
+
+My Score: 990
+https://www.britannica.com/quiz/tightrope
+```
+
+- **Status:** implemented (`packages/games/src/tightrope`, line helpers shared with the other Britannica games in `_families/britannica.ts`).
+- **Puzzle identity:** dated, with year (`Sep. 17, 2026`).
+- **Score:** total, higher is better, always a multiple of 10. Nine questions, 15 seconds each; each question's points fall the longer the answer takes. Two 8/9 runs on the same day scored 1940 and 2090.
+- **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica's page could not be read. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points = score ÷ 27, provisional until the scoring decision.
+- **Rounds:** the questions answered, ✅ or 💔; ⎵ (not reached) is not a round. 🎉 = finished, 🤕 = lost, which can happen on the last question.
+- **Perfect:** all nine ✅. **Botch:** a lost game (provisional), 14 of 171 shares.
+- **Seen in the chat** (180 shares, Sep–Dec 2026): 158 have every part. Some have no title or no blank lines; 13 end with the link. 9 posts have only the letters, rounds and score, with no date: they are skipped, since the date is the puzzle. One player posted the same result twice.
 - **Speed estimate:** shortfall between total and (correct × per-question max) hints at answer speed. Badge idea: "Fastest on the Wire".
 
 ### Revealed (Britannica)
