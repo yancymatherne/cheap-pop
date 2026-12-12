@@ -246,10 +246,11 @@ Krillion #145 🦐
 🫧🐟🏮🦑🦑🦑🐟
 ```
 
-- **Puzzle identity:** numbered (`#145`).
-- **Score:** total points, higher is better. Seven prompts, each scored by answer rarity from 10 to 100, so the max is 700 and points = total ÷ 7.
-- **Rounds:** one tier emoji per prompt (🫧 🐟 🏮 🦑 seen). Six tiers exist, named from Plankton (10) to One in a Krillion (100); the emoji → tier → points mapping is **to confirm** (🫧 may mean no valid answer).
-- **Title emoji** (🦐) is likely a rank or depth badge for the day; store in `meta`.
+- **Puzzle identity:** numbered (`#145`); #1 was 2026-07-16, which the chat's post dates confirm. Play link: https://krillion.io.
+- **Score:** total points (`meta.score`), higher is better. Seven prompts, each scored by answer rarity, so the max is 700 and points = total ÷ 7.
+- **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Worked out from the group's 36 shares (every total exact): ⬛ 0 (no answer), 🫧 10, 🤡 15 (seen once), 🐟 30, 🦑 60, 🏮 85. The top tier (100, One in a Krillion) has not been seen. For #49 to confirm.
+- **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. Not stored.
+- **Perfect (provisional):** 700. **Botch (provisional):** under 150 (1 of 36; the lowest is 120, the highest 415).
 
 ### Not yet sampled
 

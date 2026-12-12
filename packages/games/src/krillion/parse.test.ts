@@ -1,0 +1,49 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, test } from "vitest";
+import { normalizeText } from "../_text";
+import game from ".";
+
+const dir = join(import.meta.dirname, "fixtures");
+const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
+
+function parseFixture(name: string) {
+  const text = normalizeText(readFileSync(join(dir, name), "utf8"));
+  return { text, shares: game.parse(text) };
+}
+
+describe("krillion", () => {
+  // One snapshot per fixture: the shares found and the exact text each one covers.
+  test.each(fixtures)("fixture %s", (name) => {
+    const { text, shares } = parseFixture(name);
+
+    expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
+  });
+
+  test("reads the shared fields, meta, points, score and botch", () => {
+    const [share] = parseFixture("plain.txt").shares;
+
+    expect(share).toMatchObject({
+      puzzle: { number: 126 },
+      raw: "265",
+      solved: true,
+      perfect: false,
+      meta: { score: 265 },
+    });
+    expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🏮🫧🦑🫧🫧🐟🦑");
+    expect(share && game.points.of(share)).toBeCloseTo(37.86, 2);
+    expect(share && game.score.of(share)).toBe(265);
+    expect(share && game.botch(share)).toBe(false);
+  });
+
+  test("a total under 150 is a botch", () => {
+    const [share] = parseFixture("lowest-no-blank-comment-under.txt").shares;
+
+    expect(share && game.botch(share)).toBe(true);
+  });
+
+  test("refuses a total over 700, and a tier line that is not seven emoji", () => {
+    expect(game.parse("Krillion #150 🦐\n800")).toEqual([]);
+    expect(game.parse("Krillion #150 🦐\n300\n\n🐟🐟🐟")[0]?.rounds).toBeUndefined();
+  });
+});
