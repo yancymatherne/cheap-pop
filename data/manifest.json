@@ -97,6 +97,16 @@
       ]
     },
     {
+      "id": "krillion",
+      "name": "Krillion",
+      "url": "https://krillion.io",
+      "tags": [
+        "words",
+        "score",
+        "rounds"
+      ]
+    },
+    {
       "id": "maptap",
       "name": "MapTap",
       "url": "https://www.maptap.gg",
@@ -113,6 +123,15 @@
       "tags": [
         "picture",
         "clues"
+      ]
+    },
+    {
+      "id": "the-loop",
+      "name": "The Loop",
+      "url": "https://www.britannica.com/games/loop",
+      "tags": [
+        "trivia",
+        "attempts"
       ]
     },
     {

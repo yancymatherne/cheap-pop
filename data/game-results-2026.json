@@ -784,6 +784,37 @@
     },
     {
       "date": "2026-09-11",
+      "game": "the-loop",
+      "puzzle": "2026-09-11",
+      "player": "p_wt5wd9",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Olives"
+      }
+    },
+    {
+      "date": "2026-09-11",
       "game": "tightrope",
       "puzzle": "2026-09-11",
       "player": "p_i9l9ys",
@@ -979,6 +1010,37 @@
       "meta": {
         "reveals": 0,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "game": "the-loop",
+      "puzzle": "2026-09-12",
+      "player": "p_wt5wd9",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Ladybug"
       }
     },
     {
@@ -1245,6 +1307,37 @@
       "meta": {
         "reveals": 5,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "the-loop",
+      "puzzle": "2026-09-13",
+      "player": "p_wt5wd9",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Scissors"
       }
     },
     {
@@ -1573,6 +1666,37 @@
       "meta": {
         "reveals": 2,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "the-loop",
+      "puzzle": "2026-09-14",
+      "player": "p_wt5wd9",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Putty Knife"
       }
     },
     {
@@ -2077,6 +2201,99 @@
       "meta": {
         "reveals": 1,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "the-loop",
+      "puzzle": "2026-09-15",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Bullwhip"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "the-loop",
+      "puzzle": "2026-09-15",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Bullwhip"
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "the-loop",
+      "puzzle": "2026-09-15",
+      "player": "p_wt5wd9",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Bullwhip"
       }
     },
     {
@@ -2730,6 +2947,68 @@
     },
     {
       "date": "2026-09-16",
+      "game": "the-loop",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Container Ship"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "the-loop",
+      "puzzle": "2026-09-16",
+      "player": "p_wt5wd9",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Container Ship"
+      }
+    },
+    {
+      "date": "2026-09-16",
       "game": "tightrope",
       "puzzle": "2026-09-16",
       "player": "p_i9l9ys",
@@ -3330,6 +3609,68 @@
     },
     {
       "date": "2026-09-17",
+      "game": "the-loop",
+      "puzzle": "2026-09-17",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Space Shuttle"
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "the-loop",
+      "puzzle": "2026-09-17",
+      "player": "p_wt5wd9",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Space Shuttle"
+      }
+    },
+    {
+      "date": "2026-09-17",
       "game": "tightrope",
       "puzzle": "2026-09-17",
       "player": "p_i9l9ys",
@@ -3838,6 +4179,68 @@
       "meta": {
         "reveals": 0,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "the-loop",
+      "puzzle": "2026-09-18",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Sumo Wrestler"
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "the-loop",
+      "puzzle": "2026-09-18",
+      "player": "p_wt5wd9",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Sumo Wrestler"
       }
     },
     {
@@ -4383,6 +4786,99 @@
       "meta": {
         "reveals": 0,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "the-loop",
+      "puzzle": "2026-09-19",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Rabbit"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "the-loop",
+      "puzzle": "2026-09-19",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Rabbit"
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "the-loop",
+      "puzzle": "2026-09-19",
+      "player": "p_wt5wd9",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Rabbit"
       }
     },
     {
@@ -5264,6 +5760,68 @@
     },
     {
       "date": "2026-09-21",
+      "game": "the-loop",
+      "puzzle": "2026-09-21",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Metal Detector"
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "the-loop",
+      "puzzle": "2026-09-21",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Metal Detector"
+      }
+    },
+    {
+      "date": "2026-09-21",
       "game": "tightrope",
       "puzzle": "2026-09-21",
       "player": "p_i9l9ys",
@@ -5816,6 +6374,37 @@
     },
     {
       "date": "2026-09-22",
+      "game": "the-loop",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Caddie"
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "tightrope",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -6305,6 +6894,37 @@
     },
     {
       "date": "2026-09-23",
+      "game": "the-loop",
+      "puzzle": "2026-09-23",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Ironing Board"
+      }
+    },
+    {
+      "date": "2026-09-23",
       "game": "tightrope",
       "puzzle": "2026-09-23",
       "player": "p_i9l9ys",
@@ -6554,6 +7174,37 @@
       "meta": {
         "reveals": 6,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "game": "the-loop",
+      "puzzle": "2026-09-24",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Fish and Chips"
       }
     },
     {
@@ -6843,6 +7494,68 @@
       "meta": {
         "reveals": 1,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "the-loop",
+      "puzzle": "2026-09-25",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Knothole"
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "the-loop",
+      "puzzle": "2026-09-25",
+      "player": "p_wt5wd9",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Knothole"
       }
     },
     {
@@ -7454,6 +8167,37 @@
     },
     {
       "date": "2026-09-27",
+      "game": "the-loop",
+      "puzzle": "2026-09-27",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Scarecrow"
+      }
+    },
+    {
+      "date": "2026-09-27",
       "game": "tightrope",
       "puzzle": "2026-09-27",
       "player": "p_i9l9ys",
@@ -7778,6 +8522,37 @@
       "meta": {
         "reveals": 7,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "the-loop",
+      "puzzle": "2026-09-28",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Dime"
       }
     },
     {
@@ -8258,6 +9033,37 @@
     },
     {
       "date": "2026-09-29",
+      "game": "the-loop",
+      "puzzle": "2026-09-29",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Whistle"
+      }
+    },
+    {
+      "date": "2026-09-29",
       "game": "tightrope",
       "puzzle": "2026-09-29",
       "player": "p_i9l9ys",
@@ -8504,6 +9310,37 @@
       "meta": {
         "reveals": 1,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "game": "the-loop",
+      "puzzle": "2026-09-30",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Chattering Teeth"
       }
     },
     {
@@ -8990,6 +9827,37 @@
     },
     {
       "date": "2026-10-02",
+      "game": "the-loop",
+      "puzzle": "2026-10-02",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Leaf Blower"
+      }
+    },
+    {
+      "date": "2026-10-02",
       "game": "tightrope",
       "puzzle": "2026-10-02",
       "player": "p_i9l9ys",
@@ -9348,6 +10216,37 @@
       "meta": {
         "reveals": 5,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "the-loop",
+      "puzzle": "2026-10-03",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Birdbath"
       }
     },
     {
@@ -9863,6 +10762,68 @@
     },
     {
       "date": "2026-10-04",
+      "game": "the-loop",
+      "puzzle": "2026-10-04",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Pogo Stick"
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "the-loop",
+      "puzzle": "2026-10-04",
+      "player": "p_wt5wd9",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Pogo Stick"
+      }
+    },
+    {
+      "date": "2026-10-04",
       "game": "tightrope",
       "puzzle": "2026-10-04",
       "player": "p_i9l9ys",
@@ -10363,6 +11324,37 @@
       "meta": {
         "reveals": 5,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "the-loop",
+      "puzzle": "2026-10-05",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Dumpster Fire"
       }
     },
     {
@@ -11005,6 +11997,37 @@
     },
     {
       "date": "2026-10-06",
+      "game": "the-loop",
+      "puzzle": "2026-10-06",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Blowtorch"
+      }
+    },
+    {
+      "date": "2026-10-06",
       "game": "tightrope",
       "puzzle": "2026-10-06",
       "player": "p_i9l9ys",
@@ -11452,6 +12475,37 @@
       "meta": {
         "reveals": 0,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "the-loop",
+      "puzzle": "2026-10-07",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Eggbeater"
       }
     },
     {
@@ -11922,6 +12976,37 @@
       "meta": {
         "reveals": 3,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "the-loop",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Lightning Rod"
       }
     },
     {
@@ -12429,6 +13514,37 @@
     },
     {
       "date": "2026-10-09",
+      "game": "the-loop",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Brooklyn Bridge"
+      }
+    },
+    {
+      "date": "2026-10-09",
       "game": "tightrope",
       "puzzle": "2026-10-09",
       "player": "p_i9l9ys",
@@ -12844,6 +13960,37 @@
     },
     {
       "date": "2026-10-10",
+      "game": "the-loop",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Crossbow"
+      }
+    },
+    {
+      "date": "2026-10-10",
       "game": "tightrope",
       "puzzle": "2026-10-10",
       "player": "p_i9l9ys",
@@ -13177,6 +14324,37 @@
       "meta": {
         "reveals": 0,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "the-loop",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Balance Scales"
       }
     },
     {
@@ -13724,6 +14902,37 @@
       "meta": {
         "reveals": 7,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "the-loop",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Tank Top"
       }
     },
     {
@@ -14324,6 +15533,68 @@
       "meta": {
         "reveals": 0,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "the-loop",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Typewriter"
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "the-loop",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Typewriter"
       }
     },
     {
@@ -15037,6 +16308,37 @@
     },
     {
       "date": "2026-10-14",
+      "game": "the-loop",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Panda"
+      }
+    },
+    {
+      "date": "2026-10-14",
       "game": "tightrope",
       "puzzle": "2026-10-14",
       "player": "p_i9l9ys",
@@ -15740,6 +17042,37 @@
     },
     {
       "date": "2026-10-15",
+      "game": "the-loop",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Porthole"
+      }
+    },
+    {
+      "date": "2026-10-15",
       "game": "tightrope",
       "puzzle": "2026-10-15",
       "player": "p_i9l9ys",
@@ -16389,6 +17722,37 @@
     },
     {
       "date": "2026-10-16",
+      "game": "the-loop",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Ironing Board"
+      }
+    },
+    {
+      "date": "2026-10-16",
       "game": "tightrope",
       "puzzle": "2026-10-16",
       "player": "p_i9l9ys",
@@ -16841,6 +18205,37 @@
       "meta": {
         "reveals": 2,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "the-loop",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Cuckoo Clock"
       }
     },
     {
@@ -17311,6 +18706,37 @@
       "meta": {
         "reveals": 1,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "the-loop",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Tug of War"
       }
     },
     {
@@ -17890,6 +19316,37 @@
       "meta": {
         "reveals": 2,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "the-loop",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Pretzel"
       }
     },
     {
@@ -18521,6 +19978,37 @@
       "meta": {
         "reveals": 4,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "the-loop",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Steam Room"
       }
     },
     {
@@ -19215,6 +20703,37 @@
     },
     {
       "date": "2026-10-21",
+      "game": "the-loop",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Loop Puzzle"
+      }
+    },
+    {
+      "date": "2026-10-21",
       "game": "tightrope",
       "puzzle": "2026-10-21",
       "player": "p_i9l9ys",
@@ -19509,6 +21028,37 @@
       "meta": {
         "reveals": 0,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "the-loop",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Ladder"
       }
     },
     {
@@ -20129,6 +21679,37 @@
     },
     {
       "date": "2026-10-23",
+      "game": "the-loop",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Computer Mouse"
+      }
+    },
+    {
+      "date": "2026-10-23",
       "game": "tightrope",
       "puzzle": "2026-10-23",
       "player": "p_ckhua4",
@@ -20603,6 +22184,37 @@
       "meta": {
         "reveals": 3,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "the-loop",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Popcorn"
       }
     },
     {
@@ -21370,6 +22982,37 @@
     },
     {
       "date": "2026-10-26",
+      "game": "the-loop",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Dove"
+      }
+    },
+    {
+      "date": "2026-10-26",
       "game": "tightrope",
       "puzzle": "2026-10-26",
       "player": "p_i9l9ys",
@@ -21647,6 +23290,37 @@
     },
     {
       "date": "2026-10-27",
+      "game": "the-loop",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Spitball"
+      }
+    },
+    {
+      "date": "2026-10-27",
       "game": "tightrope",
       "puzzle": "2026-10-27",
       "player": "p_i9l9ys",
@@ -21884,6 +23558,37 @@
       "meta": {
         "reveals": 1,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "game": "the-loop",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Trombone"
       }
     },
     {
@@ -22569,6 +24274,37 @@
     },
     {
       "date": "2026-10-30",
+      "game": "the-loop",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Drawbridge"
+      }
+    },
+    {
+      "date": "2026-10-30",
       "game": "tightrope",
       "puzzle": "2026-10-30",
       "player": "p_i9l9ys",
@@ -23214,6 +24950,68 @@
       "meta": {
         "reveals": 1,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "the-loop",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Frankenstein's Monster"
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "the-loop",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Frankenstein's Monster"
       }
     },
     {
@@ -23897,6 +25695,37 @@
     },
     {
       "date": "2026-11-01",
+      "game": "the-loop",
+      "puzzle": "2026-11-01",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Pastry Shell"
+      }
+    },
+    {
+      "date": "2026-11-01",
       "game": "tightrope",
       "puzzle": "2026-11-01",
       "player": "p_ckhua4",
@@ -24475,6 +26304,37 @@
     },
     {
       "date": "2026-11-02",
+      "game": "the-loop",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Bell"
+      }
+    },
+    {
+      "date": "2026-11-02",
       "game": "tightrope",
       "puzzle": "2026-11-02",
       "player": "p_ckhua4",
@@ -24983,6 +26843,37 @@
       "meta": {
         "reveals": 2,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "the-loop",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Snake"
       }
     },
     {
@@ -25639,6 +27530,37 @@
     },
     {
       "date": "2026-11-04",
+      "game": "the-loop",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Driftwood"
+      }
+    },
+    {
+      "date": "2026-11-04",
       "game": "tightrope",
       "puzzle": "2026-11-04",
       "player": "p_i9l9ys",
@@ -26057,6 +27979,37 @@
       "meta": {
         "reveals": 1,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "the-loop",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Tailor"
       }
     },
     {
@@ -26531,6 +28484,37 @@
     },
     {
       "date": "2026-11-06",
+      "game": "the-loop",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Sink"
+      }
+    },
+    {
+      "date": "2026-11-06",
       "game": "tightrope",
       "puzzle": "2026-11-06",
       "player": "p_i9l9ys",
@@ -26955,6 +28939,37 @@
       "meta": {
         "reveals": 6,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "the-loop",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Dartboard"
       }
     },
     {
@@ -27412,6 +29427,68 @@
     },
     {
       "date": "2026-11-08",
+      "game": "the-loop",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Combination Lock"
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "the-loop",
+      "puzzle": "2026-11-08",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Combination Lock"
+      }
+    },
+    {
+      "date": "2026-11-08",
       "game": "tightrope",
       "puzzle": "2026-11-08",
       "player": "p_i9l9ys",
@@ -27836,6 +29913,68 @@
       "meta": {
         "reveals": 1,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "the-loop",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Paperclip"
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "the-loop",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Paperclip"
       }
     },
     {
@@ -28315,6 +30454,37 @@
     },
     {
       "date": "2026-11-10",
+      "game": "the-loop",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Elephant"
+      }
+    },
+    {
+      "date": "2026-11-10",
       "game": "tightrope",
       "puzzle": "2026-11-10",
       "player": "p_i9l9ys",
@@ -28781,6 +30951,37 @@
       "meta": {
         "reveals": 6,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "the-loop",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Moon Landing"
       }
     },
     {
@@ -29351,6 +31552,68 @@
     },
     {
       "date": "2026-11-12",
+      "game": "the-loop",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Piano"
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "the-loop",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Piano"
+      }
+    },
+    {
+      "date": "2026-11-12",
       "game": "tightrope",
       "puzzle": "2026-11-12",
       "player": "p_i9l9ys",
@@ -29795,6 +32058,37 @@
     },
     {
       "date": "2026-11-13",
+      "game": "the-loop",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Loch Ness Monster"
+      }
+    },
+    {
+      "date": "2026-11-13",
       "game": "tightrope",
       "puzzle": "2026-11-13",
       "player": "p_i9l9ys",
@@ -30068,6 +32362,37 @@
       "meta": {
         "reveals": 3,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "the-loop",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Watch"
       }
     },
     {
@@ -30503,6 +32828,37 @@
     },
     {
       "date": "2026-11-15",
+      "game": "the-loop",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Pause Button"
+      }
+    },
+    {
+      "date": "2026-11-15",
       "game": "tightrope",
       "puzzle": "2026-11-15",
       "player": "p_i9l9ys",
@@ -30820,6 +33176,37 @@
     },
     {
       "date": "2026-11-16",
+      "game": "the-loop",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Whales"
+      }
+    },
+    {
+      "date": "2026-11-16",
       "game": "tightrope",
       "puzzle": "2026-11-16",
       "player": "p_i9l9ys",
@@ -30962,6 +33349,114 @@
       ],
       "meta": {
         "score": 947
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "krillion",
+      "puzzle": "125",
+      "player": "p_ckhua4",
+      "raw": "220",
+      "points": 31.43,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 220
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "krillion",
+      "puzzle": "125",
+      "player": "p_i9l9ys",
+      "raw": "260",
+      "points": 37.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        }
+      ],
+      "meta": {
+        "score": 260
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "krillion",
+      "puzzle": "125",
+      "player": "p_j7a6c7",
+      "raw": "180",
+      "points": 25.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "⬛"
+        }
+      ],
+      "meta": {
+        "score": 180
       }
     },
     {
@@ -31309,6 +33804,114 @@
     },
     {
       "date": "2026-11-18",
+      "game": "krillion",
+      "puzzle": "126",
+      "player": "p_i9l9ys",
+      "raw": "250",
+      "points": 35.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 250
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "krillion",
+      "puzzle": "126",
+      "player": "p_j7a6c7",
+      "raw": "265",
+      "points": 37.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 265
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "krillion",
+      "puzzle": "126",
+      "player": "p_w0t129",
+      "raw": "290",
+      "points": 41.43,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 290
+      }
+    },
+    {
+      "date": "2026-11-18",
       "game": "maptap",
       "puzzle": "2026-11-18",
       "player": "p_i9l9ys",
@@ -31415,6 +34018,37 @@
       "meta": {
         "reveals": 1,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "the-loop",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "U.S. Flag"
       }
     },
     {
@@ -31921,6 +34555,114 @@
     },
     {
       "date": "2026-11-19",
+      "game": "krillion",
+      "puzzle": "127",
+      "player": "p_i9l9ys",
+      "raw": "260",
+      "points": 37.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 260
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "krillion",
+      "puzzle": "127",
+      "player": "p_j7a6c7",
+      "raw": "190",
+      "points": 27.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 190
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "krillion",
+      "puzzle": "127",
+      "player": "p_w0t129",
+      "raw": "120",
+      "points": 17.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 120
+      }
+    },
+    {
+      "date": "2026-11-19",
       "game": "maptap",
       "puzzle": "2026-11-19",
       "player": "p_i9l9ys",
@@ -32082,6 +34824,37 @@
       "meta": {
         "reveals": 2,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "the-loop",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Scallion"
       }
     },
     {
@@ -32314,6 +35087,42 @@
     },
     {
       "date": "2026-11-20",
+      "game": "krillion",
+      "puzzle": "128",
+      "player": "p_i9l9ys",
+      "raw": "270",
+      "points": 38.57,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 270
+      }
+    },
+    {
+      "date": "2026-11-20",
       "game": "maptap",
       "puzzle": "2026-11-20",
       "player": "p_i9l9ys",
@@ -32380,6 +35189,37 @@
       "meta": {
         "reveals": 6,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "the-loop",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Spyglass"
       }
     },
     {
@@ -32646,6 +35486,42 @@
     },
     {
       "date": "2026-11-23",
+      "game": "krillion",
+      "puzzle": "131",
+      "player": "p_w0t129",
+      "raw": "245",
+      "points": 35,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🤡"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 245
+      }
+    },
+    {
+      "date": "2026-11-23",
       "game": "revealed",
       "puzzle": "2026-11-23",
       "player": "p_w0t129",
@@ -32823,6 +35699,42 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "game": "krillion",
+      "puzzle": "132",
+      "player": "p_j7a6c7",
+      "raw": "250",
+      "points": 35.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 250
       }
     },
     {
@@ -33209,6 +36121,42 @@
     },
     {
       "date": "2026-11-25",
+      "game": "krillion",
+      "puzzle": "133",
+      "player": "p_i9l9ys",
+      "raw": "330",
+      "points": 47.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 330
+      }
+    },
+    {
+      "date": "2026-11-25",
       "game": "maptap",
       "puzzle": "2026-11-25",
       "player": "p_i9l9ys",
@@ -33315,6 +36263,37 @@
       "meta": {
         "reveals": 5,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "the-loop",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Darkroom"
       }
     },
     {
@@ -33685,6 +36664,78 @@
     },
     {
       "date": "2026-11-26",
+      "game": "krillion",
+      "puzzle": "134",
+      "player": "p_i9l9ys",
+      "raw": "330",
+      "points": 47.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 330
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "krillion",
+      "puzzle": "134",
+      "player": "p_j7a6c7",
+      "raw": "300",
+      "points": 42.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 300
+      }
+    },
+    {
+      "date": "2026-11-26",
       "game": "maptap",
       "puzzle": "2026-11-26",
       "player": "p_i9l9ys",
@@ -33791,6 +36842,68 @@
       "meta": {
         "reveals": 5,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "the-loop",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Roast Turkey"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "the-loop",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Roast Turkey"
       }
     },
     {
@@ -34141,6 +37254,42 @@
     },
     {
       "date": "2026-11-27",
+      "game": "krillion",
+      "puzzle": "135",
+      "player": "p_i9l9ys",
+      "raw": "255",
+      "points": 36.43,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 255
+      }
+    },
+    {
+      "date": "2026-11-27",
       "game": "maptap",
       "puzzle": "2026-11-27",
       "player": "p_i9l9ys",
@@ -34247,6 +37396,37 @@
       "meta": {
         "reveals": 1,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "the-loop",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Mobile"
       }
     },
     {
@@ -34667,6 +37847,42 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "krillion",
+      "puzzle": "136",
+      "player": "p_j7a6c7",
+      "raw": "225",
+      "points": 32.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 225
       }
     },
     {
@@ -35194,6 +38410,78 @@
     },
     {
       "date": "2026-11-29",
+      "game": "krillion",
+      "puzzle": "137",
+      "player": "p_i9l9ys",
+      "raw": "390",
+      "points": 55.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 390
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "krillion",
+      "puzzle": "137",
+      "player": "p_w0t129",
+      "raw": "300",
+      "points": 42.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 300
+      }
+    },
+    {
+      "date": "2026-11-29",
       "game": "maptap",
       "puzzle": "2026-11-29",
       "player": "p_i9l9ys",
@@ -35315,6 +38603,37 @@
       "meta": {
         "reveals": 5,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "the-loop",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Hamburger"
       }
     },
     {
@@ -35620,6 +38939,78 @@
     },
     {
       "date": "2026-11-30",
+      "game": "krillion",
+      "puzzle": "138",
+      "player": "p_i9l9ys",
+      "raw": "385",
+      "points": 55,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        }
+      ],
+      "meta": {
+        "score": 385
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "krillion",
+      "puzzle": "138",
+      "player": "p_j7a6c7",
+      "raw": "415",
+      "points": 59.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 415
+      }
+    },
+    {
+      "date": "2026-11-30",
       "game": "maptap",
       "puzzle": "2026-11-30",
       "player": "p_i9l9ys",
@@ -35726,6 +39117,37 @@
       "meta": {
         "reveals": 3,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "the-loop",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Snowcat"
       }
     },
     {
@@ -36099,6 +39521,78 @@
     },
     {
       "date": "2026-12-01",
+      "game": "krillion",
+      "puzzle": "139",
+      "player": "p_i9l9ys",
+      "raw": "270",
+      "points": 38.57,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 270
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "krillion",
+      "puzzle": "139",
+      "player": "p_j7a6c7",
+      "raw": "170",
+      "points": 24.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 170
+      }
+    },
+    {
+      "date": "2026-12-01",
       "game": "maptap",
       "puzzle": "2026-12-01",
       "player": "p_i9l9ys",
@@ -36205,6 +39699,37 @@
       "meta": {
         "reveals": 6,
         "category": "Place"
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "the-loop",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Ice Cream"
       }
     },
     {
@@ -36569,6 +40094,78 @@
     },
     {
       "date": "2026-12-02",
+      "game": "krillion",
+      "puzzle": "140",
+      "player": "p_i9l9ys",
+      "raw": "415",
+      "points": 59.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 415
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "krillion",
+      "puzzle": "140",
+      "player": "p_j7a6c7",
+      "raw": "330",
+      "points": 47.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 330
+      }
+    },
+    {
+      "date": "2026-12-02",
       "game": "maptap",
       "puzzle": "2026-12-02",
       "player": "p_i9l9ys",
@@ -36634,6 +40231,68 @@
       "meta": {
         "reveals": 0,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "the-loop",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "4 tries",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Chain Mail"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "the-loop",
+      "puzzle": "2026-12-02",
+      "player": "p_j7a6c7",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Chain Mail"
       }
     },
     {
@@ -36990,6 +40649,42 @@
     },
     {
       "date": "2026-12-03",
+      "game": "krillion",
+      "puzzle": "141",
+      "player": "p_i9l9ys",
+      "raw": "415",
+      "points": 59.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 415
+      }
+    },
+    {
+      "date": "2026-12-03",
       "game": "maptap",
       "puzzle": "2026-12-03",
       "player": "p_i9l9ys",
@@ -37041,6 +40736,37 @@
       "meta": {
         "reveals": 1,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "the-loop",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Oversized Check"
       }
     },
     {
@@ -37363,6 +41089,78 @@
     },
     {
       "date": "2026-12-04",
+      "game": "krillion",
+      "puzzle": "142",
+      "player": "p_i9l9ys",
+      "raw": "390",
+      "points": 55.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 390
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "krillion",
+      "puzzle": "142",
+      "player": "p_j7a6c7",
+      "raw": "230",
+      "points": 32.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        }
+      ],
+      "meta": {
+        "score": 230
+      }
+    },
+    {
+      "date": "2026-12-04",
       "game": "maptap",
       "puzzle": "2026-12-04",
       "player": "p_i9l9ys",
@@ -37469,6 +41267,37 @@
       "meta": {
         "reveals": 2,
         "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "the-loop",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Bigfoot"
       }
     },
     {
@@ -37836,6 +41665,78 @@
     },
     {
       "date": "2026-12-05",
+      "game": "krillion",
+      "puzzle": "143",
+      "player": "p_i9l9ys",
+      "raw": "325",
+      "points": 46.43,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 325
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "krillion",
+      "puzzle": "143",
+      "player": "p_j7a6c7",
+      "raw": "280",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 280
+      }
+    },
+    {
+      "date": "2026-12-05",
       "game": "maptap",
       "puzzle": "2026-12-05",
       "player": "p_i9l9ys",
@@ -37942,6 +41843,37 @@
       "meta": {
         "reveals": 7,
         "category": "Person"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "the-loop",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Manta Ray"
       }
     },
     {
@@ -38306,6 +42238,78 @@
     },
     {
       "date": "2026-12-06",
+      "game": "krillion",
+      "puzzle": "144",
+      "player": "p_i9l9ys",
+      "raw": "380",
+      "points": 54.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 380
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "krillion",
+      "puzzle": "144",
+      "player": "p_j7a6c7",
+      "raw": "310",
+      "points": 44.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        }
+      ],
+      "meta": {
+        "score": 310
+      }
+    },
+    {
+      "date": "2026-12-06",
       "game": "maptap",
       "puzzle": "2026-12-06",
       "player": "p_i9l9ys",
@@ -38411,6 +42415,37 @@
       "meta": {
         "reveals": 0,
         "category": "Animals & Nature"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "the-loop",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "5 tries",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Cowboy"
       }
     },
     {
@@ -38858,6 +42893,78 @@
     },
     {
       "date": "2026-12-07",
+      "game": "krillion",
+      "puzzle": "145",
+      "player": "p_i9l9ys",
+      "raw": "335",
+      "points": 47.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 335
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "krillion",
+      "puzzle": "145",
+      "player": "p_w0t129",
+      "raw": "310",
+      "points": 44.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 310
+      }
+    },
+    {
+      "date": "2026-12-07",
       "game": "maptap",
       "puzzle": "2026-12-07",
       "player": "p_j7a6c7",
@@ -38963,6 +43070,37 @@
       "meta": {
         "reveals": 0,
         "category": "History & Society"
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "the-loop",
+      "puzzle": "2026-12-07",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Salvador Dalí"
       }
     },
     {
@@ -39358,6 +43496,78 @@
     },
     {
       "date": "2026-12-08",
+      "game": "krillion",
+      "puzzle": "146",
+      "player": "p_i9l9ys",
+      "raw": "330",
+      "points": 47.14,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 330
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "krillion",
+      "puzzle": "146",
+      "player": "p_j7a6c7",
+      "raw": "230",
+      "points": 32.86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 230
+      }
+    },
+    {
+      "date": "2026-12-08",
       "game": "maptap",
       "puzzle": "2026-12-08",
       "player": "p_i9l9ys",
@@ -39464,6 +43674,37 @@
       "meta": {
         "reveals": 5,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "the-loop",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "2 tries",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Apollo"
       }
     },
     {
