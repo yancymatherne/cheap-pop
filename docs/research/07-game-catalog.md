@@ -123,12 +123,14 @@ Puzzle #1275
 🟩🟪🟩🟩
 ```
 
-- **Puzzle identity:** numbered (`Puzzle #1275`).
-- **No score in the share.** Derive from the grid: each row is a guess; a single-color row is a correct group, a mixed row is a mistake.
-  - `solved` = four single-color rows. `attempts` = rows. Mistakes = mixed rows (here 1). Game over at 4 mistakes.
-  - `perfect` = 0 mistakes.
-  - `meta.groupOrder` = colors of correct rows in order (here 🟪🟨🟦🟩: **purple first**, a classic flex and an achievement candidate).
-- **Points:** by mistakes (e.g. 0 → 100, 1 → 80, 2 → 60, 3 → 40, fail → 0), plus optional bonus achievements for purple-first. Tentative.
+- **Puzzle identity:** numbered (`Puzzle #1275`); puzzle #1 was 2023-06-12, which the chat's post dates confirm. No share in the chat has a thousands comma yet, but the NYT helper reads one.
+- **No score in the share.** Derived from the grid: each row is a guess; a single-colour row is a group found, a mixed row is a mistake, and the fourth mistake ends the game, so a share has 4 to 7 rows. The grid ends at the first line that is not a row (often another game's grid after a blank line).
+  - `solved` = four groups found. `attempts` = rows. `meta.mistakes` = mixed rows, 4 for a fail. `rounds[].tier` = each row as shared.
+  - `perfect` = solved with 0 mistakes.
+  - `meta.groupOrder` = colours of the groups found, in order, as words (`purple`, `yellow`, `blue`, `green` in the example: **purple first**, a classic flex and an achievement candidate).
+- **Score:** mistakes, lower is better. A fail counts as its 4 mistakes, so it stays in the average.
+- **Points (provisional):** 0 mistakes → 100, 1 → 80, 2 → 60, 3 → 40, fail → 0. **Botch:** a fail. No purple-first bonus yet: that belongs with achievements.
+- **In the chat (Sep–Dec 2026):** 159 shares, all in the standard colours (no high-contrast). 87 perfect, 24 with 1 mistake, 23 with 2, 14 with 3, 11 failed; 13 found purple first.
 
 ### Tightrope (Britannica)
 

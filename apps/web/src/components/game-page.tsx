@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { getGame } from "@cheap-pop/games";
+import { getGame, splitEmoji } from "@cheap-pop/games";
+import type { Round } from "@cheap-pop/core";
 import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { POINTS, leaderboard, type Scale } from "@/lib/leaderboard";
@@ -64,6 +65,8 @@ export function GamePage() {
   const { scale, caption } = scaleOf(game.id);
   const standings = leaderboard(results, manifest.players, scale);
   const recent = results.toReversed().slice(0, RECENT);
+  // The result column is as wide as its longest entry, so the round detail beside it lines up.
+  const rawWidth = `${Math.max(0, ...recent.map((result) => result.raw.length))}ch`;
 
   return (
     <Shell>
@@ -151,24 +154,14 @@ export function GamePage() {
                   <span className="min-w-0 flex-1 font-medium">
                     <PlayerName player={players.get(result.player)} />
                   </span>
-                  {/* Round detail, the first thing to go on a narrow screen. A round with a
-                      score shows the score, its emoji on hover; one without shows its emoji. */}
-                  <span className="hidden shrink-0 tracking-tight sm:inline" aria-hidden="true">
-                    {result.rounds?.some((round) => round.value !== undefined) ? (
-                      <span className="flex gap-1 text-muted-foreground tabular-nums">
-                        {result.rounds.map((round, i) => (
-                          // A round is its position: the list is fixed and never reordered.
-                          // oxlint-disable-next-line react/no-array-index-key
-                          <span key={i} title={round.tier} className="w-7 text-right">
-                            {round.value ?? round.tier}
-                          </span>
-                        ))}
-                      </span>
-                    ) : (
-                      result.rounds?.map((round) => round.tier).join("")
-                    )}
+                  {/* Round detail, the first thing to go on a narrow screen. */}
+                  <span className="hidden shrink-0 sm:inline" aria-hidden="true">
+                    <RoundDetail rounds={result.rounds} />
                   </span>
-                  <span className="shrink-0 text-right whitespace-nowrap tabular-nums">
+                  <span
+                    className="shrink-0 text-right whitespace-nowrap tabular-nums"
+                    style={{ minWidth: rawWidth }}
+                  >
                     {result.raw}
                   </span>
                 </li>
@@ -192,4 +185,45 @@ function Shell({ children }: { children: React.ReactNode }) {
       {children}
     </main>
   );
+}
+
+/**
+ * A result's rounds, left to right. A round with a score shows the score, its emoji on
+ * hover. A round shared as a row of squares, as in Connections, shows its one colour, or a
+ * muted ✕ when the row is mixed: a mistake. Otherwise each round is its emoji.
+ */
+function RoundDetail({ rounds }: { rounds: readonly Round[] | undefined }) {
+  if (!rounds?.length) return null;
+  // A round is its position: the list is fixed and never reordered, hence index keys.
+  if (rounds.some((round) => round.value !== undefined)) {
+    return (
+      <span className="flex gap-1 text-muted-foreground tabular-nums">
+        {rounds.map((round, i) => (
+          // oxlint-disable-next-line react/no-array-index-key
+          <span key={i} title={round.tier} className="w-7 text-right">
+            {round.value ?? round.tier}
+          </span>
+        ))}
+      </span>
+    );
+  }
+  const rows = rounds.map((round) => splitEmoji(round.tier ?? ""));
+  if (rows.some((row) => row.length > 1)) {
+    return (
+      <span className="flex items-center gap-0.5">
+        {rows.map((row, i) =>
+          row.every((cell) => cell === row[0]) ? (
+            // oxlint-disable-next-line react/no-array-index-key
+            <span key={i}>{row[0]}</span>
+          ) : (
+            // oxlint-disable-next-line react/no-array-index-key
+            <span key={i} className="w-[1.25em] text-center text-muted-foreground">
+              ✕
+            </span>
+          ),
+        )}
+      </span>
+    );
+  }
+  return <span className="tracking-tight">{rounds.map((round) => round.tier).join("")}</span>;
 }

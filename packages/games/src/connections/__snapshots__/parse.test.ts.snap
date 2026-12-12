@@ -1,0 +1,439 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`connections > fixture comment-straight-under.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 6,
+      "end": 78,
+      "meta": {
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple",
+        ],
+        "mistakes": 2,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1194,
+      },
+      "raw": "2 mistakes",
+      "rounds": [
+        {
+          "tier": "🟨🟦🟩🟩",
+        },
+        {
+          "tier": "🟨🟪🟦🟩",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1194
+🟨🟦🟩🟩
+🟨🟪🟦🟩
+🟨🟨🟨🟨
+🟩🟩🟩🟩
+🟦🟦🟦🟦
+🟪🟪🟪🟪",
+  ],
+}
+`;
+
+exports[`connections > fixture failed-one-group.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 69,
+      "meta": {
+        "groupOrder": [
+          "green",
+        ],
+        "mistakes": 4,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1193,
+      },
+      "raw": "not solved",
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟪🟪🟨🟪",
+        },
+        {
+          "tier": "🟪🟦🟨🟪",
+        },
+        {
+          "tier": "🟪🟨🟪🟦",
+        },
+        {
+          "tier": "🟦🟪🟦🟦",
+        },
+      ],
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1193
+🟩🟩🟩🟩
+🟪🟪🟨🟪
+🟪🟦🟨🟪
+🟪🟨🟪🟦
+🟦🟪🟦🟦",
+  ],
+}
+`;
+
+exports[`connections > fixture failed-two-groups-after-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 6,
+      "end": 102,
+      "meta": {
+        "groupOrder": [
+          "yellow",
+          "blue",
+        ],
+        "mistakes": 4,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1202,
+      },
+      "raw": "not solved",
+      "rounds": [
+        {
+          "tier": "🟨🟨🟪🟨",
+        },
+        {
+          "tier": "🟨🟨🟪🟨",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟪🟩🟩🟪",
+        },
+        {
+          "tier": "🟩🟪🟩🟩",
+        },
+      ],
+      "solved": false,
+      "start": 24,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1202
+🟨🟨🟪🟨
+🟨🟨🟪🟨
+🟨🟨🟨🟨
+🟦🟦🟦🟦
+🟪🟩🟩🟪
+🟩🟪🟩🟩",
+  ],
+}
+`;
+
+exports[`connections > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`connections > fixture one-mistake.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 69,
+      "meta": {
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple",
+        ],
+        "mistakes": 1,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1206,
+      },
+      "raw": "1 mistake",
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟪🟦🟦🟪",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1206
+🟩🟩🟩🟩
+🟨🟨🟨🟨
+🟪🟦🟦🟪
+🟦🟦🟦🟦
+🟪🟪🟪🟪",
+  ],
+}
+`;
+
+exports[`connections > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 60,
+      "meta": {
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple",
+        ],
+        "mistakes": 0,
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 1198,
+      },
+      "raw": "0 mistakes",
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1198
+🟨🟨🟨🟨
+🟩🟩🟩🟩
+🟦🟦🟦🟦
+🟪🟪🟪🟪",
+  ],
+}
+`;
+
+exports[`connections > fixture purple-first.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 60,
+      "meta": {
+        "groupOrder": [
+          "purple",
+          "blue",
+          "yellow",
+          "green",
+        ],
+        "mistakes": 0,
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 1192,
+      },
+      "raw": "0 mistakes",
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1192
+🟪🟪🟪🟪
+🟦🟦🟦🟦
+🟨🟨🟨🟨
+🟩🟩🟩🟩",
+  ],
+}
+`;
+
+exports[`connections > fixture purple-first-two-mistakes.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 6,
+      "end": 78,
+      "meta": {
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue",
+        ],
+        "mistakes": 2,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1196,
+      },
+      "raw": "2 mistakes",
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟩🟩🟦🟩",
+        },
+        {
+          "tier": "🟩🟦🟩🟦",
+        },
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1196
+🟪🟪🟪🟪
+🟨🟨🟨🟨
+🟩🟩🟦🟩
+🟩🟦🟩🟦
+🟩🟩🟩🟩
+🟦🟦🟦🟦",
+  ],
+}
+`;
+
+exports[`connections > fixture three-mistakes-then-grid.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 7,
+      "end": 87,
+      "meta": {
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple",
+        ],
+        "mistakes": 3,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1205,
+      },
+      "raw": "3 mistakes",
+      "rounds": [
+        {
+          "tier": "🟩🟨🟩🟩",
+        },
+        {
+          "tier": "🟦🟦🟦🟦",
+        },
+        {
+          "tier": "🟩🟨🟩🟩",
+        },
+        {
+          "tier": "🟨🟩🟩🟩",
+        },
+        {
+          "tier": "🟩🟩🟩🟩",
+        },
+        {
+          "tier": "🟨🟨🟨🟨",
+        },
+        {
+          "tier": "🟪🟪🟪🟪",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Connections
+Puzzle #1205
+🟩🟨🟩🟩
+🟦🟦🟦🟦
+🟩🟨🟩🟩
+🟨🟩🟩🟩
+🟩🟩🟩🟩
+🟨🟨🟨🟨
+🟪🟪🟪🟪",
+  ],
+}
+`;
