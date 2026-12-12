@@ -84,8 +84,17 @@ describe("tightrope", () => {
     expect(text.slice(shares[0]?.start)).toMatch(/^Tightrope, a daily trivia game/);
   });
 
-  test("skips a share without its date, and chat that is not a share", () => {
-    expect(parseFixture("no-date.txt").shares).toEqual([]);
+  test("a share without its date counts for the day it was posted", () => {
+    expect(parseFixture("no-date.txt").shares[0]).toMatchObject({
+      puzzle: { posted: true },
+      raw: "2160",
+    });
+  });
+
+  test("skips a misread date line, and chat that is not a share", () => {
+    expect(
+      game.parse("Feb 30, 2026\nT I G H T R O P E\n✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉\nMy Score: 900"),
+    ).toEqual([]);
     expect(parseFixture("not-a-share.txt").shares).toEqual([]);
     expect(game.parse("nice one, 4/6 for me today")).toEqual([]);
   });

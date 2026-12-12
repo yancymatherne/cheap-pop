@@ -7,7 +7,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import type { IsoDate } from "@cheap-pop/core";
+import { LEADERBOARD_TIME_ZONE, type IsoDate } from "@cheap-pop/core";
 
 /**
  * How a game identifies its puzzles.
@@ -21,8 +21,14 @@ import type { IsoDate } from "@cheap-pop/core";
 export type PuzzleIdentity =
   { kind: "numbered"; epoch: IsoDate; epochNumber?: number } | { kind: "dated" };
 
-/** What a parser read from a share: a puzzle number, or a date that may lack its year. */
-export type PuzzleRef = { number: number } | { month: number; day: number; year?: number };
+/**
+ * What a parser read from a share: a puzzle number, a date that may lack its year, or, for
+ * a dated game's share that names no date, `posted`: the day the message was sent, in the
+ * leaderboard's zone. A share is nearly always posted the day it was played, so this is
+ * the fallback when a player trims the date off.
+ */
+export type PuzzleRef =
+  { number: number } | { month: number; day: number; year?: number } | { posted: true };
 
 /** A resolved puzzle: its key within the game and the day it belongs to. */
 export interface ResolvedPuzzle {
@@ -32,6 +38,14 @@ export interface ResolvedPuzzle {
 }
 
 const DAY_MS = 86_400_000;
+
+/** A moment's date in the leaderboard's zone, as `YYYY-MM-DD` (the en-CA date order). */
+const POSTED_DAY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: LEADERBOARD_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 /**
  * A dated share with no year is matched to the nearest year. Anything that would land
@@ -96,7 +110,8 @@ export function inferYear(month: number, day: number, postedAt: Date): number | 
  *
  * @param identity - How the game identifies puzzles.
  * @param ref - What the parser read from the share.
- * @param postedAt - When the message was posted; used only to infer a missing year.
+ * @param postedAt - When the message was posted: infers a missing year, and is the day of a
+ *   `posted` reference.
  * @returns The puzzle, or `null` when the reference cannot be a real puzzle: the wrong
  *   kind for the game, a number before the game's first or so far past it that its date
  *   cannot be written, or a date that does not exist.
@@ -116,6 +131,10 @@ export function resolvePuzzle(
     return date ? { puzzle: String(ref.number), date } : null;
   }
 
+  if ("posted" in ref) {
+    const day = POSTED_DAY.format(postedAt);
+    return isIsoDate(day) ? { puzzle: day, date: day } : null;
+  }
   if (!("month" in ref)) return null;
   const year = ref.year ?? inferYear(ref.month, ref.day, postedAt);
   if (year === null) return null;

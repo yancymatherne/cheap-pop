@@ -15,8 +15,8 @@
  *
  * The letters, rounds and score lines are required; title, date and link are taken when
  * present, with or without blank lines between. Three 💔 end the game: the questions not
- * reached show ⎵ and the line ends 🤕 instead of 🎉. A share without its date line is
- * skipped, since the date is the puzzle.
+ * reached show ⎵ and the line ends 🤕 instead of 🎉. Some players trim the title and
+ * date off; such a share counts for the day it was posted.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -37,13 +37,15 @@ const BODY = /^T I G H T R O P E\n((?:(?:✅|💔|⎵) ?){9})(🎉|🤕)\n+My Sc
 export function parse(text: string): Share<TightropeMeta>[] {
   const shares: Share<TightropeMeta>[] = [];
   for (const match of text.matchAll(BODY)) {
-    const dateLine = previousLine(text, match.index);
-    const date = dateLine && DATE.exec(dateLine.text);
-    const puzzle = date && toShareDate(date[1], date[2], date[3]);
-    if (!dateLine || !puzzle) continue;
+    const above = previousLine(text, match.index);
+    const date = above && DATE.exec(above.text);
+    const dated = date && toShareDate(date[1], date[2], date[3]);
+    // A line that looks like a date but is not one is a misread share, not a trimmed one.
+    if (date && !dated) continue;
+    const dateLine = dated ? above : null;
 
-    const title = previousLine(text, dateLine.start);
-    const start = title?.text === TITLE ? title.start : dateLine.start;
+    const title = previousLine(text, dateLine?.start ?? match.index);
+    const start = title?.text === TITLE ? title.start : (dateLine?.start ?? match.index);
     const scoreEnd = match.index + match[0].length;
     const link = nextLine(text, scoreEnd);
     const answers = splitEmoji((match[1] ?? "").replaceAll(" ", "")).filter((a) => a !== "⎵");
@@ -52,7 +54,7 @@ export function parse(text: string): Share<TightropeMeta>[] {
     shares.push({
       start,
       end: link && isBritannicaLink(link.text, "quiz/tightrope") ? link.end : scoreEnd,
-      puzzle,
+      puzzle: dated ?? { posted: true },
       raw: String(score),
       solved: match[2] === "🎉",
       perfect: answers.length === 9 && answers.every((a) => a === "✅"),
