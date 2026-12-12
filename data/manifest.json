@@ -61,6 +61,15 @@
       ]
     },
     {
+      "id": "digit-party",
+      "name": "digit.party",
+      "url": "https://digit.party/",
+      "tags": [
+        "numbers",
+        "logic"
+      ]
+    },
+    {
       "id": "geohistory",
       "name": "GeoHistory",
       "url": "https://www.geohistory.gg",

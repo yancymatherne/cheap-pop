@@ -397,6 +397,48 @@
     },
     {
       "date": "2026-09-11",
+      "game": "digit-party",
+      "puzzle": "1257",
+      "player": "p_i9l9ys",
+      "raw": "86%",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 124,
+        "percent": 86
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "digit-party",
+      "puzzle": "1257",
+      "player": "p_j7a6c7",
+      "raw": "71%",
+      "points": 71,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 103,
+        "percent": 71
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "digit-party",
+      "puzzle": "1257",
+      "player": "p_wt5wd9",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 134,
+        "percent": 92
+      }
+    },
+    {
+      "date": "2026-09-11",
       "game": "geohistory",
       "puzzle": "2026-09-11",
       "player": "p_i9l9ys",
@@ -1023,6 +1065,20 @@
     },
     {
       "date": "2026-09-13",
+      "game": "digit-party",
+      "puzzle": "1259",
+      "player": "p_j7a6c7",
+      "raw": "79%",
+      "points": 79,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 123,
+        "percent": 79
+      }
+    },
+    {
+      "date": "2026-09-13",
       "game": "geohistory",
       "puzzle": "2026-09-13",
       "player": "p_i9l9ys",
@@ -1273,6 +1329,20 @@
       ],
       "meta": {
         "score": 2100
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "digit-party",
+      "puzzle": "1260",
+      "player": "p_wt5wd9",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 179,
+        "percent": 92
       }
     },
     {
@@ -1689,6 +1759,34 @@
           "yellow",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "digit-party",
+      "puzzle": "1261",
+      "player": "p_i9l9ys",
+      "raw": "98%",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 186,
+        "percent": 98
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "digit-party",
+      "puzzle": "1261",
+      "player": "p_wt5wd9",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 178,
+        "percent": 94
       }
     },
     {
@@ -2181,6 +2279,48 @@
         "groupOrder": [
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "digit-party",
+      "puzzle": "1262",
+      "player": "p_i9l9ys",
+      "raw": "90%",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 148,
+        "percent": 90
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "digit-party",
+      "puzzle": "1262",
+      "player": "p_j7a6c7",
+      "raw": "80%",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 132,
+        "percent": 80
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "digit-party",
+      "puzzle": "1262",
+      "player": "p_wt5wd9",
+      "raw": "70%",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 114,
+        "percent": 70
       }
     },
     {
@@ -2872,6 +3012,34 @@
     },
     {
       "date": "2026-09-17",
+      "game": "digit-party",
+      "puzzle": "1263",
+      "player": "p_i9l9ys",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 163,
+        "percent": 89
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "digit-party",
+      "puzzle": "1263",
+      "player": "p_wt5wd9",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 175,
+        "percent": 95
+      }
+    },
+    {
+      "date": "2026-09-17",
       "game": "geohistory",
       "puzzle": "2026-09-17",
       "player": "p_i9l9ys",
@@ -3356,6 +3524,34 @@
     },
     {
       "date": "2026-09-18",
+      "game": "digit-party",
+      "puzzle": "1264",
+      "player": "p_i9l9ys",
+      "raw": "81%",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 143,
+        "percent": 81
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "digit-party",
+      "puzzle": "1264",
+      "player": "p_j7a6c7",
+      "raw": "73%",
+      "points": 73,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 129,
+        "percent": 73
+      }
+    },
+    {
+      "date": "2026-09-18",
       "game": "geohistory",
       "puzzle": "2026-09-18",
       "player": "p_i9l9ys",
@@ -3800,6 +3996,48 @@
           "blue",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "digit-party",
+      "puzzle": "1265",
+      "player": "p_i9l9ys",
+      "raw": "98%",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 157,
+        "percent": 98
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "digit-party",
+      "puzzle": "1265",
+      "player": "p_j7a6c7",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 148,
+        "percent": 92
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "digit-party",
+      "puzzle": "1265",
+      "player": "p_wt5wd9",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 153,
+        "percent": 95
       }
     },
     {
@@ -4267,6 +4505,20 @@
     },
     {
       "date": "2026-09-20",
+      "game": "digit-party",
+      "puzzle": "1266",
+      "player": "p_j7a6c7",
+      "raw": "76%",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 168,
+        "percent": 76
+      }
+    },
+    {
+      "date": "2026-09-20",
       "game": "geohistory",
       "puzzle": "2026-09-20",
       "player": "p_i9l9ys",
@@ -4664,6 +4916,20 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "digit-party",
+      "puzzle": "1267",
+      "player": "p_j7a6c7",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 113,
+        "percent": 89
       }
     },
     {
@@ -5192,6 +5458,34 @@
     },
     {
       "date": "2026-09-22",
+      "game": "digit-party",
+      "puzzle": "1268",
+      "player": "p_i9l9ys",
+      "raw": "86%",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 113,
+        "percent": 86
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "digit-party",
+      "puzzle": "1268",
+      "player": "p_j7a6c7",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 116,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "geohistory",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -5708,6 +6002,34 @@
     },
     {
       "date": "2026-09-23",
+      "game": "digit-party",
+      "puzzle": "1269",
+      "player": "p_i9l9ys",
+      "raw": "86%",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 157,
+        "percent": 86
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "digit-party",
+      "puzzle": "1269",
+      "player": "p_j7a6c7",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 166,
+        "percent": 91
+      }
+    },
+    {
+      "date": "2026-09-23",
       "game": "geohistory",
       "puzzle": "2026-09-23",
       "player": "p_i9l9ys",
@@ -6107,6 +6429,20 @@
     },
     {
       "date": "2026-09-24",
+      "game": "digit-party",
+      "puzzle": "1270",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 135,
+        "percent": 85
+      }
+    },
+    {
+      "date": "2026-09-24",
       "game": "geohistory",
       "puzzle": "2026-09-24",
       "player": "p_i9l9ys",
@@ -6298,6 +6634,20 @@
           "yellow",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "digit-party",
+      "puzzle": "1271",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 145,
+        "percent": 85
       }
     },
     {
@@ -6569,6 +6919,20 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "digit-party",
+      "puzzle": "1272",
+      "player": "p_j7a6c7",
+      "raw": "83%",
+      "points": 83,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 111,
+        "percent": 83
       }
     },
     {
@@ -6961,6 +7325,20 @@
     },
     {
       "date": "2026-09-27",
+      "game": "digit-party",
+      "puzzle": "1273",
+      "player": "p_i9l9ys",
+      "raw": "90%",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 144,
+        "percent": 90
+      }
+    },
+    {
+      "date": "2026-09-27",
       "game": "geohistory",
       "puzzle": "2026-09-27",
       "player": "p_i9l9ys",
@@ -7191,6 +7569,20 @@
           "purple",
           "yellow"
         ]
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "digit-party",
+      "puzzle": "1274",
+      "player": "p_i9l9ys",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 152,
+        "percent": 91
       }
     },
     {
@@ -7518,6 +7910,20 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "digit-party",
+      "puzzle": "1275",
+      "player": "p_i9l9ys",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 143,
+        "percent": 100
       }
     },
     {
@@ -7973,6 +8379,20 @@
     },
     {
       "date": "2026-09-30",
+      "game": "digit-party",
+      "puzzle": "1276",
+      "player": "p_i9l9ys",
+      "raw": "98%",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 137,
+        "percent": 98
+      }
+    },
+    {
+      "date": "2026-09-30",
       "game": "geohistory",
       "puzzle": "2026-09-30",
       "player": "p_i9l9ys",
@@ -8160,6 +8580,20 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "game": "digit-party",
+      "puzzle": "1277",
+      "player": "p_i9l9ys",
+      "raw": "90%",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 151,
+        "percent": 90
       }
     },
     {
@@ -8674,6 +9108,20 @@
     },
     {
       "date": "2026-10-03",
+      "game": "digit-party",
+      "puzzle": "1279",
+      "player": "p_j7a6c7",
+      "raw": "96%",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 161,
+        "percent": 96
+      }
+    },
+    {
+      "date": "2026-10-03",
       "game": "geohistory",
       "puzzle": "2026-10-03",
       "player": "p_i9l9ys",
@@ -9052,6 +9500,20 @@
           "green",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "digit-party",
+      "puzzle": "1280",
+      "player": "p_i9l9ys",
+      "raw": "84%",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 130,
+        "percent": 84
       }
     },
     {
@@ -9587,6 +10049,34 @@
     },
     {
       "date": "2026-10-05",
+      "game": "digit-party",
+      "puzzle": "1281",
+      "player": "p_i9l9ys",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 146,
+        "percent": 100
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "digit-party",
+      "puzzle": "1281",
+      "player": "p_j7a6c7",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 138,
+        "percent": 95
+      }
+    },
+    {
+      "date": "2026-10-05",
       "game": "geohistory",
       "puzzle": "2026-10-05",
       "player": "p_i9l9ys",
@@ -10082,6 +10572,20 @@
           "green",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "digit-party",
+      "puzzle": "1282",
+      "player": "p_i9l9ys",
+      "raw": "96%",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 131,
+        "percent": 96
       }
     },
     {
@@ -10695,6 +11199,34 @@
     },
     {
       "date": "2026-10-07",
+      "game": "digit-party",
+      "puzzle": "1283",
+      "player": "p_i9l9ys",
+      "raw": "81%",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 125,
+        "percent": 81
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "digit-party",
+      "puzzle": "1283",
+      "player": "p_j7a6c7",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 140,
+        "percent": 91
+      }
+    },
+    {
+      "date": "2026-10-07",
       "game": "geohistory",
       "puzzle": "2026-10-07",
       "player": "p_i9l9ys",
@@ -11072,6 +11604,34 @@
           "green",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "digit-party",
+      "puzzle": "1284",
+      "player": "p_i9l9ys",
+      "raw": "61%",
+      "points": 61,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 86,
+        "percent": 61
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "digit-party",
+      "puzzle": "1284",
+      "player": "p_j7a6c7",
+      "raw": "69%",
+      "points": 69,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 97,
+        "percent": 69
       }
     },
     {
@@ -11521,6 +12081,34 @@
     },
     {
       "date": "2026-10-09",
+      "game": "digit-party",
+      "puzzle": "1285",
+      "player": "p_i9l9ys",
+      "raw": "82%",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 136,
+        "percent": 82
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "digit-party",
+      "puzzle": "1285",
+      "player": "p_j7a6c7",
+      "raw": "81%",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 134,
+        "percent": 81
+      }
+    },
+    {
+      "date": "2026-10-09",
       "game": "geohistory",
       "puzzle": "2026-10-09",
       "player": "p_i9l9ys",
@@ -11921,6 +12509,34 @@
       ],
       "meta": {
         "score": 1740
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "digit-party",
+      "puzzle": "1286",
+      "player": "p_i9l9ys",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 177,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "digit-party",
+      "puzzle": "1286",
+      "player": "p_j7a6c7",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 185,
+        "percent": 92
       }
     },
     {
@@ -12346,6 +12962,20 @@
     },
     {
       "date": "2026-10-11",
+      "game": "digit-party",
+      "puzzle": "1287",
+      "player": "p_i9l9ys",
+      "raw": "87%",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 108,
+        "percent": 87
+      }
+    },
+    {
+      "date": "2026-10-11",
       "game": "geohistory",
       "puzzle": "2026-10-11",
       "player": "p_i9l9ys",
@@ -12660,6 +13290,20 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "digit-party",
+      "puzzle": "1288",
+      "player": "p_i9l9ys",
+      "raw": "87%",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 105,
+        "percent": 87
       }
     },
     {
@@ -13327,6 +13971,34 @@
     },
     {
       "date": "2026-10-13",
+      "game": "digit-party",
+      "puzzle": "1289",
+      "player": "p_i9l9ys",
+      "raw": "84%",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 140,
+        "percent": 84
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "digit-party",
+      "puzzle": "1289",
+      "player": "p_j7a6c7",
+      "raw": "97%",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 161,
+        "percent": 97
+      }
+    },
+    {
+      "date": "2026-10-13",
       "game": "geohistory",
       "puzzle": "2026-10-13",
       "player": "p_i9l9ys",
@@ -13898,6 +14570,34 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "digit-party",
+      "puzzle": "1290",
+      "player": "p_i9l9ys",
+      "raw": "97%",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 170,
+        "percent": 97
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "digit-party",
+      "puzzle": "1290",
+      "player": "p_j7a6c7",
+      "raw": "82%",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 145,
+        "percent": 82
       }
     },
     {
@@ -14577,6 +15277,34 @@
     },
     {
       "date": "2026-10-15",
+      "game": "digit-party",
+      "puzzle": "1291",
+      "player": "p_i9l9ys",
+      "raw": "83%",
+      "points": 83,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 174,
+        "percent": 83
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "digit-party",
+      "puzzle": "1291",
+      "player": "p_j7a6c7",
+      "raw": "73%",
+      "points": 73,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 153,
+        "percent": 73
+      }
+    },
+    {
+      "date": "2026-10-15",
       "game": "geohistory",
       "puzzle": "2026-10-15",
       "player": "p_i9l9ys",
@@ -15198,6 +15926,34 @@
     },
     {
       "date": "2026-10-16",
+      "game": "digit-party",
+      "puzzle": "1292",
+      "player": "p_i9l9ys",
+      "raw": "76%",
+      "points": 76,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 82,
+        "percent": 76
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "digit-party",
+      "puzzle": "1292",
+      "player": "p_j7a6c7",
+      "raw": "81%",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 87,
+        "percent": 81
+      }
+    },
+    {
+      "date": "2026-10-16",
       "game": "geohistory",
       "puzzle": "2026-10-16",
       "player": "p_i9l9ys",
@@ -15785,6 +16541,20 @@
     },
     {
       "date": "2026-10-17",
+      "game": "digit-party",
+      "puzzle": "1293",
+      "player": "p_i9l9ys",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 111,
+        "percent": 92
+      }
+    },
+    {
+      "date": "2026-10-17",
       "game": "geohistory",
       "puzzle": "2026-10-17",
       "player": "p_i9l9ys",
@@ -16223,6 +16993,34 @@
           "green",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "digit-party",
+      "puzzle": "1294",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 188,
+        "percent": 85
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "digit-party",
+      "puzzle": "1294",
+      "player": "p_j7a6c7",
+      "raw": "82%",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 182,
+        "percent": 82
       }
     },
     {
@@ -16669,6 +17467,34 @@
           "purple",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "digit-party",
+      "puzzle": "1295",
+      "player": "p_i9l9ys",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 159,
+        "percent": 100
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "digit-party",
+      "puzzle": "1295",
+      "player": "p_j7a6c7",
+      "raw": "74%",
+      "points": 74,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 117,
+        "percent": 74
       }
     },
     {
@@ -17263,6 +18089,20 @@
         "groupOrder": [
           "yellow"
         ]
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "digit-party",
+      "puzzle": "1296",
+      "player": "p_i9l9ys",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 162,
+        "percent": 95
       }
     },
     {
@@ -17913,6 +18753,34 @@
     },
     {
       "date": "2026-10-21",
+      "game": "digit-party",
+      "puzzle": "1297",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 105,
+        "percent": 85
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "digit-party",
+      "puzzle": "1297",
+      "player": "p_j7a6c7",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 108,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-10-21",
       "game": "geohistory",
       "puzzle": "2026-10-21",
       "player": "p_i9l9ys",
@@ -18426,6 +19294,20 @@
     },
     {
       "date": "2026-10-22",
+      "game": "digit-party",
+      "puzzle": "1298",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 112,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-10-22",
       "game": "geohistory",
       "puzzle": "2026-10-22",
       "player": "p_ckhua4",
@@ -18780,6 +19662,34 @@
           "green",
           "yellow"
         ]
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "digit-party",
+      "puzzle": "1299",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 175,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "digit-party",
+      "puzzle": "1299",
+      "player": "p_j7a6c7",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 176,
+        "percent": 93
       }
     },
     {
@@ -19379,6 +20289,34 @@
     },
     {
       "date": "2026-10-24",
+      "game": "digit-party",
+      "puzzle": "1300",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 158,
+        "percent": 94
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "digit-party",
+      "puzzle": "1300",
+      "player": "p_j7a6c7",
+      "raw": "73%",
+      "points": 73,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 123,
+        "percent": 73
+      }
+    },
+    {
+      "date": "2026-10-24",
       "game": "geohistory",
       "puzzle": "2026-10-24",
       "player": "p_i9l9ys",
@@ -19822,6 +20760,20 @@
     },
     {
       "date": "2026-10-25",
+      "game": "digit-party",
+      "puzzle": "1301",
+      "player": "p_i9l9ys",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 137,
+        "percent": 91
+      }
+    },
+    {
+      "date": "2026-10-25",
       "game": "geohistory",
       "puzzle": "2026-10-25",
       "player": "p_i9l9ys",
@@ -20082,6 +21034,48 @@
           "purple",
           "yellow"
         ]
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "digit-party",
+      "puzzle": "1302",
+      "player": "p_ckhua4",
+      "raw": "90%",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 128,
+        "percent": 90
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "digit-party",
+      "puzzle": "1302",
+      "player": "p_i9l9ys",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 142,
+        "percent": 100
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "digit-party",
+      "puzzle": "1302",
+      "player": "p_j7a6c7",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 142,
+        "percent": 100
       }
     },
     {
@@ -20494,6 +21488,20 @@
     },
     {
       "date": "2026-10-27",
+      "game": "digit-party",
+      "puzzle": "1303",
+      "player": "p_i9l9ys",
+      "raw": "99%",
+      "points": 99,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 155,
+        "percent": 99
+      }
+    },
+    {
+      "date": "2026-10-27",
       "game": "geohistory",
       "puzzle": "2026-10-27",
       "player": "p_i9l9ys",
@@ -20721,6 +21729,20 @@
     },
     {
       "date": "2026-10-28",
+      "game": "digit-party",
+      "puzzle": "1304",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 117,
+        "percent": 85
+      }
+    },
+    {
+      "date": "2026-10-28",
       "game": "geohistory",
       "puzzle": "2026-10-28",
       "player": "p_i9l9ys",
@@ -20938,6 +21960,20 @@
           "purple",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "game": "digit-party",
+      "puzzle": "1305",
+      "player": "p_i9l9ys",
+      "raw": "96%",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 188,
+        "percent": 96
       }
     },
     {
@@ -21211,6 +22247,34 @@
           "blue",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "digit-party",
+      "puzzle": "1306",
+      "player": "p_i9l9ys",
+      "raw": "79%",
+      "points": 79,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 133,
+        "percent": 79
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "digit-party",
+      "puzzle": "1306",
+      "player": "p_j7a6c7",
+      "raw": "84%",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 142,
+        "percent": 84
       }
     },
     {
@@ -21687,6 +22751,34 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "digit-party",
+      "puzzle": "1307",
+      "player": "p_i9l9ys",
+      "raw": "87%",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 198,
+        "percent": 87
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "digit-party",
+      "puzzle": "1307",
+      "player": "p_j7a6c7",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 213,
+        "percent": 94
       }
     },
     {
@@ -22357,6 +23449,34 @@
     },
     {
       "date": "2026-11-01",
+      "game": "digit-party",
+      "puzzle": "1308",
+      "player": "p_i9l9ys",
+      "raw": "87%",
+      "points": 87,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 125,
+        "percent": 87
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "digit-party",
+      "puzzle": "1308",
+      "player": "p_j7a6c7",
+      "raw": "80%",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 115,
+        "percent": 80
+      }
+    },
+    {
+      "date": "2026-11-01",
       "game": "geohistory",
       "puzzle": "2026-11-01",
       "player": "p_i9l9ys",
@@ -22966,6 +24086,20 @@
     },
     {
       "date": "2026-11-02",
+      "game": "digit-party",
+      "puzzle": "1309",
+      "player": "p_i9l9ys",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 103,
+        "percent": 91
+      }
+    },
+    {
+      "date": "2026-11-02",
       "game": "geohistory",
       "puzzle": "2026-11-02",
       "player": "p_i9l9ys",
@@ -23535,6 +24669,34 @@
     },
     {
       "date": "2026-11-03",
+      "game": "digit-party",
+      "puzzle": "1310",
+      "player": "p_i9l9ys",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 173,
+        "percent": 85
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "digit-party",
+      "puzzle": "1310",
+      "player": "p_j7a6c7",
+      "raw": "98%",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 199,
+        "percent": 98
+      }
+    },
+    {
+      "date": "2026-11-03",
       "game": "geohistory",
       "puzzle": "2026-11-03",
       "player": "p_i9l9ys",
@@ -24024,6 +25186,20 @@
           "yellow",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "digit-party",
+      "puzzle": "1311",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 164,
+        "percent": 94
       }
     },
     {
@@ -24581,6 +25757,20 @@
     },
     {
       "date": "2026-11-05",
+      "game": "digit-party",
+      "puzzle": "1312",
+      "player": "p_j7a6c7",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 213,
+        "percent": 92
+      }
+    },
+    {
+      "date": "2026-11-05",
       "game": "geohistory",
       "puzzle": "2026-11-05",
       "player": "p_i9l9ys",
@@ -25023,6 +26213,34 @@
     },
     {
       "date": "2026-11-06",
+      "game": "digit-party",
+      "puzzle": "1313",
+      "player": "p_i9l9ys",
+      "raw": "67%",
+      "points": 67,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 129,
+        "percent": 67
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "digit-party",
+      "puzzle": "1313",
+      "player": "p_j7a6c7",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 178,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-11-06",
       "game": "geohistory",
       "puzzle": "2026-11-06",
       "player": "p_i9l9ys",
@@ -25433,6 +26651,20 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "digit-party",
+      "puzzle": "1314",
+      "player": "p_i9l9ys",
+      "raw": "84%",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 153,
+        "percent": 84
       }
     },
     {
@@ -25876,6 +27108,20 @@
     },
     {
       "date": "2026-11-08",
+      "game": "digit-party",
+      "puzzle": "1315",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 116,
+        "percent": 94
+      }
+    },
+    {
+      "date": "2026-11-08",
       "game": "geohistory",
       "puzzle": "2026-11-08",
       "player": "p_i9l9ys",
@@ -26272,6 +27518,34 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "digit-party",
+      "puzzle": "1316",
+      "player": "p_i9l9ys",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 184,
+        "percent": 95
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "digit-party",
+      "puzzle": "1316",
+      "player": "p_j7a6c7",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 194,
+        "percent": 100
       }
     },
     {
@@ -26724,6 +27998,34 @@
     },
     {
       "date": "2026-11-10",
+      "game": "digit-party",
+      "puzzle": "1317",
+      "player": "p_i9l9ys",
+      "raw": "84%",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 117,
+        "percent": 84
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "digit-party",
+      "puzzle": "1317",
+      "player": "p_j7a6c7",
+      "raw": "97%",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 136,
+        "percent": 97
+      }
+    },
+    {
+      "date": "2026-11-10",
       "game": "geohistory",
       "puzzle": "2026-11-10",
       "player": "p_i9l9ys",
@@ -27161,6 +28463,34 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "digit-party",
+      "puzzle": "1318",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 176,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "digit-party",
+      "puzzle": "1318",
+      "player": "p_j7a6c7",
+      "raw": "75%",
+      "points": 75,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 142,
+        "percent": 75
       }
     },
     {
@@ -27609,6 +28939,34 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "digit-party",
+      "puzzle": "1319",
+      "player": "p_i9l9ys",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 152,
+        "percent": 89
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "digit-party",
+      "puzzle": "1319",
+      "player": "p_j7a6c7",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 146,
+        "percent": 85
       }
     },
     {
@@ -28148,6 +29506,20 @@
     },
     {
       "date": "2026-11-13",
+      "game": "digit-party",
+      "puzzle": "1320",
+      "player": "p_i9l9ys",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 142,
+        "percent": 89
+      }
+    },
+    {
+      "date": "2026-11-13",
       "game": "geohistory",
       "puzzle": "2026-11-13",
       "player": "p_i9l9ys",
@@ -28541,6 +29913,20 @@
     },
     {
       "date": "2026-11-14",
+      "game": "digit-party",
+      "puzzle": "1321",
+      "player": "p_i9l9ys",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 156,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-11-14",
       "game": "geohistory",
       "puzzle": "2026-11-14",
       "player": "p_i9l9ys",
@@ -28795,6 +30181,34 @@
           "purple",
           "blue"
         ]
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "digit-party",
+      "puzzle": "1322",
+      "player": "p_i9l9ys",
+      "raw": "77%",
+      "points": 77,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 165,
+        "percent": 77
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "digit-party",
+      "puzzle": "1322",
+      "player": "p_j7a6c7",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 189,
+        "percent": 89
       }
     },
     {
@@ -29247,6 +30661,20 @@
     },
     {
       "date": "2026-11-16",
+      "game": "digit-party",
+      "puzzle": "1323",
+      "player": "p_i9l9ys",
+      "raw": "97%",
+      "points": 97,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 156,
+        "percent": 97
+      }
+    },
+    {
+      "date": "2026-11-16",
       "game": "geohistory",
       "puzzle": "2026-11-16",
       "player": "p_i9l9ys",
@@ -29430,6 +30858,20 @@
       ],
       "meta": {
         "score": 2120
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "digit-party",
+      "puzzle": "1324",
+      "player": "p_i9l9ys",
+      "raw": "99%",
+      "points": 99,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 144,
+        "percent": 99
       }
     },
     {
@@ -29655,6 +31097,34 @@
           "blue",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "digit-party",
+      "puzzle": "1325",
+      "player": "p_i9l9ys",
+      "raw": "95%",
+      "points": 95,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 142,
+        "percent": 95
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "digit-party",
+      "puzzle": "1325",
+      "player": "p_j7a6c7",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 138,
+        "percent": 92
       }
     },
     {
@@ -30149,6 +31619,34 @@
           "green",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "digit-party",
+      "puzzle": "1326",
+      "player": "p_i9l9ys",
+      "raw": "96%",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 255,
+        "percent": 96
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "digit-party",
+      "puzzle": "1326",
+      "player": "p_j7a6c7",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 237,
+        "percent": 89
       }
     },
     {
@@ -30708,6 +32206,20 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "digit-party",
+      "puzzle": "1327",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 163,
+        "percent": 93
       }
     },
     {
@@ -31489,6 +33001,34 @@
     },
     {
       "date": "2026-11-25",
+      "game": "digit-party",
+      "puzzle": "1332",
+      "player": "p_i9l9ys",
+      "raw": "86%",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 139,
+        "percent": 86
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "digit-party",
+      "puzzle": "1332",
+      "player": "p_j7a6c7",
+      "raw": "83%",
+      "points": 83,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 134,
+        "percent": 83
+      }
+    },
+    {
+      "date": "2026-11-25",
       "game": "geohistory",
       "puzzle": "2026-11-25",
       "player": "p_i9l9ys",
@@ -31937,6 +33477,34 @@
     },
     {
       "date": "2026-11-26",
+      "game": "digit-party",
+      "puzzle": "1333",
+      "player": "p_i9l9ys",
+      "raw": "89%",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 161,
+        "percent": 89
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "digit-party",
+      "puzzle": "1333",
+      "player": "p_j7a6c7",
+      "raw": "83%",
+      "points": 83,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 150,
+        "percent": 83
+      }
+    },
+    {
+      "date": "2026-11-26",
       "game": "geohistory",
       "puzzle": "2026-11-26",
       "player": "p_i9l9ys",
@@ -32379,6 +33947,20 @@
     },
     {
       "date": "2026-11-27",
+      "game": "digit-party",
+      "puzzle": "1334",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 185,
+        "percent": 94
+      }
+    },
+    {
+      "date": "2026-11-27",
       "game": "geohistory",
       "puzzle": "2026-11-27",
       "player": "p_i9l9ys",
@@ -32817,6 +34399,34 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "digit-party",
+      "puzzle": "1335",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 162,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "digit-party",
+      "puzzle": "1335",
+      "player": "p_j7a6c7",
+      "raw": "82%",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 143,
+        "percent": 82
       }
     },
     {
@@ -33296,6 +34906,20 @@
           "blue",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "digit-party",
+      "puzzle": "1336",
+      "player": "p_i9l9ys",
+      "raw": "83%",
+      "points": 83,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 147,
+        "percent": 83
       }
     },
     {
@@ -33802,6 +35426,20 @@
     },
     {
       "date": "2026-11-30",
+      "game": "digit-party",
+      "puzzle": "1337",
+      "player": "p_i9l9ys",
+      "raw": "96%",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 136,
+        "percent": 96
+      }
+    },
+    {
+      "date": "2026-11-30",
       "game": "geohistory",
       "puzzle": "2026-11-30",
       "player": "p_i9l9ys",
@@ -34253,6 +35891,34 @@
     },
     {
       "date": "2026-12-01",
+      "game": "digit-party",
+      "puzzle": "1338",
+      "player": "p_i9l9ys",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 130,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "digit-party",
+      "puzzle": "1338",
+      "player": "p_j7a6c7",
+      "raw": "75%",
+      "points": 75,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 111,
+        "percent": 75
+      }
+    },
+    {
+      "date": "2026-12-01",
       "game": "geohistory",
       "puzzle": "2026-12-01",
       "player": "p_i9l9ys",
@@ -34695,6 +36361,34 @@
     },
     {
       "date": "2026-12-02",
+      "game": "digit-party",
+      "puzzle": "1339",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 152,
+        "percent": 94
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "digit-party",
+      "puzzle": "1339",
+      "player": "p_j7a6c7",
+      "raw": "90%",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 145,
+        "percent": 90
+      }
+    },
+    {
+      "date": "2026-12-02",
       "game": "geohistory",
       "puzzle": "2026-12-02",
       "player": "p_i9l9ys",
@@ -35102,6 +36796,20 @@
     },
     {
       "date": "2026-12-03",
+      "game": "digit-party",
+      "puzzle": "1340",
+      "player": "p_i9l9ys",
+      "raw": "93%",
+      "points": 93,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 150,
+        "percent": 93
+      }
+    },
+    {
+      "date": "2026-12-03",
       "game": "geohistory",
       "puzzle": "2026-12-03",
       "player": "p_i9l9ys",
@@ -35443,6 +37151,34 @@
           "yellow",
           "purple"
         ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "digit-party",
+      "puzzle": "1341",
+      "player": "p_i9l9ys",
+      "raw": "75%",
+      "points": 75,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 135,
+        "percent": 75
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "digit-party",
+      "puzzle": "1341",
+      "player": "p_j7a6c7",
+      "raw": "85%",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 152,
+        "percent": 85
       }
     },
     {
@@ -35892,6 +37628,34 @@
     },
     {
       "date": "2026-12-05",
+      "game": "digit-party",
+      "puzzle": "1342",
+      "player": "p_i9l9ys",
+      "raw": "92%",
+      "points": 92,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 143,
+        "percent": 92
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "digit-party",
+      "puzzle": "1342",
+      "player": "p_j7a6c7",
+      "raw": "88%",
+      "points": 88,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 136,
+        "percent": 88
+      }
+    },
+    {
+      "date": "2026-12-05",
       "game": "geohistory",
       "puzzle": "2026-12-05",
       "player": "p_i9l9ys",
@@ -36330,6 +38094,34 @@
           "blue",
           "yellow"
         ]
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "digit-party",
+      "puzzle": "1343",
+      "player": "p_i9l9ys",
+      "raw": "94%",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 179,
+        "percent": 94
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "digit-party",
+      "puzzle": "1343",
+      "player": "p_j7a6c7",
+      "raw": "98%",
+      "points": 98,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 187,
+        "percent": 98
       }
     },
     {
@@ -36778,6 +38570,20 @@
           "blue",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "digit-party",
+      "puzzle": "1344",
+      "player": "p_i9l9ys",
+      "raw": "100%",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "meta": {
+        "points": 164,
+        "percent": 100
       }
     },
     {
@@ -37354,6 +39160,20 @@
           "yellow",
           "green"
         ]
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "digit-party",
+      "puzzle": "1345",
+      "player": "p_i9l9ys",
+      "raw": "91%",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 159,
+        "percent": 91
       }
     },
     {
