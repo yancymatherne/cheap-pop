@@ -1,0 +1,327 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`revealed > fixture comment-then-tightrope.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 86,
+      "hints": 0,
+      "meta": {
+        "category": "Animals & Nature",
+        "reveals": 4,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "4 reveals & 0 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 20, 2026
+Animals & Nature:
+⬜⬜⬜⬜⬜⬜
+
+I solved it in 4⃣ Reveals & 0⃣ Hints!",
+  ],
+}
+`;
+
+exports[`revealed > fixture cut-off.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 85,
+      "hints": 2,
+      "meta": {
+        "category": "Science & Tech",
+        "reveals": 7,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 12,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "7 reveals & 2 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 12, 2026
+
+Science & Tech:
+⬜⬜⬜⬜⬜⬜⬜⬜
+
+I solved it in 7⃣ Reveals & 2⃣ Hint",
+  ],
+}
+`;
+
+exports[`revealed > fixture failed.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 75,
+      "meta": {
+        "category": "Person",
+        "reveals": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 13,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "not solved",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 13, 2026
+
+Person:
+⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬜⬜
+
+I couldn't solve it. Can you?",
+  ],
+}
+`;
+
+exports[`revealed > fixture failed-comment-same-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 84,
+      "meta": {
+        "category": "History & Society",
+        "reveals": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 21,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "not solved",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 21, 2026
+History & Society:
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬜⬜
+
+I couldn't solve it.",
+  ],
+}
+`;
+
+exports[`revealed > fixture failed-link-same-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 124,
+      "meta": {
+        "category": "Animals & Nature",
+        "reveals": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 7,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "not solved",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 7, 2026
+
+Animals & Nature:
+⬜⬜⬜
+⬜⬜⬜⬜⬜⬜
+
+I couldn't solve it. Can you? https://www.britannica.com/games/revealed",
+  ],
+}
+`;
+
+exports[`revealed > fixture most-clues.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 89,
+      "hints": 4,
+      "meta": {
+        "category": "Animals & Nature",
+        "reveals": 7,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "7 reveals & 4 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Sep 23, 2026
+
+Animals & Nature:
+⬜⬜⬜⬜⬜⬜⬜⬜
+
+I solved it in 7⃣ Reveals & 4⃣ Hints!",
+  ],
+}
+`;
+
+exports[`revealed > fixture no-blank-lines.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 86,
+      "hints": 1,
+      "meta": {
+        "category": "Animals & Nature",
+        "reveals": 4,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 16,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "4 reveals & 1 hint",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 16, 2026
+Animals & Nature:
+⬜⬜⬜⬜⬜⬜⬜
+I solved it in 4⃣ Reveals & 1⃣ Hints!",
+  ],
+}
+`;
+
+exports[`revealed > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`revealed > fixture numbered-link-next-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 136,
+      "hints": 0,
+      "meta": {
+        "category": "Animals & Nature",
+        "reveals": 0,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 4,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "0 reveals & 0 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Oct 4, 2026
+
+Animals & Nature:
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+
+I solved it in 0⃣ Reveals & 0⃣ Hints!
+https://www.britannica.com/games/revealed/609",
+  ],
+}
+`;
+
+exports[`revealed > fixture perfect-link-same-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 119,
+      "hints": 0,
+      "meta": {
+        "category": "Person",
+        "reveals": 0,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 10,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "0 reveals & 0 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Sep 10, 2026
+
+Person:
+⬜⬜⬜⬜⬜⬜
+
+I solved it in 0⃣ Reveals & 0⃣ Hints! https://www.britannica.com/games/revealed",
+  ],
+}
+`;
+
+exports[`revealed > fixture three-rows.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 129,
+      "hints": 0,
+      "meta": {
+        "category": "Person",
+        "reveals": 1,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1 reveal & 0 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "REVEALED: Sep 22, 2026
+
+Person:
+⬜⬜⬜⬜⬜⬜⬜
+⬜⬜⬜
+⬜⬜⬜⬜
+
+I solved it in 1⃣ Reveals & 0⃣ Hints! https://www.britannica.com/games/revealed",
+  ],
+}
+`;

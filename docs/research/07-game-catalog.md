@@ -197,10 +197,13 @@ History & Society:
 I solved it in 1️⃣ Reveals & 0️⃣ Hints!
 ```
 
-- **Puzzle identity:** dated, with year (the site also numbers puzzles, e.g. "Revealed 568").
-- **Format:** a category line, then a grid of ⬜ squares that is **identical for solved and failed runs**, so it carries no result (likely the day's blanks). The result is in the tagline.
-- **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps, e.g. `1️⃣2️⃣` = 12). `I couldn't solve it.` = fail (note the curly apostrophe).
-- **Score:** lower is better: reveals and hints used, fail worst. `meta: { reveals, hints, category }`. Perfect = solved with 0 reveals and 0 hints (tentative). Points mapping to decide (e.g. weight hints differently from reveals).
+- **Status:** implemented (`packages/games/src/revealed`, using the Britannica line helpers).
+- **Puzzle identity:** dated, with year. The link sometimes carries the site's puzzle number (`britannica.com/games/revealed/609`); the date stays the identity.
+- **Format:** header, a category line (`Person:`, `Place:`, `Animals & Nature:`, `Science & Tech:`, `Arts & Culture:`, `History & Society:`), then one row of ⬜ per word of the answer. The grid is **identical for solved and failed runs**, so it carries no result. The result is the last line.
+- **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps). `I couldn’t solve it.  Can you?` = fail. A britannica.com link may follow on the same line or the next.
+- **Score:** lower is better: reveals + hints, as the game page's number. A fail has none (it counts as played, not in the average). Reveals in `meta.reveals`, hints in the shared `hints` field, the category in `meta.category`.
+- **Points (provisional):** 100 − 7.5 per reveal or hint, never under 10 for a solve; a fail is 0. **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail (7 of 172).
+- **Seen in the chat** (172 shares, Sep–Dec 2026): every one parses. Up to 7 reveals and 4 hints; hints only after reveals. 22 carry the link. Some have no blank lines; one result line ended `Hint`, with no `s!`.
 
 ### digit.party
 
