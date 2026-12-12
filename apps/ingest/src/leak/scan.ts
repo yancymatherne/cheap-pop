@@ -40,15 +40,21 @@ const MIN_NAME_LENGTH = 3;
  */
 const NUMBERS_BY_NATURE = [/^docs\/design\//, /\.css$/, /^pnpm-lock\.yaml$/];
 
+/** Whether a file is numbers by nature: only the name rule applies to it. */
+function isNumbersByNature(path: string): boolean {
+  const posix = path.split(sep).join("/");
+  return NUMBERS_BY_NATURE.some((pattern) => pattern.test(posix));
+}
+
 /**
- * Whether the check covers a file, by its path from the repo root: every file except
- * those that are numbers by nature, a placeholder named exactly `.gitkeep`, and anything
- * in `node_modules`. Binary files are skipped when read (see {@link isText}).
+ * Whether the check covers a file, by its path from the repo root: every file except a
+ * placeholder named exactly `.gitkeep` and anything in `node_modules`. Files that are
+ * numbers by nature are covered by the name rule only. Binary files are skipped when read
+ * (see {@link isText}).
  */
 export function isScanned(path: string): boolean {
   const posix = path.split(sep).join("/");
-  if (basename(posix) === ".gitkeep" || posix.split("/").includes("node_modules")) return false;
-  return !NUMBERS_BY_NATURE.some((pattern) => pattern.test(posix));
+  return basename(posix) !== ".gitkeep" && !posix.split("/").includes("node_modules");
 }
 
 /** Whether content is text: binary files (images, fonts) hold a NUL byte early on. */
@@ -91,7 +97,10 @@ export function filesToScan(root: string): string[] {
  * Scans one text against the rules. Each line is NFKC-normalized first, so no-break
  * spaces, full-width digits and decomposed accents match the rules like their plain forms.
  */
-export function scanText(text: string, rules: LeakRule[], file = ""): Finding[] {
+export function scanText(text: string, allRules: LeakRule[], file = ""): Finding[] {
+  const rules = isNumbersByNature(file)
+    ? allRules.filter((rule) => rule.id === "private-name")
+    : allRules;
   const findings: Finding[] = [];
   const lines = text.split(/\r\n|\n|\r/).map((line) => line.normalize("NFKC"));
   lines.forEach((line, index) => {

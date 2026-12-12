@@ -23,7 +23,7 @@ Decisions still to make before or during implementation.
 ## Parsing
 
 - [ ] Rules for duplicate posts, corrections, forwarded results ("Mel got 3/6"), and puzzles from the wrong day.
-- [ ] How to handle format changes in a game over time (versioned parsers?).
+- [x] How to handle format changes in a game over time (versioned parsers?). **Tolerant parsers that read old and new formats alike; no versions** (see [07](07-game-catalog.md)).
 - [x] GeoGames: point bands for each round tier. **Themed emoji 100, 🟢 90–99, 🟡 50–89, 🔴 1–49, ⚫ 0** (see [07](07-game-catalog.md)).
 - [x] MapTap: meaning of the per-round emoji and how the final score relates to round scores. **A reaction to the round's score; final = rounds weighted 1, 1, 2, 3, 3** (see [07](07-game-catalog.md)).
 - [ ] Tightrope: per-question maximum score. Britannica publishes no rules; 300 (2,700 total) is assumed.
@@ -31,7 +31,7 @@ Decisions still to make before or during implementation.
 - [x] The Loop: meaning of 🟢 vs ⚪ circles, and a failed sample. **Greens are attempts left; a fail is ❌ with five ⚪.**
 - [x] Krillion: emoji → rarity tier → points mapping, and the meaning of the title emoji (🦐). **⬛ 0, 🫧 10, 🤡 15, 🐟 30, 🦑 60, 🏮 85, One in a Krillion 100 (emoji not yet seen); 🦐 is the logo.**
 - [ ] Points mapping for 0–1,000 score games: linear (÷10) or a table, plus perfect and botch rules per game.
-- [ ] How far back the chat goes and whether old formats differ.
+- [x] How far back the chat goes and whether old formats differ. **The export starts Sep 2026; MapTap and The Loop have older layouts, both parsed** (see [07](07-game-catalog.md)).
 - [x] Reading the exporting phone's locale: our own reader replaced `whatsapp-chat-parser` (see [02](02-data-pipeline-and-privacy.md)).
 
 ## Privacy and people

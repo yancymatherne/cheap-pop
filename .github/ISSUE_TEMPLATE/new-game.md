@@ -25,6 +25,7 @@ labels: "area:games, type:feature"
 
 ## Done when
 
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
 - [ ] Real samples added as fixtures (anonymized), including edge cases
 - [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
 - [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`

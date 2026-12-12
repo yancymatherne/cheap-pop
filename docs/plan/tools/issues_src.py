@@ -128,7 +128,7 @@ issue("CH-094", "Pre-release fixes from the M1 review", "M1", ["area:ingest", "a
       ["CH-025"], ["pipe", "arch", "cat"])
 
 # ---------------- M3 Ingest done properly
-epic("CH-026", "M3", ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-096", "CH-098"])
+epic("CH-026", "M3", ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-096", "CH-098", "CH-104"])
 issue("CH-027", "Partial and overlapping exports", "M3", ["area:ingest", "type:feature"],
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
@@ -235,6 +235,11 @@ issue("CH-054", "Calendar heatmap component", "M5", ["area:web", "type:feature"]
       "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.",
       ["Keyboard and screen-reader accessible", "Works in light and dark"],
       ["CH-048"], ["ux"])
+issue("CH-104", "Fixes from the M2 review", "M3", ["area:web", "area:games", "area:ingest", "type:chore"],
+      "Leftovers from the M2 pre-release review, none blocking. Web: a game's leaderboard ranks a player with one result first, so list players under a minimum number of plays below the ranked ones (settle the minimum in research/06); say in the caption when fails are not averaged (Revealed); the caption's \"Lower is better, all time\" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`; say in the dry run's output that the store and aliases change and how to restore `data/`.",
+      ["Check: on `pnpm dev`, a player with fewer plays than the minimum is listed below the ranked players on a game's page, and the browser tab shows the game's name", "Each item done or consciously declined in the pull request"],
+      ["CH-099"], ["ux", "cat"])
+
 issue("CH-055", "Game detail screen", "M5", ["area:web", "type:feature"],
       "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
       ["Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],

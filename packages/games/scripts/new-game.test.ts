@@ -12,15 +12,17 @@ function src(): string {
   return dir;
 }
 
+// Tests use ids like `zz-sample` that no real game will take: the registry is a copy of the
+// real one, so a real id would already be registered.
 describe("newGame", () => {
   test("writes the game's files and registers it, keeping the registry sorted", async () => {
     const dir = src();
 
-    expect((await newGame(dir, "nyt-mini")).map((path) => path.slice(dir.length + 1))).toEqual([
-      "nyt-mini/index.ts",
-      "nyt-mini/parse.ts",
-      "nyt-mini/parse.test.ts",
-      "nyt-mini/fixtures/README.md",
+    expect((await newGame(dir, "zz-sample")).map((path) => path.slice(dir.length + 1))).toEqual([
+      "zz-sample/index.ts",
+      "zz-sample/parse.ts",
+      "zz-sample/parse.test.ts",
+      "zz-sample/fixtures/README.md",
       "registry.ts",
     ]);
     const registry = readFileSync(join(dir, "registry.ts"), "utf8");
@@ -32,11 +34,11 @@ describe("newGame", () => {
         ?.split(",")
         .map((name) => name.trim())
         .filter(Boolean) ?? [];
-    expect(imports).toContain('import nytMini from "./nyt-mini";');
+    expect(imports).toContain('import zzSample from "./zz-sample";');
     expect(imports).toEqual(imports.toSorted());
-    expect(list).toContain("nytMini");
+    expect(list).toContain("zzSample");
     expect(list).toEqual(list.toSorted());
-    expect(readFileSync(join(dir, "nyt-mini", "index.ts"), "utf8")).toContain('name: "Nyt Mini"');
+    expect(readFileSync(join(dir, "zz-sample", "index.ts"), "utf8")).toContain('name: "Zz Sample"');
   });
 
   test("writes files that pass the format check, however long the registry grows", async () => {
@@ -67,20 +69,24 @@ describe("newGame", () => {
     );
   });
 
-  test.each(["NytMini", "nyt_mini", "nyt--mini", "-mini", ""])("refuses the id %j", async (id) => {
-    const dir = src();
+  test.each(["ZzSample", "zz_sample", "zz--sample", "-sample", ""])(
+    "refuses the id %j",
+    async (id) => {
+      const dir = src();
+      const before = readFileSync(join(dir, "registry.ts"), "utf8");
 
-    await expect(newGame(dir, id)).rejects.toThrow("is not a game id");
-    expect(readFileSync(join(dir, "registry.ts"), "utf8")).not.toContain("mini");
-  });
+      await expect(newGame(dir, id)).rejects.toThrow("is not a game id");
+      expect(readFileSync(join(dir, "registry.ts"), "utf8")).toBe(before);
+    },
+  );
 
   test("refuses a game that already exists, and changes nothing", async () => {
     const dir = src();
-    await newGame(dir, "nyt-mini");
+    await newGame(dir, "zz-sample");
     const registry = readFileSync(join(dir, "registry.ts"), "utf8");
 
-    await expect(newGame(dir, "nyt-mini")).rejects.toThrow("nyt-mini already exists");
+    await expect(newGame(dir, "zz-sample")).rejects.toThrow("zz-sample already exists");
     expect(readFileSync(join(dir, "registry.ts"), "utf8")).toBe(registry);
-    expect(existsSync(join(dir, "nyt-mini", "fixtures"))).toBe(true);
+    expect(existsSync(join(dir, "zz-sample", "fixtures"))).toBe(true);
   });
 });

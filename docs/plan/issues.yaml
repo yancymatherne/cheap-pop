@@ -251,7 +251,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-096", "CH-098"]
+    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-035", "CH-096", "CH-098", "CH-104"]
     refs: []
     body: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results, small fixes from the M1 review. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -525,6 +525,16 @@ issues:
     refs: ["docs/research/05-features-and-ux.md"]
     body: "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour \u00d7 weekday later."
     done: ["Keyboard and screen-reader accessible", "Works in light and dark"]
+  - id: CH-104
+    title: "Fixes from the M2 review"
+    milestone: M3
+    labels: ["area:web", "area:games", "area:ingest", "type:chore"]
+    epic: "CH-026"
+    blocked_by: ["CH-099"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/research/07-game-catalog.md"]
+    body: "Leftovers from the M2 pre-release review, none blocking. Web: a game's leaderboard ranks a player with one result first, so list players under a minimum number of plays below the ranked ones (settle the minimum in research/06); say in the caption when fails are not averaged (Revealed); the caption's \"Lower is better, all time\" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`; say in the dry run's output that the store and aliases change and how to restore `data/`."
+    done: ["Check: on `pnpm dev`, a player with fewer plays than the minimum is listed below the ranked players on a game's page, and the browser tab shows the game's name", "Each item done or consciously declined in the pull request"]
   - id: CH-055
     title: "Game detail screen"
     milestone: M5

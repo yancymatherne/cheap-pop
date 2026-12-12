@@ -4,7 +4,7 @@ Share formats for the games the group plays, with real samples (December 2026) t
 
 ## Cross-cutting parsing rules (learned from samples)
 
-- **Formats change over time.** MapTap added an emoji after each round score sometime after mid-2026 web examples were posted. Parsers must be tolerant (take what they need, ignore extras) and versioned.
+- **Formats change over time.** MapTap added an emoji after each round score sometime after mid-2026 web examples were posted. Parsers must be tolerant: take what they need and ignore extras, so one parser reads old and new formats alike (MapTap's rounds with and without emoji, The Loop's old and new layouts).
 - **Dates come in many shapes:** `Dec 7th`, `September 3rd`, `December 7`, `Dec. 7, 2026`, `Dec 7, 2026`. Some include the year, some don't. Accept full and abbreviated months, with or without a period, with or without ordinal suffixes. When the year is missing, infer it from the message timestamp (careful around New Year).
 - **Whitespace is unreliable:** trailing spaces, runs of spaces (`T   I   G   H …`), blank lines, and WhatsApp may re-wrap lines. Normalize before matching.
 - **Emoji normalization:** strip variation selectors (U+FE0F) and compare base code points (`⬜️` vs `⬜`, `✅` vs `✔️`).
