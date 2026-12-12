@@ -234,8 +234,19 @@ Salvador Dalí: Dec 7 ✅
 🟢🟢🟢🟢⚪️
 ```
 
-- **Puzzle identity:** dated, no year. The day's subject (`Salvador Dalí`) goes in `meta.subject`.
-- **Result:** ✅ solved (❌ or similar presumably for fail; **needs sample**). Five circles, 🟢 vs ⚪: meaning **to confirm** (clues or links used vs unused? attempts?). This decides whether more green is better or worse.
+Fail (the only sample, December 2026):
+```
+THE LOOP
+Harpoon: Dec 12 ❌
+⚪️⚪️⚪️⚪️⚪️
+```
+
+- **Puzzle identity:** dated, no year. The day's subject (`Salvador Dalí`) goes in `meta.subject`. The link sometimes carries a puzzle number (`games/loop/265`); the date is used.
+- **Result:** ✅ solved, ❌ not solved. **The circles are attempts left** (confirmed by the owner, #49): 🟢🟢🟢🟢🟢 is right first time, 🟢⚪⚪⚪⚪ on the fifth attempt, ⚪⚪⚪⚪⚪ a fail. So `attempts` = 6 − greens for a solve, 5 for a fail.
+- **Layout:** older shares (September 2026) put the link on the circles line after a space; later ones put it on its own line or leave it out. A comment on the circles line is not part of the share.
+- **Score:** attempts, lower is better; a fail counts as 6, so it stays in the average.
+- **Points (provisional):** 100 for the first attempt, 20 fewer for each one after (20 on the fifth), 0 for a fail. **Perfect:** right first time (8 of 95). **Botch:** a fail (none in the chat's history).
+- **In the chat (Sep–Dec 2026):** 95 shares, all solved: 8 on the first attempt, 42 on the second, 20 on the third, 7 on the fourth, 7 on the fifth (11 older ones counted among these).
 
 ### Krillion
 
