@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { defineGame, games } from "@cheap-pop/games";
+import { defineGame, games, getGame } from "@cheap-pop/games";
 import { describe, expect, test } from "vitest";
 import { ingest, type IngestOptions } from "./ingest";
 
@@ -177,10 +177,11 @@ describe("ingest", () => {
   test("stops before changing data/ when the built files would leak", async () => {
     const { root, options } = setup();
     // A broken game that copies a phone number into the published score.
+    const geosports = getGame("geosports")!;
     const leaky = defineGame({
-      ...games[0]!,
+      ...geosports,
       parse: (text) =>
-        games[0]!.parse(text).map((share) => Object.assign(share, { raw: "+44 20 7946 0123" })), // leak-check: fake
+        geosports.parse(text).map((share) => Object.assign(share, { raw: "+44 20 7946 0123" })), // leak-check: fake
     });
 
     const outcome = await ingest(options({ dryRun: true, games: [leaky] }));

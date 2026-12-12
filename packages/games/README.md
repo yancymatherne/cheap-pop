@@ -21,6 +21,8 @@ This package runs in the browser as well as in the ingest CLI, so game code must
 
 ## Adding a game
 
+`pnpm new:game <game-id>` does steps 1 and 3 and writes a stub for step 2, a parser stub, a test file and a fixtures folder (`scripts/new-game.ts`). By hand:
+
 1. Create `src/<game-id>/`. The folder name is the game's permanent ID: lowercase, hyphen-separated, and never changed afterwards.
 2. In `index.ts`, default-export a definition:
 

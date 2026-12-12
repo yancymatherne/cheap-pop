@@ -1,6 +1,7 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { games } from "@cheap-pop/games";
 import { schemaForFile } from "@cheap-pop/schema";
 import { describe, expect, test } from "vitest";
 import { loadAliases } from "../aliases/aliases";
@@ -141,7 +142,8 @@ describe("buildData", () => {
         mergedInto: "p_mel002",
       },
     ]);
-    expect(manifest.games.map((game) => game.id)).toEqual(["geosports"]);
+    // Every registered game, whether or not it has results yet.
+    expect(manifest.games.map((game) => game.id)).toEqual(games.map((game) => game.id));
     expect(manifest).toMatchObject({
       kind: "manifest",
       gameResultYears: [2026],
