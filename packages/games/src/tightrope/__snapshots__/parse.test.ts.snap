@@ -1,0 +1,479 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tightrope > fixture comment-after.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 114,
+      "meta": {
+        "score": 2440,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 25,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "2440",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Oct. 25, 2026
+
+T I G H T R O P E
+✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉
+
+My Score: 2440",
+  ],
+}
+`;
+
+exports[`tightrope > fixture lost-on-last.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 117,
+      "meta": {
+        "score": 1240,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 13,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1240",
+      "rounds": [
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+      ],
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Sep. 13, 2026
+
+T I G H T R O P E
+💔 ✅ ✅ ✅ ✅ 💔 ✅ ✅ 💔 🤕
+
+My Score: 1240",
+  ],
+}
+`;
+
+exports[`tightrope > fixture lost-with-link.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 158,
+      "meta": {
+        "score": 990,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 17,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "990",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+      ],
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Sep. 17, 2026
+
+T I G H T R O P E
+✅ ✅ ✅ ✅ 💔 💔 ✅ 💔 ⎵ 🤕
+
+My Score: 990
+https://www.britannica.com/quiz/tightrope",
+  ],
+}
+`;
+
+exports[`tightrope > fixture no-date.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`tightrope > fixture no-title-no-blanks.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 68,
+      "meta": {
+        "score": 1990,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 11,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1990",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Sep. 11, 2026
+T I G H T R O P E
+✅ ✅ ✅ ✅ ✅ ✅ ✅ 💔 ✅ 🎉
+My Score: 1990",
+  ],
+}
+`;
+
+exports[`tightrope > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`tightrope > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 114,
+      "meta": {
+        "score": 2440,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 25,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "2440",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Oct. 25, 2026
+
+T I G H T R O P E
+✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉
+
+My Score: 2440",
+  ],
+}
+`;
+
+exports[`tightrope > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 115,
+      "meta": {
+        "score": 2160,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 11,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "2160",
+      "rounds": [
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Sep. 11, 2026
+
+T I G H T R O P E
+✅ ✅ ✅ ✅ ✅ ✅ ✅ 💔 ✅ 🎉
+
+My Score: 2160",
+  ],
+}
+`;
+
+exports[`tightrope > fixture with-geohistory.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 181,
+      "meta": {
+        "score": 1240,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 13,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1240",
+      "rounds": [
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "✅",
+        },
+        {
+          "tier": "💔",
+        },
+      ],
+      "solved": false,
+      "start": 64,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Sep. 13, 2026
+
+T I G H T R O P E
+💔 ✅ ✅ ✅ ✅ 💔 ✅ ✅ 💔 🤕
+
+My Score: 1240",
+  ],
+}
+`;
+
+exports[`tightrope > fixture zero.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 114,
+      "meta": {
+        "score": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 28,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "0",
+      "rounds": [
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "💔",
+        },
+        {
+          "tier": "💔",
+        },
+      ],
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Tightrope, a daily trivia game | Britannica
+
+Sep. 28, 2026
+
+T I G H T R O P E
+💔 💔 💔 ⎵ ⎵ ⎵ ⎵ ⎵ ⎵ 🤕
+
+My Score: 0",
+  ],
+}
+`;
