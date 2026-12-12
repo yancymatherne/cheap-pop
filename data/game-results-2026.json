@@ -95,6 +95,126 @@
     },
     {
       "date": "2026-09-10",
+      "game": "maptap",
+      "puzzle": "2026-09-10",
+      "player": "p_i9l9ys",
+      "raw": "884",
+      "points": 88.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 884
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "maptap",
+      "puzzle": "2026-09-10",
+      "player": "p_j7a6c7",
+      "raw": "738",
+      "points": 73.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 22,
+          "max": 100,
+          "tier": "😒"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 738
+      }
+    },
+    {
+      "date": "2026-09-10",
+      "game": "maptap",
+      "puzzle": "2026-09-10",
+      "player": "p_wt5wd9",
+      "raw": "865",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-09-10",
       "game": "revealed",
       "puzzle": "2026-09-10",
       "player": "p_i9l9ys",
@@ -389,6 +509,126 @@
     },
     {
       "date": "2026-09-11",
+      "game": "maptap",
+      "puzzle": "2026-09-11",
+      "player": "p_i9l9ys",
+      "raw": "869",
+      "points": 86.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 869
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "maptap",
+      "puzzle": "2026-09-11",
+      "player": "p_j7a6c7",
+      "raw": "651",
+      "points": 65.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 35,
+          "max": 100,
+          "tier": "🥶"
+        }
+      ],
+      "meta": {
+        "score": 651
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "maptap",
+      "puzzle": "2026-09-11",
+      "player": "p_wt5wd9",
+      "raw": "917",
+      "points": 91.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 917
+      }
+    },
+    {
+      "date": "2026-09-11",
       "game": "revealed",
       "puzzle": "2026-09-11",
       "player": "p_i9l9ys",
@@ -578,6 +818,46 @@
     },
     {
       "date": "2026-09-12",
+      "game": "maptap",
+      "puzzle": "2026-09-12",
+      "player": "p_i9l9ys",
+      "raw": "833",
+      "points": 83.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 64,
+          "max": 100,
+          "tier": "😐"
+        }
+      ],
+      "meta": {
+        "score": 833
+      }
+    },
+    {
+      "date": "2026-09-12",
       "game": "revealed",
       "puzzle": "2026-09-12",
       "player": "p_i9l9ys",
@@ -691,6 +971,86 @@
       ],
       "meta": {
         "score": 888
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "maptap",
+      "puzzle": "2026-09-13",
+      "player": "p_i9l9ys",
+      "raw": "801",
+      "points": 80.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 66,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 801
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "game": "maptap",
+      "puzzle": "2026-09-13",
+      "player": "p_j7a6c7",
+      "raw": "793",
+      "points": 79.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 63,
+          "max": 100,
+          "tier": "😐"
+        }
+      ],
+      "meta": {
+        "score": 793
       }
     },
     {
@@ -925,6 +1285,86 @@
       ],
       "meta": {
         "score": 516
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "maptap",
+      "puzzle": "2026-09-14",
+      "player": "p_i9l9ys",
+      "raw": "899",
+      "points": 89.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 899
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "game": "maptap",
+      "puzzle": "2026-09-14",
+      "player": "p_wt5wd9",
+      "raw": "929",
+      "points": 92.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 929
       }
     },
     {
@@ -1219,6 +1659,86 @@
       ],
       "meta": {
         "score": 716
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "maptap",
+      "puzzle": "2026-09-15",
+      "player": "p_i9l9ys",
+      "raw": "828",
+      "points": 82.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 828
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "maptap",
+      "puzzle": "2026-09-15",
+      "player": "p_wt5wd9",
+      "raw": "883",
+      "points": 88.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 883
       }
     },
     {
@@ -1661,6 +2181,126 @@
     },
     {
       "date": "2026-09-16",
+      "game": "maptap",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "847",
+      "points": 84.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 847
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "maptap",
+      "puzzle": "2026-09-16",
+      "player": "p_j7a6c7",
+      "raw": "839",
+      "points": 83.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 839
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "maptap",
+      "puzzle": "2026-09-16",
+      "player": "p_wt5wd9",
+      "raw": "910",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-09-16",
       "game": "revealed",
       "puzzle": "2026-09-16",
       "player": "p_i9l9ys",
@@ -2054,6 +2694,86 @@
     },
     {
       "date": "2026-09-17",
+      "game": "maptap",
+      "puzzle": "2026-09-17",
+      "player": "p_i9l9ys",
+      "raw": "935",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "maptap",
+      "puzzle": "2026-09-17",
+      "player": "p_wt5wd9",
+      "raw": "895",
+      "points": 89.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 77,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 895
+      }
+    },
+    {
+      "date": "2026-09-17",
       "game": "revealed",
       "puzzle": "2026-09-17",
       "player": "p_i9l9ys",
@@ -2384,6 +3104,86 @@
     },
     {
       "date": "2026-09-18",
+      "game": "maptap",
+      "puzzle": "2026-09-18",
+      "player": "p_i9l9ys",
+      "raw": "922",
+      "points": 92.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 922
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "maptap",
+      "puzzle": "2026-09-18",
+      "player": "p_j7a6c7",
+      "raw": "809",
+      "points": 80.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        }
+      ],
+      "meta": {
+        "score": 809
+      }
+    },
+    {
+      "date": "2026-09-18",
       "game": "revealed",
       "puzzle": "2026-09-18",
       "player": "p_i9l9ys",
@@ -2678,6 +3478,126 @@
     },
     {
       "date": "2026-09-19",
+      "game": "maptap",
+      "puzzle": "2026-09-19",
+      "player": "p_i9l9ys",
+      "raw": "876",
+      "points": 87.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 876
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "maptap",
+      "puzzle": "2026-09-19",
+      "player": "p_j7a6c7",
+      "raw": "856",
+      "points": 85.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 856
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "maptap",
+      "puzzle": "2026-09-19",
+      "player": "p_wt5wd9",
+      "raw": "898",
+      "points": 89.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🤗"
+        }
+      ],
+      "meta": {
+        "score": 898
+      }
+    },
+    {
+      "date": "2026-09-19",
       "game": "revealed",
       "puzzle": "2026-09-19",
       "player": "p_i9l9ys",
@@ -2923,6 +3843,86 @@
       ],
       "meta": {
         "score": 679
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "maptap",
+      "puzzle": "2026-09-20",
+      "player": "p_i9l9ys",
+      "raw": "828",
+      "points": 82.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 77,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 828
+      }
+    },
+    {
+      "date": "2026-09-20",
+      "game": "maptap",
+      "puzzle": "2026-09-20",
+      "player": "p_j7a6c7",
+      "raw": "735",
+      "points": 73.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 72,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 72,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 735
       }
     },
     {
@@ -3202,6 +4202,126 @@
       ],
       "meta": {
         "score": 781
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "maptap",
+      "puzzle": "2026-09-21",
+      "player": "p_i9l9ys",
+      "raw": "866",
+      "points": 86.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 866
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "maptap",
+      "puzzle": "2026-09-21",
+      "player": "p_j7a6c7",
+      "raw": "797",
+      "points": 79.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 70,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 797
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "maptap",
+      "puzzle": "2026-09-21",
+      "player": "p_w0t129",
+      "raw": "889",
+      "points": 88.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 889
       }
     },
     {
@@ -3542,6 +4662,126 @@
     },
     {
       "date": "2026-09-22",
+      "game": "maptap",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "902",
+      "points": 90.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 902
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "maptap",
+      "puzzle": "2026-09-22",
+      "player": "p_j7a6c7",
+      "raw": "720",
+      "points": 72,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 39,
+          "max": 100,
+          "tier": "🙈"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 720
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "maptap",
+      "puzzle": "2026-09-22",
+      "player": "p_wt5wd9",
+      "raw": "940",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 940
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "revealed",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -3836,6 +5076,86 @@
     },
     {
       "date": "2026-09-23",
+      "game": "maptap",
+      "puzzle": "2026-09-23",
+      "player": "p_i9l9ys",
+      "raw": "778",
+      "points": 77.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 59,
+          "max": 100,
+          "tier": "😔"
+        }
+      ],
+      "meta": {
+        "score": 778
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "maptap",
+      "puzzle": "2026-09-23",
+      "player": "p_j7a6c7",
+      "raw": "810",
+      "points": 81,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 53,
+          "max": 100,
+          "tier": "😔"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 810
+      }
+    },
+    {
+      "date": "2026-09-23",
       "game": "revealed",
       "puzzle": "2026-09-23",
       "player": "p_i9l9ys",
@@ -3995,6 +5315,46 @@
     },
     {
       "date": "2026-09-24",
+      "game": "maptap",
+      "puzzle": "2026-09-24",
+      "player": "p_i9l9ys",
+      "raw": "762",
+      "points": 76.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 72,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 66,
+          "max": 100,
+          "tier": "🤫"
+        }
+      ],
+      "meta": {
+        "score": 762
+      }
+    },
+    {
+      "date": "2026-09-24",
       "game": "revealed",
       "puzzle": "2026-09-24",
       "player": "p_i9l9ys",
@@ -4108,6 +5468,126 @@
       ],
       "meta": {
         "score": 883
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "maptap",
+      "puzzle": "2026-09-25",
+      "player": "p_i9l9ys",
+      "raw": "895",
+      "points": 89.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 70,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 895
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "maptap",
+      "puzzle": "2026-09-25",
+      "player": "p_j7a6c7",
+      "raw": "892",
+      "points": 89.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🤨"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 892
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "maptap",
+      "puzzle": "2026-09-25",
+      "player": "p_wt5wd9",
+      "raw": "913",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 913
       }
     },
     {
@@ -4289,6 +5769,126 @@
     },
     {
       "date": "2026-09-26",
+      "game": "maptap",
+      "puzzle": "2026-09-26",
+      "player": "p_i9l9ys",
+      "raw": "917",
+      "points": 91.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 917
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "maptap",
+      "puzzle": "2026-09-26",
+      "player": "p_j7a6c7",
+      "raw": "795",
+      "points": 79.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 56,
+          "max": 100,
+          "tier": "🤫"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 795
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "maptap",
+      "puzzle": "2026-09-26",
+      "player": "p_wt5wd9",
+      "raw": "938",
+      "points": 93.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 938
+      }
+    },
+    {
+      "date": "2026-09-26",
       "game": "revealed",
       "puzzle": "2026-09-26",
       "player": "p_i9l9ys",
@@ -4463,6 +6063,46 @@
     },
     {
       "date": "2026-09-27",
+      "game": "maptap",
+      "puzzle": "2026-09-27",
+      "player": "p_i9l9ys",
+      "raw": "916",
+      "points": 91.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 916
+      }
+    },
+    {
+      "date": "2026-09-27",
       "game": "revealed",
       "puzzle": "2026-09-27",
       "player": "p_i9l9ys",
@@ -4576,6 +6216,126 @@
       ],
       "meta": {
         "score": 825
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "maptap",
+      "puzzle": "2026-09-28",
+      "player": "p_i9l9ys",
+      "raw": "901",
+      "points": 90.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 901
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "maptap",
+      "puzzle": "2026-09-28",
+      "player": "p_w0t129",
+      "raw": "765",
+      "points": 76.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 77,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 51,
+          "max": 100,
+          "tier": "🫣"
+        }
+      ],
+      "meta": {
+        "score": 765
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "maptap",
+      "puzzle": "2026-09-28",
+      "player": "p_wt5wd9",
+      "raw": "933",
+      "points": 93.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 933
       }
     },
     {
@@ -4799,6 +6559,126 @@
     },
     {
       "date": "2026-09-29",
+      "game": "maptap",
+      "puzzle": "2026-09-29",
+      "player": "p_i9l9ys",
+      "raw": "838",
+      "points": 83.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 838
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "maptap",
+      "puzzle": "2026-09-29",
+      "player": "p_j7a6c7",
+      "raw": "843",
+      "points": 84.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 843
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "maptap",
+      "puzzle": "2026-09-29",
+      "player": "p_w0t129",
+      "raw": "709",
+      "points": 70.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 60,
+          "max": 100,
+          "tier": "🤫"
+        },
+        {
+          "value": 61,
+          "max": 100,
+          "tier": "🤨"
+        }
+      ],
+      "meta": {
+        "score": 709
+      }
+    },
+    {
+      "date": "2026-09-29",
       "game": "revealed",
       "puzzle": "2026-09-29",
       "player": "p_i9l9ys",
@@ -4973,6 +6853,46 @@
     },
     {
       "date": "2026-09-30",
+      "game": "maptap",
+      "puzzle": "2026-09-30",
+      "player": "p_i9l9ys",
+      "raw": "886",
+      "points": 88.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 886
+      }
+    },
+    {
+      "date": "2026-09-30",
       "game": "revealed",
       "puzzle": "2026-09-30",
       "player": "p_i9l9ys",
@@ -5056,6 +6976,46 @@
       ],
       "meta": {
         "score": 922
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "game": "maptap",
+      "puzzle": "2026-10-01",
+      "player": "p_i9l9ys",
+      "raw": "784",
+      "points": 78.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 784
       }
     },
     {
@@ -5176,6 +7136,86 @@
       ],
       "meta": {
         "score": 650
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "maptap",
+      "puzzle": "2026-10-02",
+      "player": "p_i9l9ys",
+      "raw": "907",
+      "points": 90.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 907
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "maptap",
+      "puzzle": "2026-10-02",
+      "player": "p_j7a6c7",
+      "raw": "888",
+      "points": 88.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 888
       }
     },
     {
@@ -5425,6 +7465,86 @@
       ],
       "meta": {
         "score": 738
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "maptap",
+      "puzzle": "2026-10-03",
+      "player": "p_i9l9ys",
+      "raw": "947",
+      "points": 94.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 947
+      }
+    },
+    {
+      "date": "2026-10-03",
+      "game": "maptap",
+      "puzzle": "2026-10-03",
+      "player": "p_j7a6c7",
+      "raw": "900",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 900
       }
     },
     {
@@ -5719,6 +7839,126 @@
       ],
       "meta": {
         "score": 639
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "maptap",
+      "puzzle": "2026-10-04",
+      "player": "p_i9l9ys",
+      "raw": "863",
+      "points": 86.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 863
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "maptap",
+      "puzzle": "2026-10-04",
+      "player": "p_j7a6c7",
+      "raw": "573",
+      "points": 57.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 11,
+          "max": 100,
+          "tier": "😱"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        }
+      ],
+      "meta": {
+        "score": 573
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "maptap",
+      "puzzle": "2026-10-04",
+      "player": "p_wt5wd9",
+      "raw": "634",
+      "points": 63.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 52,
+          "max": 100,
+          "tier": "😔"
+        },
+        {
+          "value": 32,
+          "max": 100,
+          "tier": "🧊"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 634
       }
     },
     {
@@ -6028,6 +8268,86 @@
       ],
       "meta": {
         "score": 694
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "maptap",
+      "puzzle": "2026-10-05",
+      "player": "p_i9l9ys",
+      "raw": "883",
+      "points": 88.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 72,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 883
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "maptap",
+      "puzzle": "2026-10-05",
+      "player": "p_j7a6c7",
+      "raw": "786",
+      "points": 78.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 53,
+          "max": 100,
+          "tier": "😟"
+        }
+      ],
+      "meta": {
+        "score": 786
       }
     },
     {
@@ -6398,6 +8718,166 @@
     },
     {
       "date": "2026-10-06",
+      "game": "maptap",
+      "puzzle": "2026-10-06",
+      "player": "p_i9l9ys",
+      "raw": "900",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🤗"
+        }
+      ],
+      "meta": {
+        "score": 900
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "maptap",
+      "puzzle": "2026-10-06",
+      "player": "p_j7a6c7",
+      "raw": "938",
+      "points": 93.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 938
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "maptap",
+      "puzzle": "2026-10-06",
+      "player": "p_w0t129",
+      "raw": "695",
+      "points": 69.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 45,
+          "max": 100,
+          "tier": "😞"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 49,
+          "max": 100,
+          "tier": "😕"
+        }
+      ],
+      "meta": {
+        "score": 695
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "maptap",
+      "puzzle": "2026-10-06",
+      "player": "p_wt5wd9",
+      "raw": "915",
+      "points": 91.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 915
+      }
+    },
+    {
+      "date": "2026-10-06",
       "game": "revealed",
       "puzzle": "2026-10-06",
       "player": "p_i9l9ys",
@@ -6685,6 +9165,86 @@
       ],
       "meta": {
         "score": 701
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "maptap",
+      "puzzle": "2026-10-07",
+      "player": "p_i9l9ys",
+      "raw": "809",
+      "points": 80.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 67,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 809
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "maptap",
+      "puzzle": "2026-10-07",
+      "player": "p_j7a6c7",
+      "raw": "806",
+      "points": 80.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 48,
+          "max": 100,
+          "tier": "😨"
+        }
+      ],
+      "meta": {
+        "score": 806
       }
     },
     {
@@ -6978,6 +9538,86 @@
       ],
       "meta": {
         "score": 760
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "maptap",
+      "puzzle": "2026-10-08",
+      "player": "p_i9l9ys",
+      "raw": "900",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 900
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "maptap",
+      "puzzle": "2026-10-08",
+      "player": "p_j7a6c7",
+      "raw": "896",
+      "points": 89.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 896
       }
     },
     {
@@ -7306,6 +9946,86 @@
     },
     {
       "date": "2026-10-09",
+      "game": "maptap",
+      "puzzle": "2026-10-09",
+      "player": "p_i9l9ys",
+      "raw": "935",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "maptap",
+      "puzzle": "2026-10-09",
+      "player": "p_j7a6c7",
+      "raw": "697",
+      "points": 69.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 40,
+          "max": 100,
+          "tier": "😪"
+        }
+      ],
+      "meta": {
+        "score": 697
+      }
+    },
+    {
+      "date": "2026-10-09",
       "game": "revealed",
       "puzzle": "2026-10-09",
       "player": "p_i9l9ys",
@@ -7613,6 +10333,86 @@
     },
     {
       "date": "2026-10-10",
+      "game": "maptap",
+      "puzzle": "2026-10-10",
+      "player": "p_i9l9ys",
+      "raw": "840",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 71,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 840
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "game": "maptap",
+      "puzzle": "2026-10-10",
+      "player": "p_j7a6c7",
+      "raw": "803",
+      "points": 80.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🤗"
+        }
+      ],
+      "meta": {
+        "score": 803
+      }
+    },
+    {
+      "date": "2026-10-10",
       "game": "revealed",
       "puzzle": "2026-10-10",
       "player": "p_i9l9ys",
@@ -7843,6 +10643,46 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "game": "maptap",
+      "puzzle": "2026-10-11",
+      "player": "p_i9l9ys",
+      "raw": "890",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 890
       }
     },
     {
@@ -8204,6 +11044,126 @@
     },
     {
       "date": "2026-10-12",
+      "game": "maptap",
+      "puzzle": "2026-10-12",
+      "player": "p_i9l9ys",
+      "raw": "928",
+      "points": 92.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 928
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "maptap",
+      "puzzle": "2026-10-12",
+      "player": "p_j7a6c7",
+      "raw": "698",
+      "points": 69.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 29,
+          "max": 100,
+          "tier": "❄"
+        }
+      ],
+      "meta": {
+        "score": 698
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "maptap",
+      "puzzle": "2026-10-12",
+      "player": "p_w0t129",
+      "raw": "630",
+      "points": 63,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 17,
+          "max": 100,
+          "tier": "😵"
+        }
+      ],
+      "meta": {
+        "score": 630
+      }
+    },
+    {
+      "date": "2026-10-12",
       "game": "revealed",
       "puzzle": "2026-10-12",
       "player": "p_i9l9ys",
@@ -8536,6 +11496,126 @@
       ],
       "meta": {
         "score": 590
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "maptap",
+      "puzzle": "2026-10-13",
+      "player": "p_i9l9ys",
+      "raw": "874",
+      "points": 87.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 66,
+          "max": 100,
+          "tier": "😐"
+        }
+      ],
+      "meta": {
+        "score": 874
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "maptap",
+      "puzzle": "2026-10-13",
+      "player": "p_j7a6c7",
+      "raw": "824",
+      "points": 82.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 824
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "maptap",
+      "puzzle": "2026-10-13",
+      "player": "p_w0t129",
+      "raw": "727",
+      "points": 72.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 54,
+          "max": 100,
+          "tier": "🤫"
+        }
+      ],
+      "meta": {
+        "score": 727
       }
     },
     {
@@ -8961,6 +12041,126 @@
       ],
       "meta": {
         "score": 607
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "maptap",
+      "puzzle": "2026-10-14",
+      "player": "p_i9l9ys",
+      "raw": "910",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "maptap",
+      "puzzle": "2026-10-14",
+      "player": "p_j7a6c7",
+      "raw": "852",
+      "points": 85.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 852
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "maptap",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "802",
+      "points": 80.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 802
       }
     },
     {
@@ -9406,6 +12606,126 @@
     },
     {
       "date": "2026-10-15",
+      "game": "maptap",
+      "puzzle": "2026-10-15",
+      "player": "p_i9l9ys",
+      "raw": "867",
+      "points": 86.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 63,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 867
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "maptap",
+      "puzzle": "2026-10-15",
+      "player": "p_j7a6c7",
+      "raw": "831",
+      "points": 83.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 56,
+          "max": 100,
+          "tier": "🫣"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 64,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 831
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "maptap",
+      "puzzle": "2026-10-15",
+      "player": "p_w0t129",
+      "raw": "862",
+      "points": 86.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 862
+      }
+    },
+    {
+      "date": "2026-10-15",
       "game": "revealed",
       "puzzle": "2026-10-15",
       "player": "p_i9l9ys",
@@ -9805,6 +13125,126 @@
     },
     {
       "date": "2026-10-16",
+      "game": "maptap",
+      "puzzle": "2026-10-16",
+      "player": "p_i9l9ys",
+      "raw": "929",
+      "points": 92.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 929
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "maptap",
+      "puzzle": "2026-10-16",
+      "player": "p_j7a6c7",
+      "raw": "914",
+      "points": 91.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 914
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "maptap",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "828",
+      "points": 82.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 65,
+          "max": 100,
+          "tier": "😐"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 828
+      }
+    },
+    {
+      "date": "2026-10-16",
       "game": "revealed",
       "puzzle": "2026-10-16",
       "player": "p_i9l9ys",
@@ -10114,6 +13554,86 @@
     },
     {
       "date": "2026-10-17",
+      "game": "maptap",
+      "puzzle": "2026-10-17",
+      "player": "p_i9l9ys",
+      "raw": "914",
+      "points": 91.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 914
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "maptap",
+      "puzzle": "2026-10-17",
+      "player": "p_j7a6c7",
+      "raw": "916",
+      "points": 91.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 916
+      }
+    },
+    {
+      "date": "2026-10-17",
       "game": "revealed",
       "puzzle": "2026-10-17",
       "player": "p_i9l9ys",
@@ -10404,6 +13924,86 @@
       ],
       "meta": {
         "score": 862
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "maptap",
+      "puzzle": "2026-10-18",
+      "player": "p_i9l9ys",
+      "raw": "856",
+      "points": 85.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 856
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "maptap",
+      "puzzle": "2026-10-18",
+      "player": "p_j7a6c7",
+      "raw": "809",
+      "points": 80.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 64,
+          "max": 100,
+          "tier": "😑"
+        }
+      ],
+      "meta": {
+        "score": 809
       }
     },
     {
@@ -10792,6 +14392,86 @@
     },
     {
       "date": "2026-10-19",
+      "game": "maptap",
+      "puzzle": "2026-10-19",
+      "player": "p_i9l9ys",
+      "raw": "955",
+      "points": 95.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 955
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "maptap",
+      "puzzle": "2026-10-19",
+      "player": "p_j7a6c7",
+      "raw": "853",
+      "points": 85.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 853
+      }
+    },
+    {
+      "date": "2026-10-19",
       "game": "revealed",
       "puzzle": "2026-10-19",
       "player": "p_i9l9ys",
@@ -11170,6 +14850,126 @@
       ],
       "meta": {
         "score": 939
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "maptap",
+      "puzzle": "2026-10-20",
+      "player": "p_i9l9ys",
+      "raw": "919",
+      "points": 91.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 919
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "maptap",
+      "puzzle": "2026-10-20",
+      "player": "p_j7a6c7",
+      "raw": "911",
+      "points": 91.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 911
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "maptap",
+      "puzzle": "2026-10-20",
+      "player": "p_w0t129",
+      "raw": "849",
+      "points": 84.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 67,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 849
       }
     },
     {
@@ -11615,6 +15415,126 @@
     },
     {
       "date": "2026-10-21",
+      "game": "maptap",
+      "puzzle": "2026-10-21",
+      "player": "p_i9l9ys",
+      "raw": "874",
+      "points": 87.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 874
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "maptap",
+      "puzzle": "2026-10-21",
+      "player": "p_j7a6c7",
+      "raw": "839",
+      "points": 83.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 839
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "maptap",
+      "puzzle": "2026-10-21",
+      "player": "p_w0t129",
+      "raw": "759",
+      "points": 75.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 46,
+          "max": 100,
+          "tier": "😨"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🤨"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 759
+      }
+    },
+    {
+      "date": "2026-10-21",
       "game": "revealed",
       "puzzle": "2026-10-21",
       "player": "p_i9l9ys",
@@ -11847,6 +15767,46 @@
       ],
       "meta": {
         "score": 691
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "game": "maptap",
+      "puzzle": "2026-10-22",
+      "player": "p_i9l9ys",
+      "raw": "943",
+      "points": 94.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 943
       }
     },
     {
@@ -12174,6 +16134,126 @@
       ],
       "meta": {
         "score": 830
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "maptap",
+      "puzzle": "2026-10-23",
+      "player": "p_i9l9ys",
+      "raw": "933",
+      "points": 93.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 933
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "maptap",
+      "puzzle": "2026-10-23",
+      "player": "p_j7a6c7",
+      "raw": "878",
+      "points": 87.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 878
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "maptap",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "842",
+      "points": 84.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 77,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 842
       }
     },
     {
@@ -12529,6 +16609,86 @@
     },
     {
       "date": "2026-10-24",
+      "game": "maptap",
+      "puzzle": "2026-10-24",
+      "player": "p_i9l9ys",
+      "raw": "731",
+      "points": 73.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 13,
+          "max": 100,
+          "tier": "🤢"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 56,
+          "max": 100,
+          "tier": "😶"
+        }
+      ],
+      "meta": {
+        "score": 731
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "maptap",
+      "puzzle": "2026-10-24",
+      "player": "p_j7a6c7",
+      "raw": "824",
+      "points": 82.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 69,
+          "max": 100,
+          "tier": "🙃"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 824
+      }
+    },
+    {
+      "date": "2026-10-24",
       "game": "revealed",
       "puzzle": "2026-10-24",
       "player": "p_i9l9ys",
@@ -12802,6 +16962,46 @@
     },
     {
       "date": "2026-10-25",
+      "game": "maptap",
+      "puzzle": "2026-10-25",
+      "player": "p_i9l9ys",
+      "raw": "896",
+      "points": 89.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 896
+      }
+    },
+    {
+      "date": "2026-10-25",
       "game": "revealed",
       "puzzle": "2026-10-25",
       "player": "p_i9l9ys",
@@ -13039,6 +17239,86 @@
     },
     {
       "date": "2026-10-26",
+      "game": "maptap",
+      "puzzle": "2026-10-26",
+      "player": "p_i9l9ys",
+      "raw": "654",
+      "points": 65.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 55,
+          "max": 100,
+          "tier": "😟"
+        },
+        {
+          "value": 40,
+          "max": 100,
+          "tier": "😶"
+        }
+      ],
+      "meta": {
+        "score": 654
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "maptap",
+      "puzzle": "2026-10-26",
+      "player": "p_j7a6c7",
+      "raw": "680",
+      "points": 68,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 41,
+          "max": 100,
+          "tier": "😪"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 51,
+          "max": 100,
+          "tier": "🫣"
+        }
+      ],
+      "meta": {
+        "score": 680
+      }
+    },
+    {
+      "date": "2026-10-26",
       "game": "revealed",
       "puzzle": "2026-10-26",
       "player": "p_i9l9ys",
@@ -13243,6 +17523,46 @@
     },
     {
       "date": "2026-10-27",
+      "game": "maptap",
+      "puzzle": "2026-10-27",
+      "player": "p_i9l9ys",
+      "raw": "906",
+      "points": 90.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 906
+      }
+    },
+    {
+      "date": "2026-10-27",
       "game": "revealed",
       "puzzle": "2026-10-27",
       "player": "p_i9l9ys",
@@ -13390,6 +17710,46 @@
     },
     {
       "date": "2026-10-28",
+      "game": "maptap",
+      "puzzle": "2026-10-28",
+      "player": "p_i9l9ys",
+      "raw": "887",
+      "points": 88.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 887
+      }
+    },
+    {
+      "date": "2026-10-28",
       "game": "revealed",
       "puzzle": "2026-10-28",
       "player": "p_i9l9ys",
@@ -13533,6 +17893,46 @@
       ],
       "meta": {
         "score": 979
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "game": "maptap",
+      "puzzle": "2026-10-29",
+      "player": "p_i9l9ys",
+      "raw": "860",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "😁"
+        }
+      ],
+      "meta": {
+        "score": 860
       }
     },
     {
@@ -13770,6 +18170,86 @@
       ],
       "meta": {
         "score": 783
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "maptap",
+      "puzzle": "2026-10-30",
+      "player": "p_i9l9ys",
+      "raw": "877",
+      "points": 87.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 877
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "maptap",
+      "puzzle": "2026-10-30",
+      "player": "p_j7a6c7",
+      "raw": "790",
+      "points": 79,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 61,
+          "max": 100,
+          "tier": "🤨"
+        }
+      ],
+      "meta": {
+        "score": 790
       }
     },
     {
@@ -14154,6 +18634,126 @@
       ],
       "meta": {
         "score": 845
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "maptap",
+      "puzzle": "2026-10-31",
+      "player": "p_i9l9ys",
+      "raw": "947",
+      "points": 94.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 947
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "maptap",
+      "puzzle": "2026-10-31",
+      "player": "p_j7a6c7",
+      "raw": "912",
+      "points": 91.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 912
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "maptap",
+      "puzzle": "2026-10-31",
+      "player": "p_w0t129",
+      "raw": "873",
+      "points": 87.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 873
       }
     },
     {
@@ -14593,6 +19193,126 @@
     },
     {
       "date": "2026-11-01",
+      "game": "maptap",
+      "puzzle": "2026-11-01",
+      "player": "p_i9l9ys",
+      "raw": "878",
+      "points": 87.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 878
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "maptap",
+      "puzzle": "2026-11-01",
+      "player": "p_j7a6c7",
+      "raw": "846",
+      "points": 84.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "💫"
+        }
+      ],
+      "meta": {
+        "score": 846
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "maptap",
+      "puzzle": "2026-11-01",
+      "player": "p_w0t129",
+      "raw": "719",
+      "points": 71.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 50,
+          "max": 100,
+          "tier": "🫣"
+        }
+      ],
+      "meta": {
+        "score": 719
+      }
+    },
+    {
+      "date": "2026-11-01",
       "game": "revealed",
       "puzzle": "2026-11-01",
       "player": "p_j7a6c7",
@@ -14913,6 +19633,126 @@
       ],
       "meta": {
         "score": 774
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "maptap",
+      "puzzle": "2026-11-02",
+      "player": "p_i9l9ys",
+      "raw": "939",
+      "points": 93.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 939
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "maptap",
+      "puzzle": "2026-11-02",
+      "player": "p_j7a6c7",
+      "raw": "903",
+      "points": 90.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🫢"
+        }
+      ],
+      "meta": {
+        "score": 903
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "maptap",
+      "puzzle": "2026-11-02",
+      "player": "p_w0t129",
+      "raw": "890",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 74,
+          "max": 100,
+          "tier": "🙃"
+        }
+      ],
+      "meta": {
+        "score": 890
       }
     },
     {
@@ -15264,6 +20104,86 @@
       ],
       "meta": {
         "score": 877
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "maptap",
+      "puzzle": "2026-11-03",
+      "player": "p_i9l9ys",
+      "raw": "910",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "maptap",
+      "puzzle": "2026-11-03",
+      "player": "p_j7a6c7",
+      "raw": "795",
+      "points": 79.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 48,
+          "max": 100,
+          "tier": "😟"
+        }
+      ],
+      "meta": {
+        "score": 795
       }
     },
     {
@@ -15694,6 +20614,126 @@
     },
     {
       "date": "2026-11-04",
+      "game": "maptap",
+      "puzzle": "2026-11-04",
+      "player": "p_i9l9ys",
+      "raw": "952",
+      "points": 95.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 952
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "maptap",
+      "puzzle": "2026-11-04",
+      "player": "p_j7a6c7",
+      "raw": "865",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 58,
+          "max": 100,
+          "tier": "🤨"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "maptap",
+      "puzzle": "2026-11-04",
+      "player": "p_w0t129",
+      "raw": "881",
+      "points": 88.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 77,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 881
+      }
+    },
+    {
+      "date": "2026-11-04",
       "game": "revealed",
       "puzzle": "2026-11-04",
       "player": "p_i9l9ys",
@@ -15994,6 +21034,86 @@
     },
     {
       "date": "2026-11-05",
+      "game": "maptap",
+      "puzzle": "2026-11-05",
+      "player": "p_i9l9ys",
+      "raw": "889",
+      "points": 88.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 70,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        }
+      ],
+      "meta": {
+        "score": 889
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "game": "maptap",
+      "puzzle": "2026-11-05",
+      "player": "p_j7a6c7",
+      "raw": "852",
+      "points": 85.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 70,
+          "max": 100,
+          "tier": "😁"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 852
+      }
+    },
+    {
+      "date": "2026-11-05",
       "game": "revealed",
       "puzzle": "2026-11-05",
       "player": "p_i9l9ys",
@@ -16284,6 +21404,86 @@
       ],
       "meta": {
         "score": 741
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "maptap",
+      "puzzle": "2026-11-06",
+      "player": "p_i9l9ys",
+      "raw": "784",
+      "points": 78.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 65,
+          "max": 100,
+          "tier": "😐"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 53,
+          "max": 100,
+          "tier": "😴"
+        }
+      ],
+      "meta": {
+        "score": 784
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "maptap",
+      "puzzle": "2026-11-06",
+      "player": "p_j7a6c7",
+      "raw": "782",
+      "points": 78.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 60,
+          "max": 100,
+          "tier": "🤫"
+        },
+        {
+          "value": 56,
+          "max": 100,
+          "tier": "🫣"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🙂"
+        }
+      ],
+      "meta": {
+        "score": 782
       }
     },
     {
@@ -16582,6 +21782,86 @@
     },
     {
       "date": "2026-11-07",
+      "game": "maptap",
+      "puzzle": "2026-11-07",
+      "player": "p_i9l9ys",
+      "raw": "904",
+      "points": 90.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 904
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "game": "maptap",
+      "puzzle": "2026-11-07",
+      "player": "p_j7a6c7",
+      "raw": "840",
+      "points": 84,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 840
+      }
+    },
+    {
+      "date": "2026-11-07",
       "game": "revealed",
       "puzzle": "2026-11-07",
       "player": "p_i9l9ys",
@@ -16864,6 +22144,86 @@
     },
     {
       "date": "2026-11-08",
+      "game": "maptap",
+      "puzzle": "2026-11-08",
+      "player": "p_i9l9ys",
+      "raw": "949",
+      "points": 94.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        }
+      ],
+      "meta": {
+        "score": 949
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "maptap",
+      "puzzle": "2026-11-08",
+      "player": "p_j7a6c7",
+      "raw": "903",
+      "points": 90.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 903
+      }
+    },
+    {
+      "date": "2026-11-08",
       "game": "revealed",
       "puzzle": "2026-11-08",
       "player": "p_i9l9ys",
@@ -17112,6 +22472,86 @@
       ],
       "meta": {
         "score": 901
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "maptap",
+      "puzzle": "2026-11-09",
+      "player": "p_i9l9ys",
+      "raw": "867",
+      "points": 86.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 867
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "maptap",
+      "puzzle": "2026-11-09",
+      "player": "p_j7a6c7",
+      "raw": "889",
+      "points": 88.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "✨"
+        }
+      ],
+      "meta": {
+        "score": 889
       }
     },
     {
@@ -17410,6 +22850,86 @@
     },
     {
       "date": "2026-11-10",
+      "game": "maptap",
+      "puzzle": "2026-11-10",
+      "player": "p_i9l9ys",
+      "raw": "911",
+      "points": 91.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 911
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "maptap",
+      "puzzle": "2026-11-10",
+      "player": "p_j7a6c7",
+      "raw": "903",
+      "points": 90.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 903
+      }
+    },
+    {
+      "date": "2026-11-10",
       "game": "revealed",
       "puzzle": "2026-11-10",
       "player": "p_i9l9ys",
@@ -17699,6 +23219,86 @@
       ],
       "meta": {
         "score": 880
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "maptap",
+      "puzzle": "2026-11-11",
+      "player": "p_i9l9ys",
+      "raw": "859",
+      "points": 85.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 73,
+          "max": 100,
+          "tier": "🤗"
+        }
+      ],
+      "meta": {
+        "score": 859
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "maptap",
+      "puzzle": "2026-11-11",
+      "player": "p_j7a6c7",
+      "raw": "704",
+      "points": 70.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 17,
+          "max": 100,
+          "tier": "😵"
+        }
+      ],
+      "meta": {
+        "score": 704
       }
     },
     {
@@ -18087,6 +23687,86 @@
     },
     {
       "date": "2026-11-12",
+      "game": "maptap",
+      "puzzle": "2026-11-12",
+      "player": "p_i9l9ys",
+      "raw": "896",
+      "points": 89.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🙂"
+        }
+      ],
+      "meta": {
+        "score": 896
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "maptap",
+      "puzzle": "2026-11-12",
+      "player": "p_j7a6c7",
+      "raw": "851",
+      "points": 85.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 66,
+          "max": 100,
+          "tier": "😔"
+        }
+      ],
+      "meta": {
+        "score": 851
+      }
+    },
+    {
+      "date": "2026-11-12",
       "game": "revealed",
       "puzzle": "2026-11-12",
       "player": "p_i9l9ys",
@@ -18372,6 +24052,86 @@
     },
     {
       "date": "2026-11-13",
+      "game": "maptap",
+      "puzzle": "2026-11-13",
+      "player": "p_i9l9ys",
+      "raw": "746",
+      "points": 74.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 30,
+          "max": 100,
+          "tier": "😥"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 746
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "maptap",
+      "puzzle": "2026-11-13",
+      "player": "p_w0t129",
+      "raw": "831",
+      "points": 83.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 60,
+          "max": 100,
+          "tier": "😑"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        }
+      ],
+      "meta": {
+        "score": 831
+      }
+    },
+    {
+      "date": "2026-11-13",
       "game": "revealed",
       "puzzle": "2026-11-13",
       "player": "p_i9l9ys",
@@ -18557,6 +24317,46 @@
       ],
       "meta": {
         "score": 946
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "maptap",
+      "puzzle": "2026-11-14",
+      "player": "p_i9l9ys",
+      "raw": "897",
+      "points": 89.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 897
       }
     },
     {
@@ -18798,6 +24598,86 @@
     },
     {
       "date": "2026-11-15",
+      "game": "maptap",
+      "puzzle": "2026-11-15",
+      "player": "p_i9l9ys",
+      "raw": "937",
+      "points": 93.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        }
+      ],
+      "meta": {
+        "score": 937
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "maptap",
+      "puzzle": "2026-11-15",
+      "player": "p_j7a6c7",
+      "raw": "898",
+      "points": 89.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 898
+      }
+    },
+    {
+      "date": "2026-11-15",
       "game": "revealed",
       "puzzle": "2026-11-15",
       "player": "p_i9l9ys",
@@ -19002,6 +24882,46 @@
     },
     {
       "date": "2026-11-16",
+      "game": "maptap",
+      "puzzle": "2026-11-16",
+      "player": "p_i9l9ys",
+      "raw": "935",
+      "points": 93.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 935
+      }
+    },
+    {
+      "date": "2026-11-16",
       "game": "revealed",
       "puzzle": "2026-11-16",
       "player": "p_i9l9ys",
@@ -19145,6 +25065,46 @@
       ],
       "meta": {
         "score": 947
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "maptap",
+      "puzzle": "2026-11-17",
+      "player": "p_i9l9ys",
+      "raw": "914",
+      "points": 91.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 914
       }
     },
     {
@@ -19382,6 +25342,86 @@
       ],
       "meta": {
         "score": 863
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "maptap",
+      "puzzle": "2026-11-18",
+      "player": "p_i9l9ys",
+      "raw": "927",
+      "points": 92.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 927
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "game": "maptap",
+      "puzzle": "2026-11-18",
+      "player": "p_j7a6c7",
+      "raw": "944",
+      "points": 94.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 944
       }
     },
     {
@@ -19770,6 +25810,126 @@
     },
     {
       "date": "2026-11-19",
+      "game": "maptap",
+      "puzzle": "2026-11-19",
+      "player": "p_i9l9ys",
+      "raw": "926",
+      "points": 92.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 926
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "maptap",
+      "puzzle": "2026-11-19",
+      "player": "p_j7a6c7",
+      "raw": "918",
+      "points": 91.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 918
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "maptap",
+      "puzzle": "2026-11-19",
+      "player": "p_w0t129",
+      "raw": "891",
+      "points": 89.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 891
+      }
+    },
+    {
+      "date": "2026-11-19",
       "game": "revealed",
       "puzzle": "2026-11-19",
       "player": "p_i9l9ys",
@@ -19985,6 +26145,46 @@
       ],
       "meta": {
         "score": 963
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "game": "maptap",
+      "puzzle": "2026-11-20",
+      "player": "p_i9l9ys",
+      "raw": "759",
+      "points": 75.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 67,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 66,
+          "max": 100,
+          "tier": "😐"
+        }
+      ],
+      "meta": {
+        "score": 759
       }
     },
     {
@@ -20388,6 +26588,46 @@
     },
     {
       "date": "2026-11-24",
+      "game": "maptap",
+      "puzzle": "2026-11-24",
+      "player": "p_j7a6c7",
+      "raw": "716",
+      "points": 71.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 62,
+          "max": 100,
+          "tier": "😟"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 31,
+          "max": 100,
+          "tier": "🧊"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 716
+      }
+    },
+    {
+      "date": "2026-11-24",
       "game": "revealed",
       "puzzle": "2026-11-24",
       "player": "p_j7a6c7",
@@ -20621,6 +26861,86 @@
       ],
       "meta": {
         "score": 709
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "maptap",
+      "puzzle": "2026-11-25",
+      "player": "p_i9l9ys",
+      "raw": "890",
+      "points": 89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 890
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "maptap",
+      "puzzle": "2026-11-25",
+      "player": "p_j7a6c7",
+      "raw": "752",
+      "points": 75.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 63,
+          "max": 100,
+          "tier": "😑"
+        },
+        {
+          "value": 58,
+          "max": 100,
+          "tier": "😔"
+        }
+      ],
+      "meta": {
+        "score": 752
       }
     },
     {
@@ -20919,6 +27239,86 @@
     },
     {
       "date": "2026-11-26",
+      "game": "maptap",
+      "puzzle": "2026-11-26",
+      "player": "p_i9l9ys",
+      "raw": "895",
+      "points": 89.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 895
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "maptap",
+      "puzzle": "2026-11-26",
+      "player": "p_j7a6c7",
+      "raw": "828",
+      "points": 82.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 828
+      }
+    },
+    {
+      "date": "2026-11-26",
       "game": "revealed",
       "puzzle": "2026-11-26",
       "player": "p_i9l9ys",
@@ -21209,6 +27609,86 @@
       ],
       "meta": {
         "score": 680
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "maptap",
+      "puzzle": "2026-11-27",
+      "player": "p_i9l9ys",
+      "raw": "991",
+      "points": 99.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 991
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "maptap",
+      "puzzle": "2026-11-27",
+      "player": "p_j7a6c7",
+      "raw": "913",
+      "points": 91.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 913
       }
     },
     {
@@ -21567,6 +28047,86 @@
     },
     {
       "date": "2026-11-28",
+      "game": "maptap",
+      "puzzle": "2026-11-28",
+      "player": "p_i9l9ys",
+      "raw": "851",
+      "points": 85.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 62,
+          "max": 100,
+          "tier": "🤨"
+        }
+      ],
+      "meta": {
+        "score": 851
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "maptap",
+      "puzzle": "2026-11-28",
+      "player": "p_j7a6c7",
+      "raw": "886",
+      "points": 88.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 886
+      }
+    },
+    {
+      "date": "2026-11-28",
       "game": "revealed",
       "puzzle": "2026-11-28",
       "player": "p_j7a6c7",
@@ -21894,6 +28454,86 @@
     },
     {
       "date": "2026-11-29",
+      "game": "maptap",
+      "puzzle": "2026-11-29",
+      "player": "p_i9l9ys",
+      "raw": "910",
+      "points": 91,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 910
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "maptap",
+      "puzzle": "2026-11-29",
+      "player": "p_j7a6c7",
+      "raw": "887",
+      "points": 88.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 68,
+          "max": 100,
+          "tier": "🙂"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 887
+      }
+    },
+    {
+      "date": "2026-11-29",
       "game": "revealed",
       "puzzle": "2026-11-29",
       "player": "p_i9l9ys",
@@ -22151,6 +28791,86 @@
       ],
       "meta": {
         "score": 802
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "maptap",
+      "puzzle": "2026-11-30",
+      "player": "p_i9l9ys",
+      "raw": "878",
+      "points": 87.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        }
+      ],
+      "meta": {
+        "score": 878
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "maptap",
+      "puzzle": "2026-11-30",
+      "player": "p_j7a6c7",
+      "raw": "878",
+      "points": 87.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🤗"
+        }
+      ],
+      "meta": {
+        "score": 878
       }
     },
     {
@@ -22449,6 +29169,86 @@
     },
     {
       "date": "2026-12-01",
+      "game": "maptap",
+      "puzzle": "2026-12-01",
+      "player": "p_i9l9ys",
+      "raw": "962",
+      "points": 96.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 962
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "maptap",
+      "puzzle": "2026-12-01",
+      "player": "p_j7a6c7",
+      "raw": "941",
+      "points": 94.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 96,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 941
+      }
+    },
+    {
+      "date": "2026-12-01",
       "game": "revealed",
       "puzzle": "2026-12-01",
       "player": "p_i9l9ys",
@@ -22743,6 +29543,46 @@
     },
     {
       "date": "2026-12-02",
+      "game": "maptap",
+      "puzzle": "2026-12-02",
+      "player": "p_i9l9ys",
+      "raw": "919",
+      "points": 91.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 919
+      }
+    },
+    {
+      "date": "2026-12-02",
       "game": "revealed",
       "puzzle": "2026-12-02",
       "player": "p_i9l9ys",
@@ -23033,6 +29873,46 @@
     },
     {
       "date": "2026-12-03",
+      "game": "maptap",
+      "puzzle": "2026-12-03",
+      "player": "p_i9l9ys",
+      "raw": "901",
+      "points": 90.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 901
+      }
+    },
+    {
+      "date": "2026-12-03",
       "game": "revealed",
       "puzzle": "2026-12-03",
       "player": "p_i9l9ys",
@@ -23266,6 +30146,86 @@
       ],
       "meta": {
         "score": 709
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "maptap",
+      "puzzle": "2026-12-04",
+      "player": "p_i9l9ys",
+      "raw": "686",
+      "points": 68.6,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 58,
+          "max": 100,
+          "tier": "😔"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "👏"
+        },
+        {
+          "value": 48,
+          "max": 100,
+          "tier": "😟"
+        }
+      ],
+      "meta": {
+        "score": 686
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "maptap",
+      "puzzle": "2026-12-04",
+      "player": "p_j7a6c7",
+      "raw": "559",
+      "points": 55.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 60,
+          "max": 100,
+          "tier": "🤫"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 40,
+          "max": 100,
+          "tier": "🙈"
+        },
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 32,
+          "max": 100,
+          "tier": "🙈"
+        }
+      ],
+      "meta": {
+        "score": 559
       }
     },
     {
@@ -23564,6 +30524,86 @@
     },
     {
       "date": "2026-12-05",
+      "game": "maptap",
+      "puzzle": "2026-12-05",
+      "player": "p_i9l9ys",
+      "raw": "941",
+      "points": 94.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 941
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "maptap",
+      "puzzle": "2026-12-05",
+      "player": "p_j7a6c7",
+      "raw": "860",
+      "points": 86,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 78,
+          "max": 100,
+          "tier": "🌞"
+        },
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 67,
+          "max": 100,
+          "tier": "🫢"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 860
+      }
+    },
+    {
+      "date": "2026-12-05",
       "game": "revealed",
       "puzzle": "2026-12-05",
       "player": "p_i9l9ys",
@@ -23854,6 +30894,86 @@
       ],
       "meta": {
         "score": 887
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "maptap",
+      "puzzle": "2026-12-06",
+      "player": "p_i9l9ys",
+      "raw": "811",
+      "points": 81.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 52,
+          "max": 100,
+          "tier": "😴"
+        },
+        {
+          "value": 92,
+          "max": 100,
+          "tier": "🏆"
+        }
+      ],
+      "meta": {
+        "score": 811
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "maptap",
+      "puzzle": "2026-12-06",
+      "player": "p_j7a6c7",
+      "raw": "838",
+      "points": 83.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 93,
+          "max": 100,
+          "tier": "🏆"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🌞"
+        }
+      ],
+      "meta": {
+        "score": 838
       }
     },
     {
@@ -24241,6 +31361,86 @@
     },
     {
       "date": "2026-12-07",
+      "game": "maptap",
+      "puzzle": "2026-12-07",
+      "player": "p_j7a6c7",
+      "raw": "852",
+      "points": 85.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 87,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 91,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 85,
+          "max": 100,
+          "tier": "💫"
+        }
+      ],
+      "meta": {
+        "score": 852
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "maptap",
+      "puzzle": "2026-12-07",
+      "player": "p_w0t129",
+      "raw": "800",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 80,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 64,
+          "max": 100,
+          "tier": "😑"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        }
+      ],
+      "meta": {
+        "score": 800
+      }
+    },
+    {
+      "date": "2026-12-07",
       "game": "revealed",
       "puzzle": "2026-12-07",
       "player": "p_i9l9ys",
@@ -24572,6 +31772,86 @@
       ],
       "meta": {
         "score": 719
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "maptap",
+      "puzzle": "2026-12-08",
+      "player": "p_i9l9ys",
+      "raw": "865",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 76,
+          "max": 100,
+          "tier": "🤗"
+        },
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "maptap",
+      "puzzle": "2026-12-08",
+      "player": "p_j7a6c7",
+      "raw": "680",
+      "points": 68,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 84,
+          "max": 100,
+          "tier": "💫"
+        },
+        {
+          "value": 57,
+          "max": 100,
+          "tier": "🫣"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 46,
+          "max": 100,
+          "tier": "😨"
+        }
+      ],
+      "meta": {
+        "score": 680
       }
     },
     {

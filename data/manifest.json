@@ -78,6 +78,16 @@
       ]
     },
     {
+      "id": "maptap",
+      "name": "MapTap",
+      "url": "https://www.maptap.gg",
+      "tags": [
+        "geography",
+        "score",
+        "rounds"
+      ]
+    },
+    {
       "id": "revealed",
       "name": "Revealed",
       "url": "https://www.britannica.com/games/revealed",
