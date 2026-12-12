@@ -1019,6 +1019,7 @@ Today card, period tabs, category chips, leaderboard with deltas and min-results
 **Done when:**
 - [ ] Matches the Home mockup
 - [ ] Every category × period works
+- [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
@@ -1065,6 +1066,7 @@ Grows the basic game page (CH-099): play link, today's results (tiles in the gam
 **Done when:**
 - [ ] Matches the Game mockup
 - [ ] Result always readable as text
+- [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 

@@ -225,7 +225,7 @@ issue("CH-051", "App shell, navigation and routing", "M5", ["area:web", "type:fe
       ["CH-023", "CH-048"], ["ux", "arch"])
 issue("CH-052", "Home / Boards screen", "M5", ["area:web", "type:feature"],
       "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.",
-      ["Matches the Home mockup", "Every category × period works"],
+      ["Matches the Home mockup", "Every category × period works", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
       ["CH-043", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-053", "Player profile screen", "M5", ["area:web", "type:feature"],
       "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.",
@@ -237,7 +237,7 @@ issue("CH-054", "Calendar heatmap component", "M5", ["area:web", "type:feature"]
       ["CH-048"], ["ux"])
 issue("CH-055", "Game detail screen", "M5", ["area:web", "type:feature"],
       "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
-      ["Matches the Game mockup", "Result always readable as text"],
+      ["Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
       ["CH-038", "CH-051", "CH-099"], ["ux", "design"])
 issue("CH-100", "Round breakdown on the game page", "M5", ["area:web", "type:feature"],
       "For games whose results have `rounds`, a section on the game page showing each round position across all results: the mix of tiers (GeoGames, Krillion, The Loop), the average value (MapTap), the hit rate (Tightrope) or which group is solved in which row (Connections). Group by default, with a player picker to compare one player against the group. One component driven by the shared `rounds` shape, not one per game; tiers show in the game's own order and colors, with the counts as text. Needs only the published results, so it can be built any time after CH-099.",
