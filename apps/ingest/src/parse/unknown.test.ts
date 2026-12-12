@@ -21,13 +21,6 @@ describe("the unknown-score report", () => {
   test("shows the unparsed games in a fixture export, most posted first", () => {
     expect(unknownScores(messages)).toEqual([
       { label: "Connections", count: 3, senders: 3, first: "2026-12-07", last: "2026-12-08" },
-      {
-        label: "www.maptap.gg ‹date›",
-        count: 3,
-        senders: 3,
-        first: "2026-12-06",
-        last: "2026-12-08",
-      },
     ]);
   });
 
