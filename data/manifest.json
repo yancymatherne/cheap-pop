@@ -51,6 +51,16 @@
   ],
   "games": [
     {
+      "id": "connections",
+      "name": "Connections",
+      "url": "https://www.nytimes.com/games/connections",
+      "tags": [
+        "words",
+        "groups",
+        "mistakes"
+      ]
+    },
+    {
       "id": "geohistory",
       "name": "GeoHistory",
       "url": "https://www.geohistory.gg",

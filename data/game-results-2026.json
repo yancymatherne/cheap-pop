@@ -329,6 +329,74 @@
     },
     {
       "date": "2026-09-11",
+      "game": "connections",
+      "puzzle": "1188",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "game": "connections",
+      "puzzle": "1188",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-11",
       "game": "geohistory",
       "puzzle": "2026-09-11",
       "player": "p_i9l9ys",
@@ -915,6 +983,46 @@
     },
     {
       "date": "2026-09-13",
+      "game": "connections",
+      "puzzle": "1190",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟩🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-13",
       "game": "geohistory",
       "puzzle": "2026-09-13",
       "player": "p_i9l9ys",
@@ -1483,6 +1591,108 @@
     },
     {
       "date": "2026-09-15",
+      "game": "connections",
+      "puzzle": "1192",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "connections",
+      "puzzle": "1192",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "game": "connections",
+      "puzzle": "1192",
+      "player": "p_wt5wd9",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "blue",
+          "yellow",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-15",
       "game": "geohistory",
       "puzzle": "2026-09-15",
       "player": "p_i9l9ys",
@@ -1937,6 +2147,40 @@
       ],
       "meta": {
         "score": 2050
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "connections",
+      "puzzle": "1193",
+      "player": "p_wt5wd9",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟨🟪"
+        },
+        {
+          "tier": "🟪🟦🟨🟪"
+        },
+        {
+          "tier": "🟪🟨🟪🟦"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "green"
+        ]
       }
     },
     {
@@ -2514,6 +2758,120 @@
     },
     {
       "date": "2026-09-17",
+      "game": "connections",
+      "puzzle": "1194",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "connections",
+      "puzzle": "1194",
+      "player": "p_w0t129",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟦🟩🟩"
+        },
+        {
+          "tier": "🟨🟪🟦🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "game": "connections",
+      "puzzle": "1194",
+      "player": "p_wt5wd9",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟪🟦🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "purple",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-17",
       "game": "geohistory",
       "puzzle": "2026-09-17",
       "player": "p_i9l9ys",
@@ -2924,6 +3282,80 @@
     },
     {
       "date": "2026-09-18",
+      "game": "connections",
+      "puzzle": "1195",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟦🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟨🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "game": "connections",
+      "puzzle": "1195",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-18",
       "game": "geohistory",
       "puzzle": "2026-09-18",
       "player": "p_i9l9ys",
@@ -3294,6 +3726,80 @@
       ],
       "meta": {
         "score": 1980
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "connections",
+      "puzzle": "1196",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟦🟩"
+        },
+        {
+          "tier": "🟩🟦🟩🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-19",
+      "game": "connections",
+      "puzzle": "1196",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "blue",
+          "green"
+        ]
       }
     },
     {
@@ -3727,6 +4233,40 @@
     },
     {
       "date": "2026-09-20",
+      "game": "connections",
+      "puzzle": "1197",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "purple",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-20",
       "game": "geohistory",
       "puzzle": "2026-09-20",
       "player": "p_i9l9ys",
@@ -4022,6 +4562,108 @@
       ],
       "meta": {
         "score": 1870
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "connections",
+      "puzzle": "1198",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "connections",
+      "puzzle": "1198",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-21",
+      "game": "connections",
+      "puzzle": "1198",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -4482,6 +5124,74 @@
     },
     {
       "date": "2026-09-22",
+      "game": "connections",
+      "puzzle": "1199",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "connections",
+      "puzzle": "1199",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "geohistory",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -4896,6 +5606,108 @@
     },
     {
       "date": "2026-09-23",
+      "game": "connections",
+      "puzzle": "1200",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "connections",
+      "puzzle": "1200",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "connections",
+      "puzzle": "1200",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-23",
       "game": "geohistory",
       "puzzle": "2026-09-23",
       "player": "p_i9l9ys",
@@ -5255,6 +6067,46 @@
     },
     {
       "date": "2026-09-24",
+      "game": "connections",
+      "puzzle": "1201",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟦🟪🟦🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟨🟨🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-24",
       "game": "geohistory",
       "puzzle": "2026-09-24",
       "player": "p_i9l9ys",
@@ -5408,6 +6260,44 @@
       ],
       "meta": {
         "score": 2040
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "game": "connections",
+      "puzzle": "1202",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟪🟨"
+        },
+        {
+          "tier": "🟨🟨🟪🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟩🟩🟪"
+        },
+        {
+          "tier": "🟩🟪🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "yellow",
+          "blue"
+        ]
       }
     },
     {
@@ -5645,6 +6535,40 @@
       ],
       "meta": {
         "score": 1920
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "game": "connections",
+      "puzzle": "1203",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -6003,6 +6927,40 @@
     },
     {
       "date": "2026-09-27",
+      "game": "connections",
+      "puzzle": "1204",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-27",
       "game": "geohistory",
       "puzzle": "2026-09-27",
       "player": "p_i9l9ys",
@@ -6156,6 +7114,83 @@
       ],
       "meta": {
         "score": 2160
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "connections",
+      "puzzle": "1205",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟨🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟨🟩🟩"
+        },
+        {
+          "tier": "🟨🟩🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "game": "connections",
+      "puzzle": "1205",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "purple",
+          "yellow"
+        ]
       }
     },
     {
@@ -6375,6 +7410,114 @@
       ],
       "meta": {
         "score": 0
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "connections",
+      "puzzle": "1206",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "connections",
+      "puzzle": "1206",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟦🟦🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "connections",
+      "puzzle": "1206",
+      "player": "p_w0t129",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟦🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -6793,6 +7936,43 @@
     },
     {
       "date": "2026-09-30",
+      "game": "connections",
+      "puzzle": "1207",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-30",
       "game": "geohistory",
       "puzzle": "2026-09-30",
       "player": "p_i9l9ys",
@@ -6950,6 +8130,40 @@
     },
     {
       "date": "2026-10-01",
+      "game": "connections",
+      "puzzle": "1208",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-01",
       "game": "geohistory",
       "puzzle": "2026-10-01",
       "player": "p_i9l9ys",
@@ -7016,6 +8230,83 @@
       ],
       "meta": {
         "score": 784
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "connections",
+      "puzzle": "1209",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟪🟩🟨🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟩🟦"
+        },
+        {
+          "tier": "🟦🟦🟩🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "game": "connections",
+      "puzzle": "1209",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -7349,6 +8640,40 @@
     },
     {
       "date": "2026-10-03",
+      "game": "connections",
+      "puzzle": "1210",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-03",
       "game": "geohistory",
       "puzzle": "2026-10-03",
       "player": "p_i9l9ys",
@@ -7659,6 +8984,74 @@
       ],
       "meta": {
         "score": 1820
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "connections",
+      "puzzle": "1211",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "purple",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-04",
+      "game": "connections",
+      "puzzle": "1211",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
       }
     },
     {
@@ -8092,6 +9485,108 @@
     },
     {
       "date": "2026-10-05",
+      "game": "connections",
+      "puzzle": "1212",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "connections",
+      "puzzle": "1212",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "connections",
+      "puzzle": "1212",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-05",
       "game": "geohistory",
       "puzzle": "2026-10-05",
       "player": "p_i9l9ys",
@@ -8504,6 +9999,89 @@
       ],
       "meta": {
         "score": 1950
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "connections",
+      "puzzle": "1213",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟪🟦🟪"
+        },
+        {
+          "tier": "🟩🟩🟪🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "game": "connections",
+      "puzzle": "1213",
+      "player": "p_w0t129",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟪🟩🟩"
+        },
+        {
+          "tier": "🟪🟩🟪🟩"
+        },
+        {
+          "tier": "🟪🟩🟪🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
       }
     },
     {
@@ -9049,6 +10627,74 @@
     },
     {
       "date": "2026-10-07",
+      "game": "connections",
+      "puzzle": "1214",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-07",
+      "game": "connections",
+      "puzzle": "1214",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-07",
       "game": "geohistory",
       "puzzle": "2026-10-07",
       "player": "p_i9l9ys",
@@ -9358,6 +11004,74 @@
       ],
       "meta": {
         "score": 1940
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "connections",
+      "puzzle": "1215",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "purple",
+          "yellow",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "game": "connections",
+      "puzzle": "1215",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue"
+        ]
       }
     },
     {
@@ -9732,6 +11446,77 @@
       ],
       "meta": {
         "score": 2060
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "connections",
+      "puzzle": "1216",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "game": "connections",
+      "puzzle": "1216",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "purple",
+          "yellow"
+        ]
       }
     },
     {
@@ -10527,6 +12312,40 @@
     },
     {
       "date": "2026-10-11",
+      "game": "connections",
+      "puzzle": "1218",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "green",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-11",
       "game": "geohistory",
       "puzzle": "2026-10-11",
       "player": "p_i9l9ys",
@@ -10770,6 +12589,77 @@
       ],
       "meta": {
         "score": 1910
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "connections",
+      "puzzle": "1219",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "game": "connections",
+      "puzzle": "1219",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟩🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -11320,6 +13210,123 @@
     },
     {
       "date": "2026-10-13",
+      "game": "connections",
+      "puzzle": "1220",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟩🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "green",
+          "purple",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "connections",
+      "puzzle": "1220",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟦🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "game": "connections",
+      "puzzle": "1220",
+      "player": "p_w0t129",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟦🟩🟩"
+        },
+        {
+          "tier": "🟩🟦🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "green",
+          "purple",
+          "blue",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-13",
       "game": "geohistory",
       "puzzle": "2026-10-13",
       "player": "p_i9l9ys",
@@ -11771,6 +13778,126 @@
       ],
       "meta": {
         "score": 1860
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "connections",
+      "puzzle": "1221",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟦🟨🟨"
+        },
+        {
+          "tier": "🟨🟦🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "connections",
+      "puzzle": "1221",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟦🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟪🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "game": "connections",
+      "puzzle": "1221",
+      "player": "p_w0t129",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟨🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟩🟨🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -12336,6 +14463,120 @@
     },
     {
       "date": "2026-10-15",
+      "game": "connections",
+      "puzzle": "1222",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟦🟪🟨"
+        },
+        {
+          "tier": "🟦🟩🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟪🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "connections",
+      "puzzle": "1222",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟩🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟨🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "game": "connections",
+      "puzzle": "1222",
+      "player": "p_w0t129",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-15",
       "game": "geohistory",
       "puzzle": "2026-10-15",
       "player": "p_i9l9ys",
@@ -12851,6 +15092,108 @@
       ],
       "meta": {
         "score": 1920
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "connections",
+      "puzzle": "1223",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "connections",
+      "puzzle": "1223",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "game": "connections",
+      "puzzle": "1223",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
       }
     },
     {
@@ -13374,6 +15717,74 @@
     },
     {
       "date": "2026-10-17",
+      "game": "connections",
+      "puzzle": "1224",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "connections",
+      "puzzle": "1224",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "blue",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-17",
       "game": "geohistory",
       "puzzle": "2026-10-17",
       "player": "p_i9l9ys",
@@ -13748,6 +16159,74 @@
     },
     {
       "date": "2026-10-18",
+      "game": "connections",
+      "puzzle": "1225",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟩🟪🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟦"
+        },
+        {
+          "tier": "🟩🟦🟩🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "game": "connections",
+      "puzzle": "1225",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-18",
       "game": "geohistory",
       "puzzle": "2026-10-18",
       "player": "p_i9l9ys",
@@ -14118,6 +16597,78 @@
       ],
       "meta": {
         "score": 1740
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "connections",
+      "puzzle": "1226",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟨🟩"
+        },
+        {
+          "tier": "🟩🟩🟨🟩"
+        },
+        {
+          "tier": "🟩🟨🟨🟩"
+        },
+        {
+          "tier": "🟩🟨🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "connections",
+      "puzzle": "1226",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟨🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟨🟩🟨"
+        },
+        {
+          "tier": "🟩🟨🟨🟩"
+        },
+        {
+          "tier": "🟩🟨🟩🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "purple",
+          "blue"
+        ]
       }
     },
     {
@@ -14597,6 +17148,121 @@
       ],
       "meta": {
         "score": 1890
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "connections",
+      "puzzle": "1227",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟩🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟪"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟪🟦🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "green",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "connections",
+      "puzzle": "1227",
+      "player": "p_j7a6c7",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟩🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "game": "connections",
+      "puzzle": "1227",
+      "player": "p_w0t129",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟦🟩🟩"
+        },
+        {
+          "tier": "🟪🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟦🟪🟪"
+        },
+        {
+          "tier": "🟪🟦🟦🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "yellow"
+        ]
       }
     },
     {
@@ -15145,6 +17811,108 @@
     },
     {
       "date": "2026-10-21",
+      "game": "connections",
+      "puzzle": "1228",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "connections",
+      "puzzle": "1228",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "game": "connections",
+      "puzzle": "1228",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-21",
       "game": "geohistory",
       "puzzle": "2026-10-21",
       "player": "p_i9l9ys",
@@ -15621,6 +18389,43 @@
     },
     {
       "date": "2026-10-22",
+      "game": "connections",
+      "puzzle": "1229",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟦🟩🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-22",
       "game": "geohistory",
       "puzzle": "2026-10-22",
       "player": "p_ckhua4",
@@ -15864,6 +18669,117 @@
       ],
       "meta": {
         "score": 2320
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "connections",
+      "puzzle": "1230",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟪🟨🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "connections",
+      "puzzle": "1230",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟦🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "connections",
+      "puzzle": "1230",
+      "player": "p_w0t129",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟦🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "purple",
+          "blue",
+          "green",
+          "yellow"
+        ]
       }
     },
     {
@@ -16425,6 +19341,40 @@
       ],
       "meta": {
         "score": 1770
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "game": "connections",
+      "puzzle": "1231",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -17059,6 +20009,83 @@
     },
     {
       "date": "2026-10-26",
+      "game": "connections",
+      "puzzle": "1233",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟪🟩🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "game": "connections",
+      "puzzle": "1233",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟨🟩🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "blue",
+          "purple",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-26",
       "game": "geohistory",
       "puzzle": "2026-10-26",
       "player": "p_i9l9ys",
@@ -17433,6 +20460,40 @@
     },
     {
       "date": "2026-10-27",
+      "game": "connections",
+      "puzzle": "1234",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-27",
       "game": "geohistory",
       "puzzle": "2026-10-27",
       "player": "p_i9l9ys",
@@ -17616,6 +20677,46 @@
       ],
       "meta": {
         "score": 2100
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "game": "connections",
+      "puzzle": "1235",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟦🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟨🟩🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "green",
+          "blue"
+        ]
       }
     },
     {
@@ -17807,6 +20908,40 @@
     },
     {
       "date": "2026-10-29",
+      "game": "connections",
+      "puzzle": "1236",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "purple",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-29",
       "game": "geohistory",
       "puzzle": "2026-10-29",
       "player": "p_i9l9ys",
@@ -17990,6 +21125,92 @@
       ],
       "meta": {
         "score": 2380
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "connections",
+      "puzzle": "1237",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟦🟪🟩"
+        },
+        {
+          "tier": "🟪🟪🟦🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "game": "connections",
+      "puzzle": "1237",
+      "player": "p_j7a6c7",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟩🟦🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟦🟦🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "blue",
+          "green"
+        ]
       }
     },
     {
@@ -18364,6 +21585,108 @@
       ],
       "meta": {
         "score": 1650
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "connections",
+      "puzzle": "1238",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "connections",
+      "puzzle": "1238",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "purple",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "game": "connections",
+      "puzzle": "1238",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -18923,6 +22246,117 @@
     },
     {
       "date": "2026-11-01",
+      "game": "connections",
+      "puzzle": "1239",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "connections",
+      "puzzle": "1239",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "game": "connections",
+      "puzzle": "1239",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-01",
       "game": "geohistory",
       "puzzle": "2026-11-01",
       "player": "p_i9l9ys",
@@ -19423,6 +22857,111 @@
       ],
       "meta": {
         "score": 2210
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "connections",
+      "puzzle": "1240",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟩🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "purple",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "connections",
+      "puzzle": "1240",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "blue",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "connections",
+      "puzzle": "1240",
+      "player": "p_w0t129",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟩🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟩🟪🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "yellow"
+        ]
       }
     },
     {
@@ -19928,6 +23467,74 @@
     },
     {
       "date": "2026-11-03",
+      "game": "connections",
+      "puzzle": "1241",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "game": "connections",
+      "puzzle": "1241",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-03",
       "game": "geohistory",
       "puzzle": "2026-11-03",
       "player": "p_i9l9ys",
@@ -20340,6 +23947,83 @@
       ],
       "meta": {
         "score": 1630
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "connections",
+      "puzzle": "1242",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "game": "connections",
+      "puzzle": "1242",
+      "player": "p_w0t129",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟪🟨🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟨🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "green",
+          "purple",
+          "yellow",
+          "blue"
+        ]
       }
     },
     {
@@ -20854,6 +24538,49 @@
     },
     {
       "date": "2026-11-05",
+      "game": "connections",
+      "puzzle": "1243",
+      "player": "p_j7a6c7",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟨🟨🟪"
+        },
+        {
+          "tier": "🟪🟨🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-05",
       "game": "geohistory",
       "puzzle": "2026-11-05",
       "player": "p_i9l9ys",
@@ -21224,6 +24951,74 @@
       ],
       "meta": {
         "score": 1670
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "connections",
+      "puzzle": "1244",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "game": "connections",
+      "puzzle": "1244",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -21602,6 +25397,46 @@
     },
     {
       "date": "2026-11-07",
+      "game": "connections",
+      "puzzle": "1245",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟪🟦🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-07",
       "game": "geohistory",
       "puzzle": "2026-11-07",
       "player": "p_i9l9ys",
@@ -21964,6 +25799,83 @@
     },
     {
       "date": "2026-11-08",
+      "game": "connections",
+      "puzzle": "1246",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟪🟦🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟩🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "game": "connections",
+      "puzzle": "1246",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟪🟦🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-08",
       "game": "geohistory",
       "puzzle": "2026-11-08",
       "player": "p_i9l9ys",
@@ -22292,6 +26204,74 @@
       ],
       "meta": {
         "score": 2110
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "connections",
+      "puzzle": "1247",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "game": "connections",
+      "puzzle": "1247",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -22670,6 +26650,80 @@
     },
     {
       "date": "2026-11-10",
+      "game": "connections",
+      "puzzle": "1248",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "game": "connections",
+      "puzzle": "1248",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-10",
       "game": "geohistory",
       "puzzle": "2026-11-10",
       "player": "p_i9l9ys",
@@ -23039,6 +27093,74 @@
       ],
       "meta": {
         "score": 1790
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "connections",
+      "puzzle": "1249",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "game": "connections",
+      "puzzle": "1249",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -23413,6 +27535,80 @@
       ],
       "meta": {
         "score": 2260
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "connections",
+      "puzzle": "1250",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟩🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "game": "connections",
+      "puzzle": "1250",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -23872,6 +28068,86 @@
     },
     {
       "date": "2026-11-13",
+      "game": "connections",
+      "puzzle": "1251",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟪🟦🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "game": "connections",
+      "puzzle": "1251",
+      "player": "p_w0t129",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟦🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟪🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-13",
       "game": "geohistory",
       "puzzle": "2026-11-13",
       "player": "p_i9l9ys",
@@ -24231,6 +28507,40 @@
     },
     {
       "date": "2026-11-14",
+      "game": "connections",
+      "puzzle": "1252",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-14",
       "game": "geohistory",
       "puzzle": "2026-11-14",
       "player": "p_i9l9ys",
@@ -24414,6 +28724,77 @@
       ],
       "meta": {
         "score": 2300
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "connections",
+      "puzzle": "1253",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "purple",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "game": "connections",
+      "puzzle": "1253",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟦🟦🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "purple",
+          "blue"
+        ]
       }
     },
     {
@@ -24792,6 +29173,80 @@
     },
     {
       "date": "2026-11-16",
+      "game": "connections",
+      "puzzle": "1254",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟩🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "game": "connections",
+      "puzzle": "1254",
+      "player": "p_wt5wd9",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟩🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "green",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-16",
       "game": "geohistory",
       "puzzle": "2026-11-16",
       "player": "p_i9l9ys",
@@ -25166,6 +29621,44 @@
     },
     {
       "date": "2026-11-18",
+      "game": "connections",
+      "puzzle": "1256",
+      "player": "p_j7a6c7",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟨🟦🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟨🟩🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟪🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟪🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "blue",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-18",
       "game": "geohistory",
       "puzzle": "2026-11-18",
       "player": "p_i9l9ys",
@@ -25536,6 +30029,126 @@
       ],
       "meta": {
         "score": 1940
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "connections",
+      "puzzle": "1257",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟨🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "connections",
+      "puzzle": "1257",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟦🟩"
+        },
+        {
+          "tier": "🟩🟦🟪🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "connections",
+      "puzzle": "1257",
+      "player": "p_w0t129",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟦🟩"
+        },
+        {
+          "tier": "🟩🟩🟦🟩"
+        },
+        {
+          "tier": "🟩🟦🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
       }
     },
     {
@@ -26059,6 +30672,46 @@
     },
     {
       "date": "2026-11-20",
+      "game": "connections",
+      "puzzle": "1258",
+      "player": "p_i9l9ys",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟪🟦🟩"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-20",
       "game": "geohistory",
       "puzzle": "2026-11-20",
       "player": "p_i9l9ys",
@@ -26257,6 +30910,46 @@
       ],
       "meta": {
         "score": 1810
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "game": "connections",
+      "puzzle": "1261",
+      "player": "p_w0t129",
+      "raw": "2 mistakes",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -26498,6 +31191,40 @@
     },
     {
       "date": "2026-11-24",
+      "game": "connections",
+      "puzzle": "1262",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-24",
       "game": "geohistory",
       "puzzle": "2026-11-24",
       "player": "p_j7a6c7",
@@ -26681,6 +31408,83 @@
       ],
       "meta": {
         "score": 2150
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "connections",
+      "puzzle": "1263",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟪"
+        },
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "game": "connections",
+      "puzzle": "1263",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "green",
+          "yellow",
+          "blue"
+        ]
       }
     },
     {
@@ -27059,6 +31863,80 @@
     },
     {
       "date": "2026-11-26",
+      "game": "connections",
+      "puzzle": "1264",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟨🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "purple",
+          "green",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "game": "connections",
+      "puzzle": "1264",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟪🟨🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "purple",
+          "green",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-26",
       "game": "geohistory",
       "puzzle": "2026-11-26",
       "player": "p_i9l9ys",
@@ -27429,6 +32307,74 @@
       ],
       "meta": {
         "score": 2010
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "connections",
+      "puzzle": "1265",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "game": "connections",
+      "puzzle": "1265",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -27807,6 +32753,74 @@
     },
     {
       "date": "2026-11-28",
+      "game": "connections",
+      "puzzle": "1266",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "game": "connections",
+      "puzzle": "1266",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-28",
       "game": "geohistory",
       "puzzle": "2026-11-28",
       "player": "p_i9l9ys",
@@ -28180,6 +33194,108 @@
       ],
       "meta": {
         "score": 1940
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "connections",
+      "puzzle": "1267",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "connections",
+      "puzzle": "1267",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "game": "connections",
+      "puzzle": "1267",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -28615,6 +33731,77 @@
     },
     {
       "date": "2026-11-30",
+      "game": "connections",
+      "puzzle": "1268",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "green",
+          "blue",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "game": "connections",
+      "puzzle": "1268",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "green",
+          "blue",
+          "purple",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-11-30",
       "game": "geohistory",
       "puzzle": "2026-11-30",
       "player": "p_i9l9ys",
@@ -28985,6 +34172,83 @@
       ],
       "meta": {
         "score": 2150
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "connections",
+      "puzzle": "1269",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟪🟪🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "game": "connections",
+      "puzzle": "1269",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ]
       }
     },
     {
@@ -29363,6 +34627,74 @@
     },
     {
       "date": "2026-12-02",
+      "game": "connections",
+      "puzzle": "1270",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "game": "connections",
+      "puzzle": "1270",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "yellow",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-02",
       "game": "geohistory",
       "puzzle": "2026-12-02",
       "player": "p_i9l9ys",
@@ -29693,6 +35025,83 @@
     },
     {
       "date": "2026-12-03",
+      "game": "connections",
+      "puzzle": "1271",
+      "player": "p_i9l9ys",
+      "raw": "3 mistakes",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟪🟪🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "game": "connections",
+      "puzzle": "1271",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-03",
       "game": "geohistory",
       "puzzle": "2026-12-03",
       "player": "p_i9l9ys",
@@ -29966,6 +35375,74 @@
       ],
       "meta": {
         "score": 2090
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "connections",
+      "puzzle": "1272",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "yellow",
+          "blue",
+          "green",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "game": "connections",
+      "puzzle": "1272",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
       }
     },
     {
@@ -30344,6 +35821,77 @@
     },
     {
       "date": "2026-12-05",
+      "game": "connections",
+      "puzzle": "1273",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "purple",
+          "green",
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "game": "connections",
+      "puzzle": "1273",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟩🟦🟨🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "purple",
+          "yellow",
+          "green"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
       "game": "geohistory",
       "puzzle": "2026-12-05",
       "player": "p_i9l9ys",
@@ -30718,6 +36266,74 @@
     },
     {
       "date": "2026-12-06",
+      "game": "connections",
+      "puzzle": "1274",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "game": "connections",
+      "puzzle": "1274",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "purple",
+          "blue",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-06",
       "game": "geohistory",
       "puzzle": "2026-12-06",
       "player": "p_i9l9ys",
@@ -31087,6 +36703,81 @@
       ],
       "meta": {
         "score": 1760
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "connections",
+      "puzzle": "1275",
+      "player": "p_i9l9ys",
+      "raw": "not solved",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟪🟩"
+        },
+        {
+          "tier": "🟪🟩🟩🟪"
+        },
+        {
+          "tier": "🟩🟪🟩🟩"
+        },
+        {
+          "tier": "🟩🟪🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 4,
+        "groupOrder": [
+          "yellow",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "game": "connections",
+      "puzzle": "1275",
+      "player": "p_j7a6c7",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟨🟩🟦🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "purple",
+          "yellow",
+          "blue",
+          "green"
+        ]
       }
     },
     {
@@ -31592,6 +37283,77 @@
       ],
       "meta": {
         "score": 2040
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "connections",
+      "puzzle": "1276",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟨🟦🟦"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "game": "connections",
+      "puzzle": "1276",
+      "player": "p_j7a6c7",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "blue",
+          "purple",
+          "yellow",
+          "green"
+        ]
       }
     },
     {
