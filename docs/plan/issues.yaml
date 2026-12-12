@@ -504,7 +504,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date."
-    done: ["Matches the Home mockup", "Every category \u00d7 period works"]
+    done: ["Matches the Home mockup", "Every category \u00d7 period works", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
   - id: CH-053
     title: "Player profile screen"
     milestone: M5
@@ -534,7 +534,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats."
-    done: ["Matches the Game mockup", "Result always readable as text"]
+    done: ["Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
   - id: CH-100
     title: "Round breakdown on the game page"
     milestone: M5
