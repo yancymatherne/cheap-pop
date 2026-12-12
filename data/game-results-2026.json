@@ -6488,6 +6488,45 @@
       }
     },
     {
+      "date": "2026-09-22",
+      "game": "tightrope",
+      "puzzle": "2026-09-22",
+      "player": "p_w0t129",
+      "raw": "1100",
+      "points": 40.74,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1100
+      }
+    },
+    {
       "date": "2026-09-23",
       "game": "connections",
       "puzzle": "1200",
@@ -7005,6 +7044,48 @@
       ],
       "meta": {
         "score": 1480
+      }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "tightrope",
+      "puzzle": "2026-09-23",
+      "player": "p_w0t129",
+      "raw": "1860",
+      "points": 68.89,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1860
       }
     },
     {
@@ -8580,6 +8661,48 @@
       }
     },
     {
+      "date": "2026-09-28",
+      "game": "tightrope",
+      "puzzle": "2026-09-28",
+      "player": "p_w0t129",
+      "raw": "1910",
+      "points": 70.74,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1910
+      }
+    },
+    {
       "date": "2026-09-29",
       "game": "connections",
       "puzzle": "1206",
@@ -9144,6 +9267,48 @@
       ],
       "meta": {
         "score": 1960
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "game": "tightrope",
+      "puzzle": "2026-09-29",
+      "player": "p_w0t129",
+      "raw": "1990",
+      "points": 73.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1990
       }
     },
     {
@@ -19434,6 +19599,48 @@
       }
     },
     {
+      "date": "2026-10-19",
+      "game": "tightrope",
+      "puzzle": "2026-10-19",
+      "player": "p_w0t129",
+      "raw": "1710",
+      "points": 63.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1710
+      }
+    },
+    {
       "date": "2026-10-20",
       "game": "connections",
       "puzzle": "1227",
@@ -21104,6 +21311,48 @@
       }
     },
     {
+      "date": "2026-10-22",
+      "game": "tightrope",
+      "puzzle": "2026-10-22",
+      "player": "p_w0t129",
+      "raw": "1800",
+      "points": 66.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1800
+      }
+    },
+    {
       "date": "2026-10-23",
       "game": "connections",
       "puzzle": "1230",
@@ -21832,6 +22081,48 @@
       ],
       "meta": {
         "score": 1770
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "tightrope",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "1970",
+      "points": 72.96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1970
       }
     },
     {
@@ -26457,6 +26748,48 @@
       ],
       "meta": {
         "score": 2050
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "game": "tightrope",
+      "puzzle": "2026-11-02",
+      "player": "p_w0t129",
+      "raw": "1140",
+      "points": 42.22,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1140
       }
     },
     {
@@ -34939,6 +35272,48 @@
       ],
       "meta": {
         "score": 2140
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "game": "tightrope",
+      "puzzle": "2026-11-19",
+      "player": "p_w0t129",
+      "raw": "1780",
+      "points": 65.93,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1780
       }
     },
     {
