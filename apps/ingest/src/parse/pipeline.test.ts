@@ -1,18 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { defineGame, games, geoGames, type GameDef } from "@cheap-pop/games";
+import { defineGame, games } from "@cheap-pop/games";
 import { describe, expect, test } from "vitest";
 import type { StoredMessage } from "../store/store";
 import { parseMessages } from "./pipeline";
 
 const fixture = (name: string) => readFileSync(join(import.meta.dirname, "fixtures", name), "utf8");
-
-// GeoHistory and GeoScreen are not registered yet; these use the real family and formats.
-const geoFamily: GameDef[] = [
-  ...games,
-  geoGames({ id: "geohistory", name: "GeoHistory", url: "https://www.geohistory.gg", theme: "📜" }),
-  geoGames({ id: "geoscreen", name: "GeoScreen", url: "https://www.geoscreen.gg", theme: "🎬" }),
-];
 
 let nextId = 1;
 function message(text: string, overrides: Partial<StoredMessage> = {}): StoredMessage {
@@ -29,7 +22,7 @@ function message(text: string, overrides: Partial<StoredMessage> = {}): StoredMe
 
 describe("parseMessages", () => {
   test("a message with several games gives one result per share", () => {
-    const run = parseMessages([message(fixture("multi-game.txt"))], geoFamily);
+    const run = parseMessages([message(fixture("multi-game.txt"))], games);
 
     expect(run.shares.map((s) => [s.game, s.date, s.share.raw])).toEqual([
       ["geosports", "2026-12-08", "719 / 1,000"],
@@ -42,7 +35,7 @@ describe("parseMessages", () => {
 
   test("commentary before, after, between and directly under shares is never claimed", () => {
     const text = fixture("multi-game.txt").replace(/\r\n/g, "\n").trim();
-    const run = parseMessages([message(text)], geoFamily);
+    const run = parseMessages([message(text)], games);
     const claimed = run.shares.map((s) => text.slice(s.share.start, s.share.end));
 
     expect(claimed).toEqual([
@@ -59,7 +52,7 @@ describe("parseMessages", () => {
     const lines = fixture("score-like-chat.txt").trim().split("\n");
     const run = parseMessages(
       [message(lines.join("\n")), ...lines.map((line) => message(line))],
-      geoFamily,
+      games,
     );
 
     expect(run.shares).toEqual([]);
@@ -73,10 +66,10 @@ describe("parseMessages", () => {
       message("GeoSports · Dec 7th\n701 / 1,000", { tsUtc: "2026-12-07T15:00:00Z", sender: "Sam" }),
       message("nice", { tsUtc: "2026-12-07T16:00:00Z" }),
     ];
-    const first = parseMessages(messages, geoFamily);
+    const first = parseMessages(messages, games);
 
-    expect(parseMessages(messages.toReversed(), geoFamily)).toEqual(first);
-    expect(JSON.stringify(parseMessages(messages, geoFamily))).toBe(JSON.stringify(first));
+    expect(parseMessages(messages.toReversed(), games)).toEqual(first);
+    expect(JSON.stringify(parseMessages(messages, games))).toBe(JSON.stringify(first));
     expect(first.shares.map((s) => s.sender)).toEqual(["Mel", "Sam", "Dave", "Dave", "Dave"]);
   });
 

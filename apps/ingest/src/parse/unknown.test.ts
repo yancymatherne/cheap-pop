@@ -96,7 +96,8 @@ describe("the unknown-score report", () => {
       ...posts("GeoHistory · Dec 22nd\n700 / 1,000", [7]),
     ];
 
-    expect(unknownScores(dated).map((group) => [group.label, group.count])).toEqual([
+    // With no games registered, so GeoHistory counts as unknown.
+    expect(unknownScores(dated, { games: [] }).map((group) => [group.label, group.count])).toEqual([
       ["GeoHistory · ‹date›", 3],
     ]);
   });

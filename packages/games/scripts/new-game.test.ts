@@ -23,10 +23,13 @@ describe("newGame", () => {
       "registry.ts",
     ]);
     const registry = readFileSync(join(dir, "registry.ts"), "utf8");
-    expect(registry).toContain(
-      'import geosports from "./geosports";\nimport nytMini from "./nyt-mini";',
-    );
-    expect(registry).toContain("export const games: readonly GameDef[] = [geosports, nytMini];");
+    // Whatever games are registered, the new one lands in sorted order in both places.
+    const imports = registry.match(/^import \w+ from "\.\/[\w-]+";$/gm) ?? [];
+    const list = registry.match(/games: readonly GameDef\[\] = \[(.*)\];/)?.[1]?.split(", ") ?? [];
+    expect(imports).toContain('import nytMini from "./nyt-mini";');
+    expect(imports).toEqual(imports.toSorted());
+    expect(list).toContain("nytMini");
+    expect(list).toEqual(list.toSorted());
     expect(readFileSync(join(dir, "nyt-mini", "index.ts"), "utf8")).toContain('name: "Nyt Mini"');
   });
 

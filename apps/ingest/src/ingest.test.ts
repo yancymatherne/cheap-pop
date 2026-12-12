@@ -60,6 +60,9 @@ describe("ingest", () => {
     expect(output()).toContain("Results        geosports: 3, 3 new");
     expect(output()).toContain("Leak check     passed");
     expect(output()).toContain("Dry run");
+    expect(output()).toContain(
+      "data/ changes  data/chat-stats-2026.json, data/game-results-2026.json, data/manifest.json",
+    );
   });
 
   test("publishes only data/, then has nothing new on a second run", async () => {
@@ -72,7 +75,7 @@ describe("ingest", () => {
       "data/game-results-2026.json",
       "data/manifest.json",
     ]);
-    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 3 results");
+    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data: 4 results");
     expect(git(root, "status", "--porcelain")).toBe("?? notes.txt");
 
     expect(await ingest(options({ yes: true }))).toEqual({ status: "unchanged" });
