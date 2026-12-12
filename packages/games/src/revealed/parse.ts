@@ -14,7 +14,8 @@
  * The grid is the answer's blank letters, the same whether the player solved it or not,
  * so it carries no result. The result is the last line: reveals and hints in keycap
  * digits, or `I couldn't solve it.` A britannica.com link may follow, on the same line or
- * the next. Header, category, grid and result are required.
+ * the next. Header, category, grid and result are required; an unknown category is not
+ * stored.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -25,9 +26,22 @@ import { SHARE_DATE_PATTERN, keycapNumber, toShareDate } from "../_text";
 export type RevealedMeta = {
   /** Picture tiles uncovered before solving. Hints are the shared `hints` field. */
   reveals: number;
-  /** The day's category, such as `History & Society`. */
-  category: string;
+  /** The day's category, when it is one the game is known to use (see {@link CATEGORIES}). */
+  category?: string;
 };
+
+/**
+ * The categories the game uses. Only these are stored: the category line is typed text
+ * that gets published, so anything else is left out (the share still counts).
+ */
+const CATEGORIES = new Set([
+  "Person",
+  "Place",
+  "Animals & Nature",
+  "Science & Tech",
+  "Arts & Culture",
+  "History & Society",
+]);
 
 const HEADER = new RegExp(`^REVEALED: ${SHARE_DATE_PATTERN}$`, "gimu");
 const CATEGORY = /^([^:\n]{1,40}):$/u;
@@ -87,7 +101,7 @@ export function parse(text: string): Share<RevealedMeta>[] {
       solved: Boolean(solved),
       perfect: Boolean(solved) && reveals === 0 && hints === 0,
       ...(solved && { hints }),
-      meta: { reveals, category: name },
+      meta: { reveals, ...(CATEGORIES.has(name) && { category: name }) },
     });
   }
   return shares;

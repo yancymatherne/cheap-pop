@@ -61,6 +61,11 @@ export function parse(text: string): Share<ConnectionsMeta>[] {
       width: GROUPS,
       squares: [...COLOURS.keys()],
       maxRows: GROUPS + MAX_MISTAKES - 1,
+      // The game ends at four groups or four mistakes.
+      over: (sofar) => {
+        const groups = sofar.filter((row) => colourOf(row) !== null).length;
+        return groups === GROUPS || sofar.length - groups === MAX_MISTAKES;
+      },
     });
     const groupOrder = rows.map(colourOf).filter((colour) => colour !== null);
     const mistakes = rows.length - groupOrder.length;

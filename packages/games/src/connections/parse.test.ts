@@ -88,4 +88,12 @@ describe("connections", () => {
   test("finds nothing in chat that is not a share", () => {
     expect(game.parse("Connections\nPuzzle #1275\nno grid today")).toEqual([]);
   });
+
+  test("stops at the end of the game: rows typed under it are not part of the share", () => {
+    const grid = "🟨🟨🟨🟨\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪";
+    const [share] = game.parse(`Connections\nPuzzle #1275\n${grid}\n🟪🟪🟪🟪`);
+
+    expect(share).toMatchObject({ raw: "0 mistakes", perfect: true, attempts: 4 });
+    expect(share?.end).toBe(`Connections\nPuzzle #1275\n${grid}`.length);
+  });
 });
