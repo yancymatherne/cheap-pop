@@ -7,6 +7,10 @@ Needs the `gh` CLI, authenticated, run from inside the repo. Safe to re-run:
 `docs/plan/issue-numbers.json` records the real number for every `CH-xxx`
 already created, and those are skipped. Blockers must already exist or be
 part of the same run.
+
+Last, each epic's sub-issues are put in the order its `children` list gives
+in issues_src.py, which is the order issues are picked in. Re-running for a
+milestone that already exists creates nothing and only re-applies that order.
 """
 import json, os, re, subprocess, sys, time
 
@@ -95,9 +99,12 @@ if unchecked:
     raise SystemExit('No "Check: " item in Done when: ' + ', '.join(unchecked))
 
 print('%d to create, %d already created' % (len(todo), sum(1 for i in I if i['milestone'] in args) - len(todo)))
+epics = [i for i in I if 'children' in i and i['milestone'] in args]
 if DRY:
     for i in todo:
         print('  %s  %-58s blocked by %s' % (i['id'], i['title'][:58], ', '.join(i['blocked_by']) or '-'))
+    for e in epics:
+        print('%s sub-issue order: %s' % (e['id'], ', '.join('#%d' % numbers[c] if c in numbers else c for c in e['children'])))
     raise SystemExit(0)
 
 repo = gh('repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner')
@@ -132,3 +139,25 @@ for i in todo:
     if body != sent[i['id']]:
         gh('issue', 'edit', str(numbers[i['id']]), '--body-file', '-', input=body)
         print('  updated references in #%d' % numbers[i['id']])
+
+
+def order_sub_issues(epic):
+    """Puts an epic's sub-issues in its children's order: the order they are picked in."""
+    want = [numbers[c] for c in epic['children'] if c in numbers]
+    path = 'repos/%s/issues/%d/sub_issues' % (repo, numbers[epic['id']])
+    have = json.loads(gh('api', path + '?per_page=100'))
+    if [x['number'] for x in have if x['number'] in want] == want:
+        return
+    ids = {x['number']: x['id'] for x in have}
+    # The first goes to the top; each next one goes after the one before it.
+    for prev, n in zip([None] + want, want):
+        place = ('before_id=%d' % have[0]['id']) if prev is None else ('after_id=%d' % ids[prev])
+        if prev is None and have[0]['number'] == n:
+            continue
+        gh('api', '-X', 'PATCH', path + '/priority', '-F', 'sub_issue_id=%d' % ids[n], '-F', place)
+    print('  %s: sub-issues put in plan order' % epic['id'])
+
+
+for e in epics:
+    if e['id'] in numbers:
+        order_sub_issues(e)

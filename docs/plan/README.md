@@ -78,5 +78,6 @@ For the milestones named, the script:
 1. Creates any missing labels and the milestone.
 2. Creates the epic, then each issue in dependency order, as a sub-issue of its epic with its blocked-by links, and rewrites `CH-xxx` references to real numbers where they exist.
 3. Records each number in `issue-numbers.json` as it goes, so a re-run skips what already exists. Commit that file in its own pull request when starting a milestone, not inside an issue's pull request.
+4. Puts each epic's sub-issues in the order of its list in `issues_src.py`, the order issues are picked in. After reordering the plan, re-run the script for that milestone: it creates nothing and only re-applies the order.
 
 Blockers must already be on GitHub or part of the same run, so create milestones roughly in order. It does not add issues to a Projects board.

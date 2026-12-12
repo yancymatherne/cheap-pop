@@ -39,7 +39,7 @@ The full rules are in [`docs/research/02-data-pipeline-and-privacy.md`](docs/res
 
 ## How work flows
 
-1. **Pick an issue.** Work is planned as issues, grouped into milestones, each with a "Done when" checklist. An issue can start once the issues blocking it are closed.
+1. **Pick an issue.** Work is planned as issues, grouped into milestones, each with a "Done when" checklist. An issue can start once the issues blocking it are closed. The next issue is the first open sub-issue of the current milestone's epic whose blockers are closed: the epic lists them in the plan's order, which `create_issues.py` applies (re-run it for the milestone after changing the order in `issues_src.py`).
    - **Every issue can be checked.** Its checklist has a "Check:" line saying what to run and what you will see, so a pull request is never only "the tests pass". An issue that cannot name one is reshaped until it can. Epics and decisions are exempt; `create_issues.py` refuses any other issue without one.
 2. **Branch** from `main` as `<issue number>-<short-name>`, for example `7-repo-hygiene`.
 3. **One issue is about one pull request.** The pull request template asks for a summary, the issue's checklist and what you tested. Start the description with `Closes #<issue>`.

@@ -20,7 +20,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before starting work: it is the proces
 
 ## Working an issue
 
-1. Update `main`, read the issue with `gh issue view`, and read the docs it references.
+1. Update `main`. Unless the owner names an issue, take the first open sub-issue of the current milestone's epic whose blockers are closed (`gh api repos/{owner}/{repo}/issues/<epic>/sub_issues`). Read it with `gh issue view`, and read the docs it references.
 2. Branch as `<issue number>-<short-name>`.
 3. Verify by running things, not by reading code: each "Done when" item needs evidence. For the web app, serve it under `/cheap-pop` and look at it.
 4. Ask before committing, pushing, opening a pull request, or changing anything on GitHub outside a pull request (settings, labels, issues, releases).
