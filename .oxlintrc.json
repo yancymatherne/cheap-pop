@@ -204,7 +204,7 @@
       }
     },
     {
-      "files": ["packages/**/*.test.ts"],
+      "files": ["packages/**/*.test.ts", "packages/*/scripts/**"],
       "rules": {
         "import/no-nodejs-modules": "off"
       }

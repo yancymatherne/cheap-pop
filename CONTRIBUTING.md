@@ -97,6 +97,8 @@ Tests sit next to the code as `*.test.ts` and run with Vitest. Parsers are teste
 
 Open a **New game** issue with anonymized samples. Each game lives in its own folder under `packages/games/src` with its parser, points table, metadata and tests, and is added to the registry. Formats seen so far are in [`docs/research/07-game-catalog.md`](docs/research/07-game-catalog.md).
 
+Start with `pnpm new:game <id>`. It creates the folder with a `defineGame` stub, a parser stub, a test file and a fixtures folder, and adds the game to the registry. The result passes `pnpm check` as it is; every field in the stub is a placeholder to replace. Then add fixtures, write the parser and check the game's page with `pnpm dev` (see [`packages/games/README.md`](packages/games/README.md)). To undo, delete the folder and its two lines in `registry.ts`.
+
 ## Decisions
 
 Decisions that are cross-cutting, had a real alternative and cannot be explained by the code are recorded as ADRs. See [`docs/adr`](docs/adr/README.md) for the threshold, the template and the list so far.
