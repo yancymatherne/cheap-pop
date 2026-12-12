@@ -220,10 +220,11 @@ day 1344: 164 points 100%
 https://digit.party/
 ```
 
-- **Puzzle identity:** numbered (`day 1344`).
-- **Score:** raw points (164) and **percent of the day's maximum** (100%). Store both; points = percent. Raw scores are not comparable across days (the max changes daily).
-- **Grid:** 5×5 squares, colors group matching digits; ⬜ likely isolated (unscored) cells. Decorative for scoring; keep in `meta.grid`.
-- **Perfect:** 100%.
+- **Puzzle identity:** numbered (`day 1344`); day 1 was 2023-04-04, which the chat's post dates confirm.
+- **Score:** raw points (164) and **percent of the day's maximum** (100%), both stored (`meta.points`, `meta.percent`). The score and the points are the percent, since raw points are not comparable across days (the max changes daily). Shown as `100%`.
+- **Anchor:** the `day` line. The grid above and the `https://digit.party/` link below are taken when present, and one of them must be.
+- **Grid:** 5×5 squares coloured by digit (⬛ is one of the colours; ⬜ likely isolated cells). It is drawn from the player's board and carries no result, so it is not stored. One share has a comment typed on the grid's first row: that row is left out of the share.
+- **Perfect:** 100% (7 of 130). **Botch (provisional):** under 70% (2 of 130).
 
 ### The Loop (likely Britannica)
 

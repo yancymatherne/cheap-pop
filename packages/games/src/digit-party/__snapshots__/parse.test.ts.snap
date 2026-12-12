@@ -1,0 +1,211 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`digit-party > fixture after-connections.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 186,
+      "meta": {
+        "percent": 86,
+        "points": 124,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1257,
+      },
+      "raw": "86%",
+      "solved": true,
+      "start": 89,
+    },
+  ],
+  "texts": [
+    "🟩🟩🟦🟧🟧
+🟩🟩🟦🟦🟧
+🟥🟥🟫🟫⬜
+🟪⬜🟫🟫🟨
+🟪🟪⬜🟨🟨
+day 1257: 124 points 86%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture black-squares.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 98,
+      "meta": {
+        "percent": 92,
+        "points": 179,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1260,
+      },
+      "raw": "92%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "🟧🟩🟩🟪🟪
+🟧🟧🟧🟪🟪
+🟧🟨🟨🟥🟥
+⬛⬛🟫🟥🟥
+🟦🟦🟫🟥🟥
+day 1260: 179 points 92%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture comment-on-first-row.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 99,
+      "meta": {
+        "percent": 90,
+        "points": 128,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1302,
+      },
+      "raw": "90%",
+      "solved": true,
+      "start": 22,
+    },
+  ],
+  "texts": [
+    "🟪🟪🟧🟨⬜
+🟪🟪🟫🟦🟦
+🟪🟪🟫🟫🟦
+day 1302: 128 points 90%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture low-then-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 95,
+      "meta": {
+        "percent": 69,
+        "points": 97,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1284,
+      },
+      "raw": "69%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "🟨🟥🟥🟥🟪
+🟨🟨🟥🟥🟪
+🟩🟩⬜⬜⬜
+🟫🟩🟦⬜🟧
+🟫🟦🟦🟦🟧
+day 1284: 97 points 69%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture most-points.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 98,
+      "meta": {
+        "percent": 96,
+        "points": 255,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1326,
+      },
+      "raw": "96%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "🟦🟦🟦⬜⬜
+🟦🟦🟦🟦🟥
+🟪🟪🟪🟥🟥
+🟪🟪🟩🟩🟧
+🟪🟪🟩🟧🟧
+day 1326: 255 points 96%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture no-grid.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 45,
+      "meta": {
+        "percent": 90,
+        "points": 128,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1302,
+      },
+      "raw": "90%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "day 1302: 128 points 90%
+https://digit.party/",
+  ],
+}
+`;
+
+exports[`digit-party > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`digit-party > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 98,
+      "meta": {
+        "percent": 100,
+        "points": 143,
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 1275,
+      },
+      "raw": "100%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "🟩🟩🟫🟦🟦
+🟩🟩🟫🟦🟦
+⬜🟥🟪🟪⬜
+🟥🟥🟧🟧🟧
+🟥🟥🟧🟧⬜
+day 1275: 143 points 100%
+https://digit.party/",
+  ],
+}
+`;

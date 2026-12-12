@@ -8,6 +8,7 @@
 import type { GameId } from "@cheap-pop/core";
 import type { GameDef } from "./define";
 import connections from "./connections";
+import digitParty from "./digit-party";
 import geohistory from "./geohistory";
 import geoscreen from "./geoscreen";
 import geosports from "./geosports";
@@ -18,6 +19,7 @@ import tightrope from "./tightrope";
 /** All registered games. Order is the order they are tried when parsing a message. */
 export const games: readonly GameDef[] = [
   connections,
+  digitParty,
   geohistory,
   geoscreen,
   geosports,
