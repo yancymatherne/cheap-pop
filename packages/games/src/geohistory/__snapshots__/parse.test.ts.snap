@@ -1,0 +1,289 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`geohistory > fixture full-month.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 68,
+      "meta": {
+        "score": 806,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 10,
+        "month": 9,
+      },
+      "raw": "806 / 1,000",
+      "rounds": [
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · September 10th
+806 / 1,000
+📜📜🟢🟡🟡
+www.geohistory.gg",
+  ],
+}
+`;
+
+exports[`geohistory > fixture highest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 62,
+      "meta": {
+        "score": 993,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 10,
+      },
+      "raw": "993 / 1,000",
+      "rounds": [
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · Oct 22nd
+993 / 1,000
+📜🟢📜📜🟢
+www.geohistory.gg",
+  ],
+}
+`;
+
+exports[`geohistory > fixture lowest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 68,
+      "meta": {
+        "score": 558,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 14,
+        "month": 9,
+      },
+      "raw": "558 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · September 14th
+558 / 1,000
+🟡🟡🟢🔴🔴
+www.geohistory.gg",
+  ],
+}
+`;
+
+exports[`geohistory > fixture next-game-no-blank.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 62,
+      "meta": {
+        "score": 962,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 30,
+        "month": 10,
+      },
+      "raw": "962 / 1,000",
+      "rounds": [
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · Oct 30th
+962 / 1,000
+📜📜🟢🟢🟢
+www.geohistory.gg",
+  ],
+}
+`;
+
+exports[`geohistory > fixture no-domain-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 50,
+      "meta": {
+        "score": 700,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 15,
+        "month": 9,
+      },
+      "raw": "700 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · September 15th
+700 / 1,000
+🟢🟡🟡🟡🔴",
+  ],
+}
+`;
+
+exports[`geohistory > fixture no-rounds.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 33,
+      "meta": {
+        "score": 714,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 10,
+      },
+      "raw": "714 / 1,000",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · Oct 20th
+714 / 1,000",
+  ],
+}
+`;
+
+exports[`geohistory > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 61,
+      "meta": {
+        "score": 922,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 1,
+        "month": 10,
+      },
+      "raw": "922 / 1,000",
+      "rounds": [
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "📜",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoHistory · Oct 1st
+922 / 1,000
+📜📜🟢🟡🟢
+www.geohistory.gg",
+  ],
+}
+`;

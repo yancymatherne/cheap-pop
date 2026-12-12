@@ -214,7 +214,8 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
           ? "none"
           : changed
               .split("\n")
-              .map((l) => l.slice(3))
+              // Porcelain lines are `XY path`; git() trims the first line's leading space.
+              .map((l) => l.replace(/^\s*\S+\s+/, ""))
               .join(", ")
       }`,
     ].join("\n"),

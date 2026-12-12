@@ -1,0 +1,245 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`geoscreen > fixture after-geohistory.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 123,
+      "meta": {
+        "score": 961,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 30,
+        "month": 10,
+      },
+      "raw": "961 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 63,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Oct 30th
+961 / 1,000
+🟢🟢🟡🎬🟢
+www.geoscreen.gg",
+  ],
+}
+`;
+
+exports[`geoscreen > fixture highest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 60,
+      "meta": {
+        "score": 994,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 11,
+        "month": 10,
+      },
+      "raw": "994 / 1,000",
+      "rounds": [
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🟢",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Oct 11th
+994 / 1,000
+🎬🎬🎬🎬🟢
+www.geoscreen.gg",
+  ],
+}
+`;
+
+exports[`geoscreen > fixture lowest-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 59,
+      "meta": {
+        "score": 623,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 2,
+        "month": 12,
+      },
+      "raw": "623 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Dec 2nd
+623 / 1,000
+🟡🎬🟢🔴🔴
+www.geoscreen.gg",
+  ],
+}
+`;
+
+exports[`geoscreen > fixture no-domain-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 43,
+      "meta": {
+        "score": 785,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 12,
+        "month": 10,
+      },
+      "raw": "785 / 1,000",
+      "rounds": [
+        {
+          "tier": "🎬",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🔴",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Oct 12th
+785 / 1,000
+🎬🟡🟢🟢🔴",
+  ],
+}
+`;
+
+exports[`geoscreen > fixture other-theme-rounds.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 32,
+      "meta": {
+        "score": 933,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 10,
+        "month": 10,
+      },
+      "raw": "933 / 1,000",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Oct 10th
+933 / 1,000",
+  ],
+}
+`;
+
+exports[`geoscreen > fixture plain.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 59,
+      "meta": {
+        "score": 744,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 8,
+        "month": 10,
+      },
+      "raw": "744 / 1,000",
+      "rounds": [
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟢",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+        {
+          "tier": "🟡",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "GeoScreen · Oct 8th
+744 / 1,000
+🟢🟢🟡🟡🟡
+www.geoscreen.gg",
+  ],
+}
+`;
