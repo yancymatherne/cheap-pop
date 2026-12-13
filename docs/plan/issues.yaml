@@ -11,7 +11,7 @@ milestones:
     description: "A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page."
   - key: M3
     title: "Scoring and stats engine"
-    description: "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records."
+    description: "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page."
   - key: M4
     title: "Core screens"
     description: "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."
@@ -20,7 +20,7 @@ milestones:
     description: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews."
   - key: M6
     title: "Fun features"
-    description: "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
+    description: "The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
   - key: M7
     title: "Year in review and later"
     description: "Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays."
@@ -251,110 +251,80 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-037", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-043", "CH-044", "CH-045", "CH-046"]
+    sub_issues: ["CH-040", "CH-038", "CH-039", "CH-044", "CH-042", "CH-041", "CH-043"]
     refs: []
-    body: "Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records. Parent of this milestone's issues (sub-issues)."
+    body: "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
-  - id: CH-037
-    title: "stats: plugin interfaces, registries and helpers"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-011", "CH-013"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/04-architecture-and-stack.md"]
-    body: "`Metric`, `Achievement`, `RecordDef`, `Story` interfaces; explicit registries combining generic and per-game definitions with completeness tests; shared helpers (`streaks`, `countWhere`, `firstPostOfDay`) in `core`."
-    done: ["Registries and completeness tests", "Helpers unit-tested", "Games can contribute definitions without importing stats"]
-  - id: CH-038
-    title: "Points per game and scoringVersion"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-037", "CH-040"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Apply each game's points mapping (tables, linear, percent, lower-is-better) with versioning; per-game perfect and botch rules."
-    done: ["Every registered game produces 0\u2013100 points", "Version recorded in published data"]
-  - id: CH-039
-    title: "Same-day head-to-head"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-037", "CH-019"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Matchups between players who played the same game and puzzle."
-    done: ["Wins/losses/ties per pair per day", "Single-player game-days produce no matchups"]
   - id: CH-040
-    title: "Decision: points mappings, perfect and botch rules"
+    title: "Decision: points rules per game"
     milestone: M3
     labels: ["area:docs", "type:decision"]
     epic: "CH-036"
     blocked_by: ["CH-008"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
-    body: "Approach per game type (hand-tuned tables vs calibrated-then-frozen vs linear), fail handling, hard mode and hints."
-    done: ["ADR merged", "Defaults per game type documented"]
-  - id: CH-041
-    title: "Puzzler Rating"
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md", "docs/research/07-game-catalog.md"]
+    body: "Every game has a provisional points rule from M2, mostly score \u00f7 max, and they do not compare: average points run from 88 (digit.party) to 42 (Krillion), so a player's overall points mostly reflect which games they play. Decide how to make a typical result worth about the same in every game (03's calibrated-then-frozen option: tune each rule against the history, then freeze and version it), how fails count, and confirm each game's perfect and botch rules. Hard mode and hints: Revealed's cost is the only case so far."
+    done: ["ADR merged, with each game's rule and its average points on the real history before and after", "Perfect and botch rules confirmed per game in the catalog"]
+  - id: CH-038
+    title: "Apply the points rules"
     milestone: M3
-    labels: ["area:stats", "type:feature"]
+    labels: ["area:games", "area:stats", "type:feature"]
     epic: "CH-036"
-    blocked_by: ["CH-038", "CH-042"]
+    blocked_by: ["CH-040"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    body: "Each game's `points` rule as CH-040 decided, with its version raised, so ingest recomputes the history; each game's points version published in the manifest."
+    done: ["Check: after `pnpm ingest <export> --dry-run`, the games' average points on `pnpm dev` match the ADR's table", "Each game's points version is in `data/manifest.json`"]
+  - id: CH-039
+    title: "Same-day head-to-head"
+    milestone: M3
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-019", "CH-099"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    body: "The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (achievements, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72\u201385% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time."
+    done: ["Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle", "Single-player game-days produce no matchups"]
+  - id: CH-044
+    title: "Core metrics"
+    milestone: M3
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-039"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Passer-rating style from totals over any span: solve %, points per result, perfect %, botch % (inverted), each clamped 0\u20132.375; (sum \u00f7 6) \u00d7 100."
-    done: ["Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"]
+    body: "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (First to post and time after reset need post times, which are not published: CH-106, M6.)"
+    done: ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"]
   - id: CH-042
     title: "Decision: Puzzler Rating constants"
     milestone: M3
     labels: ["area:docs", "type:decision"]
     epic: "CH-036"
-    blocked_by: ["CH-008"]
+    blocked_by: ["CH-040"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
-    body: "Offsets and multipliers per component, what counts as a botch per game type, and botch % vs win rate as the fourth component."
-    done: ["ADR merged with worked examples"]
+    body: "Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game \"great result\" mark, and botch % vs head-to-head win rate as the fourth component."
+    done: ["ADR merged with worked examples from the real data: each player's rating and its components over all time and one week"]
+  - id: CH-041
+    title: "Puzzler Rating"
+    milestone: M3
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-038", "CH-042", "CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Passer-rating style from totals over any span, as CH-042 decided: each component clamped 0\u20132.375; (sum \u00f7 6) \u00d7 100. Shown on the Overall page."
+    done: ["Check: the Overall page shows each player's rating, matching the ADR's worked example", "Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"]
   - id: CH-043
-    title: "Leaderboards engine"
+    title: "Leaderboards"
     milestone: M3
-    labels: ["area:stats", "type:feature"]
+    labels: ["area:stats", "area:web", "type:feature"]
     epic: "CH-036"
-    blocked_by: ["CH-041", "CH-039", "CH-044"]
+    blocked_by: ["CH-041", "CH-044"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
-    body: "Every metric \u00d7 period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range (\"Dec 28 \u2013 Jan 3\"), never by ISO week number."
-    done: ["Leaderboard for any metric and period", "Unqualified players flagged, not dropped", "The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)", "Tied players share a rank", "A week spanning New Year (Dec 28 \u2013 Jan 3) is one week with one winner"]
-  - id: CH-044
-    title: "Core metrics"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-037"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Games played, active days, solve %, average points, wins, current/longest streak, first to post, time after reset."
-    done: ["Each metric is one file with tests"]
-  - id: CH-045
-    title: "Achievements engine"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-037"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Chronological replay producing deterministic `earnedOn`; once / per-period / tiered kinds."
-    done: ["New data never revokes an old award (test)", "Tiered thresholds supported"]
-  - id: CH-046
-    title: "Records engine"
-    milestone: M3
-    labels: ["area:stats", "type:feature"]
-    epic: "CH-036"
-    blocked_by: ["CH-037", "CH-044"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
-    done: ["Records derived from metrics automatically where possible", "Recently broken records available"]
+    body: "Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with a minimum to qualify and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range (\"Dec 28 \u2013 Jan 3\"), never by ISO week number. Settle the minimums from the data (research/06): two players post about 90% of results, and a week's board often has two or three players."
+    done: ["Check: on the Overall page, switch between week, month and all time and see the boards change, with players under the minimum listed below the ranked ones", "The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)", "Tied players share a rank", "A week spanning New Year (Dec 28 \u2013 Jan 3) is one week with one winner"]
   - id: CH-047
     title: "Epic: Core screens"
     milestone: M4
@@ -751,10 +721,40 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-046", "CH-106", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
-    body: "Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
+    body: "The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
+  - id: CH-045
+    title: "Achievements engine"
+    milestone: M6
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/04-architecture-and-stack.md"]
+    body: "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats)."
+    done: ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"]
+  - id: CH-046
+    title: "Records engine"
+    milestone: M6
+    labels: ["area:stats", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
+    done: ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"]
+  - id: CH-106
+    title: "Post times for fun stats"
+    milestone: M6
+    labels: ["area:ingest", "area:stats", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
+    body: "First to post and time after reset need when each result was posted, which results do not publish (`postedLocalHour` needs a zone in `aliases.yaml`, and no player has one). Publish what those two metrics need, such as minutes after the game's reset, within 02's privacy rules, and add the metrics."
+    done: ["Check: `pnpm dev` shows who posted first each day and a player's median time after reset", "Nothing more precise than the metrics need is published"]
   - id: CH-072
     title: "Decision: title belt rules"
     milestone: M6
@@ -880,7 +880,7 @@ issues:
     milestone: M7
     labels: ["area:stats", "type:feature"]
     epic: "CH-084"
-    blocked_by: ["CH-037", "CH-044", "CH-046"]
+    blocked_by: ["CH-045", "CH-044", "CH-046"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Story plugins returning an interest score; top cards per player and for the group."

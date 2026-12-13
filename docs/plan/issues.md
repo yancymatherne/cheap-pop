@@ -7,10 +7,10 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M0 · Foundations | 7 |
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
-| M3 · Scoring and stats engine | 11 |
+| M3 · Scoring and stats engine | 8 |
 | M4 · Core screens | 13 |
 | M5 · Ingest done properly | 10 |
-| M6 · Fun features | 12 |
+| M6 · Fun features | 15 |
 | M7 · Year in review and later | 10 |
 
 ## M0 · Foundations
@@ -95,7 +95,7 @@ Workflow on push to `main`: build web, copy `data/` into `out/data/`, `upload-pa
 **Labels:** `area:docs`, `type:chore`
 **Epic:** CH-001
 **Blocked by:** CH-002 (Set up pnpm workspace and repo layout)
-**Blocks:** CH-009, CH-040, CH-042, CH-070, CH-068, CH-072
+**Blocks:** CH-009, CH-040, CH-070, CH-068, CH-072
 
 Issue templates (feature, bug, decision, new game, discover), PR template, label set (area/type), `CONTRIBUTING.md`, `docs/adr/` with a template, and ADR-001 recording the foundational decisions already made (free hosting, privacy rules, data/app separation, stack, mobile first, colorblind-friendly design).
 
@@ -143,7 +143,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 **Labels:** `area:core`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-002 (Set up pnpm workspace and repo layout)
-**Blocks:** CH-013, CH-018, CH-020, CH-023, CH-037
+**Blocks:** CH-013, CH-018, CH-020, CH-023
 
 `packages/core`: types for `Result` (incl. `rounds: {value?, max?, tier?}[]`, `meta`), `ChatDay`, `Context`, and `define*` helper signatures. `packages/schema`: strict zod schemas for `manifest.json`, `results/<year>.json`, `chat-stats.json` with `schemaVersion`; unknown fields rejected (the publish whitelist).
 
@@ -160,7 +160,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 **Labels:** `area:games`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-011 (Core types and published data contract), CH-003 (Tooling and CI: lint, format, boundaries, tests)
-**Blocks:** CH-014, CH-015, CH-037, CH-070
+**Blocks:** CH-014, CH-015, CH-070
 
 `defineGame` and `GameDef`; explicit registry with a test that every game folder is registered; puzzle identity as `numbered` (epoch) or `dated` (year inferred from message time, New Year edge cases); family helper mechanism (`_families/`).
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-104, CH-105, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
+**Blocks:** CH-039, CH-104, CH-105, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -633,92 +633,75 @@ Run ingest on the full real export, review the Falls Count Anywhere report, and 
 
 ## M3 · Scoring and stats engine
 
-Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records.
+Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page.
 
 ### CH-036 — Epic: Scoring and stats engine
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-037, CH-038, CH-039, CH-040, CH-041, CH-042, CH-043, CH-044, CH-045, CH-046
+**Sub-issues:** CH-040, CH-038, CH-039, CH-044, CH-042, CH-041, CH-043
 
-Points, head-to-head, Puzzler Rating, plugin registries, leaderboards, achievements, records. Parent of this milestone's issues (sub-issues).
+Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
 
-### CH-037 — stats: plugin interfaces, registries and helpers
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-011 (Core types and published data contract), CH-013 (games: defineGame, registry and puzzle identity)
-**Blocks:** CH-038, CH-039, CH-044, CH-045, CH-046, CH-085
-
-`Metric`, `Achievement`, `RecordDef`, `Story` interfaces; explicit registries combining generic and per-game definitions with completeness tests; shared helpers (`streaks`, `countWhere`, `firstPostOfDay`) in `core`.
-
-**Done when:**
-- [ ] Registries and completeness tests
-- [ ] Helpers unit-tested
-- [ ] Games can contribute definitions without importing stats
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
-
-### CH-038 — Points per game and scoringVersion
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers), CH-040 (Decision: points mappings, perfect and botch rules)
-**Blocks:** CH-041, CH-055
-
-Apply each game's points mapping (tables, linear, percent, lower-is-better) with versioning; per-game perfect and botch rules.
-
-**Done when:**
-- [ ] Every registered game produces 0–100 points
-- [ ] Version recorded in published data
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
-
-### CH-039 — Same-day head-to-head
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers), CH-019 (ingest: parse pipeline)
-**Blocks:** CH-043, CH-053, CH-073, CH-075, CH-078, CH-090
-
-Matchups between players who played the same game and puzzle.
-
-**Done when:**
-- [ ] Wins/losses/ties per pair per day
-- [ ] Single-player game-days produce no matchups
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
-
-### CH-040 — Decision: points mappings, perfect and botch rules
+### CH-040 — Decision: points rules per game
 
 **Labels:** `area:docs`, `type:decision`
 **Epic:** CH-036
 **Blocked by:** CH-008 (Repo hygiene, ADRs and ADR-001)
-**Blocks:** CH-038
+**Blocks:** CH-038, CH-042
 
-Approach per game type (hand-tuned tables vs calibrated-then-frozen vs linear), fail handling, hard mode and hints.
+Every game has a provisional points rule from M2, mostly score ÷ max, and they do not compare: average points run from 88 (digit.party) to 42 (Krillion), so a player's overall points mostly reflect which games they play. Decide how to make a typical result worth about the same in every game (03's calibrated-then-frozen option: tune each rule against the history, then freeze and version it), how fails count, and confirm each game's perfect and botch rules. Hard mode and hints: Revealed's cost is the only case so far.
 
 **Done when:**
-- [ ] ADR merged
-- [ ] Defaults per game type documented
+- [ ] ADR merged, with each game's rule and its average points on the real history before and after
+- [ ] Perfect and botch rules confirmed per game in the catalog
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
-### CH-041 — Puzzler Rating
+### CH-038 — Apply the points rules
 
-**Labels:** `area:stats`, `type:feature`
+**Labels:** `area:games`, `area:stats`, `type:feature`
 **Epic:** CH-036
-**Blocked by:** CH-038 (Points per game and scoringVersion), CH-042 (Decision: Puzzler Rating constants)
-**Blocks:** CH-043, CH-053
+**Blocked by:** CH-040 (Decision: points rules per game)
+**Blocks:** CH-041, CH-055
 
-Passer-rating style from totals over any span: solve %, points per result, perfect %, botch % (inverted), each clamped 0–2.375; (sum ÷ 6) × 100.
+Each game's `points` rule as CH-040 decided, with its version raised, so ingest recomputes the history; each game's points version published in the manifest.
 
 **Done when:**
-- [ ] Same function works for day, week, month, year, all time
-- [ ] Perfect inputs yield 158.3
-- [ ] Constants versioned
+- [ ] Check: after `pnpm ingest <export> --dry-run`, the games' average points on `pnpm dev` match the ADR's table
+- [ ] Each game's points version is in `data/manifest.json`
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-039 — Same-day head-to-head
+
+**Labels:** `area:stats`, `area:web`, `type:feature`
+**Epic:** CH-036
+**Blocked by:** CH-019 (ingest: parse pipeline), CH-099 (Basic page for any game)
+**Blocks:** CH-044, CH-053, CH-073, CH-075, CH-078, CH-090
+
+The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (achievements, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72–85% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle
+- [ ] Single-player game-days produce no matchups
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-044 — Core metrics
+
+**Labels:** `area:stats`, `area:web`, `type:feature`
+**Epic:** CH-036
+**Blocked by:** CH-039 (Same-day head-to-head)
+**Blocks:** CH-041, CH-043, CH-045, CH-046, CH-106, CH-080, CH-081, CH-082, CH-085, CH-091
+
+Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (First to post and time after reset need post times, which are not published: CH-106, M6.)
+
+**Done when:**
+- [ ] Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data
+- [ ] Each metric has tests
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 
@@ -726,77 +709,49 @@ Passer-rating style from totals over any span: solve %, points per result, perfe
 
 **Labels:** `area:docs`, `type:decision`
 **Epic:** CH-036
-**Blocked by:** CH-008 (Repo hygiene, ADRs and ADR-001)
+**Blocked by:** CH-040 (Decision: points rules per game)
 **Blocks:** CH-041
 
-Offsets and multipliers per component, what counts as a botch per game type, and botch % vs win rate as the fourth component.
+Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game "great result" mark, and botch % vs head-to-head win rate as the fourth component.
 
 **Done when:**
-- [ ] ADR merged with worked examples
+- [ ] ADR merged with worked examples from the real data: each player's rating and its components over all time and one week
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
 
-### CH-043 — Leaderboards engine
+### CH-041 — Puzzler Rating
 
-**Labels:** `area:stats`, `type:feature`
+**Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-036
-**Blocked by:** CH-041 (Puzzler Rating), CH-039 (Same-day head-to-head), CH-044 (Core metrics)
-**Blocks:** CH-052, CH-088
+**Blocked by:** CH-038 (Apply the points rules), CH-042 (Decision: Puzzler Rating constants), CH-044 (Core metrics)
+**Blocks:** CH-043, CH-053
 
-Every metric × period (day/week/month/all), bucketed by puzzle date, minimum results to qualify, deltas vs previous period. Periods are calendar periods, never rolling windows: a week runs Monday to Sunday, a month is the calendar month, a year the calendar year. Weeks are keyed by their Monday's date and labeled by date range ("Dec 28 – Jan 3"), never by ISO week number.
+Passer-rating style from totals over any span, as CH-042 decided: each component clamped 0–2.375; (sum ÷ 6) × 100. Shown on the Overall page.
 
 **Done when:**
-- [ ] Leaderboard for any metric and period
-- [ ] Unqualified players flagged, not dropped
+- [ ] Check: the Overall page shows each player's rating, matching the ADR's worked example
+- [ ] Same function works for day, week, month, year, all time
+- [ ] Perfect inputs yield 158.3
+- [ ] Constants versioned
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-043 — Leaderboards
+
+**Labels:** `area:stats`, `area:web`, `type:feature`
+**Epic:** CH-036
+**Blocked by:** CH-041 (Puzzler Rating), CH-044 (Core metrics)
+**Blocks:** CH-052, CH-088
+
+Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with a minimum to qualify and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range ("Dec 28 – Jan 3"), never by ISO week number. Settle the minimums from the data (research/06): two players post about 90% of results, and a week's board often has two or three players.
+
+**Done when:**
+- [ ] Check: on the Overall page, switch between week, month and all time and see the boards change, with players under the minimum listed below the ranked ones
 - [ ] The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)
 - [ ] Tied players share a rank
 - [ ] A week spanning New Year (Dec 28 – Jan 3) is one week with one winner
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
-
-### CH-044 — Core metrics
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers)
-**Blocks:** CH-043, CH-046, CH-080, CH-081, CH-082, CH-085, CH-091
-
-Games played, active days, solve %, average points, wins, current/longest streak, first to post, time after reset.
-
-**Done when:**
-- [ ] Each metric is one file with tests
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
-
-### CH-045 — Achievements engine
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers)
-**Blocks:** CH-073, CH-075, CH-083
-
-Chronological replay producing deterministic `earnedOn`; once / per-period / tiered kinds.
-
-**Done when:**
-- [ ] New data never revokes an old award (test)
-- [ ] Tiered thresholds supported
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
-
-### CH-046 — Records engine
-
-**Labels:** `area:stats`, `type:feature`
-**Epic:** CH-036
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers), CH-044 (Core metrics)
-**Blocks:** CH-079, CH-085
-
-Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.
-
-**Done when:**
-- [ ] Records derived from metrics automatically where possible
-- [ ] Recently broken records available
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 
 ## M4 · Core screens
 
@@ -877,7 +832,7 @@ Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
-**Blocked by:** CH-043 (Leaderboards engine), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
+**Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
 **Blocks:** CH-057, CH-077, CH-082, CH-086
 
 Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.
@@ -924,7 +879,7 @@ CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday late
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
-**Blocked by:** CH-038 (Points per game and scoringVersion), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
+**Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
 **Blocks:** CH-057, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
@@ -1149,17 +1104,63 @@ Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old
 
 ## M6 · Fun features
 
-Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
+The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-072, CH-073, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-046, CH-106, CH-072, CH-073, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
-Title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
+The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
+
+### CH-045 — Achievements engine
+
+**Labels:** `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-044 (Core metrics)
+**Blocks:** CH-073, CH-075, CH-083, CH-085
+
+Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).
+
+**Done when:**
+- [ ] Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days
+- [ ] New data never revokes an old award (test)
+- [ ] Tiered thresholds supported
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-046 — Records engine
+
+**Labels:** `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-044 (Core metrics)
+**Blocks:** CH-079, CH-085
+
+Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.
+
+**Done when:**
+- [ ] Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder
+- [ ] Records derived from metrics automatically where possible
+- [ ] Recently broken records available
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-106 — Post times for fun stats
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-044 (Core metrics)
+
+First to post and time after reset need when each result was posted, which results do not publish (`postedLocalHour` needs a zone in `aliases.yaml`, and no player has one). Publish what those two metrics need, such as minutes after the game's reset, within 02's privacy rules, and add the metrics.
+
+**Done when:**
+- [ ] Check: `pnpm dev` shows who posted first each day and a player's median time after reset
+- [ ] Nothing more precise than the metrics need is published
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-072 — Decision: title belt rules
 
@@ -1336,7 +1337,7 @@ Stories, year in review, recap image, link previews, map and local-time analysis
 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-037 (stats: plugin interfaces, registries and helpers), CH-044 (Core metrics), CH-046 (Records engine)
+**Blocked by:** CH-045 (Achievements engine), CH-044 (Core metrics), CH-046 (Records engine)
 **Blocks:** CH-086, CH-087
 
 Story plugins returning an interest score; top cards per player and for the group.
@@ -1378,7 +1379,7 @@ Totals, game of the year, champion, busiest day, chat stats, shared losses.
 
 **Labels:** `area:ingest`, `area:web`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-043 (Leaderboards engine), CH-022 (ingest: CLI command and publish flow)
+**Blocked by:** CH-043 (Leaderboards), CH-022 (ingest: CLI command and publish flow)
 
 Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG link-preview image (same rendering pipeline) so shared links show the current leader.
 

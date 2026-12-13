@@ -27,10 +27,10 @@ python3 docs/plan/tools/generate.py docs/plan
 | M0 Foundations | Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene |
 | M1 Thin end-to-end (GeoSports) | One game from export to a live page, privacy guardrails before any real data |
 | M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first: GeoHistory and GeoScreen (#55), Tightrope (#58), Revealed (#62), MapTap (#57), Connections (#56), digit.party (#59), The Loop (#63), Krillion (#60), then Discover (#61) |
-| M3 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
+| M3 Scoring and stats engine | Points that compare across games, head-to-head, core metrics, Puzzler Rating, leaderboards, on a growing Overall page |
 | M4 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
 | M5 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews |
-| M6 Fun features | Belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
+| M6 Fun features | Achievements and records engines, post times, then belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
 | M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks |
 
 Milestones overlap: an issue can start as soon as its blockers close. M5's ingest work can slot in whenever a new export needs it; only M6 and M7 depend on it.
