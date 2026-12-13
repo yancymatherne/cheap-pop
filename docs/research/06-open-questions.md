@@ -4,12 +4,12 @@ Decisions still to make before or during implementation.
 
 ## Scoring
 
-- [ ] Points tables: hand-tuned per game, or calibrated from the first N weeks and then frozen?
-- [ ] Fail handling per game type: X/6, timed games abandoned, pass/fail-only games.
+- [x] Points tables: hand-tuned per game, or calibrated from the first N weeks and then frozen? **Calibrated and frozen: 75 + 15 × z per game** ([ADR-003](../adr/003-calibrated-points.md)).
+- [x] Fail handling per game type: X/6, timed games abandoned, pass/fail-only games. **A fail scores as the game's worst outcome where it has one, else 0 points** (ADR-003).
 - [ ] What counts as a fail where it isn't explicit (e.g. Strands with more than 3 hints)?
 - [ ] Hard mode and hints: bonus, penalty, or tracked only?
 - [ ] Does a game played by only one person on a day count toward head-to-head (no) and toward the rating (probably yes)?
-- [ ] Puzzler Rating offsets/multipliers per component, and what counts as a bottom-tier "botch" per game type.
+- [ ] Puzzler Rating offsets/multipliers per component (#94). Botch per game is decided: **a fail or under 40 points** (ADR-003).
 - [ ] Fourth component: Botch % (current choice) vs head-to-head win rate.
 - [ ] Minimum games for skill boards per period.
 - [x] Which group time zone defines "week" boundaries, or purely puzzle dates? **Puzzle dates; calendar weeks, Monday to Sunday** (see [03](03-scoring-stats-achievements.md#leaderboards)).
