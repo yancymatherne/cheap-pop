@@ -1,6 +1,6 @@
 # Cheap Pop — project plan
 
-The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0, M1 and M2 are on GitHub and done (released as v0.0.0, v0.1.0 and v0.2.0; M2 is issues #48 to #63); M3 onward are still plan-only.
+The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0, M1 and M2 are on GitHub and done (released as v0.0.0, v0.1.0 and v0.2.0; M2 is issues #48 to #63); M3 onward are still plan-only. After M2 the milestones were renumbered: ingest work (now M5) moved after scoring (now M3) and the core screens (now M4), since nothing before M6 needs it.
 
 | File | What it is |
 |------|------------|
@@ -27,15 +27,15 @@ python3 docs/plan/tools/generate.py docs/plan
 | M0 Foundations | Workspace, tooling, CI, app scaffold, deploy pipeline, repo hygiene |
 | M1 Thin end-to-end (GeoSports) | One game from export to a live page, privacy guardrails before any real data |
 | M2 Every game, visible | A basic page for any game, the game checks, leak hardening and unknown-score report, then one parser per known game, most-posted first: GeoHistory and GeoScreen (#55), Tightrope (#58), Revealed (#62), MapTap (#57), Connections (#56), digit.party (#59), The Loop (#63), Krillion (#60), then Discover (#61) |
-| M3 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results |
-| M4 Scoring and stats engine | Points, head-to-head, Puzzler Rating, plugins, leaderboards, achievements, records |
-| M5 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
-| M6 Fun features | Belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
+| M3 Scoring and stats engine | Points that compare across games, head-to-head, core metrics, Puzzler Rating, leaderboards, on a growing Overall page |
+| M4 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
+| M5 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews |
+| M6 Fun features | Achievements and records engines, post times, then belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
 | M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks |
 
-Milestones overlap: an issue can start as soon as its blockers close. M3's ingest work can slot in between M2's parsers.
+Milestones overlap: an issue can start as soon as its blockers close. M5's ingest work can slot in whenever a new export needs it; only M6 and M7 depend on it.
 
-Why this order: every pull request should have something to run and look at. The basic game page comes first, so each new parser is checked by opening its game's page with the full history. Scoring (M4) then has real data from many games to design against, and the core screens (M5) grow the basic game page instead of replacing it.
+Why this order: every pull request should have something to run and look at. The basic game page comes first, so each new parser is checked by opening its game's page with the full history. Scoring (M3) then has real data from many games to design against, and the core screens (M4) grow the basic game page instead of replacing it.
 
 ## Conventions
 

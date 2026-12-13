@@ -9,16 +9,15 @@ flowchart LR
   M0["M0 · Foundations"]
   M1["M1 · Thin end-to-end (GeoSports)"]
   M2["M2 · Every game, visible"]
-  M3["M3 · Ingest done properly"]
-  M4["M4 · Scoring and stats engine"]
-  M5["M5 · Core screens"]
+  M3["M3 · Scoring and stats engine"]
+  M4["M4 · Core screens"]
+  M5["M5 · Ingest done properly"]
   M6["M6 · Fun features"]
   M7["M7 · Year in review and later"]
   M0 --> M1
   M0 --> M2
   M0 --> M3
   M0 --> M4
-  M0 --> M5
   M0 --> M6
   M1 --> M2
   M1 --> M3
@@ -26,12 +25,13 @@ flowchart LR
   M1 --> M5
   M1 --> M7
   M2 --> M3
+  M2 --> M4
   M2 --> M5
   M2 --> M6
   M2 --> M7
+  M3 --> M4
   M3 --> M6
   M3 --> M7
-  M4 --> M5
   M4 --> M6
   M4 --> M7
   M5 --> M6
@@ -174,82 +174,35 @@ flowchart TD
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M3 · Ingest done properly
+## M3 · Scoring and stats engine
 
 ```mermaid
 flowchart TD
-  CH027["CH-027<br/>Partial and overlapping exports"]
-  CH030["CH-030<br/>Player slugs and merges in the manifest"]
-  CH031["CH-031<br/>Chat stats"]
-  CH032["CH-032<br/>Local posting hour across DST"]
-  CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
-  CH035["CH-035<br/>Decision: duplicates, corrections and forwarded results"]
-  CH096["CH-096<br/>Import robustness"]
-  CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
-  CH104["CH-104<br/>Fixes from the M2 review"]
-  CH016 --> CH027
-  CH018 --> CH027
-  CH018 --> CH030
-  CH020 --> CH030
-  CH019 --> CH031
-  CH020 --> CH031
-  CH018 --> CH032
-  CH020 --> CH032
-  CH019 --> CH033
-  CH035 --> CH033
-  CH008 --> CH035
-  CH027 --> CH096
-  CH025 --> CH098
-  CH099 --> CH104
+  CH040["CH-040<br/>Decision: points rules per game"]
+  CH038["CH-038<br/>Apply the points rules"]
+  CH039["CH-039<br/>Same-day head-to-head"]
+  CH044["CH-044<br/>Core metrics"]
+  CH042["CH-042<br/>Decision: Puzzler Rating constants"]
+  CH041["CH-041<br/>Puzzler Rating"]
+  CH043["CH-043<br/>Leaderboards"]
+  CH008 --> CH040
+  CH040 --> CH038
+  CH019 --> CH039
+  CH099 --> CH039
+  CH039 --> CH044
+  CH040 --> CH042
+  CH038 --> CH041
+  CH042 --> CH041
+  CH044 --> CH041
+  CH041 --> CH043
+  CH044 --> CH043
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
-  CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
-  CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
   CH019["CH-019<br/>ingest: parse pipeline"]:::ext
-  CH020["CH-020<br/>ingest: write data/ files"]:::ext
-  CH025["CH-025<br/>First real data publish"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M4 · Scoring and stats engine
-
-```mermaid
-flowchart TD
-  CH037["CH-037<br/>stats: plugin interfaces, registries and helpers"]
-  CH038["CH-038<br/>Points per game and scoringVersion"]
-  CH039["CH-039<br/>Same-day head-to-head"]
-  CH040["CH-040<br/>Decision: points mappings, perfect and botch rules"]
-  CH041["CH-041<br/>Puzzler Rating"]
-  CH042["CH-042<br/>Decision: Puzzler Rating constants"]
-  CH043["CH-043<br/>Leaderboards engine"]
-  CH044["CH-044<br/>Core metrics"]
-  CH045["CH-045<br/>Achievements engine"]
-  CH046["CH-046<br/>Records engine"]
-  CH011 --> CH037
-  CH013 --> CH037
-  CH037 --> CH038
-  CH040 --> CH038
-  CH037 --> CH039
-  CH019 --> CH039
-  CH008 --> CH040
-  CH038 --> CH041
-  CH042 --> CH041
-  CH008 --> CH042
-  CH041 --> CH043
-  CH039 --> CH043
-  CH044 --> CH043
-  CH037 --> CH044
-  CH037 --> CH045
-  CH037 --> CH046
-  CH044 --> CH046
-  CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
-  CH011["CH-011<br/>Core types and published data contract"]:::ext
-  CH013["CH-013<br/>games: defineGame, registry and puzzle identity"]:::ext
-  CH019["CH-019<br/>ingest: parse pipeline"]:::ext
-  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
-```
-
-## M5 · Core screens
+## M4 · Core screens
 
 ```mermaid
 flowchart TD
@@ -298,10 +251,45 @@ flowchart TD
   CH009["CH-009<br/>README: quick start and development"]:::ext
   CH023["CH-023<br/>web: data client and first GeoSports page"]:::ext
   CH025["CH-025<br/>First real data publish"]:::ext
-  CH038["CH-038<br/>Points per game and scoringVersion"]:::ext
+  CH038["CH-038<br/>Apply the points rules"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH041["CH-041<br/>Puzzler Rating"]:::ext
-  CH043["CH-043<br/>Leaderboards engine"]:::ext
+  CH043["CH-043<br/>Leaderboards"]:::ext
+  CH099["CH-099<br/>Basic page for any game"]:::ext
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M5 · Ingest done properly
+
+```mermaid
+flowchart TD
+  CH104["CH-104<br/>Web fixes from the M2 review"]
+  CH105["CH-105<br/>Parser and ingest fixes from the M2 review"]
+  CH027["CH-027<br/>Partial and overlapping exports"]
+  CH030["CH-030<br/>Player slugs and merges in the manifest"]
+  CH031["CH-031<br/>Chat stats"]
+  CH032["CH-032<br/>Local posting hour across DST"]
+  CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
+  CH096["CH-096<br/>Import robustness"]
+  CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
+  CH099 --> CH104
+  CH099 --> CH105
+  CH016 --> CH027
+  CH018 --> CH027
+  CH018 --> CH030
+  CH020 --> CH030
+  CH019 --> CH031
+  CH020 --> CH031
+  CH018 --> CH032
+  CH020 --> CH032
+  CH019 --> CH033
+  CH027 --> CH096
+  CH025 --> CH098
+  CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
+  CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
+  CH019["CH-019<br/>ingest: parse pipeline"]:::ext
+  CH020["CH-020<br/>ingest: write data/ files"]:::ext
+  CH025["CH-025<br/>First real data publish"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
@@ -310,6 +298,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  CH045["CH-045<br/>Achievements engine"]
+  CH046["CH-046<br/>Records engine"]
+  CH106["CH-106<br/>Post times for fun stats"]
   CH072["CH-072<br/>Decision: title belt rules"]
   CH073["CH-073<br/>Title belt engine and belt badges"]
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
@@ -321,6 +312,9 @@ flowchart TD
   CH081["CH-081<br/>Game rise and fall page"]
   CH082["CH-082<br/>Streak at risk banner"]
   CH083["CH-083<br/>Game-specific achievements"]
+  CH044 --> CH045
+  CH044 --> CH046
+  CH044 --> CH106
   CH008 --> CH072
   CH039 --> CH073
   CH072 --> CH073
@@ -355,8 +349,6 @@ flowchart TD
   CH032["CH-032<br/>Local posting hour across DST"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
-  CH045["CH-045<br/>Achievements engine"]:::ext
-  CH046["CH-046<br/>Records engine"]:::ext
   CH050["CH-050<br/>Avatar component with champion belt"]:::ext
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
@@ -380,7 +372,7 @@ flowchart TD
   CH101["CH-101<br/>Time Machine"]
   CH102["CH-102<br/>catfishing.net"]
   CH103["CH-103<br/>Stat Sharks"]
-  CH037 --> CH085
+  CH045 --> CH085
   CH044 --> CH085
   CH046 --> CH085
   CH085 --> CH086
@@ -410,10 +402,10 @@ flowchart TD
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
   CH032["CH-032<br/>Local posting hour across DST"]:::ext
-  CH037["CH-037<br/>stats: plugin interfaces, registries and helpers"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
-  CH043["CH-043<br/>Leaderboards engine"]:::ext
+  CH043["CH-043<br/>Leaderboards"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
+  CH045["CH-045<br/>Achievements engine"]:::ext
   CH046["CH-046<br/>Records engine"]:::ext
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
@@ -429,7 +421,7 @@ flowchart TD
 
 ## Longest dependency chain
 
-The longest chain (15 issues) sets the minimum sequence of work:
+The longest chain (19 issues) sets the minimum sequence of work:
 
 1. CH-002 — Set up pnpm workspace and repo layout
 2. CH-011 — Core types and published data contract
@@ -441,8 +433,12 @@ The longest chain (15 issues) sets the minimum sequence of work:
 8. CH-022 — ingest: CLI command and publish flow
 9. CH-093 — Data files named by kind and year
 10. CH-025 — First real data publish
-11. CH-097 — Game definition checks before more games
-12. CH-070 — Scaffold command for new games
-13. CH-063 — Britannica family helper and Tightrope
-14. CH-064 — Revealed
-15. CH-083 — Game-specific achievements
+11. CH-099 — Basic page for any game
+12. CH-039 — Same-day head-to-head
+13. CH-044 — Core metrics
+14. CH-041 — Puzzler Rating
+15. CH-043 — Leaderboards
+16. CH-052 — Home / Boards screen
+17. CH-077 — Badges UI
+18. CH-086 — Player year in review
+19. CH-087 — Group year in review
