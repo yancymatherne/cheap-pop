@@ -28,17 +28,28 @@ export interface Grid {
 /**
  * Reads grid rows that follow the line ending at `start`: lines of exactly `width`
  * squares, each one of `squares`, up to `maxRows`. Stops at the first line that is not a
- * row, so a blank line or a comment ends the grid.
+ * row, so a blank line or a comment ends the grid, and after the row for which `over`
+ * (the game has ended) is true, so rows typed under a finished grid are not taken.
  */
 export function readGrid(
   text: string,
   start: number,
-  { width, squares, maxRows }: { width: number; squares: readonly string[]; maxRows: number },
+  {
+    width,
+    squares,
+    maxRows,
+    over = () => false,
+  }: {
+    width: number;
+    squares: readonly string[];
+    maxRows: number;
+    over?: (rows: readonly string[][]) => boolean;
+  },
 ): Grid {
   const allowed = new Set(squares);
   const rows: string[][] = [];
   let end = start;
-  while (rows.length < maxRows && text[end] === "\n") {
+  while (rows.length < maxRows && !over(rows) && text[end] === "\n") {
     const stop = text.indexOf("\n", end + 1);
     const line = text.slice(end + 1, stop === -1 ? undefined : stop);
     const cells = splitEmoji(line);

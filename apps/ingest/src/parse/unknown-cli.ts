@@ -38,7 +38,10 @@ try {
     ...(order ? { dateOrder: order } : {}),
   });
   const text = messages.filter((message) => message.kind === "text");
-  const names = [...privateNames({ exportFiles: [path] }), ...text.map((m) => m.sender)];
+  const names = [
+    ...privateNames({ exportFiles: [path] }),
+    ...text.map((m) => m.sender.replace(/^~\s*/u, "")),
+  ];
   const groups = unknownScores(text, { names });
 
   console.log(

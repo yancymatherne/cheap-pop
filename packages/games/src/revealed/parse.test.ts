@@ -96,4 +96,13 @@ describe("revealed", () => {
     expect(game.parse(`REVEALED: Dec 7, 2026\nPlace:\n⬜⬜⬜\nNice one`)).toEqual([]);
     expect(parseFixture("not-a-share.txt").shares).toEqual([]);
   });
+
+  test("stores only a category the game uses: the line is typed text that gets published", () => {
+    const [share] = game.parse(
+      "REVEALED: Dec 7, 2026\nCall me later:\n⬜⬜\nI solved it in 1⃣ Reveals & 0⃣ Hints!",
+    );
+
+    expect(share?.raw).toBe("1 reveal & 0 hints");
+    expect(share?.meta).toEqual({ reveals: 1 });
+  });
 });
