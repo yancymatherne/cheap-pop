@@ -16,7 +16,8 @@ export default defineGame<TightropeMeta>({
   puzzle: { kind: "dated" },
   better: "higher",
   parse,
-  points: { v: 1, of: (share) => ((share.meta?.score ?? 0) / MAX) * 100 },
+  // Capped: the maximum is assumed, and a higher score must not break the points scale.
+  points: { v: 1, of: (share) => Math.min(100, ((share.meta?.score ?? 0) / MAX) * 100) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
   botch: (share) => !share.solved,
 });

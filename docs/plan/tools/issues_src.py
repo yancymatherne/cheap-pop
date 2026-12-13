@@ -107,7 +107,7 @@ issue("CH-021", "Leak check (local and CI)", "M1", ["area:ingest", "area:infra",
       ["Seeded leak in a test fixture fails CI", "Local run aborts publishing on a match", "No hashed identifiers allowed"],
       ["CH-018", "CH-003"], ["pipe"])
 issue("CH-022", "ingest: CLI command and publish flow", "M1", ["area:ingest", "type:feature"],
-      "`pnpm ingest -- <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation.",
+      "`pnpm ingest <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation.",
       ["`--dry-run` stops before committing", "Only `data/` is ever staged", "Summary printed"],
       ["CH-020", "CH-021"], ["req", "pipe"])
 issue("CH-023", "web: data client and first GeoSports page", "M1", ["area:web", "type:feature"],

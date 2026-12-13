@@ -291,7 +291,7 @@ Scan everything to be published, plus test fixtures, for phone-number patterns a
 **Blocked by:** CH-020 (ingest: write data/ files), CH-021 (Leak check (local and CI))
 **Blocks:** CH-025, CH-093, CH-088
 
-`pnpm ingest -- <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation.
+`pnpm ingest <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation.
 
 **Done when:**
 - [ ] `--dry-run` stops before committing

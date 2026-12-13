@@ -11,9 +11,10 @@
  * 1,000 (every share in the group's history adds up that way). The emoji after a round is
  * the game's reaction to its score, and older shares leave it out.
  *
- * The header and rounds lines are required. The final score line is taken when present:
- * two shares in the history leave it out, and then the score is worked out from the
- * rounds. A comment typed on the final score line is not part of the share.
+ * The header and rounds lines are required. The score is always worked out from the
+ * rounds, as it matches every final line in the history; the final score line, when
+ * present, only ends the share (two shares leave it out). A comment typed on it is not
+ * part of the share.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -34,7 +35,8 @@ const HEADER = new RegExp(
   "gimu",
 );
 const ROUND = /^(\d{1,3})(.*)$/u;
-const FINAL = /^Final score: (\d{1,4})\b/u;
+/** The final line, taken only to end the share there: the score comes from the rounds. */
+const FINAL = /^Final score: \d{1,4}\b/iu;
 
 interface Round {
   value: number;
@@ -74,7 +76,7 @@ export function parse(text: string): Share<MapTapMeta>[] {
     let end = match.index + match[0].length;
     const final = text[end] === "\n" ? FINAL.exec(text.slice(end + 1)) : null;
     if (final) end += 1 + final[0].length;
-    const score = final ? Number(final[1]) : weightedScore(rounds.map((round) => round.value));
+    const score = weightedScore(rounds.map((round) => round.value));
 
     shares.push({
       start: match.index,

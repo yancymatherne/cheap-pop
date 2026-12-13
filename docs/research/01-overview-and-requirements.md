@@ -41,7 +41,7 @@ A WhatsApp group of friends shares results from a rotating set of daily puzzle g
 The owner exports the chat and runs one command:
 
 ```
-pnpm ingest -- ~/Downloads/"WhatsApp Chat with <group>.txt"
+pnpm ingest ~/Downloads/"WhatsApp Chat with <group>.txt"
 ```
 
 1. Parse the export (full or partial history) and merge it into the local SQLite store, which only ever grows.

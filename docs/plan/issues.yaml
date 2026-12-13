@@ -203,7 +203,7 @@ issues:
     blocked_by: ["CH-020", "CH-021"]
     sub_issues: []
     refs: ["docs/research/01-overview-and-requirements.md", "docs/research/02-data-pipeline-and-privacy.md"]
-    body: "`pnpm ingest -- <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation."
+    body: "`pnpm ingest <export> [--dry-run] [--yes]`: import, rebuild, validate, leak check, summary (new messages, results per game, new players), then commit and push `data/` only after confirmation."
     done: ["`--dry-run` stops before committing", "Only `data/` is ever staged", "Summary printed"]
   - id: CH-023
     title: "web: data client and first GeoSports page"
