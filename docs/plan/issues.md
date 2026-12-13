@@ -7,7 +7,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M0 · Foundations | 7 |
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
-| M3 · Ingest done properly | 9 |
+| M3 · Ingest done properly | 10 |
 | M4 · Scoring and stats engine | 11 |
 | M5 · Core screens | 13 |
 | M6 · Fun features | 12 |
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
+**Blocks:** CH-104, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -638,7 +638,7 @@ Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplic
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-030, CH-031, CH-032, CH-033, CH-035, CH-096, CH-098
+**Sub-issues:** CH-027, CH-030, CH-031, CH-032, CH-033, CH-035, CH-096, CH-098, CH-104
 
 Overlapping exports, import robustness, slugs on rename, chat stats gaps, duplicate and corrected results, small fixes from the M1 review. Parent of this milestone's issues (sub-issues).
 
@@ -765,6 +765,20 @@ Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old
 - [ ] Each item done or consciously declined in the pull request
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-104 — Fixes from the M2 review
+
+**Labels:** `area:web`, `area:games`, `area:ingest`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-099 (Basic page for any game)
+
+Leftovers from the M2 pre-release review, none blocking. Web: a game's leaderboard ranks a player with one result first, so list players under a minimum number of plays below the ranked ones (settle the minimum in research/06); say in the caption when fails are not averaged (Revealed); the caption's "Lower is better, all time" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`; say in the dry run's output that the store and aliases change and how to restore `data/`.
+
+**Done when:**
+- [ ] Check: on `pnpm dev`, a player with fewer plays than the minimum is listed below the ranked players on a game's page, and the browser tab shows the game's name
+- [ ] Each item done or consciously declined in the pull request
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ## M4 · Scoring and stats engine
 

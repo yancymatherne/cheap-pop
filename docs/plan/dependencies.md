@@ -25,6 +25,7 @@ flowchart LR
   M1 --> M4
   M1 --> M5
   M1 --> M7
+  M2 --> M3
   M2 --> M5
   M2 --> M6
   M2 --> M7
@@ -185,6 +186,7 @@ flowchart TD
   CH035["CH-035<br/>Decision: duplicates, corrections and forwarded results"]
   CH096["CH-096<br/>Import robustness"]
   CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
+  CH104["CH-104<br/>Fixes from the M2 review"]
   CH016 --> CH027
   CH018 --> CH027
   CH018 --> CH030
@@ -198,12 +200,14 @@ flowchart TD
   CH008 --> CH035
   CH027 --> CH096
   CH025 --> CH098
+  CH099 --> CH104
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
   CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
   CH019["CH-019<br/>ingest: parse pipeline"]:::ext
   CH020["CH-020<br/>ingest: write data/ files"]:::ext
   CH025["CH-025<br/>First real data publish"]:::ext
+  CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 

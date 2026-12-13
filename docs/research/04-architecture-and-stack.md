@@ -61,7 +61,7 @@ export default defineGame({
 The fields and the conventions for adding a game are documented in [`packages/games/README.md`](../../packages/games/README.md).
 
 - **Puzzle identity** is either **numbered** (`epoch` maps puzzle number → date, e.g. Wordle) or **dated** (the share text carries a date such as "September 3rd" with no number or year; the year is inferred from the message timestamp, with care around New Year).
-- **Game families:** games built on one engine share one format (e.g. GeoSports, GeoHistory, GeoFooty and the planned GeoScreen, which share "<Name> · <date> <score> / 1,000" plus one colored circle per question). A family parser lives in `games/src/_families/<family>.ts`; each game folder uses it with its own name, URL, max score, points mapping, perfect rule and botch cutoff.
+- **Game families:** games built on one engine share one format (e.g. GeoSports, GeoHistory and GeoScreen, which share "<Name> · <date> <score> / 1,000" plus one colored circle per question). A family parser lives in `games/src/_families/<family>.ts`; each game folder uses it with its own name, URL, max score, points mapping, perfect rule and botch cutoff.
 - The **registry is an explicit import list** (type-safe, works with Next). A test asserts every game folder is registered.
 - `pnpm new:game <id>` scaffolds the folder, a stub, a test and a fixtures folder.
 - Removing a game = delete its folder and its registry line.
@@ -73,7 +73,7 @@ The fields and the conventions for adding a game are documented in [`packages/ga
 |---------|--------|-------|
 | Language | TypeScript everywhere | One language for the CLI, shared packages and the web app |
 | Workspace | pnpm workspaces | Turborepo only if builds get slow |
-| Runtime (CLI) | Node 22+, `tsx` | No build step for the CLI |
+| Runtime (CLI) | Node 26 (`mise.toml`), `tsx` | No build step for the CLI |
 | Local store | `node:sqlite` | Built into Node, so no native module to build |
 | Export parsing | Own reader in `apps/ingest` | `whatsapp-chat-parser` was last released in 2024 and reads timestamps in the laptop's zone, not the exporting phone's |
 | Validation | `zod` | Parser outputs, published schema, client-side validation on load |

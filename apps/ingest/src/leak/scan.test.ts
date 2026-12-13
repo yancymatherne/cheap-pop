@@ -210,10 +210,11 @@ const relativeTo = (root: string, paths: string[]) =>
   paths.map((path) => path.slice(root.length + 1));
 
 describe("the check", () => {
-  test("covers every text file, except the ones that are numbers by nature", () => {
+  test("covers every text file; numbers by nature get the name rule only", () => {
     const root = repo();
 
     expect(relativeTo(root, filesToScan(root))).toEqual([
+      "apps/web/src/app.css",
       "data/manifest.json",
       "docs/notes.md",
       "packages/games/src/wordle/fixtures/plain.txt",
@@ -268,13 +269,26 @@ describe("which files are covered", () => {
     ["README.md", true],
     ["notes.gitkeep", true],
     ["data/.gitkeep", false],
-    ["docs/design/home.html", false],
-    ["apps/web/src/app/globals.css", false],
-    ["pnpm-lock.yaml", false],
+    ["docs/design/home.html", true],
+    ["apps/web/src/app/globals.css", true],
+    ["pnpm-lock.yaml", true],
     ["apps/web/node_modules/x/index.js", false],
   ])("%s: %s", (path, expected) => {
     expect(isScanned(path)).toBe(expected);
   });
+});
+
+test("files that are numbers by nature get the name rule only", () => {
+  const withName = [nameRule("Quentin Example"), ...PATTERN_RULES];
+  const text = "Quentin Example\n.x { width: 020 7946 0123 }"; // leak-check: fake
+
+  expect(scanText(text, withName, "docs/design/home.html").map((f) => f.rule)).toEqual([
+    "private-name",
+  ]);
+  expect(scanText(text, withName, "docs/notes.md").map((f) => f.rule)).toEqual([
+    "private-name",
+    "phone-number",
+  ]);
 });
 
 function gitRepo(): string {

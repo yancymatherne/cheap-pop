@@ -1,6 +1,6 @@
 # Cheap Pop — project plan
 
-The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0 and M1 are on GitHub and done (released as v0.0.0 and v0.1.0); M2 is on GitHub (issues #48 to #63); M3 onward are still plan-only.
+The work broken into milestones and issues, with dependencies, created as GitHub issues one or two milestones at a time. M0, M1 and M2 are on GitHub and done (released as v0.0.0, v0.1.0 and v0.2.0; M2 is issues #48 to #63); M3 onward are still plan-only.
 
 | File | What it is |
 |------|------------|

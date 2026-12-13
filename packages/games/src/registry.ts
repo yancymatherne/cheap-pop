@@ -18,7 +18,7 @@ import revealed from "./revealed";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
 
-/** All registered games. Order is the order they are tried when parsing a message. */
+/** All registered games, sorted by import name (the scaffold keeps them sorted). */
 export const games: readonly GameDef[] = [
   connections,
   digitParty,
