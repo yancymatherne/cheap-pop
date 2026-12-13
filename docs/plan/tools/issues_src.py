@@ -148,7 +148,7 @@ issue("CH-044", "Core metrics", "M3", ["area:stats", "area:web", "type:feature"]
       ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"],
       ["CH-039"], ["score"])
 issue("CH-042", "Decision: Puzzler Rating constants", "M3", ["area:docs", "type:decision"],
-      "Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game \"great result\" mark, and botch % vs head-to-head win rate as the fourth component.",
+      "Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game \"great result\" mark, and botch % vs head-to-head win rate as the fourth component. Strength of schedule: on a given day the puzzle explains 45–70% of the spread in scores, so consider schedule-adjusted points for the points component: a least-squares fit of player skill plus puzzle difficulty over the span (Massey, as in the BCS computer rankings; golf's adjusted strokes gained), with a result nobody else played pulled toward average (ADR-003 has the measurements).",
       ["ADR merged with worked examples from the real data: each player's rating and its components over all time and one week"],
       ["CH-040"], ["score", "open"])
 issue("CH-041", "Puzzler Rating", "M3", ["area:stats", "area:web", "type:feature"],

@@ -15,6 +15,8 @@ Rejected: z-scores or percentiles against a game's **full** history, because eve
 
 ### 1. Daily points (per game, fixed tables)
 
+**Decided in [ADR-003](../adr/003-calibrated-points.md):** each game's points are calibrated against the group's history and frozen, 75 + 15 × z, so a typical result is 75 in every game. The original idea of hand-tuned tables follows.
+
 Each game defines a fixed table from raw result to 0–100 points. Example, Wordle v1:
 
 | Guesses | 1 | 2 | 3 | 4 | 5 | 6 | X |
