@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { gameProblems } from "./_check";
 import { defineGame, type GameDef, type GameFamily, type Share } from "./define";
 
-const base: GameDef = {
+const shared = {
   id: "example-game",
   name: "Example Game",
   url: "https://example.com/play",
@@ -10,10 +10,20 @@ const base: GameDef = {
   puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1 },
   better: "lower",
   parse: () => [],
-  points: { v: 1, of: () => 50 },
-  score: { label: "guesses", of: (result) => result.attempts },
-  botch: () => false,
-};
+  score: { label: "guesses", of: (result: Pick<Share, "attempts">) => result.attempts },
+} satisfies Partial<GameDef>;
+
+const base: GameDef = { ...shared, points: { version: 1, of: () => 50 }, botch: () => false };
+
+const solve = (attempts: number, solved = true): Share => ({
+  start: 0,
+  end: 0,
+  puzzle: { number: 1 },
+  raw: "",
+  solved,
+  perfect: false,
+  attempts,
+});
 
 // The pattern documented in the README: one function holds what the family shares,
 // and each game supplies what differs.
@@ -26,7 +36,7 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
     puzzle: { kind: "dated" },
     better: "higher",
     parse: () => [],
-    points: { v: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
+    points: { version: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
     score: { label: "score", max: config.max, of: () => undefined },
     botch: (share) => Number(share.raw) < config.max * 0.4,
   });
@@ -47,13 +57,33 @@ const invalid: [string, Partial<GameDef>, string][] = [
     { puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1.5 } },
     "epochNumber",
   ],
-  ["points version 0", { points: { v: 0, of: () => 0 } }, "points.v"],
-  ["a fractional points version", { points: { v: 1.5, of: () => 0 } }, "points.v"],
+  ["points version 0", { points: { version: 0, of: () => 0 } }, "points.version"],
+  ["a fractional points version", { points: { version: 1.5, of: () => 0 } }, "points.version"],
 ];
 
 describe("defineGame", () => {
   test("returns the definition it was given", () => {
-    expect(defineGame(base)).toBe(base);
+    expect(defineGame(base)).toEqual(base);
+  });
+
+  test("a calibrated game gets points and botch from its score and direction", () => {
+    const game = defineGame({
+      ...shared,
+      points: { version: 2, average: 3, standardDeviation: 1 },
+    });
+
+    expect(game.points.version).toBe(2);
+    expect(game.points.of(solve(2))).toBe(90);
+    expect(game.points.of(solve(4))).toBe(60);
+    expect(game.botch(solve(5))).toBe(false); // 45 points
+    expect(game.botch(solve(6))).toBe(true); // 30 points
+    expect(game.botch(solve(3, false))).toBe(true);
+  });
+
+  test("rejects a standard deviation of 0", () => {
+    expect(() =>
+      defineGame({ ...shared, points: { version: 2, average: 3, standardDeviation: 0 } }),
+    ).toThrow("points.standardDeviation");
   });
 
   test("accepts a dated game", () => {
@@ -65,7 +95,7 @@ describe("defineGame", () => {
   });
 
   test("the error names the game", () => {
-    expect(() => defineGame({ ...base, points: { v: 0, of: () => 0 } })).toThrow(
+    expect(() => defineGame({ ...base, points: { version: 0, of: () => 0 } })).toThrow(
       'Invalid game "example-game"',
     );
   });
@@ -85,7 +115,7 @@ describe("defineGame", () => {
           meta: { groupOrder: ["🟪"], mistakes: 1 },
         },
       ],
-      points: { v: 1, of: (share) => 100 - (share.meta?.mistakes ?? 0) * 20 },
+      points: { version: 1, of: (share) => 100 - (share.meta?.mistakes ?? 0) * 20 },
       botch: (share) => !share.solved,
     });
     const [share] = game.parse("anything");

@@ -41,7 +41,7 @@ describe("maptap", () => {
       ],
       meta: { score: 878 },
     });
-    expect(share && game.points.of(share)).toBe(87.8);
+    expect(share && game.points.of(share)).toBeCloseTo(79.7, 1);
     expect(share && game.score.of(share)).toBe(878);
     expect(share && game.botch(share)).toBe(false);
   });
@@ -63,7 +63,7 @@ describe("maptap", () => {
     expect(share?.end).toBe(text.length);
   });
 
-  test("a score under 650 is a botch", () => {
+  test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
     expect(share && game.botch(share)).toBe(true);

@@ -5,4 +5,5 @@ export default geoGames({
   name: "GeoScreen",
   url: "https://www.geoscreen.gg",
   theme: "🎬",
+  points: { version: 2, average: 873, standardDeviation: 88 },
 });

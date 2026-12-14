@@ -52,7 +52,7 @@ export default defineGame({
   puzzle: { kind: "numbered", epoch: "2021-06-19" },  // or { kind: "dated" }
   better: "lower",
   parse,                           // from ./parse: finds every share in a message
-  points: { v: 1, of: (share) => table[share.attempts ?? "X"] },
+  points: { version: 1, of: (share) => table[share.attempts ?? "X"] },
   botch: (share) => !share.solved || share.attempts === 6,
   achievements,                    // optional, from ./achievements
 });

@@ -119,7 +119,7 @@ describe("parseMessages", () => {
       puzzle: { kind: "dated" },
       better: "higher",
       score: { label: "score", of: () => 1 },
-      points: { v: 1, of: () => 101 },
+      points: { version: 1, of: () => 101 },
       botch: () => false,
       parse: (text) =>
         text === "broken"
@@ -150,7 +150,7 @@ describe("parseMessages", () => {
           solved: true,
           perfect: false,
         })),
-      points: { v: 1, of: () => 0 },
+      points: { version: 1, of: () => 0 },
       score: { label: "score", of: () => undefined },
       botch: () => false,
     });

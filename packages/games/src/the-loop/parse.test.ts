@@ -34,7 +34,7 @@ describe("the-loop", () => {
       attempts: 2,
       meta: { subject: "Space Shuttle" },
     });
-    expect(share && game.points.of(share)).toBe(80);
+    expect(share && game.points.of(share)).toBeCloseTo(82.9, 1);
     expect(share && game.score.of(share)).toBe(2);
     expect(share && game.botch(share)).toBe(false);
   });
@@ -45,15 +45,17 @@ describe("the-loop", () => {
     );
 
     expect(shares.map((share) => share?.attempts)).toEqual([1, 2, 3, 4, 5]);
-    expect(shares.map((share) => share && game.points.of(share))).toEqual([100, 80, 60, 40, 20]);
+    expect(shares.map((share) => share && Math.round(game.points.of(share)))).toEqual([
+      97, 83, 69, 55, 40,
+    ]);
     expect(shares[0]?.perfect).toBe(true);
   });
 
-  test("a fail is 0 points, a botch, and counts as 6 attempts", () => {
+  test("a fail counts as 6 attempts, 26 points, and is a botch", () => {
     const [share] = parseFixture("failed.txt").shares;
 
     expect(share).toMatchObject({ raw: "not solved", solved: false, attempts: 5 });
-    expect(share && game.points.of(share)).toBe(0);
+    expect(share && game.points.of(share)).toBeCloseTo(26.3, 1);
     expect(share && game.score.of(share)).toBe(6);
     expect(share && game.botch(share)).toBe(true);
   });

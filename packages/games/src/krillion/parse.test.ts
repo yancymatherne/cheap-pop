@@ -31,12 +31,12 @@ describe("krillion", () => {
       meta: { score: 265 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🏮🫧🦑🫧🫧🐟🦑");
-    expect(share && game.points.of(share)).toBeCloseTo(37.86, 2);
+    expect(share && game.points.of(share)).toBeCloseTo(69.8, 1);
     expect(share && game.score.of(share)).toBe(265);
     expect(share && game.botch(share)).toBe(false);
   });
 
-  test("a total under 150 is a botch", () => {
+  test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-no-blank-comment-under.txt").shares;
 
     expect(share && game.botch(share)).toBe(true);

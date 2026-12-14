@@ -15,9 +15,10 @@ import type { GameDef } from "./define";
  */
 export function gameProblems(game: GameDef, texts: readonly string[]): string[] {
   const { id, name, url, tags } = game;
-  const problems = (gameSchema.safeParse({ id, name, url, tags }).error?.issues ?? []).map(
-    (issue) => `${issue.path.join(".")}: ${issue.message}`,
-  );
+  const pointsVersion = game.points.version;
+  const problems = (
+    gameSchema.safeParse({ id, name, url, tags, pointsVersion }).error?.issues ?? []
+  ).map((issue) => `${issue.path.join(".")}: ${issue.message}`);
 
   for (const text of texts) {
     for (const share of game.parse(text)) {

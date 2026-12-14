@@ -187,7 +187,7 @@ describe("ingest", { timeout: 30_000 }, () => {
           solved: true,
           perfect: false,
         })),
-      points: { v: 1, of: () => 0 },
+      points: { version: 1, of: () => 0 },
       score: { label: "score", of: () => undefined },
       botch: () => false,
     });

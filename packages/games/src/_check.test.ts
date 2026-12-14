@@ -21,7 +21,7 @@ describe("gameProblems", () => {
   test("reports points outside 0 to 100, and a score that is not a number", () => {
     const broken = {
       ...geosports,
-      points: { v: 1, of: () => 101 },
+      points: { version: 1, of: () => 101 },
       score: { label: "score", of: () => Number.NaN },
     };
 

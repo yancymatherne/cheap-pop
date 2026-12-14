@@ -5,7 +5,7 @@
 > A day's scores may depend only on data from that day or earlier, plus fixed rules.
 
 - New data never changes old days.
-- Changing an algorithm is allowed to recompute history. Every algorithm carries a version (`scoringVersion`, per-game `points.v`, per-definition versions) so it is clear what produced what.
+- Changing an algorithm is allowed to recompute history. Every algorithm carries a version (`scoringVersion`, per-game `points.version`, per-definition versions) so it is clear what produced what.
 - There is no "closing" of days or periods and no late-post rule. Every ingest rebuilds `data/` from scratch, and a result always counts for its puzzle's day, whenever it was posted.
 - **Posting time is for fun stats only.** It feeds time-of-day analysis, "first to post", "time after reset" and badges like Dark Match, but it never changes points, the Puzzler Rating, head-to-head or the belt. (A game's own timer, like Tightrope's, is part of that game's score and is unaffected.)
 
