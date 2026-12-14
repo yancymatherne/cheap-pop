@@ -41,7 +41,7 @@ describe("maptap", () => {
       ],
       meta: { score: 878 },
     });
-    expect(share && game.points.of(share)).toBe(87.8);
+    expect(share && game.points.of(share)).toBeCloseTo(79.7, 1);
     expect(share && game.score.of(share)).toBe(878);
     expect(share && game.botch(share)).toBe(false);
   });

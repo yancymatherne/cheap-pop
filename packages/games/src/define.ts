@@ -38,8 +38,7 @@ export interface Share<Meta extends ResultMeta = ResultMeta> {
 export interface PointsRule<Meta extends ResultMeta = ResultMeta> {
   /**
    * Version of this rule. Raise it when the mapping changes, so recomputed history is
-   * traceable. Not published yet; it joins the other algorithm versions in the data
-   * (see doc 03).
+   * traceable. Published as the game's `pointsVersion` in the manifest.
    */
   v: number;
   /** The points for a share, from 0 to 100. */

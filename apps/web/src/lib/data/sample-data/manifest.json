@@ -48,7 +48,8 @@
       "tags": [
         "geo",
         "sports"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "geohistory",
@@ -57,7 +58,8 @@
       "tags": [
         "geo",
         "history"
-      ]
+      ],
+      "pointsVersion": 2
     }
   ],
   "gameResultYears": [

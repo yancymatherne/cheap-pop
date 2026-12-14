@@ -7,9 +7,9 @@ describe("findShares", () => {
       "Rough day\r\nGeoSports · Dec 8th\r\n719 / 1,000\r\n🟢🟢🟡🟡🔴\r\nwww.geosports.app\r\n\r\nGeoSports · Dec 9th\r\n512 / 1,000",
     );
 
-    expect(found.map((f) => [f.game.id, f.share.raw, f.points, f.botch])).toEqual([
-      ["geosports", "719 / 1,000", 71.9, false],
-      ["geosports", "512 / 1,000", 51.2, true],
+    expect(found.map((f) => [f.game.id, f.share.raw, Math.round(f.points), f.botch])).toEqual([
+      ["geosports", "719 / 1,000", 62, false],
+      ["geosports", "512 / 1,000", 33, true],
     ]);
     expect(found[0]?.text).toBe("GeoSports · Dec 8th\n719 / 1,000\n🟢🟢🟡🟡🔴\nwww.geosports.app");
   });

@@ -146,6 +146,8 @@ export interface Game {
   url: string;
   /** Traits used to group games, such as `timed`, `guesses` or `hints`. */
   tags: string[];
+  /** The version of the rule that turned this game's results into points. */
+  pointsVersion?: number;
 }
 
 /** Who and what the facts refer to. */

@@ -28,6 +28,8 @@ export const gameSchema = z.strictObject({
   tags: z
     .array(z.string().regex(/^[a-z][a-z0-9-]{0,19}$/, "Expected a short lowercase tag"))
     .max(10),
+  // Optional until ingest has run with it: data published before it has no points version.
+  pointsVersion: z.int().min(1).optional(),
 }) satisfies z.ZodType<Game>;
 
 function duplicates(values: string[]): string[] {

@@ -1,11 +1,11 @@
 import { defineGame } from "../define";
+import { calibrated } from "../points";
 import { parse, type ConnectionsMeta } from "./parse";
 
 /**
  * Lower is better: the game's number is mistakes, and a fail counts as the four mistakes
- * that ended it, so fails stay in the average. Points, perfect and botch are provisional
- * until the scoring decision (CH-040): 100 for a solve with no mistakes and 20 fewer for
- * each mistake, 0 for a fail, which is the botch. Perfect is a solve with no mistakes.
+ * that ended it, so fails stay in the average and score as four mistakes (40 points).
+ * Points and botch follow ADR-003. Perfect is a solve with no mistakes.
  */
 export default defineGame<ConnectionsMeta>({
   id: "connections",
@@ -15,10 +15,12 @@ export default defineGame<ConnectionsMeta>({
   puzzle: { kind: "numbered", epoch: "2023-06-12", epochNumber: 1 },
   better: "lower",
   parse,
-  points: {
-    v: 1,
-    of: (share) => (share.solved ? 100 - 20 * (share.meta?.mistakes ?? 0) : 0),
-  },
+  ...calibrated<ConnectionsMeta>({
+    v: 2,
+    average: 0.98,
+    sd: 1.29,
+    better: "lower",
+    value: (share) => share.meta?.mistakes,
+  }),
   score: { label: "mistakes", of: (result) => result.meta?.mistakes },
-  botch: (share) => !share.solved,
 });

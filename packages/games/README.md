@@ -67,6 +67,8 @@ To remove a game, delete its folder and its registry line.
 | `botch(share)`              | Whether the share is a fail or a bottom-tier result                                                                                                                                                             |
 | `achievements`              | Optional badges that only make sense for this game                                                                                                                                                              |
 
+Once a game has 30 results, its `points` and `botch` come from `calibrated()` in `src/points.ts` (ADR-003): its average score and standard deviation, frozen from the group's history, make the typical result 75 points, and a botch is a fail or under 40. Until then, a provisional rule like the example above. Changing the frozen numbers means raising `v`, which is published as the game's `pointsVersion`.
+
 `parse` scans the whole message, because one message can hold several shares mixed with chat. It should match only on the game's strong anchors, such as a header line or a domain, and end each share where the share format ends. A share says what the text says; the player, the resolved date and the points are added by ingest.
 
 ## Puzzle identity

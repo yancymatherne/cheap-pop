@@ -37,6 +37,7 @@ const geosports = {
   name: "GeoSports",
   url: "https://www.geosports.app",
   tags: ["score"],
+  pointsVersion: 2,
 };
 
 const manifest = {
@@ -98,6 +99,11 @@ const withPlayer = (change: object) =>
 describe("valid files", () => {
   test("manifest", () => {
     expect(manifestSchema.parse(manifest)).toEqual(manifest);
+  });
+
+  test("a manifest from before points versions", () => {
+    const { pointsVersion: _, ...game } = geosports;
+    expect(manifestSchema.safeParse({ ...manifest, games: [game] }).success).toBe(true);
   });
 
   test("results", () => {

@@ -30,7 +30,7 @@ describe("digit-party", () => {
       perfect: false,
       meta: { points: 255, percent: 96 },
     });
-    expect(share && game.points.of(share)).toBe(96);
+    expect(share && game.points.of(share)).toBeCloseTo(89.7, 1);
     expect(share && game.score.of(share)).toBe(96);
     expect(share && game.botch(share)).toBe(false);
   });

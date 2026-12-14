@@ -87,6 +87,8 @@ data/           Published JSON only, written by ingest
 
 Dependencies flow one way: `core ← schema ← games ← stats ← apps`. A package imports only from packages to its left, always by name (`@cheap-pop/core`), never by relative path. Lint enforces this.
 
+Every push to `main` deploys the site and `data/` together, so a change to the published schema must still read the data already on `main`. Add a field as optional; once ingest has run from `main` and every file carries it, a later change can make it required. To remove a field, first make it optional and stop writing it; remove it from the schema once ingest has run and no file carries it, since the schemas reject unknown fields.
+
 Packages ship TypeScript source and have no build step. The architecture is described in [`docs/research/04-architecture-and-stack.md`](docs/research/04-architecture-and-stack.md).
 
 ## Tests
