@@ -32,9 +32,9 @@ describe("geoscreen", () => {
       meta: { score: 994 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🎬🎬🎬🎬🟢");
-    expect(share && game.points.of(share)).toBeCloseTo(95.6, 1);
-    // The group's worst GeoScreen score is more than 2⅓ standard deviations below average.
-    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(true);
+    expect(share && game.points.of(share)).toBeCloseTo(99.4, 1);
+    // The group's lowest score is still over 40 points.
+    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
   });
 
   test("drops rounds that carry another GeoGame's emoji, keeping the score", () => {

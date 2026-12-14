@@ -1,10 +1,11 @@
 import { defineGame } from "../define";
+import { outOf } from "../points";
 import { PROMPTS, parse, type KrillionMeta } from "./parse";
 
 const MAX = PROMPTS * 100;
 
 /**
- * Higher is better: the total out of 700. Points and botch follow ADR-003. Perfect is 700
+ * Higher is better: the total out of 700. Points are the total out of 700 (ADR-004). Perfect is 700
  * (every answer in the top tier).
  */
 export default defineGame<KrillionMeta>({
@@ -15,6 +16,6 @@ export default defineGame<KrillionMeta>({
   puzzle: { kind: "numbered", epoch: "2026-07-16", epochNumber: 1 },
   better: "higher",
   parse,
-  points: { version: 2, average: 290, standardDeviation: 72 },
+  points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
 });

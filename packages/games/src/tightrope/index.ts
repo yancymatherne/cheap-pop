@@ -1,10 +1,11 @@
 import { defineGame } from "../define";
+import { outOf } from "../points";
 import { parse, type TightropeMeta } from "./parse";
 
 /**
  * Nine questions, each worth up to an assumed 300 points that fall as the 15-second timer
- * runs, so the most is 2,700. The best score seen is 2,440. Points and botch follow
- * ADR-003; losing the game (three 💔) keeps its score and is a botch.
+ * runs, so the most is 2,700. The best score seen is 2,440. Points are the score out of
+ * 2,700, at most 100 (ADR-004); losing the game (three 💔) keeps its score and is a botch.
  */
 const MAX = 2700;
 
@@ -16,6 +17,6 @@ export default defineGame<TightropeMeta>({
   puzzle: { kind: "dated" },
   better: "higher",
   parse,
-  points: { version: 2, average: 1942, standardDeviation: 404 },
+  points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
 });

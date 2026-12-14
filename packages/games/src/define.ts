@@ -5,7 +5,7 @@
  * `index.ts`. See the package README for the layout and how to add a game.
  */
 import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
-import { calibrated, type Calibration } from "./points";
+import { BOTCH_UNDER } from "./points";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -92,7 +92,10 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   points: PointsRule<Meta>;
   /** The game's own score, which its page ranks on, in the direction of `better`. */
   score: ScoreRule<Meta>;
-  /** Whether a share is a botch: a fail or a bottom-tier result. Feeds the Puzzler Rating. */
+  /**
+   * Whether a share is a botch: a fail, or under 40 points (ADR-004). The same rule for every
+   * game, so `defineGame` adds it. Pulls the Puzzler Rating down.
+   */
   botch(share: Share<Meta>): boolean;
   /** Badges that only make sense for this game. None yet: the first arrive with CH-083. */
   achievements?: Achievement[];
@@ -108,22 +111,12 @@ export type GameFamily<Config, Meta extends ResultMeta = ResultMeta> = (
   config: Config,
 ) => GameDef<Meta>;
 
-/**
- * What a game declares. Either its own `points` rule and `botch`, or (ADR-003) only its
- * calibration, from which `points` and `botch` follow its `better` and `score`.
- */
-export type GameSpec<Meta extends ResultMeta = ResultMeta> = Omit<
-  GameDef<Meta>,
-  "points" | "botch"
-> &
-  (
-    | { points: PointsRule<Meta>; botch: GameDef<Meta>["botch"] }
-    | { points: Calibration; botch?: never }
-  );
+/** What a game declares: everything but `botch`, which is the same rule for every game. */
+export type GameSpec<Meta extends ResultMeta = ResultMeta> = Omit<GameDef<Meta>, "botch">;
 
 /**
- * Declares a game. Returns its definition, after checking the puzzle epoch, the points
- * version and any calibration. What gets published (ID, name, link, tags, points version)
+ * Declares a game. Returns its definition with the botch rule added, after checking the
+ * puzzle epoch and the points version. What gets published (ID, name, link, tags, points version)
  * is checked against the published schema by the registry test, with each game's points
  * and score.
  *
@@ -135,15 +128,10 @@ export function defineGame<Meta extends ResultMeta = ResultMeta>(
   const fail = (problem: string): never => {
     throw new Error(`Invalid game "${spec.id}": ${problem}`);
   };
-  const { points, botch, ...rest } = spec;
-  if ("average" in points) {
-    if (!Number.isFinite(points.average)) fail("points.average must be a number.");
-    if (!(points.standardDeviation > 0)) fail("points.standardDeviation must be more than 0.");
-  }
-  const def: GameDef<Meta> =
-    "average" in points
-      ? { ...rest, ...calibrated(points, spec.better, spec.score) }
-      : { ...rest, points, botch: botch ?? fail("botch is missing.") };
+  const def: GameDef<Meta> = {
+    ...spec,
+    botch: (share) => !share.solved || spec.points.of(share) < BOTCH_UNDER,
+  };
 
   if (def.puzzle.kind === "numbered") {
     if (!isIsoDate(def.puzzle.epoch))

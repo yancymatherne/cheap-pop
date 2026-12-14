@@ -120,7 +120,6 @@ describe("parseMessages", () => {
       better: "higher",
       score: { label: "score", of: () => 1 },
       points: { version: 1, of: () => 101 },
-      botch: () => false,
       parse: (text) =>
         text === "broken"
           ? [{ start: 0, end: 6, puzzle: { posted: true }, raw: "x", solved: true, perfect: false }]
@@ -152,7 +151,6 @@ describe("parseMessages", () => {
         })),
       points: { version: 1, of: () => 0 },
       score: { label: "score", of: () => undefined },
-      botch: () => false,
     });
     const run = parseMessages([message("GeoSports · Dec 8th\n719 / 1,000")], [...games, greedy]);
 

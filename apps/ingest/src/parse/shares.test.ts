@@ -8,8 +8,8 @@ describe("findShares", () => {
     );
 
     expect(found.map((f) => [f.game.id, f.share.raw, Math.round(f.points), f.botch])).toEqual([
-      ["geosports", "719 / 1,000", 62, false],
-      ["geosports", "512 / 1,000", 33, true],
+      ["geosports", "719 / 1,000", 72, false],
+      ["geosports", "512 / 1,000", 51, false],
     ]);
     expect(found[0]?.text).toBe("GeoSports · Dec 8th\n719 / 1,000\n🟢🟢🟡🟡🔴\nwww.geosports.app");
   });

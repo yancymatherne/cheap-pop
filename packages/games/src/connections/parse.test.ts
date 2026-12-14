@@ -34,12 +34,12 @@ describe("connections", () => {
       meta: { mistakes: 2, groupOrder: ["purple", "yellow", "green", "blue"] },
     });
     expect(share?.rounds?.[2]).toEqual({ tier: "🟩🟩🟦🟩" });
-    expect(share && game.points.of(share)).toBeCloseTo(63.1, 1);
+    expect(share && game.points.of(share)).toBeCloseTo(66.7, 1);
     expect(share && game.score.of(share)).toBe(2);
     expect(share && game.botch(share)).toBe(false);
   });
 
-  test("a fail scores as four mistakes, 40 points, and is a botch", () => {
+  test("a fail counts as four mistakes; one group found of five guesses is 20 points, a botch", () => {
     const [share] = parseFixture("failed-one-group.txt").shares;
 
     expect(share).toMatchObject({
@@ -48,12 +48,12 @@ describe("connections", () => {
       perfect: false,
       meta: { mistakes: 4, groupOrder: ["green"] },
     });
-    expect(share && game.points.of(share)).toBeCloseTo(39.9, 1);
+    expect(share && game.points.of(share)).toBe(20);
     expect(share && game.score.of(share)).toBe(4);
     expect(share && game.botch(share)).toBe(true);
   });
 
-  test("points go 86, 75, 63, 52 by mistakes: a perfect is common, so not 100", () => {
+  test("points are correct guesses out of guesses: 100, 80, 67, 57 by mistakes", () => {
     const wrong = "🟨🟩🟦🟪";
     const groups = ["🟨🟨🟨🟨", "🟩🟩🟩🟩", "🟦🟦🟦🟦", "🟪🟪🟪🟪"];
     const points = [0, 1, 2, 3].map((n) => {
@@ -61,7 +61,7 @@ describe("connections", () => {
       return share && Math.round(game.points.of(share));
     });
 
-    expect(points).toEqual([86, 75, 63, 52]);
+    expect(points).toEqual([100, 80, 67, 57]);
   });
 
   test("needs a whole game: four groups, or four mistakes", () => {

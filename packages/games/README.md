@@ -47,7 +47,6 @@ This package runs in the browser as well as in the ingest CLI, so game code must
        max: 6,
        of: (result) => (result.solved ? result.attempts : undefined),
      },
-     botch: (share) => !share.solved,
    });
    ```
 
@@ -65,12 +64,12 @@ To remove a game, delete its folder and its registry line.
 | `puzzle`                    | How the game identifies its puzzles (below)                                                                                                                                                                     |
 | `better`                    | Whether a higher or a lower raw score is better                                                                                                                                                                 |
 | `parse(text)`               | Returns every share of this game found in a message, each with its `start` and `end` in the text                                                                                                                |
-| `points`                    | `{ version, of(share) }`: the share's 0 to 100 points, and a version to raise when the mapping changes; or a calibration (below)                                                                                |
+| `points`                    | `{ version, of(share) }`: the share's 0 to 100 points, the score out of the best possible (ADR-004), and a version to raise when the mapping changes                                                            |
 | `score`                     | `{ label, max?, of(result) }`: the game's own number (GeoSports' 0 to 1,000, a Wordle's guesses). The game's page ranks and averages on it, in the direction of `better`; points are for comparing across games |
-| `botch(share)`              | Whether the share is a fail or a bottom-tier result; left out when calibrated                                                                                                                                   |
+| `botch(share)`              | Added by `defineGame`, the same for every game: a fail, or under 40 points                                                                                                                                      |
 | `achievements`              | Optional badges that only make sense for this game                                                                                                                                                              |
 
-Once a game has 30 results, it is calibrated (ADR-003): `points` becomes `{ version, average, standardDeviation }`, its `score` rule's average and standard deviation over the group's history, and `botch` is left out. `defineGame` then makes the typical result 75 points and each standard deviation 15, in the direction of `better`, and a botch a fail or under 40 points (`src/points.ts`). A share the `score` rule gives no number is 0 points. Until then, a provisional rule like the example above. Changing the numbers means raising `version`, which is published as the game's `pointsVersion`.
+Points are the score out of the best possible (ADR-004), with `outOf(value, best)` from `src/points.ts`: GeoSports' score out of 1,000, a Wordle's guesses left out of 6. No curve: if the group is bad at a game, its points are low. A botch is the same for every game, a fail or under 40 points, so a game does not declare one. Changing a game's rule means raising `version`, which is published as the game's `pointsVersion`.
 
 `parse` scans the whole message, because one message can hold several shares mixed with chat. It should match only on the game's strong anchors, such as a header line or a domain, and end each share where the share format ends. A share says what the text says; the player, the resolved date and the points are added by ingest.
 
@@ -111,7 +110,6 @@ export const scoreOutOf: GameFamily<Config> = (config) =>
     parse: (text) => parseScoreOutOf(text, config), // the shared parser
     points: { version: 1, of: (share) => (Number(share.meta?.score) / config.max) * 100 },
     score: { label: "score", max: config.max, of: (result) => Number(result.meta?.score) },
-    botch: (share) => Number(share.meta?.score) < config.max * 0.4,
   });
 ```
 

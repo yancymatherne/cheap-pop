@@ -189,7 +189,6 @@ describe("ingest", { timeout: 30_000 }, () => {
         })),
       points: { version: 1, of: () => 0 },
       score: { label: "score", of: () => undefined },
-      botch: () => false,
     });
 
     const outcome = await ingest(options({ dryRun: true, games: [...games, greedy] }));

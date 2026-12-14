@@ -31,9 +31,10 @@ describe("krillion", () => {
       meta: { score: 265 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🏮🫧🦑🫧🫧🐟🦑");
-    expect(share && game.points.of(share)).toBeCloseTo(69.8, 1);
+    expect(share && game.points.of(share)).toBeCloseTo(37.9, 1);
     expect(share && game.score.of(share)).toBe(265);
-    expect(share && game.botch(share)).toBe(false);
+    // 265 of 700 is under 40 points: the group's typical Krillion is a botch.
+    expect(share && game.botch(share)).toBe(true);
   });
 
   test("under 40 points is a botch", () => {

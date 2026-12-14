@@ -39,7 +39,7 @@ describe("tightrope", () => {
       meta: { score: 2160 },
     });
     expect(tiers("plain.txt")).toBe("✅✅✅✅✅✅✅💔✅");
-    expect(share && game.points.of(share)).toBeCloseTo(83.1, 1);
+    expect(share && game.points.of(share)).toBeCloseTo(80, 1);
     expect(share && game.score.of(share)).toBe(2160);
     expect(game.score).toMatchObject({ label: "score", max: 2700 });
     expect(share && game.botch(share)).toBe(false);
@@ -105,7 +105,7 @@ describe("tightrope", () => {
     expect(withRounds("✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉")).toHaveLength(1);
   });
 
-  test("points stop at 100 for a score far above the average", () => {
+  test("points stop at 100 for a score above the assumed 2,700", () => {
     const [share] = game.parse("T I G H T R O P E\n✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🎉\nMy Score: 2800");
 
     expect(share && game.points.of(share)).toBe(100);

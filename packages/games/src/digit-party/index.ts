@@ -1,9 +1,10 @@
 import { defineGame } from "../define";
+import { outOf } from "../points";
 import { parse, type DigitPartyMeta } from "./parse";
 
 /**
  * Higher is better: the percent of the day's best possible score, since raw points are
- * not comparable across days. Points and botch follow ADR-003. Perfect is 100%.
+ * not comparable across days. Points are that percent (ADR-004). Perfect is 100%.
  */
 export default defineGame<DigitPartyMeta>({
   id: "digit-party",
@@ -13,6 +14,6 @@ export default defineGame<DigitPartyMeta>({
   puzzle: { kind: "numbered", epoch: "2023-04-04", epochNumber: 1 },
   better: "higher",
   parse,
-  points: { version: 2, average: 88.21, standardDeviation: 7.96 },
+  points: { version: 3, of: (share) => outOf(share.meta?.percent ?? 0, 100) },
   score: { label: "percent of the day's best", of: (result) => result.meta?.percent },
 });
