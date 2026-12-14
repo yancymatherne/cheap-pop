@@ -101,9 +101,9 @@ describe("valid files", () => {
     expect(manifestSchema.parse(manifest)).toEqual(manifest);
   });
 
-  test("a manifest from before points versions", () => {
+  test("a game without a points version fails", () => {
     const { pointsVersion: _, ...game } = geosports;
-    expect(manifestSchema.safeParse({ ...manifest, games: [game] }).success).toBe(true);
+    expect(manifestSchema.safeParse({ ...manifest, games: [game] }).success).toBe(false);
   });
 
   test("results", () => {
