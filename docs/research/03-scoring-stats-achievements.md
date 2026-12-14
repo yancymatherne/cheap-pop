@@ -7,7 +7,7 @@
 - New data never changes old days.
 - Changing an algorithm is allowed to recompute history. Every algorithm carries a version (`scoringVersion`, per-game `points.version`, per-definition versions) so it is clear what produced what.
 - There is no "closing" of days or periods and no late-post rule. Every ingest rebuilds `data/` from scratch, and a result always counts for its puzzle's day, whenever it was posted.
-- **Posting time is for fun stats only.** It feeds time-of-day analysis, "first to post", "time after reset" and badges like Dark Match, but it never changes points, the Puzzler Rating, head-to-head or the belt. (A game's own timer, like Tightrope's, is part of that game's score and is unaffected.)
+- **When anyone posted is never published**, on the site or in GitHub: no posting hours, no first to post, no time after reset. Post-time stats are a local script at the end of the plan (CH-091), printed in the terminal. Posting time never changes points, the Puzzler Rating, head-to-head or the belt. (A game's own timer, like Tightrope's, is part of that game's score and is unaffected.)
 
 Rejected: z-scores or percentiles against a game's **full** history, because every new day shifts every old score.
 
@@ -57,7 +57,7 @@ A grid of **category × period**.
 - **Periods:** day, week, month, all-time. Bucketed by **puzzle date**, not posting time; chat by the Pacific date it was sent (see "Days" in [02](02-data-pipeline-and-privacy.md)).
 - **Calendar periods, not rolling windows:** a week runs **Monday to Sunday**, a month is the calendar month, a year the calendar year. Rolling windows were rejected because they never close, so nobody can win one, and week-based badges ("Undisputed", "Cutting a Promo") need fixed weeks. Puzzle dates are plain dates, so no time zone is involved.
 - **Weeks are keyed by their Monday's date and labeled by date range** ("Dec 28 – Jan 3"), never by ISO week number, which mislabels weeks around New Year (Dec 28, 2026 – Jan 3, 2027 is ISO week 53 of 2026). A week that spans New Year is one week, read from both years' files.
-- **Categories:** Puzzler Rating, average daily score, games played, days active, wins, solve rate, longest streak, first to post, plus one board per game.
+- **Categories:** Puzzler Rating, average daily score, games played, days active, wins, solve rate, longest streak, plus one board per game.
 - **Minimum results** to qualify on skill boards (e.g. 10 per week), like minimum attempts for passers. Ratios, not sums, so sporadic players can compete.
 
 ## The title belt
@@ -70,7 +70,7 @@ One championship passed around like real wrestling.
 
 ## Achievements (badges)
 
-Kinds: **once** (Wordle in 1), **per-period** (first to post this week), **tiered** (7/30/100-day streak).
+Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** (7/30/100-day streak).
 
 ### Wrestling-themed candidates
 
@@ -84,7 +84,6 @@ Kinds: **once** (Wordle in 1), **per-period** (first to post this week), **tiere
 | Heel Turn | Finally beat last month's most frequent conqueror |
 | Iron Man | Play every active game in one day |
 | Ladder Match | Last to first within one week |
-| Dark Match | Solve after local midnight |
 | Run-In | Win a game the first time you play it |
 | Falls Count Anywhere | Win the first day a new game appears in the chat |
 | Undisputed | Hold the belt 4 straight weeks |
@@ -94,7 +93,7 @@ Kinds: **once** (Wordle in 1), **per-period** (first to post this week), **tiere
 
 ### Other candidates from the mockups
 
-First to post, 3am solver, On fire (streak), Always last, Streak at risk notices.
+On fire (streak), Streak at risk notices. (First to post, 3am solver and Always last use post times, which are never published: local script only, CH-091.)
 
 Avoid WWE-trademarked event names and wrestler catchphrases; generic wrestling terms are fine.
 
@@ -148,7 +147,7 @@ interface Story {       // year-in-review cards
 
 - **Skill:** points, solve rate, perfect rate, attempts/time per game, rating.
 - **Activity:** games played, active days, breadth, streaks.
-- **Social:** same-day wins, head-to-head, first/last to post, time after reset.
-- **Timing:** local hour, weekday, score vs time of day.
+- **Social:** same-day wins, head-to-head.
+- **Timing:** weekday, by puzzle date. (Post times are local only, CH-091.)
 - **Group:** games over time, group fails, busiest days.
 - **Chat:** message and media counts per person per day.

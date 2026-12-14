@@ -6,8 +6,8 @@ MILESTONES = [
     ("M3", "Scoring and stats engine", "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page."),
     ("M4", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
     ("M5", "Ingest done properly", "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews."),
-    ("M6", "Fun features", "The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
-    ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays."),
+    ("M6", "Fun features", "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
+    ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats."),
 ]
 
 R = {  # doc refs
@@ -144,7 +144,7 @@ issue("CH-039", "Same-day head-to-head", "M3", ["area:stats", "area:web", "type:
       ["Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle", "Single-player game-days produce no matchups"],
       ["CH-019", "CH-099"], ["score", "ux"])
 issue("CH-044", "Core metrics", "M3", ["area:stats", "area:web", "type:feature"],
-      "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (First to post and time after reset need post times, which are not published: CH-106, M6.)",
+      "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)",
       ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"],
       ["CH-039"], ["score"])
 issue("CH-042", "Decision: Puzzler Rating constants", "M3", ["area:docs", "type:decision"],
@@ -281,7 +281,7 @@ issue("CH-069", "Discover games from the full export", "M2", ["area:games", "typ
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M5 Ingest done properly
-epic("CH-026", "M5", ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"])
+epic("CH-026", "M5", ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"])
 issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:feature"],
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
@@ -294,10 +294,6 @@ issue("CH-031", "Chat stats", "M5", ["area:ingest", "type:feature"],
       "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Counting, yearly files and Pacific days exist from M1. Left: check the counts against a fixture, and leave share-like text that no parser placed (unplaced spans) out of chat counts.",
       ["Check: `pnpm ingest <export> --dry-run` shows chat days and message totals that match a hand count on a fixture export", "Unplaced share text is not counted as chat", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/"],
       ["CH-019", "CH-020"], ["pipe"])
-issue("CH-032", "Local posting hour across DST", "M5", ["area:ingest", "type:feature"],
-      "A player's zone and city in `aliases.yaml`, publishing them only at `precision: city`, and `postedLocalHour` on results were built in M1. Left: prove `postedLocalHour` across the DST weeks, when the US and Europe switch on different dates.",
-      ["Check: a test with posts in the March and November DST weeks gives the right local hour for a US and a UK player", "City only published at `precision: city`"],
-      ["CH-018", "CH-020"], ["pipe", "ux"])
 issue("CH-033", "Duplicate, corrected and forwarded results", "M5", ["area:ingest", "area:docs", "type:chore"],
       "One result per player per puzzle, first post wins, is already built. The real export (to Dec 2026) has 3 results posted twice, all identical and within a minute, no corrections (a second post with a different score) and no forwarded results (\"Mel got 3/6\"). So write the rule down rather than build more: first post wins, a correction does not replace it, and a forwarded result is not parsed as the sender's. Revisit only if the chat shows otherwise.",
       ["Check: `pnpm ingest <export> --dry-run` on a fixture with a repost, a correction and a forwarded result keeps the first post and gives the forwarding sender no result", "Fixtures for each case", "Rule documented in the catalog and ticked in research/06"],
@@ -312,7 +308,7 @@ issue("CH-098", "Small web and repo fixes from the M1 review", "M5", ["area:web"
       ["CH-025"], ["arch"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-106", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-046", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -321,10 +317,6 @@ issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"],
       ["CH-044"], ["score"])
-issue("CH-106", "Post times for fun stats", "M6", ["area:ingest", "area:stats", "type:feature"],
-      "First to post and time after reset need when each result was posted, which results do not publish (`postedLocalHour` needs a zone in `aliases.yaml`, and no player has one). Publish what those two metrics need, such as minutes after the game's reset, within 02's privacy rules, and add the metrics.",
-      ["Check: `pnpm dev` shows who posted first each day and a player's median time after reset", "Nothing more precise than the metrics need is published"],
-      ["CH-044"], ["score", "pipe", "cat"])
 issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision"],
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",
       ["ADR merged"], ["CH-008"], ["score", "open"])
@@ -337,7 +329,7 @@ issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web"
       ["Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
-      "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Dark Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, first to post, streak tiers.",
+      "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
       ["One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
 issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
@@ -354,13 +346,13 @@ issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],
 issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
       "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
-      "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-032", "CH-052"], ["ux"])
+      "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-052"], ["ux"])
 issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature"],
       "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.",
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-091", "CH-101", "CH-102", "CH-103"])
+epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-091"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
@@ -376,9 +368,7 @@ issue("CH-088", "Sunday recap image, paste text and link preview", "M7", ["area:
       ["Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"], ["CH-043", "CH-022"], ["ux"])
 issue("CH-090", "Map: reset wave and rivalry arcs", "M7", ["area:web", "type:feature"],
       "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.",
-      ["Matches the Map mockup", "No tiles or API keys"], ["CH-032", "CH-039", "CH-051"], ["ux", "design"])
-issue("CH-091", "Local-time analysis", "M7", ["area:web", "type:feature"],
-      "Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).", ["Matches the Map mockup sections"], ["CH-032", "CH-044", "CH-051", "CH-054"], ["ux"])
+      ["Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"], ["CH-039", "CH-051"], ["ux", "design"])
 
 # Games found by Discover (CH-069) that the group rarely plays (Sep-Dec 2026 export): last
 # in the plan, and worth doing only if they are still being played by then.
@@ -391,3 +381,10 @@ issue("CH-102", "catfishing.net", "M7", ["area:games", "type:feature"],
 issue("CH-103", "Stat Sharks", "M7", ["area:games", "type:feature"],
       "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of 🟢 ending at the first 🔴. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog.",
       PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
+
+# Last in the plan. The owner decided (2026-12-14) that when anyone posts never appears on
+# the site or in GitHub, so everything built on post times is a local script.
+issue("CH-091", "Post-time stats, local only", "M7", ["area:ingest", "area:stats", "type:feature"],
+      "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo.",
+      ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"],
+      ["CH-044", "CH-082"], ["score", "pipe"])

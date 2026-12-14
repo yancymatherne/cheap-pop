@@ -316,7 +316,7 @@ catfishing.net
 
 ## Reset times
 
-When each game's new puzzle appears. Results never depend on it, since every share names its puzzle; it matters later for countdowns ("streak at risk", "time after reset", the map's reset wave), which is when it becomes a game setting. Checked December 2026.
+When each game's new puzzle appears. Results never depend on it, since every share names its puzzle; it matters later for countdowns ("streak at risk", the map's reset wave, and time after reset in the local post-time script), which is when it becomes a game setting. Checked December 2026.
 
 | Reset | Games | Source |
 | --- | --- | --- |
