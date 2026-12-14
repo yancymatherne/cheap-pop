@@ -1,0 +1,40 @@
+/**
+ * Streaks: runs of consecutive puzzle dates.
+ *
+ * A player's overall streak counts dates with any result; a game's streak counts dates
+ * with a result in that game, which is the same function on that game's results.
+ */
+
+const DAY_MS = 86_400_000;
+
+/** A `YYYY-MM-DD` date as a day count, so consecutive dates differ by exactly 1. */
+const dayNumber = (date: string): number => Date.parse(`${date}T00:00:00Z`) / DAY_MS;
+
+/** A player's streaks, in days. */
+export interface Streaks {
+  /** The run reaching the latest date, or the day before; 0 when there is none. */
+  current: number;
+  longest: number;
+}
+
+/**
+ * The current and longest runs of consecutive dates.
+ *
+ * A run is still current when it reaches `latest` or the day before, so an export taken
+ * before everyone has played the day's puzzles does not end everyone's streak.
+ *
+ * @param dates - Puzzle dates, as `YYYY-MM-DD`, in any order and with repeats.
+ * @param latest - The newest date in the data as a whole, not just in `dates`.
+ */
+export function streaks(dates: Iterable<string>, latest: string): Streaks {
+  const days = [...new Set(dates)].map(dayNumber).toSorted((a, b) => a - b);
+  let longest = 0;
+  let run = 0;
+  days.forEach((day, index) => {
+    run = index > 0 && day - (days[index - 1] ?? Number.NaN) === 1 ? run + 1 : 1;
+    longest = Math.max(longest, run);
+  });
+  const last = days.at(-1);
+  const current = last !== undefined && dayNumber(latest) - last <= 1 ? run : 0;
+  return { current, longest };
+}
