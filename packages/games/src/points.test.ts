@@ -14,20 +14,13 @@ const share = (score: number | undefined, solved = true): Share<Meta> => ({
   ...(score !== undefined && { meta: { score } }),
 });
 
-const higher = calibrated<Meta>({
-  version: 2,
-  average: 800,
-  standardDeviation: 100,
-  better: "higher",
-  value: (s) => s.meta?.score,
-});
-const lower = calibrated<Meta>({
-  version: 2,
-  average: 3,
-  standardDeviation: 1,
-  better: "lower",
-  value: (s) => s.meta?.score,
-});
+const score = { label: "score", of: (s: Pick<Share<Meta>, "meta">) => s.meta?.score };
+const higher = calibrated<Meta>(
+  { version: 2, average: 800, standardDeviation: 100 },
+  "higher",
+  score,
+);
+const lower = calibrated<Meta>({ version: 2, average: 3, standardDeviation: 1 }, "lower", score);
 
 describe("calibrated points", () => {
   test("the average is 75 and each standard deviation is 15", () => {

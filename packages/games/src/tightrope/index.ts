@@ -1,5 +1,4 @@
 import { defineGame } from "../define";
-import { calibrated } from "../points";
 import { parse, type TightropeMeta } from "./parse";
 
 /**
@@ -17,12 +16,6 @@ export default defineGame<TightropeMeta>({
   puzzle: { kind: "dated" },
   better: "higher",
   parse,
-  ...calibrated<TightropeMeta>({
-    version: 2,
-    average: 1942,
-    standardDeviation: 404,
-    better: "higher",
-    value: (share) => share.meta?.score,
-  }),
+  points: { version: 2, average: 1942, standardDeviation: 404 },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
 });

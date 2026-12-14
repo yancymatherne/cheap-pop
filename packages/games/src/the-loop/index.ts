@@ -1,5 +1,4 @@
 import { defineGame } from "../define";
-import { calibrated } from "../points";
 import { ATTEMPTS, parse, type TheLoopMeta } from "./parse";
 
 /**
@@ -15,13 +14,7 @@ export default defineGame<TheLoopMeta>({
   puzzle: { kind: "dated" },
   better: "lower",
   parse,
-  ...calibrated<TheLoopMeta>({
-    version: 2,
-    average: 2.56,
-    standardDeviation: 1.06,
-    better: "lower",
-    value: (share) => (share.solved ? share.attempts : ATTEMPTS + 1),
-  }),
+  points: { version: 2, average: 2.56, standardDeviation: 1.06 },
   score: {
     label: "attempts",
     of: (result) => (result.solved ? result.attempts : ATTEMPTS + 1),

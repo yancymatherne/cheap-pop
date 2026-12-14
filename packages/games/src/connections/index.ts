@@ -1,5 +1,4 @@
 import { defineGame } from "../define";
-import { calibrated } from "../points";
 import { parse, type ConnectionsMeta } from "./parse";
 
 /**
@@ -15,12 +14,6 @@ export default defineGame<ConnectionsMeta>({
   puzzle: { kind: "numbered", epoch: "2023-06-12", epochNumber: 1 },
   better: "lower",
   parse,
-  ...calibrated<ConnectionsMeta>({
-    version: 2,
-    average: 0.98,
-    standardDeviation: 1.29,
-    better: "lower",
-    value: (share) => share.meta?.mistakes,
-  }),
+  points: { version: 2, average: 0.98, standardDeviation: 1.29 },
   score: { label: "mistakes", of: (result) => result.meta?.mistakes },
 });

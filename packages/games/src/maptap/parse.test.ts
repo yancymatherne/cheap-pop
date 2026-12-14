@@ -63,7 +63,7 @@ describe("maptap", () => {
     expect(share?.end).toBe(text.length);
   });
 
-  test("a score under 650 is a botch", () => {
+  test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
     expect(share && game.botch(share)).toBe(true);

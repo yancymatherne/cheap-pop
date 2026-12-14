@@ -1,5 +1,4 @@
 import { defineGame } from "../define";
-import { calibrated } from "../points";
 import { parse, type RevealedMeta } from "./parse";
 
 /**
@@ -19,13 +18,7 @@ export default defineGame<RevealedMeta>({
   puzzle: { kind: "dated" },
   better: "lower",
   parse,
-  ...calibrated<RevealedMeta>({
-    version: 2,
-    average: 3.41,
-    standardDeviation: 3.67,
-    better: "lower",
-    value: (share) => (share.solved ? cost(share.meta?.reveals, share.hints) : undefined),
-  }),
+  points: { version: 2, average: 3.41, standardDeviation: 3.67 },
   score: {
     label: "reveals + 2 × hints",
     of: (result) => (result.solved ? cost(result.meta?.reveals, result.hints) : undefined),

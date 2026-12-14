@@ -16,7 +16,7 @@
  * @see docs/research/07-game-catalog.md
  */
 import { defineGame, type GameFamily, type Share } from "../define";
-import { calibrated } from "../points";
+import type { Calibration } from "../points";
 import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
 
 /** What differs between GeoGames. */
@@ -29,7 +29,7 @@ export interface GeoGamesConfig {
   /** The game's own top-tier round emoji, better than 🟢: 🏆 for GeoSports. */
   theme: string;
   /** The game's frozen points numbers (ADR-003): its average score and standard deviation. */
-  points: { version: number; average: number; standardDeviation: number };
+  points: Calibration;
 }
 
 /** GeoGames extras on a result. A type, not an interface, so it stays assignable to `ResultMeta`. */
@@ -129,10 +129,6 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
     puzzle: { kind: "dated" },
     better: "higher",
     parse: (text) => parseGeoGames(config, text),
-    ...calibrated<GeoMeta>({
-      ...config.points,
-      better: "higher",
-      value: (share) => share.meta?.score,
-    }),
+    points: config.points,
     score: { label: "score", max: MAX, of: (result) => result.meta?.score },
   });

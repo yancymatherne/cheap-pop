@@ -209,7 +209,7 @@ I solved it in 1️⃣ Reveals & 0️⃣ Hints!
 - **Format:** header, a category line (`Person:`, `Place:`, `Animals & Nature:`, `Science & Tech:`, `Arts & Culture:`, `History & Society:`), then one row of ⬜ per word of the answer. The grid is **identical for solved and failed runs**, so it carries no result. The result is the last line.
 - **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps). `I couldn’t solve it.  Can you?` = fail. A britannica.com link may follow on the same line or the next.
 - **Score:** lower is better: reveals + 2 × hints, as the game page's number (hints come only after several reveals, so they weigh more). A fail has none (it counts as played, not in the average): with no time limit, players who miss tend not to post, so fails are patchy. Reveals in `meta.reveals`, hints in the shared `hints` field, the category in `meta.category`.
-- **Points:** calibrated on that number: average 3.41, standard deviation 3.67, so 0 → 89, 2 → 81, 4 → 73, 8 → 56; a fail is 0 points (it has no number). **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail (7 of 172).
+- **Points:** calibrated on that number: average 3.41, standard deviation 3.67, so 0 → 89, 2 → 81, 4 → 73, 8 → 56; a fail is 0 points (it has no number). **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail, or under 40 points, a cost of 12 or more (17 of 172).
 - **Seen in the chat** (172 shares, Sep–Dec 2026): every one parses. Up to 7 reveals and 4 hints; hints only after reveals. 22 carry the link. Some have no blank lines; one result line ended `Hint`, with no `s!`.
 
 ### digit.party
@@ -249,7 +249,7 @@ Harpoon: Dec 12 ❌
 - **Result:** ✅ solved, ❌ not solved. **The circles are attempts left** (confirmed by the owner, #49): 🟢🟢🟢🟢🟢 is right first time, 🟢⚪⚪⚪⚪ on the fifth attempt, ⚪⚪⚪⚪⚪ a fail. So `attempts` = 6 − greens for a solve, 5 for a fail.
 - **Layout:** older shares (September 2026) put the link on the circles line after a space; later ones put it on its own line or leave it out. A comment on the circles line is not part of the share.
 - **Score:** attempts, lower is better; a fail counts as 6, so it stays in the average.
-- **Points:** calibrated on attempts, a fail counting as 6: average 2.56, standard deviation 1.06, so 1 → 97, 2 → 83, 3 → 69, 4 → 55, 5 → 41, fail → 26. **Perfect:** right first time (8 of 95). **Botch:** a fail (none in the chat's history).
+- **Points:** calibrated on attempts, a fail counting as 6: average 2.56, standard deviation 1.06, so 1 → 97, 2 → 83, 3 → 69, 4 → 55, 5 → 40, fail → 26. **Perfect:** right first time (8 of 95). **Botch:** a fail (none in the chat's history).
 - **In the chat (Sep–Dec 2026):** 95 shares, all solved: 8 on the first attempt, 42 on the second, 20 on the third, 7 on the fourth, 7 on the fifth (11 older ones counted among these).
 
 ### Krillion

@@ -5,6 +5,7 @@
  * `index.ts`. See the package README for the layout and how to add a game.
  */
 import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
+import { calibrated, type Calibration } from "./points";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -108,18 +109,41 @@ export type GameFamily<Config, Meta extends ResultMeta = ResultMeta> = (
 ) => GameDef<Meta>;
 
 /**
- * Declares a game. Returns the definition unchanged, after checking the puzzle epoch and
- * the points version. What gets published (ID, name, link, tags) is checked against the
- * published schema by the registry test, with each game's points and score.
+ * What a game declares. Either its own `points` rule and `botch`, or (ADR-003) only its
+ * calibration, from which `points` and `botch` follow its `better` and `score`.
+ */
+export type GameSpec<Meta extends ResultMeta = ResultMeta> = Omit<
+  GameDef<Meta>,
+  "points" | "botch"
+> &
+  (
+    | { points: PointsRule<Meta>; botch: GameDef<Meta>["botch"] }
+    | { points: Calibration; botch?: never }
+  );
+
+/**
+ * Declares a game. Returns its definition, after checking the puzzle epoch, the points
+ * version and any calibration. What gets published (ID, name, link, tags, points version)
+ * is checked against the published schema by the registry test, with each game's points
+ * and score.
  *
  * @throws If any of those is invalid, naming the game and the problem.
  */
 export function defineGame<Meta extends ResultMeta = ResultMeta>(
-  def: GameDef<Meta>,
+  spec: GameSpec<Meta>,
 ): GameDef<Meta> {
   const fail = (problem: string): never => {
-    throw new Error(`Invalid game "${def.id}": ${problem}`);
+    throw new Error(`Invalid game "${spec.id}": ${problem}`);
   };
+  const { points, botch, ...rest } = spec;
+  if ("average" in points) {
+    if (!Number.isFinite(points.average)) fail("points.average must be a number.");
+    if (!(points.standardDeviation > 0)) fail("points.standardDeviation must be more than 0.");
+  }
+  const def: GameDef<Meta> =
+    "average" in points
+      ? { ...rest, ...calibrated(points, spec.better, spec.score) }
+      : { ...rest, points, botch: botch ?? fail("botch is missing.") };
 
   if (def.puzzle.kind === "numbered") {
     if (!isIsoDate(def.puzzle.epoch))

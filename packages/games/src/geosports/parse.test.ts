@@ -45,7 +45,7 @@ describe("GeoSports", () => {
     expect(share && geosports.botch(share)).toBe(false);
   });
 
-  test("a score under 600 is a botch", () => {
+  test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
     expect(share && geosports.botch(share)).toBe(true);

@@ -1,5 +1,4 @@
 import { defineGame } from "../define";
-import { calibrated } from "../points";
 import { parse, type DigitPartyMeta } from "./parse";
 
 /**
@@ -14,12 +13,6 @@ export default defineGame<DigitPartyMeta>({
   puzzle: { kind: "numbered", epoch: "2023-04-04", epochNumber: 1 },
   better: "higher",
   parse,
-  ...calibrated<DigitPartyMeta>({
-    version: 2,
-    average: 88.21,
-    standardDeviation: 7.96,
-    better: "higher",
-    value: (share) => share.meta?.percent,
-  }),
+  points: { version: 2, average: 88.21, standardDeviation: 7.96 },
   score: { label: "percent of the day's best", of: (result) => result.meta?.percent },
 });

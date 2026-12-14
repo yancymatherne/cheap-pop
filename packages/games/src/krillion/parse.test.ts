@@ -36,7 +36,7 @@ describe("krillion", () => {
     expect(share && game.botch(share)).toBe(false);
   });
 
-  test("a total under 150 is a botch", () => {
+  test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-no-blank-comment-under.txt").shares;
 
     expect(share && game.botch(share)).toBe(true);

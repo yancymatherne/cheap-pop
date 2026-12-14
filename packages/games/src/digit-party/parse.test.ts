@@ -35,7 +35,7 @@ describe("digit-party", () => {
     expect(share && game.botch(share)).toBe(false);
   });
 
-  test("100% is perfect, and under 70% is a botch", () => {
+  test("100% is perfect, and under 40 points is a botch", () => {
     const [perfect] = parseFixture("perfect.txt").shares;
     const [low] = parseFixture("low-then-comment.txt").shares;
 
