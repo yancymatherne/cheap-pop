@@ -1,27 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { headToHead, type PairRecord } from "@cheap-pop/stats";
+import { coreMetrics, headToHead, type PairRecord } from "@cheap-pop/stats";
 import { useData } from "@/lib/data/use-data";
 import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
-/** The pair from the side of whoever leads it, so each row reads "leader beat other". */
-const leaderFirst = (pair: PairRecord): PairRecord =>
-  pair.losses > pair.wins
-    ? {
-        player: pair.opponent,
-        opponent: pair.player,
-        wins: pair.losses,
-        losses: pair.wins,
-        ties: pair.ties,
-      }
-    : pair;
+/** One side of each pair: whoever leads it, or on an even record the first by ID. */
+const leading = (pair: PairRecord) =>
+  pair.wins > pair.losses || (pair.wins === pair.losses && pair.player < pair.opponent);
+
+const percent = (rate: number) => `${Math.round(rate * 100)}%`;
+const oneDecimal = (value: number) =>
+  value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// Head-to-head wins are whole or end in a half: show the half only when there is one.
+const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
 /**
- * The Overall page: how the group compares across every game. It starts with same-day
- * head-to-head; core metrics, the Puzzler Rating and leaderboards join it in M3.
+ * The Overall page: how the group compares across every game. Core metrics and same-day
+ * head-to-head; the Puzzler Rating and leaderboards join them in M3.
  */
 export function OverallPage() {
   const state = useData(loadSiteData);
@@ -31,8 +29,9 @@ export function OverallPage() {
   const { manifest, results } = state.data;
   const players = new Map(manifest.players.map((player) => [player.id, player]));
   const pairs = headToHead(results)
-    .map(leaderFirst)
+    .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
+  const metrics = coreMetrics(results).toSorted((a, b) => b.played - a.played);
 
   return (
     <Shell>
@@ -40,6 +39,60 @@ export function OverallPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Overall</h1>
         <p className="text-sm text-muted-foreground">Everyone, across every game.</p>
       </header>
+
+      <section aria-labelledby="players-heading">
+        <h2 id="players-heading" className="text-lg font-semibold">
+          Players
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          All time, every game. Points are 75 for the group&apos;s typical result in any game.
+          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie.
+        </p>
+        <table className="mt-3 w-full text-sm">
+          <thead className="text-left text-muted-foreground">
+            <tr className="border-b">
+              <th scope="col" className="w-full py-2 font-normal">
+                Player
+              </th>
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
+                Played
+              </th>
+              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
+                Days
+              </th>
+              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
+                Solved
+              </th>
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
+                Points
+              </th>
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
+                H2H
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((row) => (
+              <tr key={row.player} className="border-b last:border-0">
+                <td className="w-full max-w-0 py-2 font-medium">
+                  <PlayerName player={players.get(row.player)} />
+                </td>
+                <td className="py-2 pl-3 text-right tabular-nums">{row.played}</td>
+                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                  {row.activeDays}
+                </td>
+                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                  {percent(row.solveRate)}
+                </td>
+                <td className="py-2 pl-3 text-right font-semibold tabular-nums">
+                  {oneDecimal(row.averagePoints)}
+                </td>
+                <td className="py-2 pl-3 text-right tabular-nums">{halves(row.headToHeadWins)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
 
       <section aria-labelledby="head-to-head-heading">
         <h2 id="head-to-head-heading" className="text-lg font-semibold">

@@ -18,8 +18,9 @@ export interface PairRecord {
 type Scored = Pick<Result, "game" | "puzzle" | "player" | "points">;
 
 /**
- * Each pair's wins, losses and ties. A pair appears once, with the players in ID order;
- * a puzzle only one player played makes no matchup.
+ * Each pair's wins, losses and ties, from both sides: one record for each player against
+ * each opponent, so a player's records are the ones where they are `player`. A puzzle only
+ * one player played makes no matchup.
  */
 export function headToHead(results: readonly Scored[]): PairRecord[] {
   const byPuzzle = Map.groupBy(results, (result) => `${result.game}|${result.puzzle}`);
@@ -44,5 +45,14 @@ export function headToHead(results: readonly Scored[]): PairRecord[] {
       }
     });
   }
-  return [...pairs.values()];
+  return [...pairs.values()].flatMap((pair) => [
+    pair,
+    {
+      player: pair.opponent,
+      opponent: pair.player,
+      wins: pair.losses,
+      losses: pair.wins,
+      ties: pair.ties,
+    },
+  ]);
 }

@@ -12,8 +12,11 @@ describe("headToHead", () => {
   test("every pair on the same puzzle is one matchup, more points winning", () => {
     expect(headToHead([result("p_c", 60), result("p_a", 80), result("p_b", 70)])).toEqual([
       { player: "p_a", opponent: "p_b", wins: 1, losses: 0, ties: 0 },
+      { player: "p_b", opponent: "p_a", wins: 0, losses: 1, ties: 0 },
       { player: "p_a", opponent: "p_c", wins: 1, losses: 0, ties: 0 },
+      { player: "p_c", opponent: "p_a", wins: 0, losses: 1, ties: 0 },
       { player: "p_b", opponent: "p_c", wins: 1, losses: 0, ties: 0 },
+      { player: "p_c", opponent: "p_b", wins: 0, losses: 1, ties: 0 },
     ]);
   });
 
@@ -27,7 +30,10 @@ describe("headToHead", () => {
         result("p_a", 90, "2026-12-09"),
         result("p_b", 50, "2026-12-09"),
       ]),
-    ).toEqual([{ player: "p_a", opponent: "p_b", wins: 1, losses: 1, ties: 1 }]);
+    ).toEqual([
+      { player: "p_a", opponent: "p_b", wins: 1, losses: 1, ties: 1 },
+      { player: "p_b", opponent: "p_a", wins: 1, losses: 1, ties: 1 },
+    ]);
   });
 
   test("a puzzle one player played makes no matchup", () => {
