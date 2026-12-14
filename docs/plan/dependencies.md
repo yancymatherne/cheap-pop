@@ -268,7 +268,6 @@ flowchart TD
   CH027["CH-027<br/>Partial and overlapping exports"]
   CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH031["CH-031<br/>Chat stats"]
-  CH032["CH-032<br/>Local posting hour across DST"]
   CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
   CH096["CH-096<br/>Import robustness"]
   CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
@@ -280,8 +279,6 @@ flowchart TD
   CH020 --> CH030
   CH019 --> CH031
   CH020 --> CH031
-  CH018 --> CH032
-  CH020 --> CH032
   CH019 --> CH033
   CH027 --> CH096
   CH025 --> CH098
@@ -300,7 +297,6 @@ flowchart TD
 flowchart TD
   CH045["CH-045<br/>Achievements engine"]
   CH046["CH-046<br/>Records engine"]
-  CH106["CH-106<br/>Post times for fun stats"]
   CH072["CH-072<br/>Decision: title belt rules"]
   CH073["CH-073<br/>Title belt engine and belt badges"]
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
@@ -314,7 +310,6 @@ flowchart TD
   CH083["CH-083<br/>Game-specific achievements"]
   CH044 --> CH045
   CH044 --> CH046
-  CH044 --> CH106
   CH008 --> CH072
   CH039 --> CH073
   CH072 --> CH073
@@ -338,7 +333,6 @@ flowchart TD
   CH044 --> CH081
   CH051 --> CH081
   CH044 --> CH082
-  CH032 --> CH082
   CH052 --> CH082
   CH045 --> CH083
   CH061 --> CH083
@@ -346,7 +340,6 @@ flowchart TD
   CH064 --> CH083
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
-  CH032["CH-032<br/>Local posting hour across DST"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
   CH050["CH-050<br/>Avatar component with champion belt"]:::ext
@@ -368,10 +361,10 @@ flowchart TD
   CH087["CH-087<br/>Group year in review"]
   CH088["CH-088<br/>Sunday recap image, paste text and link preview"]
   CH090["CH-090<br/>Map: reset wave and rivalry arcs"]
-  CH091["CH-091<br/>Local-time analysis"]
   CH101["CH-101<br/>Time Machine"]
   CH102["CH-102<br/>catfishing.net"]
   CH103["CH-103<br/>Stat Sharks"]
+  CH091["CH-091<br/>Post-time stats, local only"]
   CH045 --> CH085
   CH044 --> CH085
   CH046 --> CH085
@@ -386,22 +379,18 @@ flowchart TD
   CH086 --> CH087
   CH043 --> CH088
   CH022 --> CH088
-  CH032 --> CH090
   CH039 --> CH090
   CH051 --> CH090
-  CH032 --> CH091
-  CH044 --> CH091
-  CH051 --> CH091
-  CH054 --> CH091
   CH070 --> CH101
   CH099 --> CH101
   CH070 --> CH102
   CH099 --> CH102
   CH070 --> CH103
   CH099 --> CH103
+  CH044 --> CH091
+  CH082 --> CH091
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
-  CH032["CH-032<br/>Local posting hour across DST"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH043["CH-043<br/>Leaderboards"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
@@ -410,11 +399,11 @@ flowchart TD
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
   CH053["CH-053<br/>Player profile screen"]:::ext
-  CH054["CH-054<br/>Calendar heatmap component"]:::ext
   CH055["CH-055<br/>Game detail screen"]:::ext
   CH070["CH-070<br/>Scaffold command for new games"]:::ext
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]:::ext
   CH077["CH-077<br/>Badges UI"]:::ext
+  CH082["CH-082<br/>Streak at risk banner"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```

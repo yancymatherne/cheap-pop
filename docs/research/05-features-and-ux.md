@@ -40,22 +40,24 @@ At least one player has red-green color vision deficiency. Rule: **color is neve
 | Player profile | Stat tiles, Puzzler Rating breakdown, rating over time vs group, calendar heatmap, head-to-head records, best games |
 | Game detail | Play button (links to the game), today's results with result shapes, guess distributions per player, round breakdown (each round position for the group and one player, for games with rounds), points table, game stats, other games |
 | The Card | Quick links to play every game: active games sorted by recent popularity, a play button each (from the game's `url`), initials of who has played today, an optional "I'm…" picker saved in the browser that highlights games you haven't played today, and a collapsed retired section. Replaces the Games tab in the bottom nav (Boards, Card, Players, Map); tapping a game opens its detail page. Good to save to a phone home screen |
-| Map / local time | Puzzle reset wave with rivalry arcs, local clocks, posting-hour strips per player, score vs time of day, fastest after reset |
+| Map / local time | Puzzle reset wave with rivalry arcs, local clocks |
 
 ## Time zones and the map
 
-- Store an **IANA zone per player**. Export timestamps are converted from the exporter's zone to each player's zone.
-- **Puzzle number stays the key for which day a result belongs to**; local time is for analysis only.
+- Store an **IANA zone per player**, for local clocks and streak-at-risk countdowns (published only with the player's agreement), and for the local post-time script.
+- **Puzzle number stays the key for which day a result belongs to.** When anyone posted is never published.
 - Location precision: city at most (Seattle, New Orleans, Washington DC, London).
 - Map: `d3-geo` + `world-atlas` SVG cropped to the North Atlantic (West Coast to Western Europe) so the pins aren't a tiny cluster.
-- Ideas: **puzzle reset wave** (midnight sweeping across the map, players lighting up as their puzzle unlocks, a "today" replay of posting times), a **day/night line**, **rivalry arcs** weighted by head-to-head.
+- Ideas: **puzzle reset wave** (midnight sweeping across the map, players lighting up as their puzzle unlocks), a **day/night line**, **rivalry arcs** weighted by head-to-head.
 
-## Local-time analysis
+## Post-time stats, local only
 
-- Hour × weekday heatmap per player (reuses the calendar grid component).
-- 24-hour posting strips (early bird vs night owl).
-- **Time after reset**: median time from the game's reset to first post; its own speed leaderboard. Resets differ by game (see the reset table in [07](07-game-catalog.md)).
-- **Score vs time of day**: "are you better with coffee?" The most genuinely interesting one; prioritize it.
+When anyone posted is never shown on the site or in GitHub. These are a local script at the end of the plan (CH-091), printed in the terminal:
+
+- 24-hour posting strips (early bird vs night owl), and an hour × weekday heatmap per player.
+- **Time after reset**: median time from the game's reset to first post. Resets differ by game (see the reset table in [07](07-game-catalog.md)).
+- **First to post** each day, and Dark Match (solves after local midnight).
+- **Score vs time of day**: "are you better with coffee?" The most interesting of these.
 
 ## Fun features
 

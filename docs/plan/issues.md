@@ -9,8 +9,8 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 8 |
 | M4 · Core screens | 13 |
-| M5 · Ingest done properly | 10 |
-| M6 · Fun features | 15 |
+| M5 · Ingest done properly | 9 |
+| M6 · Fun features | 14 |
 | M7 · Year in review and later | 10 |
 
 ## M0 · Foundations
@@ -225,7 +225,7 @@ Read an export `.txt` (date format detected per file, multiline messages, `<Medi
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-011 (Core types and published data contract), CH-016 (ingest: export reader and local SQLite store)
-**Blocks:** CH-019, CH-021, CH-027, CH-030, CH-032
+**Blocks:** CH-019, CH-021, CH-027, CH-030
 
 Load and validate `aliases.yaml`: permanent random player IDs, sender lists, manual merges only, random unique cute names for unknown senders (persisted), hard error when a sender appears under two players.
 
@@ -258,7 +258,7 @@ Re-parse every stored message with every registered game parser; each parser cla
 **Labels:** `area:ingest`, `type:feature`
 **Epic:** CH-010
 **Blocked by:** CH-011 (Core types and published data contract), CH-019 (ingest: parse pipeline)
-**Blocks:** CH-022, CH-030, CH-031, CH-032
+**Blocks:** CH-022, CH-030, CH-031
 
 Produce `data/manifest.json`, `data/results/<year>.json`, `data/chat-stats.json` validated against the schema; keyed by player ID.
 
@@ -695,9 +695,9 @@ The first code in `packages/stats`: plain functions over results, no plugin regi
 **Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-036
 **Blocked by:** CH-039 (Same-day head-to-head)
-**Blocks:** CH-041, CH-043, CH-045, CH-046, CH-106, CH-080, CH-081, CH-082, CH-085, CH-091
+**Blocks:** CH-041, CH-043, CH-045, CH-046, CH-080, CH-081, CH-082, CH-085, CH-091
 
-Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (First to post and time after reset need post times, which are not published: CH-106, M6.)
+Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)
 
 **Done when:**
 - [ ] Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data
@@ -818,7 +818,7 @@ Initials from nickname (override supported), player color, sizes 20–64 px, cha
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-048 (Theme tokens, player colors and dark mode)
-**Blocks:** CH-052, CH-053, CH-055, CH-056, CH-074, CH-078, CH-079, CH-080, CH-081, CH-090, CH-091
+**Blocks:** CH-052, CH-053, CH-055, CH-056, CH-074, CH-078, CH-079, CH-080, CH-081, CH-090
 
 Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.
 
@@ -865,7 +865,7 @@ Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatm
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-048 (Theme tokens, player colors and dark mode)
-**Blocks:** CH-053, CH-091
+**Blocks:** CH-053
 
 CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.
 
@@ -987,7 +987,7 @@ Leftovers from the M2 pre-release review, none blocking. Games: a comment typed 
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-030, CH-031, CH-032, CH-033, CH-096, CH-098, CH-104, CH-105
+**Sub-issues:** CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105
 
 Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues).
 
@@ -1043,21 +1043,6 @@ Count non-score messages and media per player per day into `chat-stats-<year>.js
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
-### CH-032 — Local posting hour across DST
-
-**Labels:** `area:ingest`, `type:feature`
-**Epic:** CH-026
-**Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
-**Blocks:** CH-082, CH-090, CH-091
-
-A player's zone and city in `aliases.yaml`, publishing them only at `precision: city`, and `postedLocalHour` on results were built in M1. Left: prove `postedLocalHour` across the DST weeks, when the US and Europe switch on different dates.
-
-**Done when:**
-- [ ] Check: a test with posts in the March and November DST weeks gives the right local hour for a US and a UK player
-- [ ] City only published at `precision: city`
-
-**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
-
 ### CH-033 — Duplicate, corrected and forwarded results
 
 **Labels:** `area:ingest`, `area:docs`, `type:chore`
@@ -1104,14 +1089,14 @@ Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old
 
 ## M6 · Fun features
 
-The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
+The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-046, CH-106, CH-072, CH-073, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-046, CH-072, CH-073, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
-The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
+The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
@@ -1147,20 +1132,6 @@ Hall of fame entries (best ever per metric plus custom records) with holder, val
 - [ ] Recently broken records available
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
-
-### CH-106 — Post times for fun stats
-
-**Labels:** `area:ingest`, `area:stats`, `type:feature`
-**Epic:** CH-071
-**Blocked by:** CH-044 (Core metrics)
-
-First to post and time after reset need when each result was posted, which results do not publish (`postedLocalHour` needs a zone in `aliases.yaml`, and no player has one). Publish what those two metrics need, such as minutes after the game's reset, within 02's privacy rules, and add the metrics.
-
-**Done when:**
-- [ ] Check: `pnpm dev` shows who posted first each day and a player's median time after reset
-- [ ] Nothing more precise than the metrics need is published
-
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-072 — Decision: title belt rules
 
@@ -1214,7 +1185,7 @@ Belt page (champion, tonight's defense, title history, belt records) and the cha
 **Blocked by:** CH-045 (Achievements engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
 **Blocks:** CH-077
 
-Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Dark Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, first to post, streak tiers.
+Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
 - [ ] One file and test per badge
@@ -1295,7 +1266,8 @@ Stacked area of results per month by game (Recharts), rising/fading cards, lifes
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-044 (Core metrics), CH-032 (Local posting hour across DST), CH-052 (Home / Boards screen)
+**Blocked by:** CH-044 (Core metrics), CH-052 (Home / Boards screen)
+**Blocks:** CH-091
 
 Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.
 
@@ -1321,14 +1293,14 @@ Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope),
 
 ## M7 · Year in review and later
 
-Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays.
+Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats.
 
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-091, CH-101, CH-102, CH-103
+**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-091
 
-Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays. Parent of this milestone's issues (sub-issues).
+Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
@@ -1394,28 +1366,15 @@ Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-032 (Local posting hour across DST), CH-039 (Same-day head-to-head), CH-051 (App shell, navigation and routing)
+**Blocked by:** CH-039 (Same-day head-to-head), CH-051 (App shell, navigation and routing)
 
 d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.
 
 **Done when:**
-- [ ] Matches the Map mockup
+- [ ] Matches the Map mockup, without its posting-hour strips
 - [ ] No tiles or API keys
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
-
-### CH-091 — Local-time analysis
-
-**Labels:** `area:web`, `type:feature`
-**Epic:** CH-084
-**Blocked by:** CH-032 (Local posting hour across DST), CH-044 (Core metrics), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
-
-Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082).
-
-**Done when:**
-- [ ] Matches the Map mockup sections
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-101 — Time Machine
 
@@ -1467,3 +1426,17 @@ Dated (ISO date in the header); the day's statistic on the next line; out of 10,
 - [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-091 — Post-time stats, local only
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-044 (Core metrics), CH-082 (Streak at risk banner)
+
+A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo.
+
+**Done when:**
+- [ ] Check: the script prints the stats for the real store in the terminal
+- [ ] `git status` is clean after running it
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)

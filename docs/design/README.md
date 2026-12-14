@@ -8,6 +8,10 @@ Mobile-first mockups (390 px wide phone screens) made during planning in Decembe
 - **[`canvas/`](canvas/): canvas sources** (`*.dc.html` artboards plus `canvas.json` for layout). They only render inside the design canvas; opened directly in a browser they show raw `{{…}}` placeholders.
 - **[`tools/render_static.py`](tools/render_static.py):** regenerates `static/` from `canvas/` (`python3 docs/design/tools/render_static.py docs/design/canvas docs/design/static`; needs Python 3 and Node).
 
+## Dropped from the site
+
+When anyone posted is never published (doc 03), so the mockups' post-time panels will not be built: the posting-hour strips, score vs time of day and fastest after reset on Map, and the First to post badge on Main. Those stats are a local script at the end of the plan (CH-091).
+
 ## Screens
 
 ### Core (light)
@@ -17,7 +21,7 @@ Mobile-first mockups (390 px wide phone screens) made during planning in Decembe
 | `Main.dc.html` | Home: today card, leaderboard with Day/Week/Month/All tabs and categories, badges, latest results, bottom nav |
 | `Player.dc.html` | Player profile: stat tiles, Puzzler Rating breakdown, rating trend, calendar heatmap, head-to-head, best games |
 | `Game.dc.html` | Game detail: Play link, today's results, guess distributions, points table, game stats |
-| `Map.dc.html` | Map and local time: reset wave and rivalry arcs (schematic; real map uses d3-geo), local clocks, posting-hour strips, score vs time of day, fastest after reset |
+| `Map.dc.html` | Map and local time: reset wave and rivalry arcs (schematic; real map uses d3-geo), local clocks. Its posting-hour strips, score vs time of day and fastest after reset are dropped from the site (see below) |
 | `Card.dc.html` | The Card: play links for every game, who has played today, an "I'm…" picker that highlights your remaining games, retired games (interactive) |
 
 ### Dark mode

@@ -20,10 +20,10 @@ milestones:
     description: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews."
   - key: M6
     title: "Fun features"
-    description: "The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
+    description: "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
   - key: M7
     title: "Year in review and later"
-    description: "Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays."
+    description: "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats."
 issues:
   - id: CH-001
     title: "Epic: Foundations"
@@ -293,7 +293,7 @@ issues:
     blocked_by: ["CH-039"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (First to post and time after reset need post times, which are not published: CH-106, M6.)"
+    body: "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)"
     done: ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"]
   - id: CH-042
     title: "Decision: Puzzler Rating constants"
@@ -641,7 +641,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-032", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"]
+    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"]
     refs: []
     body: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -675,16 +675,6 @@ issues:
     refs: ["docs/research/02-data-pipeline-and-privacy.md"]
     body: "Count non-score messages and media per player per day into `chat-stats-<year>.json`. Content never stored in `data/`. Counting, yearly files and Pacific days exist from M1. Left: check the counts against a fixture, and leave share-like text that no parser placed (unplaced spans) out of chat counts."
     done: ["Check: `pnpm ingest <export> --dry-run` shows chat days and message totals that match a hand count on a fixture export", "Unplaced share text is not counted as chat", "A message with scores plus commentary counts as score posts and as one chat message", "Commentary text never written to data/"]
-  - id: CH-032
-    title: "Local posting hour across DST"
-    milestone: M5
-    labels: ["area:ingest", "type:feature"]
-    epic: "CH-026"
-    blocked_by: ["CH-018", "CH-020"]
-    sub_issues: []
-    refs: ["docs/research/02-data-pipeline-and-privacy.md", "docs/research/05-features-and-ux.md"]
-    body: "A player's zone and city in `aliases.yaml`, publishing them only at `precision: city`, and `postedLocalHour` on results were built in M1. Left: prove `postedLocalHour` across the DST weeks, when the US and Europe switch on different dates."
-    done: ["Check: a test with posts in the March and November DST weeks gives the right local hour for a US and a UK player", "City only published at `precision: city`"]
   - id: CH-033
     title: "Duplicate, corrected and forwarded results"
     milestone: M5
@@ -721,9 +711,9 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-046", "CH-106", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-046", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
-    body: "The achievements and records engines and post times, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
+    body: "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
   - id: CH-045
     title: "Achievements engine"
@@ -745,16 +735,6 @@ issues:
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
     done: ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"]
-  - id: CH-106
-    title: "Post times for fun stats"
-    milestone: M6
-    labels: ["area:ingest", "area:stats", "type:feature"]
-    epic: "CH-071"
-    blocked_by: ["CH-044"]
-    sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
-    body: "First to post and time after reset need when each result was posted, which results do not publish (`postedLocalHour` needs a zone in `aliases.yaml`, and no player has one). Publish what those two metrics need, such as minutes after the game's reset, within 02's privacy rules, and add the metrics."
-    done: ["Check: `pnpm dev` shows who posted first each day and a player's median time after reset", "Nothing more precise than the metrics need is published"]
   - id: CH-072
     title: "Decision: title belt rules"
     milestone: M6
@@ -793,7 +773,7 @@ issues:
     blocked_by: ["CH-045", "CH-039", "CH-031"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
-    body: "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Dark Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, first to post, streak tiers."
+    body: "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers."
     done: ["One file and test per badge", "Thresholds documented"]
   - id: CH-077
     title: "Badges UI"
@@ -850,7 +830,7 @@ issues:
     milestone: M6
     labels: ["area:web", "type:feature"]
     epic: "CH-071"
-    blocked_by: ["CH-044", "CH-032", "CH-052"]
+    blocked_by: ["CH-044", "CH-052"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game."
@@ -871,9 +851,9 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-091", "CH-101", "CH-102", "CH-103"]
+    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-091"]
     refs: []
-    body: "Stories, year in review, recap image, link previews, map and local-time analysis, then parsers for games the group rarely plays. Parent of this milestone's issues (sub-issues)."
+    body: "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
   - id: CH-085
     title: "Story engine and interest scoring"
@@ -920,21 +900,11 @@ issues:
     milestone: M7
     labels: ["area:web", "type:feature"]
     epic: "CH-084"
-    blocked_by: ["CH-032", "CH-039", "CH-051"]
+    blocked_by: ["CH-039", "CH-051"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks."
-    done: ["Matches the Map mockup", "No tiles or API keys"]
-  - id: CH-091
-    title: "Local-time analysis"
-    milestone: M7
-    labels: ["area:web", "type:feature"]
-    epic: "CH-084"
-    blocked_by: ["CH-032", "CH-044", "CH-051", "CH-054"]
-    sub_issues: []
-    refs: ["docs/research/05-features-and-ux.md"]
-    body: "Posting-hour strips, score vs time of day, fastest after reset (measured from each game's own reset, CH-082)."
-    done: ["Matches the Map mockup sections"]
+    done: ["Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"]
   - id: CH-101
     title: "Time Machine"
     milestone: M7
@@ -965,3 +935,13 @@ issues:
     refs: ["docs/research/07-game-catalog.md"]
     body: "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of \ud83d\udfe2 ending at the first \ud83d\udd34. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
+  - id: CH-091
+    title: "Post-time stats, local only"
+    milestone: M7
+    labels: ["area:ingest", "area:stats", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-044", "CH-082"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    body: "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo."
+    done: ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"]

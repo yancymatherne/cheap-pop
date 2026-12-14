@@ -30,8 +30,8 @@ python3 docs/plan/tools/generate.py docs/plan
 | M3 Scoring and stats engine | Points that compare across games, head-to-head, core metrics, Puzzler Rating, leaderboards, on a growing Overall page |
 | M4 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
 | M5 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews |
-| M6 Fun features | Achievements and records engines, post times, then belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
-| M7 Year in review and later | Stories, year in review, recap image, link previews, map, local-time analysis, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks |
+| M6 Fun features | Achievements and records engines, then belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
+| M7 Year in review and later | Stories, year in review, recap image, link previews, map, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks; last, a local script for post-time stats, never published |
 
 Milestones overlap: an issue can start as soon as its blockers close. M5's ingest work can slot in whenever a new export needs it; only M6 and M7 depend on it.
 
