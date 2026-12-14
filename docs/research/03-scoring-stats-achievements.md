@@ -15,7 +15,7 @@ Rejected: z-scores or percentiles against a game's **full** history, because eve
 
 ### 1. Daily points (per game, fixed tables)
 
-**Decided in [ADR-003](../adr/003-calibrated-points.md):** each game's points are calibrated against the group's history and frozen, 75 + 15 × z, so a typical result is 75 in every game. The original idea of hand-tuned tables follows.
+**Decided in [ADR-004](../adr/004-points-out-of-the-best-possible.md):** each game's points are the result's score ÷ the best possible, × 100, with no curve: if the group is bad at a game, its points are low. A day is the game and each puzzle a scoring play; the Overall page shows total points and the Puzzler Rating. It replaced [ADR-003](../adr/003-calibrated-points.md)'s calibrated 75 + 15 × z. The original idea of hand-tuned tables follows.
 
 Each game defines a fixed table from raw result to 0–100 points. Example, Wordle v1:
 
@@ -57,7 +57,7 @@ A grid of **category × period**.
 - **Periods:** day, week, month, all-time. Bucketed by **puzzle date**, not posting time; chat by the Pacific date it was sent (see "Days" in [02](02-data-pipeline-and-privacy.md)).
 - **Calendar periods, not rolling windows:** a week runs **Monday to Sunday**, a month is the calendar month, a year the calendar year. Rolling windows were rejected because they never close, so nobody can win one, and week-based badges ("Undisputed", "Cutting a Promo") need fixed weeks. Puzzle dates are plain dates, so no time zone is involved.
 - **Weeks are keyed by their Monday's date and labeled by date range** ("Dec 28 – Jan 3"), never by ISO week number, which mislabels weeks around New Year (Dec 28, 2026 – Jan 3, 2027 is ISO week 53 of 2026). A week that spans New Year is one week, read from both years' files.
-- **Categories:** Puzzler Rating, average daily score, games played, days active, wins, solve rate, longest streak, plus one board per game.
+- **Categories:** Puzzler Rating, total points, games played, days active, wins, solve rate, longest streak, plus one board per game.
 - **Minimum results** to qualify on skill boards (e.g. 10 per week), like minimum attempts for passers. Ratios, not sums, so sporadic players can compete.
 
 ## The title belt

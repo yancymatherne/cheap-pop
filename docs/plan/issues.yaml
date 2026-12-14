@@ -251,7 +251,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-040", "CH-038", "CH-039", "CH-044", "CH-042", "CH-041", "CH-043"]
+    sub_issues: ["CH-040", "CH-038", "CH-039", "CH-044", "CH-107", "CH-108", "CH-042", "CH-041", "CH-043"]
     refs: []
     body: "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -295,22 +295,42 @@ issues:
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)"
     done: ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"]
+  - id: CH-107
+    title: "Points out of the best possible"
+    milestone: M3
+    labels: ["area:games", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-038"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    body: "Each game's points as ADR-004 decided: the score \u00f7 the best possible (Connections' correct guesses \u00f7 guesses, The Loop's circles left of 5, Revealed's (16 \u2212 cost) \u00f7 16), points version 3, and a botch is a fail or under 40 points in every game. The catalog (07) records each game's rule."
+    done: ["Check: after `pnpm ingest <export> --dry-run`, each game's average points and botches match ADR-004's table", "Every game is on points version 3 in `data/manifest.json`"]
+  - id: CH-108
+    title: "Total points on the Overall page"
+    milestone: M3
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-036"
+    blocked_by: ["CH-107", "CH-044"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    body: "A day is the game and each puzzle a scoring play (ADR-004): the Players table shows each player's total points instead of their average."
+    done: ["Check: `pnpm dev`, open the Overall page, and see each player's total points, matching ADR-004's totals after CH-107"]
   - id: CH-042
     title: "Decision: Puzzler Rating constants"
     milestone: M3
     labels: ["area:docs", "type:decision"]
     epic: "CH-036"
-    blocked_by: ["CH-040"]
+    blocked_by: ["CH-107"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
-    body: "Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game \"great result\" mark, and botch % vs head-to-head win rate as the fourth component. Strength of schedule: on a given day the puzzle explains 45\u201370% of the spread in scores, so consider schedule-adjusted points for the points component: a least-squares fit of player skill plus puzzle difficulty over the span (Massey, as in the BCS computer rankings; golf's adjusted strokes gained), with a result nobody else played pulled toward average (ADR-003 has the measurements)."
+    body: "In the spirit of passer rating (ADR-004): the rating says you are a good puzzler, not that you have the most points. Solve %, points per result and perfect % push it up and botch % pulls it down, from totals over any span, so it can be high on few results. Work out each component's offset and multiplier on the real data, with points out of the best possible (CH-107), so a typical player scores about 1.0 per component. Decide whether the points component is schedule-adjusted: on a given day the puzzle explains 45\u201370% of the spread in scores, and a least-squares fit of player skill plus puzzle difficulty (Massey, as in the BCS computer rankings; golf's adjusted strokes gained) moves weekly averages by up to 4.5 points ([ADR-003](https://github.com/yancymatherne/cheap-pop/blob/main/docs/adr/003-calibrated-points.md) has the measurements)."
     done: ["ADR merged with worked examples from the real data: each player's rating and its components over all time and one week"]
   - id: CH-041
     title: "Puzzler Rating"
     milestone: M3
     labels: ["area:stats", "area:web", "type:feature"]
     epic: "CH-036"
-    blocked_by: ["CH-038", "CH-042", "CH-044"]
+    blocked_by: ["CH-107", "CH-042", "CH-044"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Passer-rating style from totals over any span, as CH-042 decided: each component clamped 0\u20132.375; (sum \u00f7 6) \u00d7 100. Shown on the Overall page."
@@ -711,7 +731,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-046", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
     body: "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -735,6 +755,16 @@ issues:
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
     done: ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"]
+  - id: CH-109
+    title: "Head-to-head over everyone's total"
+    milestone: M6
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-108"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    body: "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004)."
+    done: ["Check: on the Overall page, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"]
   - id: CH-072
     title: "Decision: title belt rules"
     milestone: M6

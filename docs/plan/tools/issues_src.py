@@ -130,7 +130,7 @@ issue("CH-094", "Pre-release fixes from the M1 review", "M1", ["area:ingest", "a
 # ---------------- M3 Scoring and stats engine
 # Reviewed against the data after M2 (1,456 results, 5 players, Sep–Dec 2026). Every item
 # shows on the Overall page, which CH-039 starts and the later items grow.
-epic("CH-036", "M3", ["CH-040", "CH-038", "CH-039", "CH-044", "CH-042", "CH-041", "CH-043"])
+epic("CH-036", "M3", ["CH-040", "CH-038", "CH-039", "CH-044", "CH-107", "CH-108", "CH-042", "CH-041", "CH-043"])
 issue("CH-040", "Decision: points rules per game", "M3", ["area:docs", "type:decision"],
       "Every game has a provisional points rule from M2, mostly score ÷ max, and they do not compare: average points run from 88 (digit.party) to 42 (Krillion), so a player's overall points mostly reflect which games they play. Decide how to make a typical result worth about the same in every game (03's calibrated-then-frozen option: tune each rule against the history, then freeze and version it), how fails count, and confirm each game's perfect and botch rules. Hard mode and hints: Revealed's cost is the only case so far.",
       ["ADR merged, with each game's rule and its average points on the real history before and after", "Perfect and botch rules confirmed per game in the catalog"],
@@ -147,14 +147,22 @@ issue("CH-044", "Core metrics", "M3", ["area:stats", "area:web", "type:feature"]
       "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)",
       ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"],
       ["CH-039"], ["score"])
+issue("CH-107", "Points out of the best possible", "M3", ["area:games", "type:feature"],
+      "Each game's points as ADR-004 decided: the score ÷ the best possible (Connections' correct guesses ÷ guesses, The Loop's circles left of 5, Revealed's (16 − cost) ÷ 16), points version 3, and a botch is a fail or under 40 points in every game. The catalog (07) records each game's rule.",
+      ["Check: after `pnpm ingest <export> --dry-run`, each game's average points and botches match ADR-004's table", "Every game is on points version 3 in `data/manifest.json`"],
+      ["CH-038"], ["score", "cat"])
+issue("CH-108", "Total points on the Overall page", "M3", ["area:stats", "area:web", "type:feature"],
+      "A day is the game and each puzzle a scoring play (ADR-004): the Players table shows each player's total points instead of their average.",
+      ["Check: `pnpm dev`, open the Overall page, and see each player's total points, matching ADR-004's totals after CH-107"],
+      ["CH-107", "CH-044"], ["score", "ux"])
 issue("CH-042", "Decision: Puzzler Rating constants", "M3", ["area:docs", "type:decision"],
-      "Offsets and multipliers per component, worked out on the real data. Two of the four components barely move here: solve % is 100% in 7 of 10 games, and perfect % is 0% in GeoSports, GeoHistory, GeoScreen, MapTap and Krillion. Decide whether perfect becomes a per-game \"great result\" mark, and botch % vs head-to-head win rate as the fourth component. Strength of schedule: on a given day the puzzle explains 45–70% of the spread in scores, so consider schedule-adjusted points for the points component: a least-squares fit of player skill plus puzzle difficulty over the span (Massey, as in the BCS computer rankings; golf's adjusted strokes gained), with a result nobody else played pulled toward average (ADR-003 has the measurements).",
+      "In the spirit of passer rating (ADR-004): the rating says you are a good puzzler, not that you have the most points. Solve %, points per result and perfect % push it up and botch % pulls it down, from totals over any span, so it can be high on few results. Work out each component's offset and multiplier on the real data, with points out of the best possible (CH-107), so a typical player scores about 1.0 per component. Decide whether the points component is schedule-adjusted: on a given day the puzzle explains 45–70% of the spread in scores, and a least-squares fit of player skill plus puzzle difficulty (Massey, as in the BCS computer rankings; golf's adjusted strokes gained) moves weekly averages by up to 4.5 points ([ADR-003](https://github.com/yancymatherne/cheap-pop/blob/main/docs/adr/003-calibrated-points.md) has the measurements).",
       ["ADR merged with worked examples from the real data: each player's rating and its components over all time and one week"],
-      ["CH-040"], ["score", "open"])
+      ["CH-107"], ["score", "open"])
 issue("CH-041", "Puzzler Rating", "M3", ["area:stats", "area:web", "type:feature"],
       "Passer-rating style from totals over any span, as CH-042 decided: each component clamped 0–2.375; (sum ÷ 6) × 100. Shown on the Overall page.",
       ["Check: the Overall page shows each player's rating, matching the ADR's worked example", "Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"],
-      ["CH-038", "CH-042", "CH-044"], ["score"])
+      ["CH-107", "CH-042", "CH-044"], ["score"])
 issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"],
       "Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with a minimum to qualify and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range (\"Dec 28 – Jan 3\"), never by ISO week number. Settle the minimums from the data (research/06): two players post about 90% of results, and a week's board often has two or three players.",
       ["Check: on the Overall page, switch between week, month and all time and see the boards change, with players under the minimum listed below the ranked ones", "The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)", "Tied players share a rank", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
@@ -308,7 +316,7 @@ issue("CH-098", "Small web and repo fixes from the M1 review", "M5", ["area:web"
       ["CH-025"], ["arch"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -317,6 +325,10 @@ issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"],
       ["CH-044"], ["score"])
+issue("CH-109", "Head-to-head over everyone's total", "M6", ["area:stats", "area:web", "type:feature"],
+      "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004).",
+      ["Check: on the Overall page, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"],
+      ["CH-108"], ["score", "ux"])
 issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision"],
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",
       ["ADR merged"], ["CH-008"], ["score", "open"])

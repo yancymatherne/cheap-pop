@@ -1,6 +1,6 @@
 # ADR-003: Points calibrated per game against the group's history
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-004](004-points-out-of-the-best-possible.md)
 - **Date:** 2026-12-12
 - **Issue:** [#92](https://github.com/yancymatherne/cheap-pop/issues/92)
 
