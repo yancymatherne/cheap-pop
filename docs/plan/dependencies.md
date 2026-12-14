@@ -182,6 +182,8 @@ flowchart TD
   CH038["CH-038<br/>Apply the points rules"]
   CH039["CH-039<br/>Same-day head-to-head"]
   CH044["CH-044<br/>Core metrics"]
+  CH107["CH-107<br/>Points out of the best possible"]
+  CH108["CH-108<br/>Total points on the Overall page"]
   CH042["CH-042<br/>Decision: Puzzler Rating constants"]
   CH041["CH-041<br/>Puzzler Rating"]
   CH043["CH-043<br/>Leaderboards"]
@@ -190,8 +192,11 @@ flowchart TD
   CH019 --> CH039
   CH099 --> CH039
   CH039 --> CH044
-  CH040 --> CH042
-  CH038 --> CH041
+  CH038 --> CH107
+  CH107 --> CH108
+  CH044 --> CH108
+  CH107 --> CH042
+  CH107 --> CH041
   CH042 --> CH041
   CH044 --> CH041
   CH041 --> CH043
@@ -297,6 +302,7 @@ flowchart TD
 flowchart TD
   CH045["CH-045<br/>Achievements engine"]
   CH046["CH-046<br/>Records engine"]
+  CH109["CH-109<br/>Head-to-head over everyone's total"]
   CH072["CH-072<br/>Decision: title belt rules"]
   CH073["CH-073<br/>Title belt engine and belt badges"]
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
@@ -310,6 +316,7 @@ flowchart TD
   CH083["CH-083<br/>Game-specific achievements"]
   CH044 --> CH045
   CH044 --> CH046
+  CH108 --> CH109
   CH008 --> CH072
   CH039 --> CH073
   CH072 --> CH073
@@ -349,6 +356,7 @@ flowchart TD
   CH061["CH-061<br/>NYT family helper and Connections"]:::ext
   CH063["CH-063<br/>Britannica family helper and Tightrope"]:::ext
   CH064["CH-064<br/>Revealed"]:::ext
+  CH108["CH-108<br/>Total points on the Overall page"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
