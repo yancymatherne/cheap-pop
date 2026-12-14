@@ -58,7 +58,8 @@
         "words",
         "groups",
         "mistakes"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "digit-party",
@@ -67,7 +68,8 @@
       "tags": [
         "numbers",
         "logic"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "geohistory",
@@ -76,7 +78,8 @@
       "tags": [
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "geoscreen",
@@ -85,7 +88,8 @@
       "tags": [
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "geosports",
@@ -94,7 +98,8 @@
       "tags": [
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "krillion",
@@ -104,7 +109,8 @@
         "words",
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "maptap",
@@ -114,7 +120,8 @@
         "geography",
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "revealed",
@@ -123,7 +130,8 @@
       "tags": [
         "picture",
         "clues"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "the-loop",
@@ -132,7 +140,8 @@
       "tags": [
         "trivia",
         "attempts"
-      ]
+      ],
+      "pointsVersion": 2
     },
     {
       "id": "tightrope",
@@ -142,7 +151,8 @@
         "trivia",
         "score",
         "rounds"
-      ]
+      ],
+      "pointsVersion": 2
     }
   ],
   "gameResultYears": [
