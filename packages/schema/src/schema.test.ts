@@ -60,7 +60,6 @@ const geoResult = {
   solved: true,
   perfect: false,
   rounds: [{ tier: "🟢" }, { tier: "🟡" }, { tier: "🟢" }, { tier: "🔴" }, { tier: "🟡" }],
-  postedLocalHour: 7,
 };
 
 const connectionsResult = {
@@ -214,7 +213,8 @@ describe("result fields", () => {
     ["a long raw score", { raw: "x".repeat(41) }],
     ["a fractional attempt count", { attempts: 2.5 }],
     ["negative time", { timeSec: -1 }],
-    ["hour 24", { postedLocalHour: 24 }],
+    // When a result was posted is never published.
+    ["the hour it was posted", { postedLocalHour: 7 }],
     ["a long tier", { rounds: [{ tier: "x".repeat(17) }] }],
     ["a missing required field", { solved: undefined }],
     ["a puzzle date that is not the result's date", { puzzle: "2026-12-06" }],
@@ -227,7 +227,7 @@ describe("result fields", () => {
   });
 
   test("optional fields can be left out", () => {
-    const { rounds: _rounds, postedLocalHour: _hour, ...minimal } = geoResult;
+    const { rounds: _rounds, ...minimal } = geoResult;
 
     expect(resultSchema.safeParse(minimal).success).toBe(true);
   });

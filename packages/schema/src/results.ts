@@ -45,7 +45,6 @@ export const resultSchema = z
     hints: count.optional(),
     rounds: z.array(roundSchema).max(50).optional(),
     meta: metaSchema.optional(),
-    postedLocalHour: z.int().min(0).max(23).optional(),
   })
   .refine((result) => !result.puzzle.includes("-") || result.puzzle === result.date, {
     path: ["puzzle"],

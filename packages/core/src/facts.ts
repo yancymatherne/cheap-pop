@@ -97,11 +97,6 @@ export interface Result<Meta extends ResultMeta = ResultMeta> {
   rounds?: Round[];
   /** Game-specific extras. */
   meta?: Meta;
-  /**
-   * The hour (0 to 23) it was posted, in the player's own time zone.
-   * For fun stats only; it never affects points. Absent when the player's zone is unknown.
-   */
-  postedLocalHour?: number;
 }
 
 /**
