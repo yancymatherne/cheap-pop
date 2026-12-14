@@ -4,6 +4,7 @@
  */
 import type { PlayerId, Result } from "@cheap-pop/core";
 import { headToHead } from "./head-to-head";
+import { streaks } from "./streaks";
 
 /** One player's core metrics. */
 export interface PlayerMetrics {
@@ -18,23 +19,43 @@ export interface PlayerMetrics {
   averagePoints: number;
   /** Head-to-head: a win for every friend beaten on the same puzzle, half for a tie. */
   headToHeadWins: number;
+  /** Consecutive puzzle dates played up to the latest date, or the day before. */
+  currentStreak: number;
+  longestStreak: number;
 }
 
 type Counted = Pick<Result, "game" | "puzzle" | "player" | "points" | "date" | "solved">;
 
-/** Each player's metrics, in the order players first appear in the results. */
-export function coreMetrics(results: readonly Counted[]): PlayerMetrics[] {
+/**
+ * Each player's metrics, in the order players first appear in the results.
+ *
+ * @param latest - The newest date in the data, which current streaks are measured to.
+ *   Defaults to the newest date in `results`; pass the data's own when `results` is
+ *   filtered, so one game's streaks still end where the data ends.
+ */
+export function coreMetrics(
+  results: readonly Counted[],
+  latest = results.reduce((max, result) => (result.date > max ? result.date : max), ""),
+): PlayerMetrics[] {
   const wins = new Map<PlayerId, number>();
   for (const record of headToHead(results)) {
     wins.set(record.player, (wins.get(record.player) ?? 0) + record.wins + record.ties / 2);
   }
 
-  return [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => ({
-    player,
-    played: own.length,
-    activeDays: new Set(own.map((result) => result.date)).size,
-    solveRate: own.filter((result) => result.solved).length / own.length,
-    averagePoints: own.reduce((sum, result) => sum + result.points, 0) / own.length,
-    headToHeadWins: wins.get(player) ?? 0,
-  }));
+  return [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => {
+    const { current, longest } = streaks(
+      own.map((result) => result.date),
+      latest,
+    );
+    return {
+      player,
+      played: own.length,
+      activeDays: new Set(own.map((result) => result.date)).size,
+      solveRate: own.filter((result) => result.solved).length / own.length,
+      averagePoints: own.reduce((sum, result) => sum + result.points, 0) / own.length,
+      headToHeadWins: wins.get(player) ?? 0,
+      currentStreak: current,
+      longestStreak: longest,
+    };
+  });
 }
