@@ -10,7 +10,7 @@ const base: GameDef = {
   puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1 },
   better: "lower",
   parse: () => [],
-  points: { v: 1, of: () => 50 },
+  points: { version: 1, of: () => 50 },
   score: { label: "guesses", of: (result) => result.attempts },
   botch: () => false,
 };
@@ -26,7 +26,7 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
     puzzle: { kind: "dated" },
     better: "higher",
     parse: () => [],
-    points: { v: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
+    points: { version: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
     score: { label: "score", max: config.max, of: () => undefined },
     botch: (share) => Number(share.raw) < config.max * 0.4,
   });
@@ -47,8 +47,8 @@ const invalid: [string, Partial<GameDef>, string][] = [
     { puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1.5 } },
     "epochNumber",
   ],
-  ["points version 0", { points: { v: 0, of: () => 0 } }, "points.v"],
-  ["a fractional points version", { points: { v: 1.5, of: () => 0 } }, "points.v"],
+  ["points version 0", { points: { version: 0, of: () => 0 } }, "points.version"],
+  ["a fractional points version", { points: { version: 1.5, of: () => 0 } }, "points.version"],
 ];
 
 describe("defineGame", () => {
@@ -65,7 +65,7 @@ describe("defineGame", () => {
   });
 
   test("the error names the game", () => {
-    expect(() => defineGame({ ...base, points: { v: 0, of: () => 0 } })).toThrow(
+    expect(() => defineGame({ ...base, points: { version: 0, of: () => 0 } })).toThrow(
       'Invalid game "example-game"',
     );
   });
@@ -85,7 +85,7 @@ describe("defineGame", () => {
           meta: { groupOrder: ["🟪"], mistakes: 1 },
         },
       ],
-      points: { v: 1, of: (share) => 100 - (share.meta?.mistakes ?? 0) * 20 },
+      points: { version: 1, of: (share) => 100 - (share.meta?.mistakes ?? 0) * 20 },
       botch: (share) => !share.solved,
     });
     const [share] = game.parse("anything");

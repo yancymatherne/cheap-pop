@@ -29,7 +29,7 @@ export interface GeoGamesConfig {
   /** The game's own top-tier round emoji, better than 🟢: 🏆 for GeoSports. */
   theme: string;
   /** The game's frozen points numbers (ADR-003): its average score and standard deviation. */
-  points: { v: number; average: number; sd: number };
+  points: { version: number; average: number; standardDeviation: number };
 }
 
 /** GeoGames extras on a result. A type, not an interface, so it stays assignable to `ResultMeta`. */

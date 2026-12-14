@@ -41,7 +41,7 @@ export default defineGame({
   puzzle: { kind: "dated" },
   better: "higher",
   parse,
-  points: { v: 1, of: () => 0 },
+  points: { version: 1, of: () => 0 },
   score: { label: "score", of: () => undefined },
   botch: () => false,
 });

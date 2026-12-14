@@ -15,16 +15,16 @@ const share = (score: number | undefined, solved = true): Share<Meta> => ({
 });
 
 const higher = calibrated<Meta>({
-  v: 2,
+  version: 2,
   average: 800,
-  sd: 100,
+  standardDeviation: 100,
   better: "higher",
   value: (s) => s.meta?.score,
 });
 const lower = calibrated<Meta>({
-  v: 2,
+  version: 2,
   average: 3,
-  sd: 1,
+  standardDeviation: 1,
   better: "lower",
   value: (s) => s.meta?.score,
 });
@@ -57,6 +57,6 @@ describe("calibrated points", () => {
   });
 
   test("the version is kept", () => {
-    expect(higher.points.v).toBe(2);
+    expect(higher.points.version).toBe(2);
   });
 });

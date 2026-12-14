@@ -206,7 +206,7 @@ export function buildData(input: BuildInput): DataFiles {
       name: game.name,
       url: game.url,
       tags: game.tags,
-      pointsVersion: game.points.v,
+      pointsVersion: game.points.version,
     })),
     gameResultYears: yearsOf(gameResults),
     chatStatsYears: yearsOf(chatStats),

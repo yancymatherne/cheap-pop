@@ -18,9 +18,9 @@ export default defineGame<TightropeMeta>({
   better: "higher",
   parse,
   ...calibrated<TightropeMeta>({
-    v: 2,
+    version: 2,
     average: 1942,
-    sd: 404,
+    standardDeviation: 404,
     better: "higher",
     value: (share) => share.meta?.score,
   }),

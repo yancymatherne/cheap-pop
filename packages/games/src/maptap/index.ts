@@ -17,9 +17,9 @@ export default defineGame<MapTapMeta>({
   better: "higher",
   parse,
   ...calibrated<MapTapMeta>({
-    v: 2,
+    version: 2,
     average: 853,
-    sd: 79,
+    standardDeviation: 79,
     better: "higher",
     value: (share) => share.meta?.score,
   }),

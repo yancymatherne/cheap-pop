@@ -5,5 +5,5 @@ export default geoGames({
   name: "GeoHistory",
   url: "https://www.geohistory.gg",
   theme: "📜",
-  points: { v: 2, average: 835, sd: 96 },
+  points: { version: 2, average: 835, standardDeviation: 96 },
 });

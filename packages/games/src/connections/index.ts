@@ -16,9 +16,9 @@ export default defineGame<ConnectionsMeta>({
   better: "lower",
   parse,
   ...calibrated<ConnectionsMeta>({
-    v: 2,
+    version: 2,
     average: 0.98,
-    sd: 1.29,
+    standardDeviation: 1.29,
     better: "lower",
     value: (share) => share.meta?.mistakes,
   }),

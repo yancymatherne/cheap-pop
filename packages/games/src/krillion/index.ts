@@ -17,9 +17,9 @@ export default defineGame<KrillionMeta>({
   better: "higher",
   parse,
   ...calibrated<KrillionMeta>({
-    v: 2,
+    version: 2,
     average: 290,
-    sd: 72,
+    standardDeviation: 72,
     better: "higher",
     value: (share) => share.meta?.score,
   }),

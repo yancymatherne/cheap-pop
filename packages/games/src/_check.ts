@@ -15,7 +15,7 @@ import type { GameDef } from "./define";
  */
 export function gameProblems(game: GameDef, texts: readonly string[]): string[] {
   const { id, name, url, tags } = game;
-  const pointsVersion = game.points.v;
+  const pointsVersion = game.points.version;
   const problems = (
     gameSchema.safeParse({ id, name, url, tags, pointsVersion }).error?.issues ?? []
   ).map((issue) => `${issue.path.join(".")}: ${issue.message}`);

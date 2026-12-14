@@ -40,7 +40,7 @@ export interface PointsRule<Meta extends ResultMeta = ResultMeta> {
    * Version of this rule. Raise it when the mapping changes, so recomputed history is
    * traceable. Published as the game's `pointsVersion` in the manifest.
    */
-  v: number;
+  version: number;
   /** The points for a share, from 0 to 100. */
   of(share: Share<Meta>): number;
 }
@@ -128,8 +128,8 @@ export function defineGame<Meta extends ResultMeta = ResultMeta>(
       fail("epochNumber must be a whole number.");
     }
   }
-  if (!Number.isInteger(def.points.v) || def.points.v < 1)
-    fail("points.v must be a whole number, 1 or more.");
+  if (!Number.isInteger(def.points.version) || def.points.version < 1)
+    fail("points.version must be a whole number, 1 or more.");
 
   return def;
 }

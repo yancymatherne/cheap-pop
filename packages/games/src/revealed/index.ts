@@ -20,9 +20,9 @@ export default defineGame<RevealedMeta>({
   better: "lower",
   parse,
   ...calibrated<RevealedMeta>({
-    v: 2,
+    version: 2,
     average: 3.41,
-    sd: 3.67,
+    standardDeviation: 3.67,
     better: "lower",
     value: (share) => (share.solved ? cost(share.meta?.reveals, share.hints) : undefined),
   }),

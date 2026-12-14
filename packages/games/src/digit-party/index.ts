@@ -15,9 +15,9 @@ export default defineGame<DigitPartyMeta>({
   better: "higher",
   parse,
   ...calibrated<DigitPartyMeta>({
-    v: 2,
+    version: 2,
     average: 88.21,
-    sd: 7.96,
+    standardDeviation: 7.96,
     better: "higher",
     value: (share) => share.meta?.percent,
   }),

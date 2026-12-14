@@ -16,9 +16,9 @@ export default defineGame<TheLoopMeta>({
   better: "lower",
   parse,
   ...calibrated<TheLoopMeta>({
-    v: 2,
+    version: 2,
     average: 2.56,
-    sd: 1.06,
+    standardDeviation: 1.06,
     better: "lower",
     value: (share) => (share.solved ? share.attempts : ATTEMPTS + 1),
   }),

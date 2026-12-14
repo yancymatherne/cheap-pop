@@ -18,11 +18,11 @@ export const BOTCH_UNDER = 40;
 /** A game's frozen numbers and how to read the score they describe. */
 export interface Calibration<Meta extends ResultMeta = ResultMeta> {
   /** The points version. Raise it whenever the numbers below change. */
-  v: number;
+  version: number;
   /** The group's average score in the history the numbers were frozen from. */
   average: number;
   /** The standard deviation of the score in the same history. */
-  sd: number;
+  standardDeviation: number;
   better: "higher" | "lower";
   /**
    * The score to compare with the average. For a fail it is the game's worst outcome,
@@ -35,16 +35,16 @@ export interface Calibration<Meta extends ResultMeta = ResultMeta> {
 export function calibrated<Meta extends ResultMeta = ResultMeta>(
   calibration: Calibration<Meta>,
 ): Pick<GameDef<Meta>, "points" | "botch"> {
-  const { v, average, sd, better, value } = calibration;
+  const { version, average, standardDeviation, better, value } = calibration;
   const sign = better === "higher" ? 1 : -1;
   const of = (share: Share<Meta>): number => {
     const score = value(share);
     if (score === undefined) return 0;
-    const z = (sign * (score - average)) / sd;
+    const z = (sign * (score - average)) / standardDeviation;
     return Math.min(100, Math.max(0, TYPICAL_POINTS + POINTS_PER_SD * z));
   };
   return {
-    points: { v, of },
+    points: { version, of },
     botch: (share) => !share.solved || of(share) < BOTCH_UNDER,
   };
 }
