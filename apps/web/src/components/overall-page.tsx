@@ -46,7 +46,9 @@ export function OverallPage() {
         </h2>
         <p className="text-sm text-muted-foreground">
           All time, every game. Points are 75 for the group&apos;s typical result in any game.
-          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie.
+          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A streak
+          is days in a row with a result, still current if it reaches the latest day or the day
+          before.
         </p>
         <table className="mt-3 w-full text-sm">
           <thead className="text-left text-muted-foreground">
@@ -66,8 +68,14 @@ export function OverallPage() {
               <th scope="col" className="py-2 pl-3 text-right font-normal">
                 Points
               </th>
-              <th scope="col" className="py-2 pl-3 text-right font-normal">
+              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
                 H2H
+              </th>
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
+                Streak
+              </th>
+              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
+                Longest
               </th>
             </tr>
           </thead>
@@ -87,7 +95,13 @@ export function OverallPage() {
                 <td className="py-2 pl-3 text-right font-semibold tabular-nums">
                   {oneDecimal(row.averagePoints)}
                 </td>
-                <td className="py-2 pl-3 text-right tabular-nums">{halves(row.headToHeadWins)}</td>
+                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                  {halves(row.headToHeadWins)}
+                </td>
+                <td className="py-2 pl-3 text-right tabular-nums">{row.currentStreak}</td>
+                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                  {row.longestStreak}
+                </td>
               </tr>
             ))}
           </tbody>

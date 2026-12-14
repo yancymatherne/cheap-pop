@@ -39,6 +39,16 @@ describe("coreMetrics", () => {
     expect(b?.headToHeadWins).toBe(0.5);
   });
 
+  test("streaks run to the latest date in the data", () => {
+    expect(a).toMatchObject({ currentStreak: 2, longestStreak: 2 });
+    // One game's results, measured to the data's latest date rather than the game's.
+    const [maptap] = coreMetrics(
+      results.filter((r) => r.game === "maptap"),
+      "2026-12-09",
+    );
+    expect(maptap).toMatchObject({ currentStreak: 0, longestStreak: 1 });
+  });
+
   test("no results, no players", () => {
     expect(coreMetrics([])).toEqual([]);
   });
