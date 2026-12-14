@@ -58,9 +58,9 @@ export class UnknownSenderError extends Error {
   }
 }
 
-/** The zone a player's times are shown in, when they agreed to publish one. */
-function publishedZone(player: AliasPlayer | undefined): string | undefined {
-  return player?.location?.precision === "city" ? player.location.tz : undefined;
+/** A player's time zone, when they agreed to publish their city. */
+function publishedZone(player: AliasPlayer): string | undefined {
+  return player.location?.precision === "city" ? player.location.tz : undefined;
 }
 
 function toPlayer(player: AliasPlayer, index: number): Player {
@@ -77,10 +77,9 @@ function toPlayer(player: AliasPlayer, index: number): Player {
   };
 }
 
-/** A UTC minute (`2026-12-08T14:05Z`) in a zone: the local date and hour. */
-function local(tsUtc: string, timeZone: string): { date: string; hour: number } {
-  const zoned = Temporal.Instant.from(tsUtc).toZonedDateTimeISO(timeZone);
-  return { date: zoned.toPlainDate().toString(), hour: zoned.hour };
+/** A UTC minute (`2026-12-08T14:05Z`) as a date in a zone. */
+function localDate(tsUtc: string, timeZone: string): string {
+  return Temporal.Instant.from(tsUtc).toZonedDateTimeISO(timeZone).toPlainDate().toString();
 }
 
 const yearsOf = (files: Map<number, unknown>) => [...files.keys()].toSorted((a, b) => a - b);
@@ -103,7 +102,6 @@ const byKey =
 export function buildData(input: BuildInput): DataFiles {
   const gameList = input.games ?? registered;
   const players = input.aliases.players();
-  const playerById = new Map(players.map((player) => [player.id, player]));
   const unknown = new Set<string>();
   const playerOf = (sender: string): string => {
     const id = input.aliases.resolve(sender);
@@ -118,7 +116,6 @@ export function buildData(input: BuildInput): DataFiles {
     const key = `${parsed.game}|${parsed.puzzle}|${player}`;
     if (results.has(key)) continue;
     const { share } = parsed;
-    const zone = publishedZone(playerById.get(player));
     results.set(key, {
       date: parsed.date,
       game: parsed.game,
@@ -133,7 +130,6 @@ export function buildData(input: BuildInput): DataFiles {
       ...(share.hints === undefined ? {} : { hints: share.hints }),
       ...(share.rounds ? { rounds: share.rounds } : {}),
       ...(share.meta ? { meta: share.meta } : {}),
-      ...(zone ? { postedLocalHour: local(parsed.tsUtc, zone).hour } : {}),
     });
   }
 
@@ -156,7 +152,7 @@ export function buildData(input: BuildInput): DataFiles {
     }
     if (!chat && message.kind !== "media") continue;
 
-    const date = local(message.tsUtc, LEADERBOARD_TIME_ZONE).date;
+    const date = localDate(message.tsUtc, LEADERBOARD_TIME_ZONE);
     const key = `${date}|${player}`;
     const day = days.get(key) ?? { date, player, messages: 0, media: 0 };
     if (message.kind === "media") day.media += message.occurrences;

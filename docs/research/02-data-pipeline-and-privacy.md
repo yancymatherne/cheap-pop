@@ -80,7 +80,8 @@ players:
 - Names are **random, not derived from a hash of the number**: phone numbers are a small space, so a hash could be brute-forced back.
 - To merge, move the senders into the surviving player's list and set the absorbed entry's `mergedInto` to the survivor's ID. The survivor keeps their ID; the absorbed ID is published as merged so old links still resolve. History follows on the next rebuild.
 - The same sender listed under two players is a **hard error**.
-- Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates. It is used only for posting-hour stats, and only when the player agreed to publish it.
+- Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates. It is published, with the player's city, only when they agreed, for the map and local clocks.
+- **When anyone posted is never published**, as an hour, an order or a time after a reset. Results carry only what the share says.
 
 ## Days
 
@@ -110,7 +111,7 @@ data/                          # flat; every file is named for what it holds
                                #   game:   id, name, url, tags
   game-results-2026.json       # { kind: "game-results", year, schemaVersion, results }
                                #   result: date, game (id), puzzle, player (id), raw, points, solved, perfect,
-                               #           attempts?, timeSec?, hints?, rounds?, meta?, postedLocalHour?
+                               #           attempts?, timeSec?, hints?, rounds?, meta?
   chat-stats-2026.json         # { kind: "chat-stats", year, schemaVersion, days }
                                #   day:    date, player (id), messages, media
 ```

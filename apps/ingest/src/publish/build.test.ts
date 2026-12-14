@@ -100,7 +100,7 @@ describe("buildData", () => {
     ]);
   });
 
-  test("fills result fields, and the local hour only for players who published a zone", () => {
+  test("fills result fields, and never when they were posted", () => {
     const [dave, mel] = build().gameResults.get(2026)?.results ?? [];
 
     expect(dave).toEqual({
@@ -114,7 +114,6 @@ describe("buildData", () => {
       perfect: false,
       rounds: [{ tier: "🟢" }, { tier: "🟡" }, { tier: "🟢" }, { tier: "🔴" }, { tier: "🟡" }],
       meta: { score: 693 },
-      postedLocalHour: 19,
     });
     expect(mel).not.toHaveProperty("postedLocalHour");
   });
