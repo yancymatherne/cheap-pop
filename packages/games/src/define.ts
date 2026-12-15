@@ -5,7 +5,7 @@
  * `index.ts`. See the package README for the layout and how to add a game.
  */
 import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
-import { BOTCH_UNDER } from "./points";
+import { isBotch } from "./points";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -130,7 +130,7 @@ export function defineGame<Meta extends ResultMeta = ResultMeta>(
   };
   const def: GameDef<Meta> = {
     ...spec,
-    botch: (share) => !share.solved || spec.points.of(share) < BOTCH_UNDER,
+    botch: (share) => isBotch({ solved: share.solved, points: spec.points.of(share) }),
   };
 
   if (def.puzzle.kind === "numbered") {

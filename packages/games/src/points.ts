@@ -8,6 +8,10 @@
 /** A result under this many points is a botch, as is any fail, in every game. */
 export const BOTCH_UNDER = 40;
 
+/** Whether a result is a botch: a fail, or under 40 points. Pulls the Puzzler Rating down. */
+export const isBotch = (result: { solved: boolean; points: number }): boolean =>
+  !result.solved || result.points < BOTCH_UNDER;
+
 /** `value` out of `best`, as points from 0 to 100. */
 export const outOf = (value: number, best: number): number =>
   Math.min(100, Math.max(0, (100 * value) / best));

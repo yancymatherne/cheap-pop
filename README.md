@@ -10,7 +10,7 @@ Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsAp
 
 ## Status
 
-Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop and Krillion. `pnpm ingest` reads a WhatsApp export into a local store, parses every game's results across the whole history, and publishes `data/` behind a schema whitelist and a leak check. The live site has a basic page for each game: its leaderboard and latest results. Scoring across games, the title belt and the real screens come milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop and Krillion. `pnpm ingest` reads a WhatsApp export into a local store, parses every game's results across the whole history, and publishes `data/` behind a schema whitelist and a leak check. Each result's points are its score out of the best possible. The live site has a basic page for each game, its leaderboard and latest results, and an Overall page comparing everyone by week, month or all time: total points, the passer-style Puzzler Rating, solve rate, streaks and same-puzzle head-to-head. The real screens, the title belt and badges come milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
 
 ## Quick start
 

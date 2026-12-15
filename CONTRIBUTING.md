@@ -63,9 +63,10 @@ Use a template: **Feature**, **Bug**, **Decision**, **New game** or **Discover**
 
 When the last issue in a milestone closes:
 
-1. Close the milestone's epic issue; GitHub does not close it when its sub-issues close.
-2. Close the milestone.
-3. Create a release from `main`. The version's minor number is the milestone number (`v0.0.0` for M0, `v0.1.0` for M1), the title is the milestone name, and the notes are GitHub's generated list plus a sentence on what the milestone delivered:
+1. Review everything the milestone built (`git diff` from the previous release), the README and docs included. Fix what blocks the release in a pull request first; put the rest in an issue for a later milestone.
+2. Close the milestone's epic issue; GitHub does not close it when its sub-issues close.
+3. Close the milestone.
+4. Create a release from `main`. The version's minor number is the milestone number (`v0.0.0` for M0, `v0.1.0` for M1), the title is the milestone name, and the notes are GitHub's generated list plus a sentence on what the milestone delivered:
 
    ```
    gh release create v0.1.0 --target main --title "M1 Thin end-to-end (GeoSports)" --generate-notes --notes "<what it delivered>"
