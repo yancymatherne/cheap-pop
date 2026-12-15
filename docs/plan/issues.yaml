@@ -374,7 +374,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Okabe\u2013Ito-based player palette (light/dark) with avatar ink; the Overall page's \u25b2/\u25bc blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex."
-    done: ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"]
+    done: ["Check: `pnpm dev`, switch the OS between light and dark and see the Overall page follow with no flash on reload, each player in their manifest color", "Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"]
   - id: CH-049
     title: "Colorblind-friendly toggle and palette check"
     milestone: M4
@@ -384,7 +384,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI."
-    done: ["Toggle persists", "CI fails on a palette that breaks distinguishability"]
+    done: ["Check: `pnpm dev`, turn the toggle on, reload, and see it still on with patterns added", "Toggle persists", "CI fails on a palette that breaks distinguishability"]
   - id: CH-050
     title: "Avatar component with champion belt"
     milestone: M4
@@ -394,7 +394,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Initials from nickname (override supported), player color, sizes 20\u201364 px, champion belt overlay that simplifies at small sizes, accessible name."
-    done: ["Matches the mockups at every size", "Screen readers announce the champion"]
+    done: ["Check: `pnpm dev`, see each player's avatar at 20 and 64 px with the champion's belt, beside the Avatar mockup", "Matches the mockups at every size", "Screen readers announce the champion"]
   - id: CH-051
     title: "App shell, navigation and routing"
     milestone: M4
@@ -404,7 +404,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/research/04-architecture-and-stack.md"]
     body: "Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout."
-    done: ["Old slugs land on the right page", "Usable at 360 px and 1440 px"]
+    done: ["Check: `pnpm dev`, move between Boards, Card and Players with the bottom nav at 360 px and open an old slug", "Old slugs land on the right page", "Usable at 360 px and 1440 px"]
   - id: CH-052
     title: "Home / Boards screen"
     milestone: M4
@@ -414,7 +414,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6."
-    done: ["Matches the Home mockup", "Every category \u00d7 period works, Day included", "`/overall` redirects to Home", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
+    done: ["Check: `pnpm dev`, open Home beside the Home mockup, switch period and category, and open `/overall`", "Matches the Home mockup", "Every category \u00d7 period works, Day included", "`/overall` redirects to Home", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
   - id: CH-111
     title: "Group activity: calendar and day of week"
     milestone: M4
@@ -434,7 +434,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games."
-    done: ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"]
+    done: ["Check: `pnpm dev`, open a player from the board and see their tiles, rating parts, trend, calendar and head-to-head beside the Player mockup", "Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"]
   - id: CH-054
     title: "Calendar heatmap component"
     milestone: M4
@@ -444,7 +444,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "CSS grid with shadcn Tooltip, single-hue ramp. (No hour \u00d7 weekday view: when anyone posted is never published.)"
-    done: ["Keyboard and screen-reader accessible", "Works in light and dark"]
+    done: ["Check: `pnpm dev`, tab through a heatmap of real results and read each day's count from its tooltip, in light and dark", "Keyboard and screen-reader accessible", "Works in light and dark"]
   - id: CH-104
     title: "Web fixes from the M2 review"
     milestone: M5
@@ -474,7 +474,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats."
-    done: ["Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
+    done: ["Check: `pnpm dev`, open each game beside the Game mockup and see its play link, today's tiles, distribution and points table", "Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"]
   - id: CH-100
     title: "Round breakdown on the game page"
     milestone: M4
@@ -494,7 +494,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Play links for active games sorted by recent popularity, who played today, \u201cI'm\u2026\u201d picker saved per device, retired section."
-    done: ["Matches The Card mockup", "Picker highlights remaining games"]
+    done: ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"]
   - id: CH-057
     title: "Accessibility and responsive pass"
     milestone: M4
@@ -504,7 +504,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark."
-    done: ["Issues found are fixed or filed", "Checklist recorded in the PR"]
+    done: ["Check: the checklist in the pull request, with each screen's result at 320 px and 1440 px in light and dark", "Issues found are fixed or filed", "Checklist recorded in the PR"]
   - id: CH-092
     title: "README: screenshots, how it works and ingest guide"
     milestone: M4
@@ -514,7 +514,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/01-overview-and-requirements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/05-features-and-ux.md"]
     body: "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export \u2192 local store \u2192 parsers \u2192 `data/` \u2192 static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only."
-    done: ["Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"]
+    done: ["Check: open the README on GitHub and see the screenshots, the rendered diagram and working links", "Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"]
   - id: CH-058
     title: "Epic: Every game, visible"
     milestone: M2
