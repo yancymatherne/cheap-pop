@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "@cheap-pop/core": "workspace:*",
-    "@cheap-pop/schema": "workspace:*",
-    "@cheap-pop/games": "workspace:*"
+    "@cheap-pop/games": "workspace:*",
+    "@cheap-pop/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }
