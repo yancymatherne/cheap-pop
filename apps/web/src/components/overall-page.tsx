@@ -269,7 +269,7 @@ function Move({
   if (before === now) return <span className="sr-only">, same as {last}</span>;
   const up = before > now;
   // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
-  const color = up ? "text-sky-600 dark:text-sky-400" : "text-orange-600 dark:text-orange-400";
+  const color = up ? "text-up" : "text-down";
   return (
     <span className={`ml-1 hidden text-xs sm:inline ${color}`}>
       <span aria-hidden="true">{up ? "▲" : "▼"}</span>
@@ -283,7 +283,7 @@ function Move({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full flex-1 max-w-2xl flex-col gap-6 p-4 sm:p-6">
       <nav className="text-sm">
         <Link href="/" className="text-muted-foreground underline-offset-2 hover:underline">
           ← All games
