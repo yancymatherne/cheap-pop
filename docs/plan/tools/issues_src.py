@@ -176,23 +176,23 @@ issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
       [], ["arch"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
       "Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
-      ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
+      ["Check: `pnpm dev`, switch the OS between light and dark and see the Overall page follow with no flash on reload, each player in their manifest color", "Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
       ["CH-006"], ["ux", "design"])
 issue("CH-049", "Colorblind-friendly toggle and palette check", "M4", ["area:web", "area:infra", "type:feature"],
       "Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI.",
-      ["Toggle persists", "CI fails on a palette that breaks distinguishability"],
+      ["Check: `pnpm dev`, turn the toggle on, reload, and see it still on with patterns added", "Toggle persists", "CI fails on a palette that breaks distinguishability"],
       ["CH-048", "CH-003"], ["ux"])
 issue("CH-050", "Avatar component with champion belt", "M4", ["area:web", "type:feature"],
       "Initials from nickname (override supported), player color, sizes 20–64 px, champion belt overlay that simplifies at small sizes, accessible name.",
-      ["Matches the mockups at every size", "Screen readers announce the champion"],
+      ["Check: `pnpm dev`, see each player's avatar at 20 and 64 px with the champion's belt, beside the Avatar mockup", "Matches the mockups at every size", "Screen readers announce the champion"],
       ["CH-048"], ["ux", "design"])
 issue("CH-051", "App shell, navigation and routing", "M4", ["area:web", "type:feature"],
       "Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.",
-      ["Old slugs land on the right page", "Usable at 360 px and 1440 px"],
+      ["Check: `pnpm dev`, move between Boards, Card and Players with the bottom nav at 360 px and open an old slug", "Old slugs land on the right page", "Usable at 360 px and 1440 px"],
       ["CH-023", "CH-048"], ["ux", "arch"])
 issue("CH-052", "Home / Boards screen", "M4", ["area:web", "type:feature"],
       "Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.",
-      ["Matches the Home mockup", "Every category × period works, Day included", "`/overall` redirects to Home", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
+      ["Check: `pnpm dev`, open Home beside the Home mockup, switch period and category, and open `/overall`", "Matches the Home mockup", "Every category × period works, Day included", "`/overall` redirects to Home", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
       ["CH-043", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-111", "Group activity: calendar and day of week", "M4", ["area:stats", "area:web", "type:feature"],
       "Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday).",
@@ -200,11 +200,11 @@ issue("CH-111", "Group activity: calendar and day of week", "M4", ["area:stats",
       ["CH-052", "CH-054"], ["score", "ux"])
 issue("CH-053", "Player profile screen", "M4", ["area:web", "type:feature"],
       "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.",
-      ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"],
+      ["Check: `pnpm dev`, open a player from the board and see their tiles, rating parts, trend, calendar and head-to-head beside the Player mockup", "Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"],
       ["CH-041", "CH-039", "CH-050", "CH-051", "CH-054"], ["ux", "design"])
 issue("CH-054", "Calendar heatmap component", "M4", ["area:web", "type:feature"],
       "CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when anyone posted is never published.)",
-      ["Keyboard and screen-reader accessible", "Works in light and dark"],
+      ["Check: `pnpm dev`, tab through a heatmap of real results and read each day's count from its tooltip, in light and dark", "Keyboard and screen-reader accessible", "Works in light and dark"],
       ["CH-048"], ["ux"])
 issue("CH-104", "Web fixes from the M2 review", "M5", ["area:web", "type:chore"],
       "Leftovers from the M2 pre-release review, none blocking, on the basic game page. Say in the caption when fails are not averaged (Revealed); fix the caption's \"Lower is better, all time\" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Decline any item the game screen (CH-055, M4) has already replaced. (Players under a minimum number of plays: CH-043.)",
@@ -217,7 +217,7 @@ issue("CH-105", "Parser and ingest fixes from the M2 review", "M5", ["area:games
 
 issue("CH-055", "Game detail screen", "M4", ["area:web", "type:feature"],
       "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
-      ["Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
+      ["Check: `pnpm dev`, open each game beside the Game mockup and see its play link, today's tiles, distribution and points table", "Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
       ["CH-038", "CH-051", "CH-099"], ["ux", "design"])
 issue("CH-100", "Round breakdown on the game page", "M4", ["area:web", "type:feature"],
       "For games whose results have `rounds`, a section on the game page showing each round position across all results: the mix of tiers (GeoGames, Krillion, The Loop), the average value (MapTap), the hit rate (Tightrope) or which group is solved in which row (Connections). Group by default, with a player picker to compare one player against the group. One component driven by the shared `rounds` shape, not one per game; tiers show in the game's own order and colors, with the counts as text. Needs only the published results, so it can be built any time after CH-099.",
@@ -227,15 +227,15 @@ issue("CH-100", "Round breakdown on the game page", "M4", ["area:web", "type:fea
       ["CH-099"], ["ux"])
 issue("CH-056", "The Card screen", "M4", ["area:web", "type:feature"],
       "Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.",
-      ["Matches The Card mockup", "Picker highlights remaining games"],
+      ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"],
       ["CH-050", "CH-051"], ["ux", "design"])
 issue("CH-057", "Accessibility and responsive pass", "M4", ["area:web", "type:chore"],
       "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.",
-      ["Issues found are fixed or filed", "Checklist recorded in the PR"],
+      ["Check: the checklist in the pull request, with each screen's result at 320 px and 1440 px in light and dark", "Issues found are fixed or filed", "Checklist recorded in the PR"],
       ["CH-052", "CH-053", "CH-055", "CH-056"], ["ux"])
 issue("CH-092", "README: screenshots, how it works and ingest guide", "M4", ["area:docs", "type:chore"],
       "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.",
-      ["Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"],
+      ["Check: open the README on GitHub and see the screenshots, the rendered diagram and working links", "Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"],
       ["CH-009", "CH-025", "CH-057"], ["req", "pipe", "ux"])
 
 # ---------------- M2 Every game, visible
