@@ -6,6 +6,7 @@ import {
   coreMetrics,
   headToHead,
   inPeriod,
+  latestDate,
   periodKey,
   periodLabel,
   puzzlerRating,
@@ -47,11 +48,7 @@ export function OverallPage() {
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
   const { manifest } = state.data;
-  // The latest puzzle date in the data: the latest week and month are the ones it falls in.
-  const latest = state.data.results.reduce(
-    (max, result) => (result.date > max ? result.date : max),
-    "",
-  );
+  const latest = latestDate(state.data.results);
   const results = inPeriod(state.data.results, period, latest);
   const label = periodLabel(period, periodKey(period, latest));
   const players = new Map(manifest.players.map((player) => [player.id, player]));

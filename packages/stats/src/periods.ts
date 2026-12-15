@@ -16,6 +16,13 @@ const short = (time: Date, withMonth: boolean) =>
     timeZone: "UTC",
   });
 
+/**
+ * The latest puzzle date in the results: where the data ends, which the latest week and month
+ * and current streaks are measured to. An empty string for no results.
+ */
+export const latestDate = (results: readonly { date: string }[]): string =>
+  results.reduce((max, result) => (result.date > max ? result.date : max), "");
+
 /** The key of the period a puzzle date falls in: a week's Monday, a month's first day. */
 export function periodKey(period: Period, date: string): string {
   if (period === "all") return "all";

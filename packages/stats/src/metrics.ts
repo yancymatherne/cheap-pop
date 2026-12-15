@@ -4,6 +4,7 @@
  */
 import type { PlayerId, Result } from "@cheap-pop/core";
 import { headToHead } from "./head-to-head";
+import { latestDate } from "./periods";
 import { streaks } from "./streaks";
 
 /** One player's core metrics. */
@@ -37,7 +38,7 @@ type Counted = Pick<Result, "game" | "puzzle" | "player" | "points" | "date" | "
  */
 export function coreMetrics(
   results: readonly Counted[],
-  latest = results.reduce((max, result) => (result.date > max ? result.date : max), ""),
+  latest = latestDate(results),
 ): PlayerMetrics[] {
   const wins = new Map<PlayerId, number>();
   for (const record of headToHead(results)) {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { inPeriod, periodKey, periodLabel } from "./periods";
+import { inPeriod, latestDate, periodKey, periodLabel } from "./periods";
 
 describe("periodKey", () => {
   test("a week is keyed by its Monday", () => {
@@ -41,5 +41,14 @@ describe("inPeriod", () => {
       "2026-12-28",
       "2027-01-03",
     ]);
+  });
+});
+
+describe("latestDate", () => {
+  test("is the latest puzzle date, or empty for no results", () => {
+    expect(
+      latestDate([{ date: "2026-12-08" }, { date: "2027-01-02" }, { date: "2026-12-31" }]),
+    ).toBe("2027-01-02");
+    expect(latestDate([])).toBe("");
   });
 });
