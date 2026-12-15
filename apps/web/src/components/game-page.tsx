@@ -119,9 +119,9 @@ export function GamePage() {
                 </tr>
               </thead>
               <tbody>
-                {standings.map((row, index) => (
+                {standings.map((row) => (
                   <tr key={row.player.id} className="border-b last:border-0">
-                    <td className="py-2 pr-2 text-muted-foreground tabular-nums">{index + 1}</td>
+                    <td className="py-2 pr-2 text-muted-foreground tabular-nums">{row.place}</td>
                     <td className="w-full max-w-0 py-2 font-medium">
                       <PlayerName player={row.player} />
                     </td>

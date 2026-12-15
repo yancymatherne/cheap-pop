@@ -44,6 +44,18 @@ export function periodLabel(period: Period, key: string): string {
   return `${short(start, true)} – ${short(end, end.getUTCMonth() !== start.getUTCMonth())}`;
 }
 
+/**
+ * The key of the period before the one keyed `key`: the week before, the month before.
+ * All time has none.
+ */
+export function previousPeriod(period: Period, key: string): string | undefined {
+  if (period === "all") return undefined;
+  if (period === "week") return iso(new Date(at(key).getTime() - 7 * DAY));
+  const start = at(key);
+  start.setUTCMonth(start.getUTCMonth() - 1);
+  return iso(start);
+}
+
 /** The results in the same period as `date`, such as the latest week. */
 export function inPeriod<T extends { date: string }>(
   results: readonly T[],

@@ -50,13 +50,24 @@ describe("leaderboard", () => {
     expect(row?.best.raw).toBe("800 / 1,000");
   });
 
-  test("ties go to whoever played more, then by name", () => {
+  test("tied averages share a place, listed by who played more, then by name", () => {
     const table = leaderboard(
-      [result("b", 1, 70), result("c", 1, 70), result("a", 1, 70), result("a", 2, 70)],
-      [player("a"), player("b"), player("c")],
+      [
+        result("b", 1, 70),
+        result("c", 1, 70),
+        result("a", 1, 70),
+        result("a", 2, 70),
+        result("d", 1, 60),
+      ],
+      [player("a"), player("b"), player("c"), player("d")],
     );
 
-    expect(table.map((row) => row.player.id)).toEqual(["a", "b", "c"]);
+    expect(table.map((row) => [row.player.id, row.place])).toEqual([
+      ["a", 1],
+      ["b", 1],
+      ["c", 1],
+      ["d", 4],
+    ]);
   });
 
   test("players without results are not listed, and unknown players are skipped", () => {
