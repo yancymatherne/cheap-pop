@@ -217,6 +217,7 @@ flowchart TD
   CH050["CH-050<br/>Avatar component with champion belt"]
   CH051["CH-051<br/>App shell, navigation and routing"]
   CH052["CH-052<br/>Home / Boards screen"]
+  CH111["CH-111<br/>Group activity: calendar and day of week"]
   CH053["CH-053<br/>Player profile screen"]
   CH054["CH-054<br/>Calendar heatmap component"]
   CH055["CH-055<br/>Game detail screen"]
@@ -233,6 +234,8 @@ flowchart TD
   CH043 --> CH052
   CH050 --> CH052
   CH051 --> CH052
+  CH052 --> CH111
+  CH054 --> CH111
   CH041 --> CH053
   CH039 --> CH053
   CH050 --> CH053
