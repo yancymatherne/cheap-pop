@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 16 |
+| M4 · Core screens | 17 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 10 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-113, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -831,7 +831,7 @@ One person exports the chat, from an Android phone in US format: every message l
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-006 (Scaffold Next.js static-export app with shadcn)
-**Blocks:** CH-049, CH-050, CH-051, CH-054
+**Blocks:** CH-113, CH-049, CH-050, CH-051, CH-054
 
 Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
 
@@ -843,6 +843,21 @@ Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page'
 - [ ] Player colors come from the manifest everywhere; no default chart palette is used
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-113 — Publish player color names
+
+**Labels:** `area:core`, `area:ingest`, `area:web`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-048 (Theme tokens, player colors and dark mode)
+
+The manifest publishes each player's color as a hex, and the site finds the palette entry from it to get the dark shade (CH-048). Publish the Okabe–Ito name instead (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`), keyed in the palette in core, so the schema only accepts palette colors and nothing has to reverse a hex. Two steps so the live site never breaks: first the schema and site accept a hex or a name (schema version unchanged) and ingest publishes names; after the owner's next ingest, a second pull request drops the hex. Players keep today's colors.
+
+**Done when:**
+- [ ] Check: after the first pull request deploys, the live site still shows each player in their color; after `pnpm ingest`, the manifest has names and the site looks the same
+- [ ] The second pull request removes hex colors from the schema, the site and the palette
+- [ ] Schema version unchanged; no outage between the steps
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-049 — Colorblind-friendly toggle and palette check
 

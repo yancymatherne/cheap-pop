@@ -10,7 +10,7 @@
         "dave"
       ],
       "initials": "D",
-      "color": "#0072b2"
+      "color": "blue"
     },
     {
       "id": "p_mel002",
@@ -19,7 +19,7 @@
         "mel"
       ],
       "initials": "M",
-      "color": "#d55e00"
+      "color": "vermillion"
     },
     {
       "id": "p_sam003",
@@ -28,7 +28,7 @@
         "sam"
       ],
       "initials": "S",
-      "color": "#009e73"
+      "color": "bluish-green"
     },
     {
       "id": "p_priya4",
@@ -37,7 +37,7 @@
         "priya"
       ],
       "initials": "P",
-      "color": "#cc79a7"
+      "color": "reddish-purple"
     }
   ],
   "games": [

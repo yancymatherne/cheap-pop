@@ -58,7 +58,7 @@ When anyone posted is never published (doc 03), so the mockups' post-time panels
   | Turbo Muffin | `#56B4E9` | `#16181D` | `#9AD3F5` | `#0F1115` |
   | (sixth player) | `#D55E00` | `#16181D` | `#F2803A` | `#0F1115` |
 
-  The palette lives in `packages/core/src/palette.ts`. Ingest publishes each player's light color; the site looks up the dark shade and avatar text there.
+  These are six of the eight colors in Okabe and Ito's "Color Universal Design" palette (black is the ink, yellow is too faint on the light background); the dark shades and avatar text are ours. The palette lives in `packages/core/src/palette.ts`. Ingest publishes each player's color by its Okabe–Ito name (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`); the site looks up the shades there.
 
 - **Ups and downs:** ▲/▼ plus blue (`#0B5CAD` light, `#7DB8FF` dark) for up and orange (`#B4570B` / `#FFB86B`) for down. No red/green.
 - **Game colors are untouched:** Wordle-style tiles keep the game's own colors, with the result always shown as text.

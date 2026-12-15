@@ -1,4 +1,4 @@
-import type { Game, Player } from "@cheap-pop/core";
+import { PLAYER_COLORS, type Game, type Player } from "@cheap-pop/core";
 import { z } from "zod";
 import { gameId, playerId, slug, timeZone, year } from "./fields";
 import { SCHEMA_VERSION } from "./version";
@@ -9,7 +9,11 @@ export const playerSchema = z.strictObject({
   name: z.string().min(1).max(40),
   slugs: z.array(slug).min(1).max(20),
   initials: z.string().min(1).max(3),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Expected a color like #0072b2"),
+  // A palette name; a hex until the data is republished with names (#141).
+  color: z.union([
+    z.enum(PLAYER_COLORS),
+    z.string().regex(/^#[0-9a-fA-F]{6}$/, "Expected a palette color like bluish-green"),
+  ]),
   avatar: z
     .string()
     .max(100)

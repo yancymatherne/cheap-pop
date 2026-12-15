@@ -29,7 +29,8 @@ const otter = {
   name: "Sleepy Otter",
   slugs: ["sleepy-otter"],
   initials: "SO",
-  color: "#e69f00",
+  // One player by palette name, one by hex as published before #141: both are valid.
+  color: "orange",
 };
 
 const geosports = {
@@ -253,7 +254,7 @@ describe("result fields", () => {
 
 describe("manifest fields", () => {
   test.each([
-    ["a color that is not hex", { color: "blue" }],
+    ["a color that is neither a palette name nor hex", { color: "teal" }],
     ["no slugs", { slugs: [] }],
     ["a slug with capitals", { slugs: ["Dave"] }],
     ["a time zone that does not exist", { tz: "Mars/Olympus" }],

@@ -7,7 +7,8 @@ import { describe, expect, test } from "vitest";
 import { loadAliases } from "../aliases/aliases";
 import { parseMessages } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
-import { PLAYER_COLORS, UnknownSenderError, buildData, dataFileNames, writeData } from "./build";
+import { PLAYER_COLORS } from "@cheap-pop/core";
+import { UnknownSenderError, buildData, dataFileNames, writeData } from "./build";
 
 const ALIASES = `# Players for tests. Numbers are from the fictional 555-01xx range.
 players:

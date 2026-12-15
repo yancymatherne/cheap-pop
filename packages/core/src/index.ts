@@ -23,6 +23,13 @@ export type {
   Story,
 } from "./plugins";
 export { Temporal, dayOf } from "./dates";
-export { PLAYER_PALETTE, playerShades, type PlayerShades } from "./palette";
+export {
+  PLAYER_COLORS,
+  PLAYER_PALETTE,
+  isPlayerColor,
+  playerShades,
+  type PlayerColor,
+  type PlayerShades,
+} from "./palette";
 export { LEADERBOARD_TIME_ZONE } from "./facts";
 export { defineAchievement, defineMetric, defineRecord, defineStory, isValidId } from "./plugins";

@@ -11,7 +11,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  PLAYER_PALETTE,
+  PLAYER_COLORS,
   Temporal,
   dayOf,
   type ChatDay,
@@ -38,9 +38,6 @@ import type { ParseRun } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
 
 /** Player colors, from the Okabe–Ito palette, given out in `aliases.yaml` order. */
-/** Each player's published color, in order of first appearance (the palette lives in core). */
-export const PLAYER_COLORS = PLAYER_PALETTE.map((shades) => shades.light.toLowerCase());
-
 export interface BuildInput {
   messages: readonly StoredMessage[];
   run: ParseRun;
@@ -78,7 +75,7 @@ function toPlayer(player: AliasPlayer, index: number): Player {
     name: player.name,
     slugs: player.slugs,
     initials: player.initials ?? initialsOf(player.name),
-    color: PLAYER_COLORS[index % PLAYER_COLORS.length] ?? "#0072b2",
+    color: PLAYER_COLORS[index % PLAYER_COLORS.length] ?? "blue",
     ...(zone && player.location?.city ? { city: player.location.city } : {}),
     ...(zone ? { tz: zone } : {}),
     ...(player.mergedInto ? { mergedInto: player.mergedInto } : {}),

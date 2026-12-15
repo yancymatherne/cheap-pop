@@ -15,5 +15,5 @@ export type { AliasPlayer } from "./aliases/aliases";
 export { initialsOf, slugOf } from "./aliases/names";
 export { parseMessages } from "./parse/pipeline";
 export type { Overlap, ParseRun, ParsedShare, Unplaced } from "./parse/pipeline";
-export { PLAYER_COLORS, UnknownSenderError, buildData, writeData } from "./publish/build";
+export { UnknownSenderError, buildData, writeData } from "./publish/build";
 export type { BuildInput, DataFiles } from "./publish/build";

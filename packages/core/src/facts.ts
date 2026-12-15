@@ -121,7 +121,10 @@ export interface Player {
   slugs: string[];
   /** Shown in the avatar when there is no image. */
   initials: string;
-  /** The player's color as `#rrggbb`. */
+  /**
+   * The player's palette color by name, such as `bluish-green` (see `PLAYER_PALETTE`). Data
+   * published before #141 has `#rrggbb` instead.
+   */
   color: string;
   /** Path to an avatar image, when the player has one. */
   avatar?: string;
