@@ -8,6 +8,7 @@
  *
  * @see docs/research/07-game-catalog.md
  */
+import { Temporal } from "@cheap-pop/core";
 
 /** A date read from a share. Fits the dated form of `PuzzleRef`. */
 export interface ShareDate {
@@ -44,8 +45,6 @@ const MONTHS = [
 const MONTH_NUMBER = new Map<string, number>(
   MONTHS.flatMap((names, index) => names.map((name) => [name, index + 1] as const)),
 );
-/** The most days each month can have; February allows the 29th since the year may be unknown. */
-const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 /**
  * A regular expression source matching one date in any accepted shape. Three capture
@@ -56,10 +55,6 @@ export const SHARE_DATE_PATTERN = String.raw`\b(${[...MONTH_NUMBER.keys()].join(
 
 const ANYWHERE = new RegExp(SHARE_DATE_PATTERN, "i");
 const WHOLE = new RegExp(`^\\s*${SHARE_DATE_PATTERN}\\s*$`, "i");
-
-function isLeapYear(year: number): boolean {
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-}
 
 /**
  * Builds a date from the three groups of {@link SHARE_DATE_PATTERN}.
@@ -73,13 +68,19 @@ export function toShareDate(
 ): ShareDate | null {
   const month = MONTH_NUMBER.get((monthName ?? "").toLowerCase());
   const day = Number(dayText);
-  if (month === undefined || !Number.isInteger(day) || day < 1) return null;
-  if (day > (DAYS_IN_MONTH[month - 1] ?? 0)) return null;
-  if (yearText === undefined) return { month, day };
-
-  const year = Number(yearText);
-  if (month === 2 && day === 29 && !isLeapYear(year)) return null;
-  return { month, day, year };
+  if (month === undefined) return null;
+  try {
+    // With no year, a month-day is checked against a leap year, so Feb 29 passes.
+    if (yearText === undefined) {
+      Temporal.PlainMonthDay.from({ month, day }, { overflow: "reject" });
+      return { month, day };
+    }
+    const year = Number(yearText);
+    Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
+    return { month, day, year };
+  } catch {
+    return null;
+  }
 }
 
 /**

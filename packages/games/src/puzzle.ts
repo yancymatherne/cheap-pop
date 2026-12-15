@@ -43,9 +43,10 @@ export interface ResolvedPuzzle {
  */
 const MAX_DAYS_FROM_POST = 180;
 
-/** The date, or `null` when the parts are not a real calendar date with a four-digit year. */
+/** The date, or `null` when the parts are not a real calendar date. */
 function plainDate(year: number, month: number, day: number): Temporal.PlainDate | null {
-  if (![year, month, day].every(Number.isInteger) || year < 0 || year > 9999) return null;
+  // Temporal truncates fractions (a day of 7.5 becomes 7) instead of rejecting them.
+  if (![year, month, day].every(Number.isInteger)) return null;
   try {
     return Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
   } catch {
@@ -53,10 +54,13 @@ function plainDate(year: number, month: number, day: number): Temporal.PlainDate
   }
 }
 
-/** Whether `value` is a real calendar date written as `YYYY-MM-DD`. */
+/** Whether `value` is a real calendar date written as `YYYY-MM-DD`, and nothing more. */
 export function isIsoDate(value: string): boolean {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  return match !== null && plainDate(Number(match[1]), Number(match[2]), Number(match[3])) !== null;
+  try {
+    return Temporal.PlainDate.from(value).toString() === value;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -105,7 +109,8 @@ export function resolvePuzzle(
     if (!("number" in ref) || !Number.isInteger(ref.number)) return null;
     const epochNumber = identity.epochNumber ?? 0;
     if (!isIsoDate(identity.epoch) || ref.number < epochNumber) return null;
-    // A misread number can put the date past year 9999, or past what Temporal can hold.
+    // A misread number can put the date past what Temporal can hold, or past year 9999,
+    // which `YYYY-MM-DD` cannot write.
     let date: Temporal.PlainDate;
     try {
       date = Temporal.PlainDate.from(identity.epoch).add({ days: ref.number - epochNumber });

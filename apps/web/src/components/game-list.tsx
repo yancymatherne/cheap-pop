@@ -1,5 +1,6 @@
 "use client";
 
+import { dayOf } from "@cheap-pop/core";
 import Link from "next/link";
 import { useData } from "@/lib/data/use-data";
 import { formatDay, resultCounts } from "@/lib/games";
@@ -43,7 +44,7 @@ export function GameList() {
         </ul>
       </section>
       <p className="text-xs text-muted-foreground">
-        Updated {formatDay(manifest.lastUpdated.slice(0, 10))}
+        Updated {formatDay(dayOf(manifest.lastUpdated))}
       </p>
     </div>
   );

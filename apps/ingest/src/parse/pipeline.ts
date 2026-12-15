@@ -8,7 +8,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
+import { Temporal, dayOf, type GameId, type IsoDate } from "@cheap-pop/core";
 import { games, resolvePuzzle, type GameDef, type Share } from "@cheap-pop/games";
 import type { StoredMessage } from "../store/store";
 import { findShares } from "./shares";
@@ -56,9 +56,7 @@ function problem(
   points: number,
 ): Exclude<Unplaced["reason"], "no such puzzle"> | null {
   if (!(points >= 0 && points <= 100)) return "points out of range";
-  const postDay = resolvePuzzle({ kind: "dated" }, { posted: true }, postedAt)?.date;
-  if (!postDay) return "far from the post date";
-  const days = Temporal.PlainDate.from(postDay).until(date).days;
+  const days = Temporal.PlainDate.from(dayOf(postedAt)).until(date).days;
   return days > DAYS_AHEAD || days < -DAYS_BEHIND ? "far from the post date" : null;
 }
 

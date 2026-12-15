@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
+import { dayOf } from "@cheap-pop/core";
 import { games as registered, type GameDef } from "@cheap-pop/games";
 import { gameResultsFileSchema, parseDataFileName } from "@cheap-pop/schema";
 import { loadAliases } from "./aliases/aliases";
@@ -271,7 +272,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     "commit",
     "--quiet",
     "-m",
-    `Update data: ${total} results, through ${files.manifest.lastUpdated.slice(0, 10)}`,
+    `Update data: ${total} results, through ${dayOf(files.manifest.lastUpdated)}`,
   );
   try {
     git("push", "--quiet", "origin", `HEAD:${branch}`);

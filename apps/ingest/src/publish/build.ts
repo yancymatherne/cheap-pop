@@ -10,7 +10,7 @@
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { dayOf, type ChatDay, type Player, type Result } from "@cheap-pop/core";
+import { Temporal, dayOf, type ChatDay, type Player, type Result } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import {
   SCHEMA_VERSION,
@@ -162,7 +162,7 @@ export function buildData(input: BuildInput): DataFiles {
   );
   const gameResults = new Map<number, GameResultsFile>();
   for (const result of sortedResults) {
-    const year = Number(result.date.slice(0, 4));
+    const { year } = Temporal.PlainDate.from(result.date);
     const file = gameResults.get(year) ?? {
       kind: "game-results",
       year,
@@ -174,7 +174,7 @@ export function buildData(input: BuildInput): DataFiles {
   }
   const chatStats = new Map<number, ChatStatsFile>();
   for (const day of [...days.values()].toSorted(byKey((d) => `${d.date}|${d.player}`))) {
-    const year = Number(day.date.slice(0, 4));
+    const { year } = Temporal.PlainDate.from(day.date);
     const file = chatStats.get(year) ?? {
       kind: "chat-stats",
       year,
@@ -190,7 +190,7 @@ export function buildData(input: BuildInput): DataFiles {
     kind: "manifest",
     schemaVersion: SCHEMA_VERSION,
     // The newest message, not the clock, so a re-run with nothing new changes nothing.
-    lastUpdated: newest === "" ? "1970-01-01T00:00:00Z" : newest.replace(/Z$/, ":00Z"),
+    lastUpdated: Temporal.Instant.from(newest === "" ? "1970-01-01T00:00Z" : newest).toString(),
     players: players.map((player, index) => toPlayer(player, index)),
     games: gameList.map((game) => ({
       id: game.id,

@@ -21,8 +21,8 @@ export const latestDate = (results: readonly { date: string }[]): string =>
 /** The key of the period a puzzle date falls in: a week's Monday, a month's first day. */
 export function periodKey(period: Period, date: string): string {
   if (period === "all") return "all";
-  if (period === "month") return `${date.slice(0, 7)}-01`;
   const plain = day(date);
+  if (period === "month") return plain.with({ day: 1 }).toString();
   // dayOfWeek is 1 on Monday.
   return plain.subtract({ days: plain.dayOfWeek - 1 }).toString();
 }
