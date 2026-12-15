@@ -169,13 +169,13 @@ issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"]
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-110", "CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-100", "CH-056", "CH-057", "CH-092"])
+epic("CH-047", "M4", ["CH-110", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-053", "CH-055", "CH-056", "CH-049", "CH-057", "CH-092"])
 issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
       "Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.",
       ["The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic", "Check: `pnpm check` passes and a dry-run ingest's data is unchanged", "Check: the Overall page's periods and the game pages' dates read as before on Safari"],
       [], ["arch"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
-      "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
+      "Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
       ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
       ["CH-006"], ["ux", "design"])
 issue("CH-049", "Colorblind-friendly toggle and palette check", "M4", ["area:web", "area:infra", "type:feature"],
@@ -187,19 +187,19 @@ issue("CH-050", "Avatar component with champion belt", "M4", ["area:web", "type:
       ["Matches the mockups at every size", "Screen readers announce the champion"],
       ["CH-048"], ["ux", "design"])
 issue("CH-051", "App shell, navigation and routing", "M4", ["area:web", "type:feature"],
-      "Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.",
+      "Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.",
       ["Old slugs land on the right page", "Usable at 360 px and 1440 px"],
       ["CH-023", "CH-048"], ["ux", "arch"])
 issue("CH-052", "Home / Boards screen", "M4", ["area:web", "type:feature"],
-      "Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.",
-      ["Matches the Home mockup", "Every category × period works", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
+      "Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.",
+      ["Matches the Home mockup", "Every category × period works, Day included", "`/overall` redirects to Home", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
       ["CH-043", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-053", "Player profile screen", "M4", ["area:web", "type:feature"],
       "Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.",
       ["Matches the Player mockup", "Charts labeled without relying on color", "Per-player series use the player's color from the manifest"],
       ["CH-041", "CH-039", "CH-050", "CH-051", "CH-054"], ["ux", "design"])
 issue("CH-054", "Calendar heatmap component", "M4", ["area:web", "type:feature"],
-      "CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.",
+      "CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when anyone posted is never published.)",
       ["Keyboard and screen-reader accessible", "Works in light and dark"],
       ["CH-048"], ["ux"])
 issue("CH-104", "Web fixes from the M2 review", "M5", ["area:web", "type:chore"],

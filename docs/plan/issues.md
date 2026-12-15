@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-100, CH-056, CH-057, CH-092
+**Sub-issues:** CH-110, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -817,7 +817,7 @@ Seven files do date arithmetic or formatting their own way, each careful to trea
 **Blocked by:** CH-006 (Scaffold Next.js static-export app with shadcn)
 **Blocks:** CH-049, CH-050, CH-051, CH-054
 
-Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
+Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
 
 **Done when:**
 - [ ] Tokens match docs/design/README
@@ -863,7 +863,7 @@ Initials from nickname (override supported), player color, sizes 20–64 px, cha
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-048 (Theme tokens, player colors and dark mode)
 **Blocks:** CH-052, CH-053, CH-055, CH-056, CH-074, CH-078, CH-079, CH-080, CH-081, CH-090
 
-Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.
+Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.
 
 **Done when:**
 - [ ] Old slugs land on the right page
@@ -878,11 +878,12 @@ Bottom nav (Boards, Card, Players, Map), query-slug routes (`/player?p=`, `/game
 **Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
 **Blocks:** CH-057, CH-077, CH-082, CH-086
 
-Today card, period tabs, category chips, leaderboard with deltas and min-results note, latest results feed, and when the data was last updated, in the visitor's own date.
+Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
 **Done when:**
 - [ ] Matches the Home mockup
-- [ ] Every category × period works
+- [ ] Every category × period works, Day included
+- [ ] `/overall` redirects to Home
 - [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
@@ -910,7 +911,7 @@ Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatm
 **Blocked by:** CH-048 (Theme tokens, player colors and dark mode)
 **Blocks:** CH-053
 
-CSS grid with shadcn Tooltip, single-hue ramp, reusable for hour × weekday later.
+CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when anyone posted is never published.)
 
 **Done when:**
 - [ ] Keyboard and screen-reader accessible
