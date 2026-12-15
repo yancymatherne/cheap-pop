@@ -1,0 +1,57 @@
+/**
+ * The Puzzler Rating, as ADR-005 decided: passer rating for puzzles. It says you are a good
+ * puzzler, not that you have the most points. Solves, points per result and perfects push it
+ * up; botches pull it down, as interceptions do.
+ */
+import type { Result } from "@cheap-pop/core";
+import { BOTCH_UNDER } from "@cheap-pop/games";
+
+/** Raised whenever a constant below changes, so old ratings are not compared with new. */
+export const RATING_VERSION = 1;
+
+/** The most any component scores, as in passer rating. */
+const MOST = 2.375;
+
+/** Each component from 0 to 2.375, about 1.0 for a typical result. */
+export interface RatingComponents {
+  /** (solve % − 86%) × 17. */
+  solve: number;
+  /** (points per result − 65) × 0.068. */
+  points: number;
+  /** Perfect % × 7.5. */
+  perfect: number;
+  /** 2.375 − botch % × 28.5: a botch is a fail or under 40 points. */
+  botch: number;
+}
+
+export interface PuzzlerRating {
+  /** (sum of the components ÷ 6) × 100: from 0 to 158.3. */
+  rating: number;
+  components: RatingComponents;
+}
+
+type Rated = Pick<Result, "points" | "solved" | "perfect">;
+
+const clamp = (value: number) => Math.min(MOST, Math.max(0, value));
+
+/**
+ * The rating of a span's results, from their totals: never an average of daily ratings.
+ * Filter the results to the span, such as one player's week, before passing them.
+ *
+ * @returns The rating, or `undefined` for no results.
+ */
+export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefined {
+  if (results.length === 0) return undefined;
+  const share = (counts: (result: Rated) => boolean) =>
+    results.filter(counts).length / results.length;
+  const pointsPerResult = results.reduce((sum, result) => sum + result.points, 0) / results.length;
+
+  const components: RatingComponents = {
+    solve: clamp((share((result) => result.solved) - 0.86) * 17),
+    points: clamp((pointsPerResult - 65) * 0.068),
+    perfect: clamp(share((result) => result.perfect) * 7.5),
+    botch: clamp(MOST - share((result) => !result.solved || result.points < BOTCH_UNDER) * 28.5),
+  };
+  const sum = components.solve + components.points + components.perfect + components.botch;
+  return { rating: (sum / 6) * 100, components };
+}

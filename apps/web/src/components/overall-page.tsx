@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { coreMetrics, headToHead, type PairRecord } from "@cheap-pop/stats";
+import { coreMetrics, headToHead, puzzlerRating, type PairRecord } from "@cheap-pop/stats";
 import { useData } from "@/lib/data/use-data";
 import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
 
@@ -13,6 +13,8 @@ const leading = (pair: PairRecord) =>
 
 const percent = (rate: number) => `${Math.round(rate * 100)}%`;
 const whole = (value: number) => Math.round(value).toLocaleString("en-US");
+const oneDecimal = (value: number) =>
+  value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Head-to-head wins are whole or end in a half: show the half only when there is one.
 const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
@@ -31,6 +33,12 @@ export function OverallPage() {
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
   const metrics = coreMetrics(results).toSorted((a, b) => b.totalPoints - a.totalPoints);
+  const ratings = new Map(
+    [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => [
+      player,
+      puzzlerRating(own)?.rating ?? 0,
+    ]),
+  );
 
   return (
     <Shell>
@@ -45,9 +53,11 @@ export function OverallPage() {
         </h2>
         <p className="text-sm text-muted-foreground">
           All time, every game. Points are each result&apos;s score out of the best possible, added
-          up. Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A
-          streak is days in a row with a result, still current if it reaches the latest day or the
-          day before.
+          up. The rating is passer rating for puzzles: solves, points per result and perfects push
+          it up, and botches (a fail or under 40 points) pull it down; 158.3 is the best.
+          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A streak
+          is days in a row with a result, still current if it reaches the latest day or the day
+          before.
         </p>
         <table className="mt-3 w-full text-sm">
           <thead className="text-left text-muted-foreground">
@@ -67,10 +77,13 @@ export function OverallPage() {
               <th scope="col" className="py-2 pl-3 text-right font-normal">
                 Points
               </th>
+              <th scope="col" className="py-2 pl-3 text-right font-normal">
+                Rating
+              </th>
               <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
                 H2H
               </th>
-              <th scope="col" className="py-2 pl-3 text-right font-normal">
+              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
                 Streak
               </th>
               <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
@@ -94,10 +107,15 @@ export function OverallPage() {
                 <td className="py-2 pl-3 text-right font-semibold tabular-nums">
                   {whole(row.totalPoints)}
                 </td>
+                <td className="py-2 pl-3 text-right font-semibold tabular-nums">
+                  {oneDecimal(ratings.get(row.player) ?? 0)}
+                </td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
                   {halves(row.headToHeadWins)}
                 </td>
-                <td className="py-2 pl-3 text-right tabular-nums">{row.currentStreak}</td>
+                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                  {row.currentStreak}
+                </td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
                   {row.longestStreak}
                 </td>
@@ -163,7 +181,7 @@ export function OverallPage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-4 sm:p-6">
       <nav className="text-sm">
         <Link href="/" className="text-muted-foreground underline-offset-2 hover:underline">
           ← All games

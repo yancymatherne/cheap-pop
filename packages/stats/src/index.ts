@@ -5,3 +5,5 @@ export { coreMetrics } from "./metrics";
 export type { PlayerMetrics } from "./metrics";
 export { streaks } from "./streaks";
 export type { Streaks } from "./streaks";
+export { puzzlerRating, RATING_VERSION } from "./rating";
+export type { PuzzlerRating, RatingComponents } from "./rating";
