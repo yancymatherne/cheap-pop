@@ -820,6 +820,7 @@ Seven files do date arithmetic or formatting their own way, each careful to trea
 Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, switch the OS between light and dark and see the Overall page follow with no flash on reload, each player in their manifest color
 - [ ] Tokens match docs/design/README
 - [ ] No red/green semantics anywhere
 - [ ] Theme follows the OS by default
@@ -836,6 +837,7 @@ Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page'
 Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette and adding patterns; never changes game colors. Automated distinguishability check (protan/deutan first) in CI.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, turn the toggle on, reload, and see it still on with patterns added
 - [ ] Toggle persists
 - [ ] CI fails on a palette that breaks distinguishability
 
@@ -851,6 +853,7 @@ Toggle (saved per device) swapping Cheap Pop's own colors to the safest palette 
 Initials from nickname (override supported), player color, sizes 20–64 px, champion belt overlay that simplifies at small sizes, accessible name.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, see each player's avatar at 20 and 64 px with the champion's belt, beside the Avatar mockup
 - [ ] Matches the mockups at every size
 - [ ] Screen readers announce the champion
 
@@ -866,6 +869,7 @@ Initials from nickname (override supported), player color, sizes 20–64 px, cha
 Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, move between Boards, Card and Players with the bottom nav at 360 px and open an old slug
 - [ ] Old slugs land on the right page
 - [ ] Usable at 360 px and 1440 px
 
@@ -881,6 +885,7 @@ Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug rou
 Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open Home beside the Home mockup, switch period and category, and open `/overall`
 - [ ] Matches the Home mockup
 - [ ] Every category × period works, Day included
 - [ ] `/overall` redirects to Home
@@ -913,6 +918,7 @@ Which days are hot for puzzles, on Home beside the boards: the group's results p
 Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open a player from the board and see their tiles, rating parts, trend, calendar and head-to-head beside the Player mockup
 - [ ] Matches the Player mockup
 - [ ] Charts labeled without relying on color
 - [ ] Per-player series use the player's color from the manifest
@@ -929,6 +935,7 @@ Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatm
 CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when anyone posted is never published.)
 
 **Done when:**
+- [ ] Check: `pnpm dev`, tab through a heatmap of real results and read each day's count from its tooltip, in light and dark
 - [ ] Keyboard and screen-reader accessible
 - [ ] Works in light and dark
 
@@ -944,6 +951,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open each game beside the Game mockup and see its play link, today's tiles, distribution and points table
 - [ ] Matches the Game mockup
 - [ ] Result always readable as text
 - [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
@@ -975,6 +983,7 @@ For games whose results have `rounds`, a section on the game page showing each r
 Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted
 - [ ] Matches The Card mockup
 - [ ] Picker highlights remaining games
 
@@ -990,6 +999,7 @@ Play links for active games sorted by recent popularity, who played today, “I'
 Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.
 
 **Done when:**
+- [ ] Check: the checklist in the pull request, with each screen's result at 320 px and 1440 px in light and dark
 - [ ] Issues found are fixed or filed
 - [ ] Checklist recorded in the PR
 
@@ -1004,6 +1014,7 @@ Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, 
 Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short "how it works" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.
 
 **Done when:**
+- [ ] Check: open the README on GitHub and see the screenshots, the rendered diagram and working links
 - [ ] Screenshots are current and contain no real names, numbers or chat text
 - [ ] Pipeline diagram renders on GitHub
 - [ ] Ingest steps verified against the real CLI
