@@ -1,7 +1,7 @@
 /**
  * Imports a WhatsApp export, rebuilds data/, checks it and publishes it.
  *
- *   pnpm ingest <export.txt> [--dry-run] [--yes] [--tz <IANA zone>] [--order DMY|MDY|YMD]
+ *   pnpm ingest <export.txt> [--dry-run] [--yes] [--tz <IANA zone>]
  */
 import { stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
@@ -9,27 +9,22 @@ import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { AliasesError } from "./aliases/aliases";
-import type { DateOrder } from "./export/read";
 import { ExportFormatError } from "./export/read";
 import { ingest } from "./ingest";
 import { StoreLocationError } from "./store/path";
 
-const USAGE =
-  "Usage: pnpm ingest <export.txt> [--dry-run] [--yes] [--tz <IANA zone>] [--order DMY|MDY|YMD]";
+const USAGE = "Usage: pnpm ingest <export.txt> [--dry-run] [--yes] [--tz <IANA zone>]";
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     "dry-run": { type: "boolean" },
     yes: { type: "boolean" },
     tz: { type: "string" },
-    order: { type: "string" },
   },
 });
-const ORDERS: DateOrder[] = ["DMY", "MDY", "YMD"];
-const order = ORDERS.find((known) => known === values.order?.toUpperCase());
 const [file] = positionals;
 // One file only: `pnpm ingest -- file --dry-run` would pass the flag as a second file.
-if (!file || positionals.length > 1 || (values.order !== undefined && !order)) {
+if (!file || positionals.length > 1) {
   console.error(USAGE);
   process.exit(2);
 }
@@ -57,7 +52,6 @@ try {
     exportFile,
     // Export times are in the exporting phone's zone; assume this computer's unless told.
     timeZone: values.tz ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-    ...(order ? { dateOrder: order } : {}),
     dryRun: values["dry-run"] === true,
     yes: values.yes === true,
     confirm,

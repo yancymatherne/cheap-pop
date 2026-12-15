@@ -24,7 +24,6 @@ describe("mask", () => {
 describe("summarizeExport", () => {
   test("counts what the reader found", () => {
     expect(android()).toMatchObject({
-      dateOrder: "MDY",
       firstTsUtc: "2026-12-05T17:14Z",
       lastTsUtc: "2026-12-13T15:30Z",
       messages: 11,
@@ -113,9 +112,10 @@ describe("mentions", () => {
 });
 
 describe("the printed summary gives nothing away", () => {
-  test.each(["android-us.txt", "ios-uk.txt"])("%s", (name) => {
-    const zone = name.startsWith("ios") ? "Europe/London" : "America/Los_Angeles";
-    const output = formatSummary(summarizeExport(fixture(name), { timeZone: zone }));
+  test.each(["android-us.txt", "android-later.txt"])("%s", (name) => {
+    const output = formatSummary(
+      summarizeExport(fixture(name), { timeZone: "America/Los_Angeles" }),
+    );
 
     for (const secret of [
       "Dave",

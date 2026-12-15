@@ -19,7 +19,7 @@ import { dayOf } from "@cheap-pop/core";
 import { games as registered, type GameDef } from "@cheap-pop/games";
 import { gameResultsFileSchema, parseDataFileName } from "@cheap-pop/schema";
 import { loadAliases } from "./aliases/aliases";
-import { readExport, type DateOrder } from "./export/read";
+import { readExport } from "./export/read";
 import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from "./leak/scan";
 import { parseMessages } from "./parse/pipeline";
 import { buildData, writeData, type DataFiles } from "./publish/build";
@@ -33,7 +33,6 @@ export interface IngestOptions {
   exportFile: string;
   /** The exporting phone's time zone, for reading the export's timestamps. */
   timeZone: string;
-  dateOrder?: DateOrder;
   /** Stop after writing `data/`: no commit, no push. */
   dryRun?: boolean;
   /** Commit and push without asking. */
@@ -145,7 +144,6 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
   // 1. Import.
   const read = readExport(readFileSync(options.exportFile, "utf8"), {
     timeZone: options.timeZone,
-    ...(options.dateOrder ? { dateOrder: options.dateOrder } : {}),
   });
   const store = openStore(options.storePath ?? resolveStorePath());
   let files: DataFiles;

@@ -1,24 +1,22 @@
 /**
  * Prints a content-free summary of a WhatsApp export.
  *
- *   pnpm inspect-export <export.txt> [--tz <IANA zone>] [--order DMY|MDY|YMD]
+ *   pnpm inspect-export <export.txt> [--tz <IANA zone>]
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { formatSummary, summarizeExport } from "./inspect";
-import { ExportFormatError, type DateOrder } from "./read";
+import { ExportFormatError } from "./read";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { tz: { type: "string" }, order: { type: "string" } },
+  options: { tz: { type: "string" } },
 });
 const [file] = positionals;
-const ORDERS: DateOrder[] = ["DMY", "MDY", "YMD"];
-const order = ORDERS.find((known) => known === values.order?.toUpperCase());
 
-if (!file || (values.order !== undefined && !order)) {
-  console.error("Usage: pnpm inspect-export <export.txt> [--tz <IANA zone>] [--order DMY|MDY|YMD]");
+if (!file) {
+  console.error("Usage: pnpm inspect-export <export.txt> [--tz <IANA zone>]");
   process.exit(2);
 }
 
@@ -34,7 +32,6 @@ try {
   }
   const summary = summarizeExport(readFileSync(path, "utf8"), {
     timeZone,
-    ...(order ? { dateOrder: order } : {}),
   });
   console.log(formatSummary(summary));
 } catch (error) {

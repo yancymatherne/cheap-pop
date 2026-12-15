@@ -36,7 +36,6 @@ export interface ImportSummary {
 export interface ImportRecord {
   id: number;
   file: string;
-  dateOrder: string;
   timeZone: string;
   messageCount: number;
   addedCount: number;
@@ -126,7 +125,8 @@ export class Store {
       const importId = Number(
         insertImport.run(
           file,
-          read.dateOrder,
+          // Exports are read month first; the column predates that being fixed.
+          "MDY",
           read.timeZone,
           read.messages.length,
           importedAt.toString({ fractionalSecondDigits: 3 }),
@@ -191,7 +191,6 @@ export class Store {
     return rows.map((row) => ({
       id: Number(row["id"]),
       file: String(row["file"]),
-      dateOrder: String(row["date_order"]),
       timeZone: String(row["time_zone"]),
       messageCount: Number(row["message_count"]),
       addedCount: Number(row["added_count"]),

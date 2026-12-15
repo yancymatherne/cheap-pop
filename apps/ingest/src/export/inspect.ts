@@ -9,13 +9,7 @@
 import { games, isBotch } from "@cheap-pop/games";
 import { MENTION_DIGITS, MENTION_OTHER, MENTION_WRAPPED } from "../leak/patterns";
 import { findShares } from "../parse/shares";
-import {
-  ExportFormatError,
-  readExport,
-  type DateOrder,
-  type ExportMessage,
-  type ReadOptions,
-} from "./read";
+import { ExportFormatError, readExport, type ExportMessage, type ReadOptions } from "./read";
 
 /** Replaces letters with `a`, digits with `9` and emoji with `□`; keeps punctuation and spaces. */
 export function mask(text: string): string {
@@ -39,7 +33,6 @@ export interface SenderSummary {
 /** A content-free description of one export. */
 export interface ExportSummary {
   lines: number;
-  dateOrder: DateOrder;
   timeZone: string;
   firstTsUtc: string;
   lastTsUtc: string;
@@ -134,7 +127,7 @@ export function summarizeExport(content: string, options: ReadOptions): ExportSu
   const unread = rawLines.filter((line) => {
     if (!TIMESTAMP_LIKE.test(line)) return false;
     try {
-      readExport(line, { ...options, dateOrder: read.dateOrder });
+      readExport(line, options);
       return false;
     } catch (error) {
       if (error instanceof ExportFormatError) return true;
@@ -159,7 +152,6 @@ export function summarizeExport(content: string, options: ReadOptions): ExportSu
 
   return {
     lines: rawLines.length,
-    dateOrder: read.dateOrder,
     timeZone: read.timeZone,
     firstTsUtc: read.messages[0]?.tsUtc ?? "",
     lastTsUtc: read.messages.at(-1)?.tsUtc ?? "",
@@ -201,7 +193,6 @@ export function formatSummary(summary: ExportSummary): string {
     "Export summary (no message text or names; letters shown as a, digits as 9)",
     "",
     `Lines in file      ${summary.lines}`,
-    `Date order         ${summary.dateOrder}`,
     `Time zone used     ${summary.timeZone}`,
     `First message      ${summary.firstTsUtc}`,
     `Last message       ${summary.lastTsUtc}`,
