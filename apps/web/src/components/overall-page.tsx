@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { Result } from "@cheap-pop/core";
 import {
   coreMetrics,
   headToHead,
@@ -9,6 +10,7 @@ import {
   latestDate,
   periodKey,
   periodLabel,
+  previousPeriod,
   puzzlerRating,
   ranks,
   type PairRecord,
@@ -30,6 +32,13 @@ const oneDecimal = (value: number) =>
   value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Head-to-head wins are whole or end in a half: show the half only when there is one.
 const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
+
+/** Each player's place by total points among the results, ties sharing a place. */
+function placesByPoints(results: readonly Result[], latest: string): Map<string, number> {
+  const rows = coreMetrics(results, latest);
+  const places = ranks(rows.map((row) => row.totalPoints));
+  return new Map(rows.map((row, index) => [row.player, places[index] ?? 0]));
+}
 
 const PERIODS: { period: Period; name: string }[] = [
   { period: "week", name: "Week" },
@@ -57,6 +66,12 @@ export function OverallPage() {
     .toSorted((a, b) => played(b) - played(a));
   const metrics = coreMetrics(results, latest).toSorted((a, b) => b.totalPoints - a.totalPoints);
   const places = ranks(metrics.map((row) => row.totalPoints));
+  // Places in the week or month before, for each player's move; all time has none.
+  const before = previousPeriod(period, periodKey(period, latest));
+  const previousPlaces =
+    before === undefined
+      ? undefined
+      : placesByPoints(inPeriod(state.data.results, period, before), latest);
   const ratings = new Map(
     [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => [
       player,
@@ -141,7 +156,16 @@ export function OverallPage() {
           <tbody>
             {metrics.map((row, index) => (
               <tr key={row.player} className="border-b last:border-0">
-                <td className="py-2 pr-2 text-muted-foreground tabular-nums">{places[index]}</td>
+                <td className="py-2 pr-2 whitespace-nowrap text-muted-foreground tabular-nums">
+                  {places[index]}
+                  {previousPlaces && (
+                    <Move
+                      now={places[index] ?? 0}
+                      before={previousPlaces.get(row.player)}
+                      period={period}
+                    />
+                  )}
+                </td>
                 <td className="w-full max-w-0 py-2 font-medium">
                   <PlayerName player={players.get(row.player)} />
                 </td>
@@ -224,6 +248,36 @@ export function OverallPage() {
         )}
       </section>
     </Shell>
+  );
+}
+
+/**
+ * A player's move since the period before: ▲2 up, ▼1 down; nothing if they held their place
+ * or did not play then. Shown from the `sm` width up: on a phone it would squeeze the names.
+ */
+function Move({
+  now,
+  before,
+  period,
+}: {
+  now: number;
+  before: number | undefined;
+  period: Period;
+}) {
+  const last = period === "week" ? "last week" : "last month";
+  if (before === undefined) return null;
+  if (before === now) return <span className="sr-only">, same as {last}</span>;
+  const up = before > now;
+  // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
+  const color = up ? "text-sky-600 dark:text-sky-400" : "text-orange-600 dark:text-orange-400";
+  return (
+    <span className={`ml-1 hidden text-xs sm:inline ${color}`}>
+      <span aria-hidden="true">{up ? "▲" : "▼"}</span>
+      {Math.abs(before - now)}
+      <span className="sr-only">
+        , {up ? "up" : "down"} from {last}
+      </span>
+    </span>
   );
 }
 

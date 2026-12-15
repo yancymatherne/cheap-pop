@@ -1,4 +1,5 @@
 import type { Player, Result } from "@cheap-pop/core";
+import { ranks } from "@cheap-pop/stats";
 
 /** What a leaderboard ranks on: a number per result, and which way is better. */
 export interface Scale {
@@ -12,6 +13,8 @@ export const POINTS: Scale = { of: (result) => result.points, better: "higher" }
 
 /** One player's line in a leaderboard. */
 export interface Standing {
+  /** 1 for the best; tied players share a place, and the next place skips (1, 2, 2, 4). */
+  place: number;
   player: Player;
   /** How many puzzles the player has a result for. */
   played: number;
@@ -22,10 +25,9 @@ export interface Standing {
 }
 
 /**
- * Ranks players by their average on a scale, best first.
+ * Ranks players by their average on a scale, best first, tied averages sharing a place.
  *
- * Deliberately simple: no minimum number of plays and no weighting. The real scoring
- * arrives with the stats package. Results for a player the manifest does not know are
+ * No minimum number of plays (ADR-005): everyone is ranked. Results for a player the manifest does not know are
  * left out. Merges need no handling here: ingest files a merged player's results under
  * the player they were merged into.
  */
@@ -48,7 +50,7 @@ export function leaderboard(
     grouped.set(player.id, entry);
   }
 
-  return [...grouped.values()]
+  const sorted = [...grouped.values()]
     .flatMap(({ player, results: own }) => {
       const [first, ...rest] = own;
       if (!first) return [];
@@ -59,7 +61,7 @@ export function leaderboard(
       const values = own.map((result) => scale.of(result)).filter((v) => v !== undefined);
       const average =
         values.length > 0 ? values.reduce((sum, v) => sum + v, 0) / values.length : undefined;
-      return [{ player, played: own.length, average, best }];
+      return [{ player, played: own.length, average, best, place: 0 }];
     })
     .toSorted(
       (a, b) =>
@@ -67,4 +69,8 @@ export function leaderboard(
         b.played - a.played ||
         a.player.name.localeCompare(b.player.name),
     );
+  const places = ranks(sorted.map((standing) => rank(standing.average)));
+  // The standings were made above, so setting their place in turn changes nothing else.
+  for (const [index, standing] of sorted.entries()) standing.place = places[index] ?? index + 1;
+  return sorted;
 }

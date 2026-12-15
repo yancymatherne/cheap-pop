@@ -7,6 +7,6 @@ export { streaks } from "./streaks";
 export type { Streaks } from "./streaks";
 export { puzzlerRating, RATING_VERSION } from "./rating";
 export type { PuzzlerRating, RatingComponents } from "./rating";
-export { inPeriod, latestDate, periodKey, periodLabel } from "./periods";
+export { inPeriod, latestDate, periodKey, periodLabel, previousPeriod } from "./periods";
 export type { Period } from "./periods";
 export { ranks } from "./rank";
