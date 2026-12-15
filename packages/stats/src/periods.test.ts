@@ -1,0 +1,45 @@
+import { describe, expect, test } from "vitest";
+import { inPeriod, periodKey, periodLabel } from "./periods";
+
+describe("periodKey", () => {
+  test("a week is keyed by its Monday", () => {
+    expect(periodKey("week", "2026-12-07")).toBe("2026-12-07"); // a Monday
+    expect(periodKey("week", "2026-12-13")).toBe("2026-12-07"); // the Sunday after
+    expect(periodKey("week", "2026-12-14")).toBe("2026-12-14");
+  });
+
+  test("a week spanning New Year is one week", () => {
+    expect(periodKey("week", "2026-12-28")).toBe("2026-12-28");
+    expect(periodKey("week", "2027-01-03")).toBe("2026-12-28");
+  });
+
+  test("a month is keyed by its first day; all time is one period", () => {
+    expect(periodKey("month", "2026-12-31")).toBe("2026-12-01");
+    expect(periodKey("all", "2026-12-31")).toBe("all");
+  });
+});
+
+describe("periodLabel", () => {
+  test("a week is labelled by its dates, with the month again only when it changes", () => {
+    expect(periodLabel("week", "2026-12-07")).toBe("Dec 7 – 13");
+    expect(periodLabel("week", "2026-12-28")).toBe("Dec 28 – Jan 3");
+  });
+
+  test("a month by name and year; all time as such", () => {
+    expect(periodLabel("month", "2026-12-01")).toBe("December 2026");
+    expect(periodLabel("all", "all")).toBe("All time");
+  });
+});
+
+describe("inPeriod", () => {
+  test("keeps the results in the same period, across New Year", () => {
+    const results = ["2026-12-27", "2026-12-28", "2027-01-03", "2027-01-04"].map((date) => ({
+      date,
+    }));
+
+    expect(inPeriod(results, "week", "2027-01-01").map((result) => result.date)).toEqual([
+      "2026-12-28",
+      "2027-01-03",
+    ]);
+  });
+});
