@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 import { weightedScore } from "./parse";
 
 const dir = join(import.meta.dirname, "fixtures");
@@ -43,7 +48,7 @@ describe("maptap", () => {
     });
     expect(share && game.points.of(share)).toBeCloseTo(87.8, 1);
     expect(share && game.score.of(share)).toBe(878);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("the final score weighs the rounds 1, 1, 2, 3, 3", () => {
@@ -67,7 +72,7 @@ describe("maptap", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
     expect(share && game.points.of(share)).toBeCloseTo(55.9, 1);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("perfect is 100 in every round", () => {

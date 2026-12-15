@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -42,7 +47,7 @@ describe("tightrope", () => {
     expect(share && game.points.of(share)).toBeCloseTo(80, 1);
     expect(share && game.score.of(share)).toBe(2160);
     expect(game.score).toMatchObject({ label: "score", max: 2700 });
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("nine ✅ is perfect", () => {
@@ -54,7 +59,7 @@ describe("tightrope", () => {
 
     expect(share).toMatchObject({ solved: false, perfect: false, meta: { score: 990 } });
     expect(tiers("lost-with-link.txt")).toBe("✅✅✅✅💔💔✅💔");
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
     expect(parseFixture("lost-on-last.txt").shares[0]?.solved).toBe(false);
     expect(tiers("zero.txt")).toBe("💔💔💔");
   });

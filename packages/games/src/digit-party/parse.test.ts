@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -32,7 +37,7 @@ describe("digit-party", () => {
     });
     expect(share && game.points.of(share)).toBe(96);
     expect(share && game.score.of(share)).toBe(96);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("100% is perfect and 100 points; a low 69% is 69 points, not a botch", () => {
@@ -42,7 +47,7 @@ describe("digit-party", () => {
     expect(perfect?.perfect).toBe(true);
     expect(perfect && game.points.of(perfect)).toBe(100);
     expect(low && game.points.of(low)).toBe(69);
-    expect(low && game.botch(low)).toBe(false);
+    expect(low && botch(low)).toBe(false);
   });
 
   test("starts at the grid, and only at rows straight above the day line", () => {

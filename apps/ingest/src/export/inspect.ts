@@ -6,7 +6,7 @@
  * masked shapes: every letter becomes `a` and every digit `9`. It is safe to paste
  * into an issue or a pull request.
  */
-import { games } from "@cheap-pop/games";
+import { games, isBotch } from "@cheap-pop/games";
 import { MENTION_DIGITS, MENTION_OTHER, MENTION_WRAPPED } from "../leak/patterns";
 import { findShares } from "../parse/shares";
 import {
@@ -87,7 +87,7 @@ function summarizeGames(messages: ExportMessage[]): GameSummary[] {
       id: game.id,
       shares: mine.length,
       perfect: mine.filter((f) => f.share.perfect).length,
-      botch: mine.filter((f) => f.botch).length,
+      botch: mine.filter((f) => isBotch({ solved: f.share.solved, points: f.points })).length,
       points: points.length > 0 ? [Math.min(...points), Math.max(...points)] : null,
     };
   });

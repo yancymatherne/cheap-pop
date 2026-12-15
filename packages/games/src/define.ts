@@ -5,7 +5,6 @@
  * `index.ts`. See the package README for the layout and how to add a game.
  */
 import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
-import { isBotch } from "./points";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -92,11 +91,6 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   points: PointsRule<Meta>;
   /** The game's own score, which its page ranks on, in the direction of `better`. */
   score: ScoreRule<Meta>;
-  /**
-   * Whether a share is a botch: a fail, or under 40 points (ADR-004). The same rule for every
-   * game, so `defineGame` adds it. Pulls the Puzzler Rating down.
-   */
-  botch(share: Share<Meta>): boolean;
   /** Badges that only make sense for this game. None yet: the first arrive with CH-083. */
   achievements?: Achievement[];
 }
@@ -111,26 +105,19 @@ export type GameFamily<Config, Meta extends ResultMeta = ResultMeta> = (
   config: Config,
 ) => GameDef<Meta>;
 
-/** What a game declares: everything but `botch`, which is the same rule for every game. */
-export type GameSpec<Meta extends ResultMeta = ResultMeta> = Omit<GameDef<Meta>, "botch">;
-
 /**
- * Declares a game. Returns its definition with the botch rule added, after checking the
- * puzzle epoch and the points version. What gets published (ID, name, link, tags, points version)
+ * Declares a game. Returns the definition unchanged, after checking the puzzle epoch and
+ * the points version. What gets published (ID, name, link, tags, points version)
  * is checked against the published schema by the registry test, with each game's points
  * and score.
  *
  * @throws If any of those is invalid, naming the game and the problem.
  */
 export function defineGame<Meta extends ResultMeta = ResultMeta>(
-  spec: GameSpec<Meta>,
+  def: GameDef<Meta>,
 ): GameDef<Meta> {
   const fail = (problem: string): never => {
-    throw new Error(`Invalid game "${spec.id}": ${problem}`);
-  };
-  const def: GameDef<Meta> = {
-    ...spec,
-    botch: (share) => isBotch({ solved: share.solved, points: spec.points.of(share) }),
+    throw new Error(`Invalid game "${def.id}": ${problem}`);
   };
 
   if (def.puzzle.kind === "numbered") {

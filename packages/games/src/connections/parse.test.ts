@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -36,7 +41,7 @@ describe("connections", () => {
     expect(share?.rounds?.[2]).toEqual({ tier: "🟩🟩🟦🟩" });
     expect(share && game.points.of(share)).toBeCloseTo(66.7, 1);
     expect(share && game.score.of(share)).toBe(2);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("a fail counts as four mistakes; one group found of five guesses is 20 points, a botch", () => {
@@ -50,7 +55,7 @@ describe("connections", () => {
     });
     expect(share && game.points.of(share)).toBe(20);
     expect(share && game.score.of(share)).toBe(4);
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("points are correct guesses out of guesses: 100, 80, 67, 57 by mistakes", () => {

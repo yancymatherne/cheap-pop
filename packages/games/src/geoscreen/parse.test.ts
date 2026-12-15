@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -34,7 +39,7 @@ describe("geoscreen", () => {
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🎬🎬🎬🎬🟢");
     expect(share && game.points.of(share)).toBeCloseTo(99.4, 1);
     // The group's lowest score is still over 40 points.
-    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
+    expect(botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
   });
 
   test("drops rounds that carry another GeoGame's emoji, keeping the score", () => {

@@ -1,3 +1,4 @@
+import { isBotch } from "@cheap-pop/games";
 import { describe, expect, test } from "vitest";
 import { findShares, formatShares } from "./shares";
 
@@ -7,7 +8,14 @@ describe("findShares", () => {
       "Rough day\r\nGeoSports · Dec 8th\r\n719 / 1,000\r\n🟢🟢🟡🟡🔴\r\nwww.geosports.app\r\n\r\nGeoSports · Dec 9th\r\n512 / 1,000",
     );
 
-    expect(found.map((f) => [f.game.id, f.share.raw, Math.round(f.points), f.botch])).toEqual([
+    expect(
+      found.map((f) => [
+        f.game.id,
+        f.share.raw,
+        Math.round(f.points),
+        isBotch({ solved: f.share.solved, points: f.points }),
+      ]),
+    ).toEqual([
       ["geosports", "719 / 1,000", 72, false],
       ["geosports", "512 / 1,000", 51, false],
     ]);

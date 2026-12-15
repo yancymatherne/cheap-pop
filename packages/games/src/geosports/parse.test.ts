@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import geosports from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof geosports.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: geosports.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -42,14 +47,14 @@ describe("GeoSports", () => {
     expect(share && geosports.points.of(share)).toBeCloseTo(69.3, 1);
     expect(share && geosports.score.of(share)).toBe(693);
     expect(geosports.score).toMatchObject({ label: "score", max: 1000 });
-    expect(share && geosports.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("the group's lowest score, 505, is 50.5 points: not a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
     expect(share && geosports.points.of(share)).toBeCloseTo(50.5, 1);
-    expect(share && geosports.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("ends the share before a comment that replaces the domain", () => {

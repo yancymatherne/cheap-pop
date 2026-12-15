@@ -1,7 +1,7 @@
 /**
  * Running every registered game over a message.
  */
-import { games, normalizeText, type GameDef, type Share } from "@cheap-pop/games";
+import { games, isBotch, normalizeText, type GameDef, type Share } from "@cheap-pop/games";
 
 /** One share found in a message, with the game that read it and how it scores. */
 export interface FoundShare {
@@ -10,7 +10,6 @@ export interface FoundShare {
   /** The share's own lines, without commentary around it. */
   text: string;
   points: number;
-  botch: boolean;
 }
 
 /**
@@ -26,7 +25,6 @@ export function findShares(message: string, gameList: readonly GameDef[] = games
         share,
         text: text.slice(share.start, share.end),
         points: game.points.of(share),
-        botch: game.botch(share),
       })),
     )
     .toSorted((a, b) => a.share.start - b.share.start || a.game.id.localeCompare(b.game.id));
@@ -38,7 +36,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 export function formatShares(found: FoundShare[]): string {
   if (found.length === 0) return "No shares found.";
   return found
-    .map(({ game, share, text, points, botch }) => {
+    .map(({ game, share, text, points }) => {
       const date =
         "number" in share.puzzle
           ? `#${share.puzzle.number}`
@@ -50,7 +48,7 @@ export function formatShares(found: FoundShare[]): string {
         `${game.name} (${game.id})`,
         `  puzzle   ${date}`,
         `  score    ${share.raw}`,
-        `  points   ${Math.round(points * 100) / 100}${share.perfect ? "  perfect" : ""}${botch ? "  botch" : ""}`,
+        `  points   ${Math.round(points * 100) / 100}${share.perfect ? "  perfect" : ""}${isBotch({ solved: share.solved, points }) ? "  botch" : ""}`,
         `  rounds   ${share.rounds?.map((round) => `${round.value ?? ""}${round.tier ?? ""}`).join(" ") ?? "(none)"}`,
         `  meta     ${JSON.stringify(share.meta ?? {})}`,
         "  text",

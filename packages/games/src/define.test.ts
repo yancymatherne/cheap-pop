@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 import { gameProblems } from "./_check";
-import { defineGame, type GameDef, type GameFamily, type GameSpec, type Share } from "./define";
+import { defineGame, type GameDef, type GameFamily, type Share } from "./define";
 
 const shared = {
   id: "example-game",
@@ -13,17 +13,7 @@ const shared = {
   score: { label: "guesses", of: (result: Pick<Share, "attempts">) => result.attempts },
 } satisfies Partial<GameDef>;
 
-const base: GameSpec = { ...shared, points: { version: 1, of: (share) => share.attempts ?? 0 } };
-
-const solve = (attempts: number, solved = true): Share => ({
-  start: 0,
-  end: 0,
-  puzzle: { number: 1 },
-  raw: "",
-  solved,
-  perfect: false,
-  attempts,
-});
+const base: GameDef = { ...shared, points: { version: 1, of: () => 50 } };
 
 // The pattern documented in the README: one function holds what the family shares,
 // and each game supplies what differs.
@@ -40,7 +30,7 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
     score: { label: "score", max: config.max, of: () => undefined },
   });
 
-const invalid: [string, Partial<GameSpec>, string][] = [
+const invalid: [string, Partial<GameDef>, string][] = [
   [
     "an epoch that is not a date",
     { puzzle: { kind: "numbered", epoch: "June 19" } },
@@ -61,17 +51,8 @@ const invalid: [string, Partial<GameSpec>, string][] = [
 ];
 
 describe("defineGame", () => {
-  test("returns the definition it was given, with the botch rule added", () => {
-    expect(defineGame(base)).toMatchObject(base);
-  });
-
-  test("a botch is a fail or under 40 points, in every game", () => {
-    // This game's points are its attempts, to pick them directly.
-    const game = defineGame(base);
-
-    expect(game.botch(solve(40))).toBe(false);
-    expect(game.botch(solve(39))).toBe(true);
-    expect(game.botch(solve(100, false))).toBe(true);
+  test("returns the definition it was given", () => {
+    expect(defineGame(base)).toEqual(base);
   });
 
   test("accepts a dated game", () => {
@@ -88,7 +69,7 @@ describe("defineGame", () => {
     );
   });
 
-  test("a game's meta type flows through to its shares, points and botch rule", () => {
+  test("a game's meta type flows through to its shares and points", () => {
     type Meta = { groupOrder: string[]; mistakes: number };
     const game = defineGame<Meta>({
       ...base,
@@ -109,12 +90,11 @@ describe("defineGame", () => {
 
     expectTypeOf(share).toEqualTypeOf<Share<Meta> | undefined>();
     expect(share && game.points.of(share)).toBe(80);
-    expect(share && game.botch(share)).toBe(false);
   });
 
   test("a game with its own meta type can go in a list of games", () => {
     const typed = defineGame<{ mistakes: number }>({ ...base, parse: () => [] });
-    const list: GameDef[] = [defineGame(base), typed];
+    const list: GameDef[] = [base, typed];
 
     expect(list).toHaveLength(2);
   });
@@ -141,7 +121,6 @@ describe("a game family", () => {
     expect([one.id, two.id]).toEqual(["family-one", "family-two"]);
     expect(one.points.of(share)).toBe(0.5);
     expect(two.points.of(share)).toBe(50);
-    expect(two.botch(share)).toBe(false);
   });
 
   test("a family game is checked like any other", () => {

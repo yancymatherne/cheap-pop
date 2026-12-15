@@ -6,7 +6,7 @@ One message per file. The GeoHistory lines (header, score, rounds, domain) are r
 | ------------------------ | ---------------------------------------------------------------------- |
 | `plain.txt`              | The usual four lines; one-digit day                                    |
 | `full-month.txt`         | Month written in full                                                  |
-| `lowest-score.txt`       | The lowest score seen, a botch                                         |
+| `lowest-score.txt`       | The lowest score seen (558), above the botch line                      |
 | `highest-score.txt`      | The highest score seen, then a comment                                 |
 | `no-rounds.txt`          | Rounds line replaced by text: score only                               |
 | `no-domain-comment.txt`  | Domain line replaced by a comment, which must not be part of the share |
