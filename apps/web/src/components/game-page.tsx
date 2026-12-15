@@ -176,7 +176,7 @@ export function GamePage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 p-4 sm:p-6">
+    <main className="mx-auto flex w-full flex-1 max-w-xl flex-col gap-6 p-4 sm:p-6">
       <nav className="text-sm">
         <Link href="/" className="text-muted-foreground underline-offset-2 hover:underline">
           ← All games

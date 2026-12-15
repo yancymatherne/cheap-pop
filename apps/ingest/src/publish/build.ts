@@ -10,7 +10,14 @@
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { Temporal, dayOf, type ChatDay, type Player, type Result } from "@cheap-pop/core";
+import {
+  PLAYER_PALETTE,
+  Temporal,
+  dayOf,
+  type ChatDay,
+  type Player,
+  type Result,
+} from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import {
   SCHEMA_VERSION,
@@ -31,7 +38,8 @@ import type { ParseRun } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
 
 /** Player colors, from the Okabe–Ito palette, given out in `aliases.yaml` order. */
-export const PLAYER_COLORS = ["#0072b2", "#e69f00", "#cc79a7", "#009e73", "#56b4e9", "#d55e00"];
+/** Each player's published color, in order of first appearance (the palette lives in core). */
+export const PLAYER_COLORS = PLAYER_PALETTE.map((shades) => shades.light.toLowerCase());
 
 export interface BuildInput {
   messages: readonly StoredMessage[];

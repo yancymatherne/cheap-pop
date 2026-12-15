@@ -4,6 +4,7 @@ import type { Player, Result } from "@cheap-pop/core";
 import { MANIFEST_FILE, type Manifest } from "@cheap-pop/schema";
 import { api } from "@/lib/data/client";
 import type { Loaded } from "@/lib/data/use-data";
+import { playerStyle } from "@/lib/player-color";
 
 /** Everything the basic pages show: the manifest and every result. */
 export interface SiteData {
@@ -54,8 +55,8 @@ export function PlayerName({ player }: { player: Player | undefined }) {
     <span className="flex min-w-0 items-center gap-2">
       <span
         aria-hidden="true"
-        className="size-2.5 shrink-0 rounded-full"
-        style={{ backgroundColor: player.color }}
+        className="player size-2.5 shrink-0 rounded-full bg-(--player)"
+        style={playerStyle(player.color)}
       />
       <span className="truncate">{player.name}</span>
     </span>
