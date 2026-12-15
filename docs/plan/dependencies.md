@@ -211,6 +211,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  CH110["CH-110<br/>One way to handle dates"]
   CH048["CH-048<br/>Theme tokens, player colors and dark mode"]
   CH049["CH-049<br/>Colorblind-friendly toggle and palette check"]
   CH050["CH-050<br/>Avatar component with champion belt"]

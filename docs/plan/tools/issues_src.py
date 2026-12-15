@@ -169,7 +169,11 @@ issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"]
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-100", "CH-056", "CH-057", "CH-092"])
+epic("CH-047", "M4", ["CH-110", "CH-048", "CH-049", "CH-050", "CH-051", "CH-052", "CH-053", "CH-054", "CH-055", "CH-100", "CH-056", "CH-057", "CH-092"])
+issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
+      "Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.",
+      ["The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic", "Check: `pnpm check` passes and a dry-run ingest's data is unchanged", "Check: the Overall page's periods and the game pages' dates read as before on Safari"],
+      [], ["arch"])
 issue("CH-048", "Theme tokens, player colors and dark mode", "M4", ["area:web", "type:feature"],
       "Okabe–Ito-based player palette (light/dark) with avatar ink, ▲/▼ with blue/orange, System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.",
       ["Tokens match docs/design/README", "No red/green semantics anywhere", "Theme follows the OS by default", "Player colors come from the manifest everywhere; no default chart palette is used"],
