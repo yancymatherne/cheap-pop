@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
+import { Temporal } from "@cheap-pop/core";
 import { readExport, type ExportRead } from "../export/read";
 import { StoreLocationError, enclosingRepo, localDataDir, resolveStorePath } from "./path";
 import { openMemoryStore, openStore } from "./store";
@@ -103,8 +104,8 @@ describe("importing", () => {
 
   test("records each import", () => {
     const store = openMemoryStore();
-    store.importExport("android-us.txt", android(), new Date("2026-12-14T10:00:00Z"));
-    store.importExport("ios-uk.txt", ios(), new Date("2026-12-15T10:00:00Z"));
+    store.importExport("android-us.txt", android(), Temporal.Instant.from("2026-12-14T10:00:00Z"));
+    store.importExport("ios-uk.txt", ios(), Temporal.Instant.from("2026-12-15T10:00:00Z"));
 
     expect(store.imports()).toEqual([
       {

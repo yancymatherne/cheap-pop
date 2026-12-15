@@ -9,6 +9,7 @@ Short records of decisions that shape the project, so the reasoning outlives the
 | [003](003-calibrated-points.md) | Points calibrated per game against the group's history: 75 + 15 × z | Superseded by 004 |
 | [004](004-points-out-of-the-best-possible.md) | Points out of the best possible; a day is the game, total points and the rating on Overall | Accepted |
 | [005](005-puzzler-rating-constants.md) | Puzzler Rating constants: four components, each able to reach 2.375, so the best is 158.3 | Accepted |
+| [006](006-temporal-for-dates.md) | Temporal for every date, through a polyfill that steps aside where the browser has it | Accepted |
 
 ## When to write one
 

@@ -7,7 +7,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { LEADERBOARD_TIME_ZONE, type IsoDate } from "@cheap-pop/core";
+import { Temporal, dayOf, type IsoDate } from "@cheap-pop/core";
 
 /**
  * How a game identifies its puzzles.
@@ -37,46 +37,30 @@ export interface ResolvedPuzzle {
   date: IsoDate;
 }
 
-const DAY_MS = 86_400_000;
-
-/** A moment's date in the leaderboard's zone, as `YYYY-MM-DD` (the en-CA date order). */
-const POSTED_DAY = new Intl.DateTimeFormat("en-CA", {
-  timeZone: LEADERBOARD_TIME_ZONE,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-
 /**
  * A dated share with no year is matched to the nearest year. Anything that would land
  * further than this from the day it was posted is treated as unreadable, not guessed.
  */
 const MAX_DAYS_FROM_POST = 180;
 
-/** Builds a UTC date, or `null` when the parts are not a real calendar date. */
-function utcDate(year: number, month: number, day: number): Date | null {
+/** The date, or `null` when the parts are not a real calendar date. */
+function plainDate(year: number, month: number, day: number): Temporal.PlainDate | null {
+  // Temporal truncates fractions (a day of 7.5 becomes 7) instead of rejecting them.
   if (![year, month, day].every(Number.isInteger)) return null;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  const real =
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-  return real ? date : null;
+  try {
+    return Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
+  } catch {
+    return null;
+  }
 }
 
-/** The date as `YYYY-MM-DD`, or `null` when it has no four-digit year or is not a date. */
-function toIsoDate(date: Date): IsoDate | null {
-  const year = date.getUTCFullYear();
-  return year >= 0 && year <= 9999 ? date.toISOString().slice(0, 10) : null;
-}
-
-function parseIsoDate(value: IsoDate): Date | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return null;
-  return utcDate(Number(match[1]), Number(match[2]), Number(match[3]));
-}
-
-/** Whether `value` is a real calendar date written as `YYYY-MM-DD`. */
+/** Whether `value` is a real calendar date written as `YYYY-MM-DD`, and nothing more. */
 export function isIsoDate(value: string): boolean {
-  return parseIsoDate(value) !== null;
+  try {
+    return Temporal.PlainDate.from(value).toString() === value;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -87,18 +71,18 @@ export function isIsoDate(value: string): boolean {
  * the year before, and a January 1 puzzle posted while it is still December 31
  * somewhere belongs to the year after.
  *
- * @param postedAt - When the message was posted. Only its date matters.
+ * @param postedAt - When the message was posted. Only its day in the leaderboard's zone matters.
  * @returns The year, or `null` when no nearby year makes it a real date within about
  *   six months of the post (February 30, or February 29 far from a leap year).
  */
-export function inferYear(month: number, day: number, postedAt: Date): number | null {
-  const postedYear = postedAt.getUTCFullYear();
+export function inferYear(month: number, day: number, postedAt: Temporal.Instant): number | null {
+  const posted = Temporal.PlainDate.from(dayOf(postedAt));
   let best: { year: number; distance: number } | null = null;
 
-  for (const year of [postedYear - 1, postedYear, postedYear + 1]) {
-    const candidate = utcDate(year, month, day);
+  for (const year of [posted.year - 1, posted.year, posted.year + 1]) {
+    const candidate = plainDate(year, month, day);
     if (!candidate) continue;
-    const distance = Math.abs(candidate.getTime() - postedAt.getTime()) / DAY_MS;
+    const distance = Math.abs(candidate.until(posted).days);
     if (!best || distance < best.distance) best = { year, distance };
   }
 
@@ -119,26 +103,30 @@ export function inferYear(month: number, day: number, postedAt: Date): number | 
 export function resolvePuzzle(
   identity: PuzzleIdentity,
   ref: PuzzleRef,
-  postedAt: Date,
+  postedAt: Temporal.Instant,
 ): ResolvedPuzzle | null {
   if (identity.kind === "numbered") {
     if (!("number" in ref) || !Number.isInteger(ref.number)) return null;
     const epochNumber = identity.epochNumber ?? 0;
-    const epoch = parseIsoDate(identity.epoch);
-    if (!epoch || ref.number < epochNumber) return null;
-    // A misread number can put the date past year 9999, or past what Date can hold.
-    const date = toIsoDate(new Date(epoch.getTime() + (ref.number - epochNumber) * DAY_MS));
-    return date ? { puzzle: String(ref.number), date } : null;
+    if (!isIsoDate(identity.epoch) || ref.number < epochNumber) return null;
+    // A misread number can put the date past what Temporal can hold, or past year 9999,
+    // which `YYYY-MM-DD` cannot write.
+    let date: Temporal.PlainDate;
+    try {
+      date = Temporal.PlainDate.from(identity.epoch).add({ days: ref.number - epochNumber });
+    } catch {
+      return null;
+    }
+    return date.year <= 9999 ? { puzzle: String(ref.number), date: date.toString() } : null;
   }
 
   if ("posted" in ref) {
-    const day = POSTED_DAY.format(postedAt);
-    return isIsoDate(day) ? { puzzle: day, date: day } : null;
+    const day = dayOf(postedAt);
+    return { puzzle: day, date: day };
   }
   if (!("month" in ref)) return null;
   const year = ref.year ?? inferYear(ref.month, ref.day, postedAt);
   if (year === null) return null;
-  const date = utcDate(year, ref.month, ref.day);
-  const iso = date && toIsoDate(date);
+  const iso = plainDate(year, ref.month, ref.day)?.toString();
   return iso ? { puzzle: iso, date: iso } : null;
 }

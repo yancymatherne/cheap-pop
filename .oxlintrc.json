@@ -16,6 +16,13 @@
   },
   "ignorePatterns": ["docs/**", "data/**"],
   "rules": {
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "Date",
+        "message": "Use Temporal from @cheap-pop/core: one way to handle dates (ADR-006)."
+      }
+    ],
     "unicorn/require-module-specifiers": "off",
     "import/no-unassigned-import": [
       "error",

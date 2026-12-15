@@ -8,6 +8,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
+import { Temporal } from "@cheap-pop/core";
 
 /** The order of the numbers in a file's dates. */
 export type DateOrder = "DMY" | "MDY" | "YMD";
@@ -115,18 +116,18 @@ function toYmd(parts: RawStamp["parts"], order: DateOrder): [number, number, num
   return [year < 100 ? 2000 + year : year, month, day];
 }
 
-function isRealDate(year: number, month: number, day: number): boolean {
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-  );
-}
-
-/** A sortable number for a timestamp read with the given order, or `null` if that makes no real date. */
-function ordinal(stamp: RawStamp, order: DateOrder): number | null {
+/** A timestamp read with the given order, or `null` if that makes no real date. */
+function dateTime(stamp: RawStamp, order: DateOrder): Temporal.PlainDateTime | null {
   const [year, month, day] = toYmd(stamp.parts, order);
-  if (year < 2009 || year > 2100 || !isRealDate(year, month, day)) return null;
-  return Date.UTC(year, month - 1, day, stamp.hour, stamp.minute);
+  if (year < 2009 || year > 2100) return null;
+  try {
+    return Temporal.PlainDateTime.from(
+      { year, month, day, hour: stamp.hour, minute: stamp.minute },
+      { overflow: "reject" },
+    );
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -145,7 +146,7 @@ export function detectDateOrder(stamps: RawStamp[]): DateOrder {
     : ["DMY", "MDY"];
 
   const possible = candidates.filter((order) =>
-    stamps.every((stamp) => ordinal(stamp, order) !== null),
+    stamps.every((stamp) => dateTime(stamp, order) !== null),
   );
   if (possible.length === 1 && possible[0]) return possible[0];
   if (possible.length === 0) {
@@ -153,10 +154,10 @@ export function detectDateOrder(stamps: RawStamp[]): DateOrder {
   }
 
   const inOrder = possible.filter((order) => {
-    let previous = -Infinity;
+    let previous: Temporal.PlainDateTime | null = null;
     return stamps.every((stamp) => {
-      const current = ordinal(stamp, order) ?? previous;
-      const ok = current >= previous;
+      const current = dateTime(stamp, order) ?? previous;
+      const ok = !previous || !current || Temporal.PlainDateTime.compare(current, previous) >= 0;
       previous = current;
       return ok;
     });
@@ -176,7 +177,7 @@ function toUtcMinute(stamp: RawStamp, order: DateOrder, timeZone: string): strin
     { timeZone, year, month, day, hour: stamp.hour, minute: stamp.minute },
     { disambiguation: "compatible" },
   );
-  return `${zoned.toInstant().toString({ smallestUnit: "minute" }).slice(0, 16)}Z`;
+  return zoned.toInstant().toString({ smallestUnit: "minute" });
 }
 
 function isMedia(text: string): boolean {
@@ -216,7 +217,7 @@ export function readExport(content: string, options: ReadOptions): ExportRead {
   const messages: ExportMessage[] = [];
   let systemLines = 0;
   for (const entry of entries) {
-    if (ordinal(entry.stamp, dateOrder) === null) {
+    if (dateTime(entry.stamp, dateOrder) === null) {
       throw new ExportFormatError(`A date in this export is not valid when read as ${dateOrder}.`);
     }
     // "Sender: text". A line from WhatsApp itself has no sender.

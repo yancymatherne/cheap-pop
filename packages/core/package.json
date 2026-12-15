@@ -9,5 +9,8 @@
   },
   "scripts": {
     "typecheck": "tsc"
+  },
+  "dependencies": {
+    "temporal-polyfill": "^1.0.9"
   }
 }

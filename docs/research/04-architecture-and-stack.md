@@ -78,7 +78,7 @@ The fields and the conventions for adding a game are documented in [`packages/ga
 | Export parsing | Own reader in `apps/ingest` | `whatsapp-chat-parser` was last released in 2024 and reads timestamps in the laptop's zone, not the exporting phone's |
 | Validation | `zod` | Parser outputs, published schema, client-side validation on load |
 | Config | `yaml` | `aliases.yaml` |
-| Dates | Temporal (ingest) | IANA zones and DST. Browser code sticks to plain UTC date arithmetic |
+| Dates | Temporal, via `temporal-polyfill` from core (ADR-006) | IANA zones and DST; a puzzle date is a `PlainDate`. Native where the browser has it |
 | Lint and format | Oxlint (type-aware) + Prettier | ESLint's TypeScript support does not accept TypeScript 7 |
 | Tests | `vitest` | Snapshot tests per parser against real anonymized fixtures |
 | Web framework | Next.js, `output: 'export'` | Owner knows Next; static HTML/JS to `out/` |
