@@ -32,9 +32,10 @@ describe("geohistory", () => {
       meta: { score: 922 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("📜📜🟢🟡🟢");
-    expect(share && game.points.of(share)).toBeCloseTo(88.6, 1);
+    expect(share && game.points.of(share)).toBeCloseTo(92.2, 1);
     expect(share && game.botch(share)).toBe(false);
-    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(true);
+    // The group's lowest score is still over 40 points.
+    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
   });
 
   test("keeps the score when the rounds line is replaced by text", () => {

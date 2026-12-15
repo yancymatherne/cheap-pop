@@ -109,7 +109,7 @@ describe("buildData", () => {
       puzzle: "2026-12-07",
       player: "p_dave01",
       raw: "693 / 1,000",
-      points: 58.35,
+      points: 69.3,
       solved: true,
       perfect: false,
       rounds: [{ tier: "🟢" }, { tier: "🟡" }, { tier: "🟢" }, { tier: "🔴" }, { tier: "🟡" }],

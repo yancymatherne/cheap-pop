@@ -30,17 +30,19 @@ describe("digit-party", () => {
       perfect: false,
       meta: { points: 255, percent: 96 },
     });
-    expect(share && game.points.of(share)).toBeCloseTo(89.7, 1);
+    expect(share && game.points.of(share)).toBe(96);
     expect(share && game.score.of(share)).toBe(96);
     expect(share && game.botch(share)).toBe(false);
   });
 
-  test("100% is perfect, and under 40 points is a botch", () => {
+  test("100% is perfect and 100 points; a low 69% is 69 points, not a botch", () => {
     const [perfect] = parseFixture("perfect.txt").shares;
     const [low] = parseFixture("low-then-comment.txt").shares;
 
     expect(perfect?.perfect).toBe(true);
-    expect(low && game.botch(low)).toBe(true);
+    expect(perfect && game.points.of(perfect)).toBe(100);
+    expect(low && game.points.of(low)).toBe(69);
+    expect(low && game.botch(low)).toBe(false);
   });
 
   test("starts at the grid, and only at rows straight above the day line", () => {

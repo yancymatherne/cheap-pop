@@ -22,7 +22,7 @@ Share formats for the games the group plays, with real samples (December 2026) t
 
 ## Points, perfect and botch
 
-Decided in [ADR-003](../adr/003-calibrated-points.md), applied in #93. Every game's points are **75 + 15 × z**, clamped to 0–100: z is how far the result's score is from the group's average for the game, in standard deviations, positive when better. The average and standard deviation are frozen per game (listed under each game below) and change only with a new points version. A fail scores as the game's worst outcome where it has one, else 0 points. **Botch** is the same rule everywhere: a fail, or under 40 points. **Perfect** is each game's own rule, below; it is not always 100 points.
+Decided in [ADR-004](../adr/004-points-out-of-the-best-possible.md), which replaced ADR-003's curve. Every game's points are the result's **score out of the best possible**, 0–100, with no curve: if the group is bad at a game, its points are low. Each game's scale is below. **Botch** is the same rule everywhere: a fail, or under 40 points. **Perfect** is each game's own rule, below.
 
 ## Games
 
@@ -67,10 +67,10 @@ www.geoscreen.gg
 
 - **Status:** all three implemented as configs of the family parser in `_families/geogames.ts` (`packages/games/src/geosports`, `geohistory`, `geoscreen`).
 - **Puzzle identity:** dated, no year. Month abbreviated (`Dec 7th`) or in full (`September 22nd`).
-- **Score:** 0–1,000, higher is better, always written with a comma (`1,000`). Points: calibrated (see Points above): average and standard deviation GeoHistory 835 and 96, GeoSports 814 and 109, GeoScreen 873 and 88.
+- **Score:** 0–1,000, higher is better, always written with a comma (`1,000`). Points: the score out of 1,000; averages GeoHistory 84, GeoSports 81, GeoScreen 87.
 - **Rounds:** 5, one emoji each, for one tap. Each question is worth up to 100, weighted 1, 1, 2, 3, 3 to make 1,000 (GeoSports' "How it works" page). Tiers by that question's points: **themed emoji** = 100 (the page's "Perfect — glows on results"; the share writes it as the game's emoji: 🏆 GeoSports, 📜 GeoHistory, 🎬 GeoScreen), 🟢 90–99, 🟡 50–89, 🔴 1–49, ⚫ 0 (antipodal). The themed emoji meaning 100 is inferred: the page names only the glowing green, and the themed emoji is the best tier in every share. A perfect result is a score of 1,000, whether or not the rounds line was posted.
 - **Perfect:** a score of 1,000 (see Rounds). None seen yet; the best so far had four themed rounds (994).
-- **Botch:** under 40 points, about a score of 610 (GeoHistory), 560 (GeoSports) or 670 (GeoScreen): 3, 4 and 3 results in the history.
+- **Botch:** under 40 points, a score under 400: none in the history (the lowest is 505).
 - **Domains differ** (`.app` vs `.gg`), so detection keys on the `Geo<Name> ·` header followed by the `/ 1,000` line, not the URL.
 - **Seen in the chat** (505 GeoGames shares to Dec 2026): the header always starts a line. The domain line is missing from about 13%, often with a comment where it would be, so it is optional and a comment after the rounds is not part of the share. Once the rounds line was replaced by text (GeoHistory), and once a GeoScreen share carried 📜; in both cases the share keeps its score and has no rounds. GeoHistory (191 results, Sep–Dec) writes the month both abbreviated and in full; GeoScreen (131, from October) only abbreviated so far. Best scores: GeoHistory 993, GeoScreen 994. Most messages post two or three GeoGames together, often with other games.
 
@@ -100,7 +100,7 @@ Score: 992 in 22.5s (2.5s to spare!)
 - **Puzzle identity:** dated, no year. Every share in the group's history writes `www.maptap.gg <full month> <day>`.
 - **Score:** `Final score` (0–1,000, higher is better). Five round scores 0–100 each, weighted 1, 1, 2, 3, 3 (87+87+2·75+3·91+3·85 = 852; true of all 179 shares with a final line). Stored as `meta.score`, rounds as `rounds[].value`. Two shares leave the final line out; the score is then worked out from the rounds. A comment on the final line is not part of the share.
 - **Round emoji** (🎓 😂 👑 💫 …): the game's reaction to the round's score, in overlapping bands (🎯 98–100, 🔥 96–99, … 😱 11). Stored in `rounds[].tier`; not scored on. MapTap documents no key; posts elsewhere show the same pattern (December 2026).
-- **Points:** calibrated: average 853, standard deviation 79. **Perfect:** 100 in every round (none yet; the best is 991). **Botch:** under 40 points, about a score of 670 (6 of 182).
+- **Points:** the score out of 1,000: average 85. **Perfect:** 100 in every round (none yet; the best is 991). **Botch:** under 40 points, a score under 400: none (the lowest is 559).
 - **Challenge mode:** not seen in the chat (0 shares), so not parsed.
 
 ### Connections (NYT)
@@ -133,7 +133,7 @@ Puzzle #1275
   - `perfect` = solved with 0 mistakes.
   - `meta.groupOrder` = colours of the groups found, in order, as words (`purple`, `yellow`, `blue`, `green` in the example: **purple first**, a classic flex and an achievement candidate).
 - **Score:** mistakes, lower is better. A fail counts as its 4 mistakes, so it stays in the average.
-- **Points:** calibrated on mistakes, a fail counting as 4: average 0.98, standard deviation 1.29, so 0 mistakes → 86, 1 → 75, 2 → 63, 3 → 52, fail → 40. **Perfect:** four groups with no mistake. **Botch:** a fail (11 of 159). No purple-first bonus yet: that belongs with achievements.
+- **Points:** correct guesses out of guesses: 0 mistakes → 100, 1 → 80, 2 → 67, 3 → 57; a fail scores the groups it found, 2 of 6 guesses → 33. Average 83. **Perfect:** four groups with no mistake. **Botch:** a fail (11 of 159). No purple-first bonus yet: that belongs with achievements.
 - **In the chat (Sep–Dec 2026):** 159 shares, all in the standard colours (no high-contrast). 87 perfect, 24 with 1 mistake, 23 with 2, 14 with 3, 11 failed; 13 found purple first.
 
 ### Tightrope (Britannica)
@@ -176,9 +176,9 @@ https://www.britannica.com/quiz/tightrope
 - **Status:** implemented (`packages/games/src/tightrope`, line helpers shared with the other Britannica games in `_families/britannica.ts`).
 - **Puzzle identity:** dated, with year (`Sep. 17, 2026`).
 - **Score:** total, higher is better, always a multiple of 10. Nine questions, 15 seconds each; each question's points fall the longer the answer takes. Two 8/9 runs on the same day scored 1940 and 2090.
-- **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica publishes no scoring rules, and its page could not be read. Third-party sites claim 2,050 or about 2,400, both below a 2,440 seen in the chat. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points: calibrated: average 1,942, standard deviation 404, so the assumed maximum no longer matters to points.
+- **Maximum:** assumed 2,700 (300 a question), not confirmed: Britannica publishes no scoring rules, and its page could not be read. Third-party sites claim 2,050 or about 2,400, both below a 2,440 seen in the chat. The best seen is 2,440 (9/9) and the best per correct answer about 281 (2,250 at 8/9). Points: the score out of 2,700, at most 100: average 72. If the real maximum differs, points change with a new points version.
 - **Rounds:** the questions answered, ✅ or 💔; ⎵ (not reached) is not a round. 🎉 = finished, 🤕 = lost, which can happen on the last question.
-- **Perfect:** all nine ✅. **Botch:** a lost game, or under 40 points (about 1,000): 15 of 179.
+- **Perfect:** all nine ✅. **Botch:** a lost game, or under 40 points (a score under 1,080): 15 of 179.
 - **Seen in the chat** (180 shares, Sep–Dec 2026): 158 have every part. Some have no title or no blank lines; 13 end with the link. 9 posts, all from one player, have only the letters, rounds and score, with no date: they count for the day they were posted (in the leaderboard's zone). One player posted the same result twice.
 - **Speed estimate:** shortfall between total and (correct × per-question max) hints at answer speed. Badge idea: "Fastest on the Wire".
 
@@ -209,7 +209,7 @@ I solved it in 1️⃣ Reveals & 0️⃣ Hints!
 - **Format:** header, a category line (`Person:`, `Place:`, `Animals & Nature:`, `Science & Tech:`, `Arts & Culture:`, `History & Society:`), then one row of ⬜ per word of the answer. The grid is **identical for solved and failed runs**, so it carries no result. The result is the last line.
 - **Result:** `I solved it in <n> Reveals & <m> Hints!` with **keycap digit emoji** (`1️⃣` = `1` + U+FE0F + U+20E3; multi-digit counts are consecutive keycaps). `I couldn’t solve it.  Can you?` = fail. A britannica.com link may follow on the same line or the next.
 - **Score:** lower is better: reveals + 2 × hints, as the game page's number (hints come only after several reveals, so they weigh more). A fail has none (it counts as played, not in the average): with no time limit, players who miss tend not to post, so fails are patchy. Reveals in `meta.reveals`, hints in the shared `hints` field, the category in `meta.category`.
-- **Points:** calibrated on that number: average 3.41, standard deviation 3.67, so 0 → 89, 2 → 81, 4 → 73, 8 → 56; a fail is 0 points (it has no number). **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail, or under 40 points, a cost of 12 or more (17 of 172).
+- **Points:** the game allows 7 reveals and a hint for every two, a fourth after the seventh, so the cost is at most 15. Points are what is left out of 16, the 16th being the solve itself: 0 → 100, 2 → 88, 4 → 75, 8 → 50, 15 → 6; a fail is 0. Average 76. **Perfect:** solved with 0 reveals and 0 hints (32 of 172). **Botch:** a fail, or under 40 points, a cost of 10 or more (19 of 172).
 - **Seen in the chat** (172 shares, Sep–Dec 2026): every one parses. Up to 7 reveals and 4 hints; hints only after reveals. 22 carry the link. Some have no blank lines; one result line ended `Hint`, with no `s!`.
 
 ### digit.party
@@ -228,7 +228,7 @@ https://digit.party/
 - **Score:** raw points (164) and **percent of the day's maximum** (100%), both stored (`meta.points`, `meta.percent`). The score and the points are the percent, since raw points are not comparable across days (the max changes daily). Shown as `100%`.
 - **Anchor:** the `day` line. The grid above and the `https://digit.party/` link below are taken when present, and one of them must be.
 - **Grid:** 5×5 squares coloured by digit (⬛ is one of the colours; ⬜ likely isolated cells). It is drawn from the player's board and carries no result, so it is not stored. One share has a comment typed on the grid's first row: that row is left out of the share.
-- **Points:** calibrated: average 88.21%, standard deviation 7.96. **Perfect:** 100% (7 of 130). **Botch:** under 40 points, about 70% (3 of 130).
+- **Points:** the percent: average 88. **Perfect:** 100% (7 of 130). **Botch:** under 40%: none (the lowest is 61%).
 
 ### The Loop (likely Britannica)
 
@@ -249,7 +249,7 @@ Harpoon: Dec 12 ❌
 - **Result:** ✅ solved, ❌ not solved. **The circles are attempts left** (confirmed by the owner, #49): 🟢🟢🟢🟢🟢 is right first time, 🟢⚪⚪⚪⚪ on the fifth attempt, ⚪⚪⚪⚪⚪ a fail. So `attempts` = 6 − greens for a solve, 5 for a fail.
 - **Layout:** older shares (September 2026) put the link on the circles line after a space; later ones put it on its own line or leave it out. A comment on the circles line is not part of the share.
 - **Score:** attempts, lower is better; a fail counts as 6, so it stays in the average.
-- **Points:** calibrated on attempts, a fail counting as 6: average 2.56, standard deviation 1.06, so 1 → 97, 2 → 83, 3 → 69, 4 → 55, 5 → 40, fail → 26. **Perfect:** right first time (8 of 95). **Botch:** a fail (none in the chat's history).
+- **Points:** green circles left out of 5: 1 attempt → 100, 2 → 80, 3 → 60, 4 → 40, 5 → 20, fail → 0. Average 69. **Perfect:** right first time (8 of 95). **Botch:** a fail, or the fifth attempt (8 of 95).
 - **In the chat (Sep–Dec 2026):** 95 shares, all solved: 8 on the first attempt, 42 on the second, 20 on the third, 7 on the fourth, 7 on the fifth (11 older ones counted among these).
 
 ### Krillion
@@ -262,10 +262,10 @@ Krillion #145 🦐
 ```
 
 - **Puzzle identity:** numbered (`#145`); #1 was 2026-07-16, which the chat's post dates confirm. Play link: https://krillion.io.
-- **Score:** total points (`meta.score`), higher is better. Seven prompts, each scored by answer rarity, so the max is 700. Points: calibrated: average 290, standard deviation 72.
+- **Score:** total points (`meta.score`), higher is better. Seven prompts, each scored by answer rarity, so the max is 700. Points: the total out of 700: average 41.
 - **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Tiers, worked out from the group's 36 shares (every total exact) and matching the tier names and points in Krillion guides (December 2026): ⬛ 0 (no answer, or one the game rejects), 🫧 Plankton 10, 🤡 Too Clever 15, 🐟 Schooler 30, 🦑 Rare 60, 🏮 Deep Cut 85, and One in a Krillion 100, whose emoji is not yet known: no one in the chat has had one.
 - **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. The game does rank a day's total (0–150 plankton up to 450+ one in a krillion), but shares from 120 to 415 all show 🦐. Not stored.
-- **Perfect:** 700. **Botch:** under 40 points, about 120 (1 of 36; the lowest is 120, the highest 415).
+- **Perfect:** 700. **Botch:** under 40 points, a total under 280: 17 of 36, the group's typical result (the lowest is 120, the highest 415).
 
 ### Time Machine
 

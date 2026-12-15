@@ -39,16 +39,17 @@ describe("GeoSports", () => {
       meta: { score: 693 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🟢🟡🟢🔴🟡");
-    expect(share && geosports.points.of(share)).toBeCloseTo(58.3, 1);
+    expect(share && geosports.points.of(share)).toBeCloseTo(69.3, 1);
     expect(share && geosports.score.of(share)).toBe(693);
     expect(geosports.score).toMatchObject({ label: "score", max: 1000 });
     expect(share && geosports.botch(share)).toBe(false);
   });
 
-  test("under 40 points is a botch", () => {
+  test("the group's lowest score, 505, is 50.5 points: not a botch", () => {
     const [share] = parseFixture("lowest-score.txt").shares;
 
-    expect(share && geosports.botch(share)).toBe(true);
+    expect(share && geosports.points.of(share)).toBeCloseTo(50.5, 1);
+    expect(share && geosports.botch(share)).toBe(false);
   });
 
   test("ends the share before a comment that replaces the domain", () => {

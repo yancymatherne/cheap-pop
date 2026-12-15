@@ -1,10 +1,11 @@
 import { defineGame } from "../define";
+import { outOf } from "../points";
 import { parse, type MapTapMeta } from "./parse";
 
 const MAX = 1000;
 
 /**
- * Higher is better: the final score out of 1,000. Points and botch follow ADR-003.
+ * Higher is better: the final score out of 1,000. Points are the score out of 1,000 (ADR-004).
  * Perfect is 100 in every round (a score of 1,000).
  */
 export default defineGame<MapTapMeta>({
@@ -15,6 +16,6 @@ export default defineGame<MapTapMeta>({
   puzzle: { kind: "dated" },
   better: "higher",
   parse,
-  points: { version: 2, average: 853, standardDeviation: 79 },
+  points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
 });

@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 import { gameProblems } from "./_check";
-import { defineGame, type GameDef, type GameFamily, type Share } from "./define";
+import { defineGame, type GameDef, type GameFamily, type GameSpec, type Share } from "./define";
 
 const shared = {
   id: "example-game",
@@ -13,7 +13,7 @@ const shared = {
   score: { label: "guesses", of: (result: Pick<Share, "attempts">) => result.attempts },
 } satisfies Partial<GameDef>;
 
-const base: GameDef = { ...shared, points: { version: 1, of: () => 50 }, botch: () => false };
+const base: GameSpec = { ...shared, points: { version: 1, of: (share) => share.attempts ?? 0 } };
 
 const solve = (attempts: number, solved = true): Share => ({
   start: 0,
@@ -38,10 +38,9 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
     parse: () => [],
     points: { version: 1, of: (share) => (Number(share.raw) / config.max) * 100 },
     score: { label: "score", max: config.max, of: () => undefined },
-    botch: (share) => Number(share.raw) < config.max * 0.4,
   });
 
-const invalid: [string, Partial<GameDef>, string][] = [
+const invalid: [string, Partial<GameSpec>, string][] = [
   [
     "an epoch that is not a date",
     { puzzle: { kind: "numbered", epoch: "June 19" } },
@@ -62,28 +61,17 @@ const invalid: [string, Partial<GameDef>, string][] = [
 ];
 
 describe("defineGame", () => {
-  test("returns the definition it was given", () => {
-    expect(defineGame(base)).toEqual(base);
+  test("returns the definition it was given, with the botch rule added", () => {
+    expect(defineGame(base)).toMatchObject(base);
   });
 
-  test("a calibrated game gets points and botch from its score and direction", () => {
-    const game = defineGame({
-      ...shared,
-      points: { version: 2, average: 3, standardDeviation: 1 },
-    });
+  test("a botch is a fail or under 40 points, in every game", () => {
+    // This game's points are its attempts, to pick them directly.
+    const game = defineGame(base);
 
-    expect(game.points.version).toBe(2);
-    expect(game.points.of(solve(2))).toBe(90);
-    expect(game.points.of(solve(4))).toBe(60);
-    expect(game.botch(solve(5))).toBe(false); // 45 points
-    expect(game.botch(solve(6))).toBe(true); // 30 points
-    expect(game.botch(solve(3, false))).toBe(true);
-  });
-
-  test("rejects a standard deviation of 0", () => {
-    expect(() =>
-      defineGame({ ...shared, points: { version: 2, average: 3, standardDeviation: 0 } }),
-    ).toThrow("points.standardDeviation");
+    expect(game.botch(solve(40))).toBe(false);
+    expect(game.botch(solve(39))).toBe(true);
+    expect(game.botch(solve(100, false))).toBe(true);
   });
 
   test("accepts a dated game", () => {
@@ -116,7 +104,6 @@ describe("defineGame", () => {
         },
       ],
       points: { version: 1, of: (share) => 100 - (share.meta?.mistakes ?? 0) * 20 },
-      botch: (share) => !share.solved,
     });
     const [share] = game.parse("anything");
 
@@ -127,7 +114,7 @@ describe("defineGame", () => {
 
   test("a game with its own meta type can go in a list of games", () => {
     const typed = defineGame<{ mistakes: number }>({ ...base, parse: () => [] });
-    const list: GameDef[] = [base, typed];
+    const list: GameDef[] = [defineGame(base), typed];
 
     expect(list).toHaveLength(2);
   });

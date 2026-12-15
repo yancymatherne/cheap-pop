@@ -37,10 +37,10 @@ describe("revealed", () => {
       hints: 4,
       meta: { reveals: 7, category: "Animals & Nature" },
     });
-    expect(share && game.points.of(share)).toBeCloseTo(27.6, 1);
+    // Every reveal and hint used, still solved: 1 of 16.
+    expect(share && game.points.of(share)).toBe(6.25);
     expect(share && game.score.of(share)).toBe(15);
     expect(game).toMatchObject({ better: "lower", score: { label: "reveals + 2 × hints" } });
-    // An expensive solve: more than 2⅓ standard deviations worse than the group's average.
     expect(share && game.botch(share)).toBe(true);
   });
 
@@ -48,7 +48,7 @@ describe("revealed", () => {
     const [share] = parseFixture("perfect-link-same-line.txt").shares;
 
     expect(share).toMatchObject({ solved: true, perfect: true, hints: 0 });
-    expect(share && game.points.of(share)).toBeCloseTo(88.9, 1);
+    expect(share && game.points.of(share)).toBe(100);
   });
 
   test("a fail has no score, 0 points and is a botch", () => {

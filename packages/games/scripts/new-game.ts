@@ -43,7 +43,6 @@ export default defineGame({
   parse,
   points: { version: 1, of: () => 0 },
   score: { label: "score", of: () => undefined },
-  botch: () => false,
 });
 `;
 }

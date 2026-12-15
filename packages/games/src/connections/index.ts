@@ -1,10 +1,12 @@
 import { defineGame } from "../define";
+import { outOf } from "../points";
 import { parse, type ConnectionsMeta } from "./parse";
 
 /**
  * Lower is better: the game's number is mistakes, and a fail counts as the four mistakes
- * that ended it, so fails stay in the average and score as four mistakes (40 points).
- * Points and botch follow ADR-003. Perfect is a solve with no mistakes.
+ * that ended it, so fails stay in the average. Points are correct guesses out of guesses
+ * (ADR-004): no mistakes 100, then 80, 67, 57; a fail with two groups found 33. Perfect is
+ * a solve with no mistakes.
  */
 export default defineGame<ConnectionsMeta>({
   id: "connections",
@@ -14,6 +16,12 @@ export default defineGame<ConnectionsMeta>({
   puzzle: { kind: "numbered", epoch: "2023-06-12", epochNumber: 1 },
   better: "lower",
   parse,
-  points: { version: 2, average: 0.98, standardDeviation: 1.29 },
+  points: {
+    version: 3,
+    of: (share) => {
+      const groups = share.meta?.groupOrder.length ?? 0;
+      return outOf(groups, groups + (share.meta?.mistakes ?? 0));
+    },
+  },
   score: { label: "mistakes", of: (result) => result.meta?.mistakes },
 });
