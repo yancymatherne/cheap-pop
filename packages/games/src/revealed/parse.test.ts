@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -41,7 +46,7 @@ describe("revealed", () => {
     expect(share && game.points.of(share)).toBe(6.25);
     expect(share && game.score.of(share)).toBe(15);
     expect(game).toMatchObject({ better: "lower", score: { label: "reveals + 2 × hints" } });
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("a solve with no reveals or hints is perfect", () => {
@@ -58,7 +63,7 @@ describe("revealed", () => {
     expect(share?.hints).toBeUndefined();
     expect(share && game.score.of(share)).toBeUndefined();
     expect(share && game.points.of(share)).toBe(0);
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("takes the link on the result line or the next, and leaves comments out", () => {

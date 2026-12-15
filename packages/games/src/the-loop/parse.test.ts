@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -36,7 +41,7 @@ describe("the-loop", () => {
     });
     expect(share && game.points.of(share)).toBe(80);
     expect(share && game.score.of(share)).toBe(2);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
   });
 
   test("green circles are attempts left: five is first try, one is the fifth", () => {
@@ -55,7 +60,7 @@ describe("the-loop", () => {
     expect(share).toMatchObject({ raw: "not solved", solved: false, attempts: 5 });
     expect(share && game.points.of(share)).toBe(0);
     expect(share && game.score.of(share)).toBe(6);
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("the mark and the circles must agree, and there must be five", () => {

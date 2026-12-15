@@ -25,7 +25,6 @@ export interface ParsedShare {
   date: IsoDate;
   share: Share;
   points: number;
-  botch: boolean;
 }
 
 /** Two games claiming overlapping text in one message. Both shares are kept. */
@@ -101,7 +100,7 @@ export function parseMessages(
       }
     }
 
-    for (const { game, share, points, botch } of found) {
+    for (const { game, share, points } of found) {
       const postedAt = new Date(message.tsUtc);
       const placed = resolvePuzzle(game.puzzle, share.puzzle, postedAt);
       const reason = placed ? problem(placed.date, postedAt, points) : "no such puzzle";
@@ -123,7 +122,6 @@ export function parseMessages(
         date: placed.date,
         share,
         points,
-        botch,
       });
     }
   }

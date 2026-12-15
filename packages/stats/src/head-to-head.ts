@@ -1,8 +1,9 @@
 /**
  * Same-day head-to-head: every pair of players who played the same game's same puzzle.
  *
- * Within one game, points rank results the same way the game's own score does, so
- * comparing points works for every game: more points wins, equal points is a tie.
+ * More points wins, equal points is a tie. Within one game, points follow the game's own
+ * score, with one refinement: Connections fails all count as four mistakes, but points
+ * (ADR-004) credit the groups found, so finding two beats finding one.
  */
 import type { PlayerId, Result } from "@cheap-pop/core";
 

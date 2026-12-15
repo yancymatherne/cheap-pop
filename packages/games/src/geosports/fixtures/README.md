@@ -7,7 +7,7 @@ One message per file. The GeoSports lines (header, score, rounds, domain) are re
 | `plain.txt`                    | The usual four lines                                                          |
 | `full-month.txt`               | Month written in full; mostly 🏆 rounds; the highest score seen               |
 | `single-digit-day.txt`         | One-digit day                                                                 |
-| `lowest-score.txt`             | The lowest score seen, a botch                                                |
+| `lowest-score.txt`             | The lowest score seen (505), above the botch line                             |
 | `no-domain-comment.txt`        | Domain line replaced by a comment, which must not be part of the share        |
 | `no-domain-then-next-game.txt` | No domain, then another GeoGame                                               |
 | `no-rounds.txt`                | Rounds line replaced by text: score only                                      |

@@ -4,7 +4,7 @@
  * up; botches pull it down, as interceptions do.
  */
 import type { Result } from "@cheap-pop/core";
-import { BOTCH_UNDER } from "@cheap-pop/games";
+import { isBotch } from "@cheap-pop/games";
 
 /** Raised whenever a constant below changes, so old ratings are not compared with new. */
 export const RATING_VERSION = 1;
@@ -50,7 +50,7 @@ export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefi
     solve: clamp((share((result) => result.solved) - 0.86) * 17),
     points: clamp((pointsPerResult - 65) * 0.068),
     perfect: clamp(share((result) => result.perfect) * 7.5),
-    botch: clamp(MOST - share((result) => !result.solved || result.points < BOTCH_UNDER) * 28.5),
+    botch: clamp(MOST - share(isBotch) * 28.5),
   };
   const sum = components.solve + components.points + components.perfect + components.botch;
   return { rating: (sum / 6) * 100, components };

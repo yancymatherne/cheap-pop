@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -34,13 +39,13 @@ describe("krillion", () => {
     expect(share && game.points.of(share)).toBeCloseTo(37.9, 1);
     expect(share && game.score.of(share)).toBe(265);
     // 265 of 700 is under 40 points: the group's typical Krillion is a botch.
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("under 40 points is a botch", () => {
     const [share] = parseFixture("lowest-no-blank-comment-under.txt").shares;
 
-    expect(share && game.botch(share)).toBe(true);
+    expect(share && botch(share)).toBe(true);
   });
 
   test("refuses a total over 700, and a tier line that is not seven emoji", () => {

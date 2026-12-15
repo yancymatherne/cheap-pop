@@ -6,7 +6,7 @@ One message per file. The MapTap lines (header, rounds, final score) are real sh
 | -------------------------------- | --------------------------------------------------------------- |
 | `plain.txt`                      | A typical share                                                 |
 | `highest-score.txt`              | The highest score seen (991), then a comment                    |
-| `lowest-score.txt`               | The lowest score seen (559): a botch                            |
+| `lowest-score.txt`               | The lowest score seen (559), above the botch line               |
 | `no-final.txt`                   | No final score line: the score is worked out from the rounds    |
 | `no-final-comment-next-line.txt` | No final score line, a comment where it would be                |
 | `comment-same-line.txt`          | A comment on the final score line                               |

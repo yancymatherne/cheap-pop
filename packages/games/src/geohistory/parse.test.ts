@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
+import { isBotch } from "../points";
 import game from ".";
+
+/** Whether a share is a botch once scored, as ingest and the rating see it. */
+const botch = (share: Parameters<typeof game.points.of>[0]) =>
+  isBotch({ solved: share.solved, points: game.points.of(share) });
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));
@@ -33,9 +38,9 @@ describe("geohistory", () => {
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("📜📜🟢🟡🟢");
     expect(share && game.points.of(share)).toBeCloseTo(92.2, 1);
-    expect(share && game.botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(false);
     // The group's lowest score is still over 40 points.
-    expect(game.botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
+    expect(botch(parseFixture("lowest-score.txt").shares[0]!)).toBe(false);
   });
 
   test("keeps the score when the rounds line is replaced by text", () => {
