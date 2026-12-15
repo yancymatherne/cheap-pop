@@ -43,10 +43,10 @@ Modeled directly on the NFL passer rating. A **day is a game** and **each result
 | INT % (inverted) | Botch % (inverted) | (fails + bottom-tier results) ÷ results |
 
 - Each component is scaled with a fixed offset and multiplier and **clamped to 0–2.375**. Rating = (sum of the four ÷ 6) × 100, so a perfect rating is **158.3**.
-- Offsets and multipliers are chosen so a typical player scores about 1.0 per component, as the NFL formula was designed. They are versioned constants.
+- Offsets and multipliers are chosen so a typical player scores about 1.0 per component, as the NFL formula was designed. They are versioned constants, decided in [ADR-005](../adr/005-puzzler-rating-constants.md): solve (s − 86%) × 17, points (p − 65) × 0.068, perfect × 7.5, botch 2.375 − b × 28.5, so 158.3 is reachable.
 - **Botch** = a fail or a bottom-tier result (e.g. 6/6, very slow time). "Fail %" was rejected because it is just 100 − solve %.
 - Skill only. **Breadth and activity are not in the rating**; games played, active days and breadth get their own leaderboards. Win rate stays in head-to-head and the belt.
-- **Qualifying:** leaderboards require a minimum number of results in the span, like the NFL's minimum attempts.
+- **Qualifying:** no minimum for now ([ADR-005](../adr/005-puzzler-rating-constants.md)): with five players, everyone is ranked, with their number of results shown. A minimum, like the NFL's minimum attempts, can come later if small samples become a problem.
 
 Elo was considered and dropped: a black box to the friends and slow to settle.
 
@@ -58,7 +58,7 @@ A grid of **category × period**.
 - **Calendar periods, not rolling windows:** a week runs **Monday to Sunday**, a month is the calendar month, a year the calendar year. Rolling windows were rejected because they never close, so nobody can win one, and week-based badges ("Undisputed", "Cutting a Promo") need fixed weeks. Puzzle dates are plain dates, so no time zone is involved.
 - **Weeks are keyed by their Monday's date and labeled by date range** ("Dec 28 – Jan 3"), never by ISO week number, which mislabels weeks around New Year (Dec 28, 2026 – Jan 3, 2027 is ISO week 53 of 2026). A week that spans New Year is one week, read from both years' files.
 - **Categories:** Puzzler Rating, total points, games played, days active, wins, solve rate, longest streak, plus one board per game.
-- **Minimum results** to qualify on skill boards (e.g. 10 per week), like minimum attempts for passers. Ratios, not sums, so sporadic players can compete.
+- **No minimum results** for now: everyone is ranked, with their number of results shown. Ratios, not sums, so sporadic players can compete.
 
 ## The title belt
 
