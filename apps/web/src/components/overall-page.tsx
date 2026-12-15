@@ -1,7 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { coreMetrics, headToHead, puzzlerRating, type PairRecord } from "@cheap-pop/stats";
+import {
+  coreMetrics,
+  headToHead,
+  inPeriod,
+  latestDate,
+  periodKey,
+  periodLabel,
+  puzzlerRating,
+  ranks,
+  type PairRecord,
+  type Period,
+} from "@cheap-pop/stats";
+import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data/use-data";
 import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
 
@@ -18,21 +31,32 @@ const oneDecimal = (value: number) =>
 // Head-to-head wins are whole or end in a half: show the half only when there is one.
 const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
+const PERIODS: { period: Period; name: string }[] = [
+  { period: "week", name: "Week" },
+  { period: "month", name: "Month" },
+  { period: "all", name: "All time" },
+];
+
 /**
- * The Overall page: how the group compares across every game. Core metrics and same-day
- * head-to-head; the Puzzler Rating and leaderboards join them in M3.
+ * The Overall page: how the group compares across every game, in the latest week, the
+ * latest month or all time. Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
 export function OverallPage() {
+  const [period, setPeriod] = useState<Period>("all");
   const state = useData(loadSiteData);
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
-  const { manifest, results } = state.data;
+  const { manifest } = state.data;
+  const latest = latestDate(state.data.results);
+  const results = inPeriod(state.data.results, period, latest);
+  const label = periodLabel(period, periodKey(period, latest));
   const players = new Map(manifest.players.map((player) => [player.id, player]));
   const pairs = headToHead(results)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
-  const metrics = coreMetrics(results).toSorted((a, b) => b.totalPoints - a.totalPoints);
+  const metrics = coreMetrics(results, latest).toSorted((a, b) => b.totalPoints - a.totalPoints);
+  const places = ranks(metrics.map((row) => row.totalPoints));
   const ratings = new Map(
     [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => [
       player,
@@ -47,25 +71,48 @@ export function OverallPage() {
         <p className="text-sm text-muted-foreground">Everyone, across every game.</p>
       </header>
 
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xl font-semibold" aria-live="polite">
+          {label}
+        </p>
+        <fieldset className="flex gap-2">
+          <legend className="sr-only">Period</legend>
+          {PERIODS.map((option) => (
+            <Button
+              key={option.period}
+              size="sm"
+              variant={option.period === period ? "default" : "outline"}
+              aria-pressed={option.period === period}
+              onClick={() => setPeriod(option.period)}
+            >
+              {option.name}
+            </Button>
+          ))}
+        </fieldset>
+      </div>
+
       <section aria-labelledby="players-heading">
         <h2 id="players-heading" className="text-lg font-semibold">
           Players
         </h2>
         <p className="text-sm text-muted-foreground">
-          All time, every game. Points are each result&apos;s score out of the best possible, added
-          up. The rating is passer rating for puzzles: solves, points per result and perfects push
-          it up, and botches (a fail or under 40 points) pull it down; 158.3 is the best.
-          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A streak
-          is days in a row with a result, still current if it reaches the latest day or the day
-          before.
+          Every game, ranked by points. Points are each result&apos;s score out of the best
+          possible, added up. The rating is passer rating for puzzles: solves, points per result and
+          perfects push it up, and botches (a fail or under 40 points) pull it down; 158.3 is the
+          best. Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A
+          streak is days in a row with a result, still current if it reaches the latest day or the
+          day before.
         </p>
         <table className="mt-3 w-full text-sm">
           <thead className="text-left text-muted-foreground">
             <tr className="border-b">
+              <th scope="col" className="w-6 py-2 sm:w-8 font-normal">
+                #
+              </th>
               <th scope="col" className="w-full py-2 font-normal">
                 Player
               </th>
-              <th scope="col" className="py-2 pl-3 text-right font-normal">
+              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
                 Played
               </th>
               <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
@@ -74,10 +121,10 @@ export function OverallPage() {
               <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
                 Solved
               </th>
-              <th scope="col" className="py-2 pl-3 text-right font-normal">
+              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
                 Points
               </th>
-              <th scope="col" className="py-2 pl-3 text-right font-normal">
+              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
                 Rating
               </th>
               <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
@@ -92,22 +139,23 @@ export function OverallPage() {
             </tr>
           </thead>
           <tbody>
-            {metrics.map((row) => (
+            {metrics.map((row, index) => (
               <tr key={row.player} className="border-b last:border-0">
+                <td className="py-2 pr-2 text-muted-foreground tabular-nums">{places[index]}</td>
                 <td className="w-full max-w-0 py-2 font-medium">
                   <PlayerName player={players.get(row.player)} />
                 </td>
-                <td className="py-2 pl-3 text-right tabular-nums">{row.played}</td>
+                <td className="py-2 pl-2 text-right sm:pl-3 tabular-nums">{row.played}</td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
                   {row.activeDays}
                 </td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
                   {percent(row.solveRate)}
                 </td>
-                <td className="py-2 pl-3 text-right font-semibold tabular-nums">
+                <td className="py-2 pl-2 text-right sm:pl-3 font-semibold tabular-nums">
                   {whole(row.totalPoints)}
                 </td>
-                <td className="py-2 pl-3 text-right font-semibold tabular-nums">
+                <td className="py-2 pl-2 text-right sm:pl-3 font-semibold tabular-nums">
                   {oneDecimal(ratings.get(row.player) ?? 0)}
                 </td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
@@ -130,7 +178,7 @@ export function OverallPage() {
           Head-to-head
         </h2>
         <p className="text-sm text-muted-foreground">
-          Every time two players did the same puzzle, all time. More points wins.
+          Every time two players did the same puzzle. More points wins.
         </p>
         {pairs.length === 0 ? (
           <div className="mt-3">
