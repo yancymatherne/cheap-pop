@@ -8,7 +8,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import type { GameId, IsoDate } from "@cheap-pop/core";
+import { Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
 import { games, resolvePuzzle, type GameDef, type Share } from "@cheap-pop/games";
 import type { StoredMessage } from "../store/store";
 import { findShares } from "./shares";
@@ -48,18 +48,17 @@ export interface Unplaced {
 /** How far a puzzle's day may be from the day it was posted: a day ahead, 180 days back. */
 const DAYS_AHEAD = 1;
 const DAYS_BEHIND = 180;
-const DAY_MS = 86_400_000;
 
 /** Why a placed share cannot be published, or null when it can. */
 function problem(
   date: IsoDate,
-  postedAt: Date,
+  postedAt: Temporal.Instant,
   points: number,
 ): Exclude<Unplaced["reason"], "no such puzzle"> | null {
   if (!(points >= 0 && points <= 100)) return "points out of range";
   const postDay = resolvePuzzle({ kind: "dated" }, { posted: true }, postedAt)?.date;
   if (!postDay) return "far from the post date";
-  const days = (Date.parse(date) - Date.parse(postDay)) / DAY_MS;
+  const days = Temporal.PlainDate.from(postDay).until(date).days;
   return days > DAYS_AHEAD || days < -DAYS_BEHIND ? "far from the post date" : null;
 }
 
@@ -101,7 +100,7 @@ export function parseMessages(
     }
 
     for (const { game, share, points } of found) {
-      const postedAt = new Date(message.tsUtc);
+      const postedAt = Temporal.Instant.from(message.tsUtc);
       const placed = resolvePuzzle(game.puzzle, share.puzzle, postedAt);
       const reason = placed ? problem(placed.date, postedAt, points) : "no such puzzle";
       if (!placed || reason) {

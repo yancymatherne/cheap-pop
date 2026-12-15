@@ -10,7 +10,7 @@
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { LEADERBOARD_TIME_ZONE, type ChatDay, type Player, type Result } from "@cheap-pop/core";
+import { dayOf, type ChatDay, type Player, type Result } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import {
   SCHEMA_VERSION,
@@ -75,11 +75,6 @@ function toPlayer(player: AliasPlayer, index: number): Player {
     ...(zone ? { tz: zone } : {}),
     ...(player.mergedInto ? { mergedInto: player.mergedInto } : {}),
   };
-}
-
-/** A UTC minute (`2026-12-08T14:05Z`) as a date in a zone. */
-function localDate(tsUtc: string, timeZone: string): string {
-  return Temporal.Instant.from(tsUtc).toZonedDateTimeISO(timeZone).toPlainDate().toString();
 }
 
 const yearsOf = (files: Map<number, unknown>) => [...files.keys()].toSorted((a, b) => a - b);
@@ -152,7 +147,7 @@ export function buildData(input: BuildInput): DataFiles {
     }
     if (!chat && message.kind !== "media") continue;
 
-    const date = localDate(message.tsUtc, LEADERBOARD_TIME_ZONE);
+    const date = dayOf(message.tsUtc);
     const key = `${date}|${player}`;
     const day = days.get(key) ?? { date, player, messages: 0, media: 0 };
     if (message.kind === "media") day.media += message.occurrences;

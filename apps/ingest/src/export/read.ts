@@ -8,6 +8,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
+import { Temporal } from "@cheap-pop/core";
 
 /** The order of the numbers in a file's dates. */
 export type DateOrder = "DMY" | "MDY" | "YMD";
@@ -116,17 +117,20 @@ function toYmd(parts: RawStamp["parts"], order: DateOrder): [number, number, num
 }
 
 function isRealDate(year: number, month: number, day: number): boolean {
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-  );
+  try {
+    Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** A sortable number for a timestamp read with the given order, or `null` if that makes no real date. */
 function ordinal(stamp: RawStamp, order: DateOrder): number | null {
   const [year, month, day] = toYmd(stamp.parts, order);
   if (year < 2009 || year > 2100 || !isRealDate(year, month, day)) return null;
-  return Date.UTC(year, month - 1, day, stamp.hour, stamp.minute);
+  // YYYYMMDDhhmm as a number: later stamps are larger.
+  return (((year * 100 + month) * 100 + day) * 100 + stamp.hour) * 100 + stamp.minute;
 }
 
 /**

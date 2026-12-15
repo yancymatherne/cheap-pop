@@ -10,6 +10,7 @@
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { Temporal } from "@cheap-pop/core";
 import type { ExportMessage, ExportRead } from "../export/read";
 import { resolveStorePath } from "./path";
 
@@ -91,7 +92,11 @@ export class Store {
    * @param file - The export's file name, recorded for reference.
    * @param importedAt - When the import happened; defaults to now.
    */
-  importExport(file: string, read: ExportRead, importedAt: Date = new Date()): ImportSummary {
+  importExport(
+    file: string,
+    read: ExportRead,
+    importedAt: Temporal.Instant = Temporal.Now.instant(),
+  ): ImportSummary {
     const counts = new Map<string, { message: ExportMessage; occurrences: number }>();
     for (const message of read.messages) {
       const key = JSON.stringify([message.tsUtc, message.sender, message.kind, message.text]);
@@ -124,7 +129,7 @@ export class Store {
           read.dateOrder,
           read.timeZone,
           read.messages.length,
-          importedAt.toISOString(),
+          importedAt.toString({ fractionalSecondDigits: 3 }),
         ).lastInsertRowid,
       );
 

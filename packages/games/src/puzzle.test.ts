@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
+import { Temporal } from "@cheap-pop/core";
 import { inferYear, isIsoDate, resolvePuzzle, type PuzzleIdentity } from "./puzzle";
 
-const at = (iso: string) => new Date(iso);
+const at = (iso: string) => Temporal.Instant.from(iso);
 
 describe("numbered puzzles", () => {
   const wordle: PuzzleIdentity = { kind: "numbered", epoch: "2021-06-19" };
@@ -108,12 +109,12 @@ describe("a share that names no date", () => {
   const dated: PuzzleIdentity = { kind: "dated" };
 
   test("counts for the day it was posted, in the leaderboard's zone (Pacific)", () => {
-    expect(resolvePuzzle(dated, { posted: true }, new Date("2026-10-19T18:00Z"))).toEqual({
+    expect(resolvePuzzle(dated, { posted: true }, at("2026-10-19T18:00Z"))).toEqual({
       puzzle: "2026-10-19",
       date: "2026-10-19",
     });
     // 1am UTC on the 20th is still the evening of the 19th in Pacific time.
-    expect(resolvePuzzle(dated, { posted: true }, new Date("2026-10-20T01:00Z"))?.date).toBe(
+    expect(resolvePuzzle(dated, { posted: true }, at("2026-10-20T01:00Z"))?.date).toBe(
       "2026-10-19",
     );
   });
@@ -121,7 +122,7 @@ describe("a share that names no date", () => {
   test("does not resolve for a numbered game", () => {
     const numbered: PuzzleIdentity = { kind: "numbered", epoch: "2021-06-19" };
 
-    expect(resolvePuzzle(numbered, { posted: true }, new Date("2026-10-19T18:00Z"))).toBeNull();
+    expect(resolvePuzzle(numbered, { posted: true }, at("2026-10-19T18:00Z"))).toBeNull();
   });
 });
 

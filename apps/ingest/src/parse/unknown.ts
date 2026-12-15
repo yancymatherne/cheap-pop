@@ -7,7 +7,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { LEADERBOARD_TIME_ZONE } from "@cheap-pop/core";
+import { dayOf } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import { PATTERN_RULES, nameRule } from "../leak/patterns";
 import { findShares } from "./shares";
@@ -147,10 +147,7 @@ export function unknownScores(
   const groups = new Map<string, { count: number; senders: Set<string>; days: string[] }>();
 
   for (const message of messages) {
-    const day = Temporal.Instant.from(message.tsUtc)
-      .toZonedDateTimeISO(LEADERBOARD_TIME_ZONE)
-      .toPlainDate()
-      .toString();
+    const day = dayOf(message.tsUtc);
     for (const first of leftover(message.text, gameList).flatMap(shareLabels)) {
       const label = labelOf(first, redact);
       const group = groups.get(label) ?? { count: 0, senders: new Set(), days: [] };

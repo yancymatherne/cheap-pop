@@ -3,18 +3,13 @@
  * Sunday and is keyed by its Monday, never by ISO week number, so a week spanning New Year is
  * one week. Puzzle dates are plain dates, so no time zone is involved.
  */
+import { Temporal } from "@cheap-pop/core";
 
 export type Period = "week" | "month" | "all";
 
-const DAY = 86_400_000;
-const at = (date: string) => new Date(`${date}T00:00:00Z`);
-const iso = (time: Date) => time.toISOString().slice(0, 10);
-const short = (time: Date, withMonth: boolean) =>
-  time.toLocaleDateString("en-US", {
-    ...(withMonth && { month: "short" }),
-    day: "numeric",
-    timeZone: "UTC",
-  });
+const day = (date: string) => Temporal.PlainDate.from(date);
+const short = (date: Temporal.PlainDate, withMonth: boolean) =>
+  date.toLocaleString("en-US", { ...(withMonth && { month: "short" }), day: "numeric" });
 
 /**
  * The latest puzzle date in the results: where the data ends, which the latest week and month
@@ -27,21 +22,18 @@ export const latestDate = (results: readonly { date: string }[]): string =>
 export function periodKey(period: Period, date: string): string {
   if (period === "all") return "all";
   if (period === "month") return `${date.slice(0, 7)}-01`;
-  const day = at(date);
-  // getUTCDay is 0 on Sunday; days since Monday.
-  const sinceMonday = (day.getUTCDay() + 6) % 7;
-  return iso(new Date(day.getTime() - sinceMonday * DAY));
+  const plain = day(date);
+  // dayOfWeek is 1 on Monday.
+  return plain.subtract({ days: plain.dayOfWeek - 1 }).toString();
 }
 
 /** A period's label from its key: "Dec 28 – Jan 3", "December 2026", "All time". */
 export function periodLabel(period: Period, key: string): string {
   if (period === "all") return "All time";
-  const start = at(key);
-  if (period === "month") {
-    return start.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-  }
-  const end = new Date(start.getTime() + 6 * DAY);
-  return `${short(start, true)} – ${short(end, end.getUTCMonth() !== start.getUTCMonth())}`;
+  const start = day(key);
+  if (period === "month") return start.toLocaleString("en-US", { month: "long", year: "numeric" });
+  const end = start.add({ days: 6 });
+  return `${short(start, true)} – ${short(end, end.month !== start.month)}`;
 }
 
 /**
@@ -50,10 +42,9 @@ export function periodLabel(period: Period, key: string): string {
  */
 export function previousPeriod(period: Period, key: string): string | undefined {
   if (period === "all") return undefined;
-  if (period === "week") return iso(new Date(at(key).getTime() - 7 * DAY));
-  const start = at(key);
-  start.setUTCMonth(start.getUTCMonth() - 1);
-  return iso(start);
+  return day(key)
+    .subtract(period === "week" ? { weeks: 1 } : { months: 1 })
+    .toString();
 }
 
 /** The results in the same period as `date`, such as the latest week. */

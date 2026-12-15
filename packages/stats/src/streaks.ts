@@ -5,10 +5,10 @@
  * with a result in that game, which is the same function on that game's results.
  */
 
-const DAY_MS = 86_400_000;
+import { Temporal } from "@cheap-pop/core";
 
 /** A `YYYY-MM-DD` date as a day count, so consecutive dates differ by exactly 1. */
-const dayNumber = (date: string): number => Date.parse(`${date}T00:00:00Z`) / DAY_MS;
+const dayNumber = (date: string): number => Temporal.PlainDate.from(date).since("1970-01-01").days;
 
 /** A player's streaks, in days. */
 export interface Streaks {
