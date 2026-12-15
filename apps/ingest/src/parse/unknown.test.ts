@@ -8,7 +8,6 @@ import { unknownScores, type ReportMessage } from "./unknown";
 const EXPORT = join(import.meta.dirname, "..", "fixtures", "exports", "unknown-games.txt");
 const messages = readExport(readFileSync(EXPORT, "utf8"), {
   timeZone: "America/Los_Angeles",
-  dateOrder: "MDY",
 }).messages;
 
 /** One message per day, from different senders, at 9am Pacific. */

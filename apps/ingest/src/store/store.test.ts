@@ -10,7 +10,7 @@ import { openMemoryStore, openStore } from "./store";
 const fixture = (name: string) =>
   readFileSync(join(import.meta.dirname, "../fixtures/exports", name), "utf8");
 const android = () => readExport(fixture("android-us.txt"), { timeZone: "America/Los_Angeles" });
-const ios = () => readExport(fixture("ios-uk.txt"), { timeZone: "Europe/London" });
+const later = () => readExport(fixture("android-later.txt"), { timeZone: "America/Los_Angeles" });
 const lines = (...texts: string[]): ExportRead =>
   readExport(texts.map((text) => `12/13/26, 9:14 AM - Dave: ${text}`).join("\n"), {
     timeZone: "UTC",
@@ -52,9 +52,9 @@ describe("importing", () => {
     const store = openMemoryStore();
     store.importExport("android-us.txt", android());
 
-    const summary = store.importExport("ios-uk.txt", ios());
+    const summary = store.importExport("android-later.txt", later());
 
-    // The iPhone export repeats six messages and has two later ones.
+    // The later export repeats six messages and has two newer ones.
     expect(summary).toMatchObject({ read: 8, added: 2, alreadyStored: 6 });
     expect(store.messages().at(-1)?.text).toBe("ok that one was hard");
   });
@@ -62,9 +62,9 @@ describe("importing", () => {
   test("the order of imports does not change the result", () => {
     const first = openMemoryStore();
     first.importExport("a", android());
-    first.importExport("b", ios());
+    first.importExport("b", later());
     const second = openMemoryStore();
-    second.importExport("b", ios());
+    second.importExport("b", later());
     second.importExport("a", android());
     const content = (store: typeof first) =>
       store.messages().map(({ id: _id, ...message }) => message);
@@ -105,13 +105,12 @@ describe("importing", () => {
   test("records each import", () => {
     const store = openMemoryStore();
     store.importExport("android-us.txt", android(), Temporal.Instant.from("2026-12-14T10:00:00Z"));
-    store.importExport("ios-uk.txt", ios(), Temporal.Instant.from("2026-12-15T10:00:00Z"));
+    store.importExport("android-later.txt", later(), Temporal.Instant.from("2026-12-15T10:00:00Z"));
 
     expect(store.imports()).toEqual([
       {
         id: 1,
         file: "android-us.txt",
-        dateOrder: "MDY",
         timeZone: "America/Los_Angeles",
         messageCount: 11,
         addedCount: 11,
@@ -119,9 +118,8 @@ describe("importing", () => {
       },
       {
         id: 2,
-        file: "ios-uk.txt",
-        dateOrder: "DMY",
-        timeZone: "Europe/London",
+        file: "android-later.txt",
+        timeZone: "America/Los_Angeles",
         messageCount: 8,
         addedCount: 2,
         importedAt: "2026-12-15T10:00:00.000Z",

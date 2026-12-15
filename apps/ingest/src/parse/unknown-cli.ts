@@ -2,25 +2,23 @@
  * Prints the unknown-score report ("Falls Count Anywhere") for a WhatsApp export: games
  * the group posts that no parser reads yet, most posted first. Prints only; writes nothing.
  *
- *   pnpm unknown-scores <export.txt> [--tz <IANA zone>] [--order DMY|MDY|YMD]
+ *   pnpm unknown-scores <export.txt> [--tz <IANA zone>]
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { ExportFormatError, readExport, type DateOrder } from "../export/read";
+import { ExportFormatError, readExport } from "../export/read";
 import { privateNames } from "../leak/scan";
 import { MIN_COUNT, MIN_DAYS, unknownScores } from "./unknown";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { tz: { type: "string" }, order: { type: "string" } },
+  options: { tz: { type: "string" } },
 });
 const [file] = positionals;
-const ORDERS: DateOrder[] = ["DMY", "MDY", "YMD"];
-const order = ORDERS.find((known) => known === values.order?.toUpperCase());
 
-if (!file || (values.order !== undefined && !order)) {
-  console.error("Usage: pnpm unknown-scores <export.txt> [--tz <IANA zone>] [--order DMY|MDY|YMD]");
+if (!file) {
+  console.error("Usage: pnpm unknown-scores <export.txt> [--tz <IANA zone>]");
   process.exit(2);
 }
 
@@ -35,7 +33,6 @@ try {
   const { messages } = readExport(readFileSync(path, "utf8"), {
     // Export timestamps are in the exporting phone's zone; assume this computer's unless told.
     timeZone: values.tz ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-    ...(order ? { dateOrder: order } : {}),
   });
   const text = messages.filter((message) => message.kind === "text");
   const names = [

@@ -1,5 +1,5 @@
 export { ExportFormatError, cleanText, readExport } from "./export/read";
-export type { DateOrder, ExportMessage, ExportRead, ReadOptions } from "./export/read";
+export type { ExportMessage, ExportRead, ReadOptions } from "./export/read";
 export {
   HOME_ENV,
   StoreLocationError,

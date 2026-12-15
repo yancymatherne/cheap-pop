@@ -6,17 +6,12 @@ import { ExportFormatError, cleanText, readExport } from "./read";
 const fixture = (name: string) =>
   readFileSync(join(import.meta.dirname, "../fixtures/exports", name), "utf8");
 const LA = { timeZone: "America/Los_Angeles" };
-const LONDON = { timeZone: "Europe/London" };
 const UTC = { timeZone: "UTC" };
 
 const GEOSPORTS = "GeoSports · Dec 5th\n693 / 1,000\n🟢🟡🟢🔴🟡\nwww.geosports.app";
 
 describe("Android export, US English", () => {
   const read = readExport(fixture("android-us.txt"), LA);
-
-  test("detects month-first dates", () => {
-    expect(read.dateOrder).toBe("MDY");
-  });
 
   test("separates messages from WhatsApp's own lines", () => {
     expect(read.messages).toHaveLength(11);
@@ -75,95 +70,26 @@ describe("Android export, US English", () => {
   });
 });
 
-describe("iPhone export, UK English", () => {
-  const read = readExport(fixture("ios-uk.txt"), LONDON);
-
-  test("detects day-first dates", () => {
-    expect(read.dateOrder).toBe("DMY");
-  });
-
-  test("drops the notice written under the group's name", () => {
-    expect(read.systemLines).toBe(1);
-    expect(read.messages.map((message) => message.sender)).not.toContain("Puzzle Pals");
-  });
-
-  test("reads bracketed timestamps, dropping seconds", () => {
-    expect(read.messages[0]?.tsUtc).toBe("2026-12-05T18:01Z");
-    expect(read.messages).toHaveLength(8);
-  });
-
-  test("handles CRLF line ends and direction marks", () => {
-    expect(
-      read.messages[0]?.text.startsWith("GeoHistory · Dec 5th\n967 / 1,000\n📜🟢🟢🟢🟢\n"),
-    ).toBe(true);
-    expect(read.messages.every((message) => !/[\r‎]/.test(message.text + message.sender))).toBe(
-      true,
-    );
-  });
-
-  test("marks a line that starts with a direction mark as media", () => {
-    expect(read.messages[4]).toEqual({
-      tsUtc: "2026-12-13T15:06Z",
-      sender: "Priya",
-      kind: "media",
-      text: "",
-    });
-  });
-});
-
-describe("the two exports describe the same chat", () => {
+describe("a later export of the same chat", () => {
   test("messages in both come out identical", () => {
-    const android = readExport(fixture("android-us.txt"), LA).messages;
-    const ios = readExport(fixture("ios-uk.txt"), LONDON).messages;
+    const first = readExport(fixture("android-us.txt"), LA).messages;
+    const later = readExport(fixture("android-later.txt"), LA).messages;
 
-    expect(ios.slice(0, 6)).toEqual(android.slice(5));
+    expect(later).toHaveLength(8);
+    expect(later.slice(0, 6)).toEqual(first.slice(5));
   });
 });
 
-describe("other layouts", () => {
-  test("dots and a 24-hour clock", () => {
-    const read = readExport(
-      "05.12.26, 09:14 - Dave: hallo\n13.12.26, 23:02 - Mel: <Medien ausgeschlossen>",
-      UTC,
-    );
-
-    expect(read.dateOrder).toBe("DMY");
-    expect(read.messages).toEqual([
-      { tsUtc: "2026-12-05T09:14Z", sender: "Dave", kind: "text", text: "hallo" },
-      { tsUtc: "2026-12-13T23:02Z", sender: "Mel", kind: "media", text: "" },
-    ]);
-  });
-
-  test("year-first dates", () => {
-    const read = readExport("2026-12-05, 09:14 - Dave: hi", UTC);
-
-    expect(read.dateOrder).toBe("YMD");
-    expect(read.messages[0]?.tsUtc).toBe("2026-12-05T09:14Z");
-  });
-
+describe("the layout", () => {
   test.each([
     ["12:05 AM", "00:05"],
     ["12:05 PM", "12:05"],
-    ["1:05 a.m.", "01:05"],
-    ["11:59 p. m.", "23:59"],
-    ["9:14 PM", "21:14"],
-    ["9:14pm", "21:14"],
+    ["11:59 PM", "23:59"],
+    ["9:14\u202FPM", "21:14"],
   ])("12-hour time %s", (written, expected) => {
     const read = readExport(`12/13/26, ${written} - Dave: hi`, UTC);
 
     expect(read.messages[0]?.tsUtc).toBe(`2026-12-13T${expected}Z`);
-  });
-
-  test("iOS attachment types and file attachments", () => {
-    const lines = ["GIF omitted", "sticker omitted", "<attached: 00000012-PHOTO.jpg>"].map(
-      (text, n) => `[13/12/2026, 10:0${n}:00] Sam: ‎${text}`,
-    );
-
-    expect(readExport(lines.join("\n"), UTC).messages.map((message) => message.kind)).toEqual([
-      "media",
-      "media",
-      "media",
-    ]);
   });
 
   test("a sender shown as a number wrapped in direction marks", () => {
@@ -201,48 +127,21 @@ describe("other layouts", () => {
   });
 });
 
-describe("date order", () => {
-  test("a month above 12 settles it", () => {
-    expect(readExport("5/12/26, 09:14 - Dave: a\n5/13/26, 09:14 - Dave: b", UTC).dateOrder).toBe(
-      "MDY",
-    );
-    expect(readExport("12/5/26, 09:14 - Dave: a\n13/5/26, 09:14 - Dave: b", UTC).dateOrder).toBe(
-      "DMY",
-    );
+describe("other layouts stop the import", () => {
+  test.each([
+    ["an iPhone export", "[05/12/2026, 09:14:32] Dave: hi"],
+    ["a 24-hour clock", "12/5/26, 09:14 - Dave: hi"],
+    ["a four-digit year", "12/5/2026, 9:14 AM - Dave: hi"],
+  ])("%s", (_what, line) => {
+    expect(() => readExport(line, UTC)).toThrow(ExportFormatError);
   });
 
-  test("otherwise the order in which time never runs backwards wins", () => {
-    // Month-first: Jan 12 then Feb 1. Day-first would be Dec 1 then Jan 2 of the same year.
-    const read = readExport("1/12/26, 09:14 - Dave: a\n2/1/26, 09:14 - Dave: b", UTC);
-
-    expect(read.dateOrder).toBe("MDY");
-    expect(read.messages.map((message) => message.tsUtc)).toEqual([
-      "2026-01-12T09:14Z",
-      "2026-02-01T09:14Z",
-    ]);
-  });
-
-  test("a file that reads both ways is an error, not a guess", () => {
-    const ambiguous = "5/6/26, 09:14 - Dave: a\n5/7/26, 09:14 - Dave: b";
-
-    expect(() => readExport(ambiguous, UTC)).toThrow(ExportFormatError);
-    expect(() => readExport(ambiguous, UTC)).toThrow("day-first or month-first");
-  });
-
-  test("an ambiguous file can be read by stating the order", () => {
-    const ambiguous = "5/6/26, 09:14 - Dave: a";
-
-    expect(readExport(ambiguous, { ...UTC, dateOrder: "MDY" }).messages[0]?.tsUtc).toBe(
-      "2026-05-06T09:14Z",
+  test("a timestamp that is not a real date or time", () => {
+    expect(() => readExport("13/5/26, 9:14 AM - Dave: hi", UTC)).toThrow(
+      "not a real date and time",
     );
-    expect(readExport(ambiguous, { ...UTC, dateOrder: "DMY" }).messages[0]?.tsUtc).toBe(
-      "2026-06-05T09:14Z",
-    );
-  });
-
-  test("a stated order that makes an impossible date is an error", () => {
-    expect(() => readExport("5/13/26, 09:14 - Dave: a", { ...UTC, dateOrder: "DMY" })).toThrow(
-      "not valid when read as DMY",
+    expect(() => readExport("12/5/26, 13:14 PM - Dave: hi", UTC)).toThrow(
+      "not a real date and time",
     );
   });
 });
@@ -285,7 +184,7 @@ describe("time zones", () => {
 describe("files that are not exports", () => {
   test("ordinary text", () => {
     expect(() => readExport("Dear diary,\ntoday was fine.", UTC)).toThrow(
-      "does not look like a WhatsApp chat export",
+      "does not look like an export",
     );
   });
 

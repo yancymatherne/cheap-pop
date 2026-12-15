@@ -212,6 +212,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   CH110["CH-110<br/>One way to handle dates"]
+  CH112["CH-112<br/>Read one export format"]
   CH048["CH-048<br/>Theme tokens, player colors and dark mode"]
   CH049["CH-049<br/>Colorblind-friendly toggle and palette check"]
   CH050["CH-050<br/>Avatar component with champion belt"]
@@ -225,6 +226,7 @@ flowchart TD
   CH056["CH-056<br/>The Card screen"]
   CH057["CH-057<br/>Accessibility and responsive pass"]
   CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
+  CH110 --> CH112
   CH006 --> CH048
   CH048 --> CH049
   CH003 --> CH049

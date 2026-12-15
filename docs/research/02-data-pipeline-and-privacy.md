@@ -11,13 +11,13 @@
 
 ## Export format notes
 
-- Each line looks like `12/5/26, 9:14 AM - Sender: text`, but the **date format depends on the exporting phone's language/region settings**.
+- Each line looks like `12/5/26, 9:14 AM - Sender: text`, with a narrow no-break space before AM/PM. The **date format depends on the exporting phone's language/region settings**; one person exports, from an Android phone in US English, so the reader takes only that layout.
 - Messages can span **multiple lines**.
 - Timestamps are in the **exporting phone's time zone**, not the sender's, with **minute precision** only.
 - An export contains only what is on the phone. After a phone replacement without a restored backup, exports start from zero, so **exports are not always full history**.
 - Edited messages carry an "edited" marker in their text.
 - Attachments appear as `<Media omitted>` (GIFs and photos are probably indistinguishable).
-- The reader is our own (`apps/ingest/src/export`). `whatsapp-chat-parser` was the candidate, but it was last released in 2024, reads timestamps in the laptop's time zone instead of the exporting phone's, and does not report the date order it detected. Ours detects the order per file: an impossible month rules an order out, and otherwise the order in which time never runs backwards wins.
+- The reader is our own (`apps/ingest/src/export`). `whatsapp-chat-parser` was the candidate, but it was last released in 2024, reads timestamps in the laptop's time zone instead of the exporting phone's, and does not report the date order it detected. Ours reads one layout with one pattern, straight into Temporal, and stops on anything else rather than guessing (#138). JavaScript has no format-string date parser, and a parsing library would be a second date library beside Temporal (ADR-006).
 
 ## Local store (laptop only)
 

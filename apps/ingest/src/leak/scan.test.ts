@@ -144,7 +144,6 @@ describe("privateNames", () => {
     );
     const store = openStore(join(home, "raw.sqlite"));
     store.importExport("x.txt", {
-      dateOrder: "MDY",
       timeZone: "UTC",
       systemLines: 0,
       messages: [

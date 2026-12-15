@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 15 |
+| M4 · Core screens | 16 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 10 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -800,6 +800,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent o
 
 **Labels:** `area:core`, `type:chore`
 **Epic:** CH-047
+**Blocks:** CH-112
 
 Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.
 
@@ -809,6 +810,21 @@ Seven files do date arithmetic or formatting their own way, each careful to trea
 - [ ] Check: the Overall page's periods and the game pages' dates read as before on Safari
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-112 — Read one export format
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-110 (One way to handle dates)
+
+One person exports the chat, from an Android phone in US format: every message line starts `12/7/26, 6:05 PM - ` with a narrow no-break space before AM/PM. The reader handles any phone instead: Android and iOS layouts, day-first or month-first dates detected from the whole file, and 12- or 24-hour clocks, which is most of `read.ts`. Read the one format with one plain regex with named groups, straight into Temporal; a line that doesn't match continues the previous message. No date-order detection and no `--order` flag: another phone's format means changing the pattern. Drop iOS support and its fixture. Standard JavaScript has no format-string parser, and a parsing library would be a second date library beside Temporal (ADR-006) for one call.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` on the real export reports `data/ changes  none`
+- [ ] An export in another format stops ingest with a clear error instead of misreading dates
+- [ ] `detectDateOrder` and the iOS layout are gone
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ### CH-048 — Theme tokens, player colors and dark mode
 
@@ -1134,7 +1150,7 @@ One result per player per puzzle, first post wins, is already built. The real ex
 **Epic:** CH-026
 **Blocked by:** CH-027 (Partial and overlapping exports)
 
-From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz` or `--order`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports. From the M2 review: `--dry-run` writes to the store and `aliases.yaml`, so a dry run with the wrong `--tz` changes the next real run; a dry run should change neither (work on a copy, or roll back), and its output should say how to restore `data/`.
+From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports. From the M2 review: `--dry-run` writes to the store and `aliases.yaml`, so a dry run with the wrong `--tz` changes the next real run; a dry run should change neither (work on a copy, or roll back), and its output should say how to restore `data/`.
 
 **Done when:**
 - [ ] Check: importing a fixture export with the wrong `--tz` warns, and removing that import brings the dry-run counts back
