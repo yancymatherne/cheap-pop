@@ -15,7 +15,9 @@ export interface PlayerMetrics {
   activeDays: number;
   /** Share of results that were solved, 0 to 1. */
   solveRate: number;
-  /** Mean points, 0 to 100. */
+  /** Every result's points added up: the volume stat, as points scored over a season. */
+  totalPoints: number;
+  /** Mean points, 0 to 100: a Puzzler Rating component, not a leaderboard (ADR-004). */
   averagePoints: number;
   /** Head-to-head: a win for every friend beaten on the same puzzle, half for a tie. */
   headToHeadWins: number;
@@ -47,12 +49,14 @@ export function coreMetrics(
       own.map((result) => result.date),
       latest,
     );
+    const totalPoints = own.reduce((sum, result) => sum + result.points, 0);
     return {
       player,
       played: own.length,
       activeDays: new Set(own.map((result) => result.date)).size,
       solveRate: own.filter((result) => result.solved).length / own.length,
-      averagePoints: own.reduce((sum, result) => sum + result.points, 0) / own.length,
+      totalPoints,
+      averagePoints: totalPoints / own.length,
       headToHeadWins: wins.get(player) ?? 0,
       currentStreak: current,
       longestStreak: longest,

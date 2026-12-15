@@ -12,8 +12,7 @@ const leading = (pair: PairRecord) =>
   pair.wins > pair.losses || (pair.wins === pair.losses && pair.player < pair.opponent);
 
 const percent = (rate: number) => `${Math.round(rate * 100)}%`;
-const oneDecimal = (value: number) =>
-  value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const whole = (value: number) => Math.round(value).toLocaleString("en-US");
 // Head-to-head wins are whole or end in a half: show the half only when there is one.
 const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
@@ -31,7 +30,7 @@ export function OverallPage() {
   const pairs = headToHead(results)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
-  const metrics = coreMetrics(results).toSorted((a, b) => b.played - a.played);
+  const metrics = coreMetrics(results).toSorted((a, b) => b.totalPoints - a.totalPoints);
 
   return (
     <Shell>
@@ -45,10 +44,10 @@ export function OverallPage() {
           Players
         </h2>
         <p className="text-sm text-muted-foreground">
-          All time, every game. Points are 75 for the group&apos;s typical result in any game.
-          Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A streak
-          is days in a row with a result, still current if it reaches the latest day or the day
-          before.
+          All time, every game. Points are each result&apos;s score out of the best possible, added
+          up. Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A
+          streak is days in a row with a result, still current if it reaches the latest day or the
+          day before.
         </p>
         <table className="mt-3 w-full text-sm">
           <thead className="text-left text-muted-foreground">
@@ -93,7 +92,7 @@ export function OverallPage() {
                   {percent(row.solveRate)}
                 </td>
                 <td className="py-2 pl-3 text-right font-semibold tabular-nums">
-                  {oneDecimal(row.averagePoints)}
+                  {whole(row.totalPoints)}
                 </td>
                 <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
                   {halves(row.headToHeadWins)}

@@ -28,7 +28,9 @@ describe("coreMetrics", () => {
     expect(b?.solveRate).toBe(0.5);
   });
 
-  test("average points is the mean over every result", () => {
+  test("total points adds up every result; average points is its mean", () => {
+    expect(a?.totalPoints).toBe(180);
+    expect(b?.totalPoints).toBe(110);
     expect(a?.averagePoints).toBe(60);
     expect(b?.averagePoints).toBe(55);
   });
