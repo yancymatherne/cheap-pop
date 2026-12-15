@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 13 |
+| M4 · Core screens | 14 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 10 |
@@ -789,12 +789,26 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-100, CH-056, CH-057, CH-092
+**Sub-issues:** CH-110, CH-048, CH-049, CH-050, CH-051, CH-052, CH-053, CH-054, CH-055, CH-100, CH-056, CH-057, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
+
+### CH-110 — One way to handle dates
+
+**Labels:** `area:core`, `type:chore`
+**Epic:** CH-047
+
+Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.
+
+**Done when:**
+- [ ] The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic
+- [ ] Check: `pnpm check` passes and a dry-run ingest's data is unchanged
+- [ ] Check: the Overall page's periods and the game pages' dates read as before on Safari
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-048 — Theme tokens, player colors and dark mode
 
