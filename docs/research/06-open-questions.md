@@ -9,7 +9,7 @@ Decisions still to make before or during implementation.
 - [ ] What counts as a fail where it isn't explicit (e.g. Strands with more than 3 hints)?
 - [ ] Hard mode and hints: bonus, penalty, or tracked only?
 - [ ] Does a game played by only one person on a day count toward head-to-head (no) and toward the rating (probably yes)?
-- [ ] Puzzler Rating offsets/multipliers per component (#94). Botch is decided: **a fail or under 40 points, in every game** (ADR-004). The rating follows passer rating's spirit: it says you are a good puzzler, and botches pull it down.
+- [x] Puzzler Rating offsets/multipliers per component (#94). **Decided in [ADR-005](../adr/005-puzzler-rating-constants.md)**: every component can reach 2.375, so the best is 158.3; perfect stays each game's own rule, no schedule adjustment. Botch is decided: **a fail or under 40 points, in every game** (ADR-004). The rating follows passer rating's spirit: it says you are a good puzzler, and botches pull it down.
 - [ ] Fourth component: Botch % (current choice) vs head-to-head win rate.
 - [ ] Minimum games for skill boards per period.
 - [x] Which group time zone defines "week" boundaries, or purely puzzle dates? **Puzzle dates; calendar weeks, Monday to Sunday** (see [03](03-scoring-stats-achievements.md#leaderboards)).

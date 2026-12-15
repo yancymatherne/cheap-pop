@@ -772,11 +772,11 @@ Passer-rating style from totals over any span, as CH-042 decided: each component
 **Blocked by:** CH-041 (Puzzler Rating), CH-044 (Core metrics)
 **Blocks:** CH-052, CH-088
 
-Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with a minimum to qualify and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range ("Dec 28 – Jan 3"), never by ISO week number. Settle the minimums from the data (research/06): two players post about 90% of results, and a week's board often has two or three players.
+Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with each player's number of results and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range ("Dec 28 – Jan 3"), never by ISO week number. No minimum to qualify (ADR-005): with five players, everyone is ranked, and a minimum can come later if small samples become a problem.
 
 **Done when:**
-- [ ] Check: on the Overall page, switch between week, month and all time and see the boards change, with players under the minimum listed below the ranked ones
-- [ ] The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)
+- [ ] Check: on the Overall page, switch between week, month and all time and see the boards change, each player with their number of results
+- [ ] The basic game page (CH-099) ranks with it
 - [ ] Tied players share a rank
 - [ ] A week spanning New Year (Dec 28 – Jan 3) is one week with one winner
 

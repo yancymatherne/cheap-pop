@@ -164,8 +164,8 @@ issue("CH-041", "Puzzler Rating", "M3", ["area:stats", "area:web", "type:feature
       ["Check: the Overall page shows each player's rating, matching the ADR's worked example", "Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"],
       ["CH-107", "CH-042", "CH-044"], ["score"])
 issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"],
-      "Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with a minimum to qualify and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range (\"Dec 28 – Jan 3\"), never by ISO week number. Settle the minimums from the data (research/06): two players post about 90% of results, and a week's board often has two or three players.",
-      ["Check: on the Overall page, switch between week, month and all time and see the boards change, with players under the minimum listed below the ranked ones", "The basic game page (CH-099) ranks with it, so a player under the minimum no longer ranks first (seen in the M2 review: one result topped three games)", "Tied players share a rank", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
+      "Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with each player's number of results and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range (\"Dec 28 – Jan 3\"), never by ISO week number. No minimum to qualify (ADR-005): with five players, everyone is ranked, and a minimum can come later if small samples become a problem.",
+      ["Check: on the Overall page, switch between week, month and all time and see the boards change, each player with their number of results", "The basic game page (CH-099) ranks with it", "Tied players share a rank", "A week spanning New Year (Dec 28 – Jan 3) is one week with one winner"],
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
