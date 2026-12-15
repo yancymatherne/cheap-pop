@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider, ThemeSwitch } from "@/components/theme-provider";
-import { cn } from "@/lib/utils";
 import "./globals.css";
 
 // docs/design/README: Space Grotesk for headings and numbers, Inter for body text.
@@ -18,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // next-themes sets the theme class on <html> before React hydrates.
     <html
       lang="en"
-      className={cn("font-sans", inter.variable, spaceGrotesk.variable)}
+      className={`font-sans ${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">
