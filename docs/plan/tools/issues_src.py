@@ -376,7 +376,7 @@ issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-091"])
+epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
@@ -408,6 +408,10 @@ issue("CH-103", "Stat Sharks", "M7", ["area:games", "type:feature"],
 
 # Last in the plan. The owner decided (2026-12-14) that when anyone posts never appears on
 # the site or in GitHub, so everything built on post times is a local script.
+issue("CH-113", "Player colors by name, pinned per player", "M7", ["area:core", "area:ingest", "area:web", "type:chore"],
+      "Ingest hands out player colors by position in `aliases.yaml` and publishes the hex; the site matches the hex to the palette for the dark shade (CH-048). Colors only stay stable because the list's order does: reordering, inserting or removing a player shifts everyone after them. Let each player pin a color with an optional `color:` in `aliases.yaml`, by Okabe–Ito name (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`), with order only for players without one, and publish the name instead of the hex so the schema accepts only palette colors. Roll out in two steps so the live site never breaks: first the schema and site accept a hex or a name (schema version unchanged) and ingest publishes names; after the next ingest, drop the hex. Deferred from M4: nothing breaks while the list keeps its order (#141, #142).",
+      ["Check: reorder two players in `aliases.yaml` that pin their colors, run `pnpm ingest --dry-run`, and see each keep their color", "An unknown color name in `aliases.yaml` stops ingest with a clear error", "The manifest publishes names; hex is gone from the schema, the site and the palette after the second step", "Schema version unchanged; no outage between the steps"],
+      ["CH-048"], ["ux", "pipe"])
 issue("CH-091", "Post-time stats, local only", "M7", ["area:ingest", "area:stats", "type:feature"],
       "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo.",
       ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"],

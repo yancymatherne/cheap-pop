@@ -911,7 +911,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-091"]
+    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"]
     refs: []
     body: "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -995,6 +995,16 @@ issues:
     refs: ["docs/research/07-game-catalog.md"]
     body: "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of \ud83d\udfe2 ending at the first \ud83d\udd34. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
+  - id: CH-113
+    title: "Player colors by name, pinned per player"
+    milestone: M7
+    labels: ["area:core", "area:ingest", "area:web", "type:chore"]
+    epic: "CH-084"
+    blocked_by: ["CH-048"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    body: "Ingest hands out player colors by position in `aliases.yaml` and publishes the hex; the site matches the hex to the palette for the dark shade (CH-048). Colors only stay stable because the list's order does: reordering, inserting or removing a player shifts everyone after them. Let each player pin a color with an optional `color:` in `aliases.yaml`, by Okabe\u2013Ito name (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`), with order only for players without one, and publish the name instead of the hex so the schema accepts only palette colors. Roll out in two steps so the live site never breaks: first the schema and site accept a hex or a name (schema version unchanged) and ingest publishes names; after the next ingest, drop the hex. Deferred from M4: nothing breaks while the list keeps its order (#141, #142)."
+    done: ["Check: reorder two players in `aliases.yaml` that pin their colors, run `pnpm ingest --dry-run`, and see each keep their color", "An unknown color name in `aliases.yaml` stops ingest with a clear error", "The manifest publishes names; hex is gone from the schema, the site and the palette after the second step", "Schema version unchanged; no outage between the steps"]
   - id: CH-091
     title: "Post-time stats, local only"
     milestone: M7

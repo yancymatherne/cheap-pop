@@ -378,6 +378,7 @@ flowchart TD
   CH101["CH-101<br/>Time Machine"]
   CH102["CH-102<br/>catfishing.net"]
   CH103["CH-103<br/>Stat Sharks"]
+  CH113["CH-113<br/>Player colors by name, pinned per player"]
   CH091["CH-091<br/>Post-time stats, local only"]
   CH045 --> CH085
   CH044 --> CH085
@@ -401,6 +402,7 @@ flowchart TD
   CH099 --> CH102
   CH070 --> CH103
   CH099 --> CH103
+  CH048 --> CH113
   CH044 --> CH091
   CH082 --> CH091
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
@@ -410,6 +412,7 @@ flowchart TD
   CH044["CH-044<br/>Core metrics"]:::ext
   CH045["CH-045<br/>Achievements engine"]:::ext
   CH046["CH-046<br/>Records engine"]:::ext
+  CH048["CH-048<br/>Theme tokens, player colors and dark mode"]:::ext
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
   CH053["CH-053<br/>Player profile screen"]:::ext

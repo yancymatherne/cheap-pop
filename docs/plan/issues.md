@@ -11,7 +11,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M4 · Core screens | 16 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
-| M7 · Year in review and later | 10 |
+| M7 · Year in review and later | 11 |
 
 ## M0 · Foundations
 
@@ -831,7 +831,7 @@ One person exports the chat, from an Android phone in US format: every message l
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-006 (Scaffold Next.js static-export app with shadcn)
-**Blocks:** CH-049, CH-050, CH-051, CH-054
+**Blocks:** CH-049, CH-050, CH-051, CH-054, CH-113
 
 Okabe–Ito-based player palette (light/dark) with avatar ink; the Overall page's ▲/▼ blue and orange become tokens; System/Light/Dark via next-themes without flash. The player's color from the manifest is the only color for anything drawn per player (avatars, dots, chart series); default chart palettes (Recharts, shadcn `--chart-*`) are never used. Decide how dark mode gets each player's brighter shade: a mapping in the site, or publishing a color slot instead of a hex.
 
@@ -1397,7 +1397,7 @@ Stories, year in review, recap image, link previews, the map, then parsers for g
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-091
+**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091
 
 Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
@@ -1525,6 +1525,22 @@ Dated (ISO date in the header); the day's statistic on the next line; out of 10,
 - [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-113 — Player colors by name, pinned per player
+
+**Labels:** `area:core`, `area:ingest`, `area:web`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-048 (Theme tokens, player colors and dark mode)
+
+Ingest hands out player colors by position in `aliases.yaml` and publishes the hex; the site matches the hex to the palette for the dark shade (CH-048). Colors only stay stable because the list's order does: reordering, inserting or removing a player shifts everyone after them. Let each player pin a color with an optional `color:` in `aliases.yaml`, by Okabe–Ito name (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`), with order only for players without one, and publish the name instead of the hex so the schema accepts only palette colors. Roll out in two steps so the live site never breaks: first the schema and site accept a hex or a name (schema version unchanged) and ingest publishes names; after the next ingest, drop the hex. Deferred from M4: nothing breaks while the list keeps its order (#141, #142).
+
+**Done when:**
+- [ ] Check: reorder two players in `aliases.yaml` that pin their colors, run `pnpm ingest --dry-run`, and see each keep their color
+- [ ] An unknown color name in `aliases.yaml` stops ingest with a clear error
+- [ ] The manifest publishes names; hex is gone from the schema, the site and the palette after the second step
+- [ ] Schema version unchanged; no outage between the steps
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ### CH-091 — Post-time stats, local only
 
