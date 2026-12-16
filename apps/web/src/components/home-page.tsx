@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Temporal } from "@cheap-pop/core";
 import {
   headToHead,
   inPeriod,
@@ -15,13 +16,28 @@ import { Button } from "@/components/ui/button";
 import { CATEGORIES, boardRows, places } from "@/lib/boards";
 import { useData } from "@/lib/data/use-data";
 import { Notice, loadSiteData, pendingView } from "./data-view";
+import { LatestResults } from "./latest-results";
 import { PlayerName } from "./player-name";
+import { TodayCard } from "./today-card";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
 /** One side of each pair: whoever leads it, or on an even record the first by ID. */
 const leading = (pair: PairRecord) =>
   pair.wins > pair.losses || (pair.wins === pair.losses && pair.player < pair.opponent);
+
+/** When ingest last published, in the visitor's own time: "Tue, Dec 8, 8:02 AM PST". */
+const updated = (instant: string) =>
+  Temporal.Instant.from(instant)
+    .toZonedDateTimeISO(Temporal.Now.timeZoneId())
+    .toLocaleString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
 
 const PERIODS: { period: Period; name: string }[] = [
   { period: "day", name: "Day" },
@@ -52,10 +68,11 @@ function savedChoice(): Choice {
 }
 
 /**
- * The boards: how the group compares across every game, by category and period (research/03).
+ * Home, the Boards tab: the latest day, the leaderboard by category and period (research/03), the
+ * newest results and head-to-head.
  * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
-export function OverallPage() {
+export function HomePage() {
   const [choice, setChoice] = useState(savedChoice);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
@@ -101,9 +118,16 @@ export function OverallPage() {
   return (
     <Shell>
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Overall</h1>
-        <p className="text-sm text-muted-foreground">Everyone, across every game.</p>
+        {/* The top bar names the site on wide screens. */}
+        <h1 className="font-heading text-2xl font-bold tracking-tight md:sr-only">Cheap Pop</h1>
+        <p className="text-sm text-muted-foreground">Updated {updated(manifest.lastUpdated)}</p>
       </header>
+
+      <TodayCard
+        results={state.data.results}
+        date={latest}
+        players={manifest.players.filter((player) => player.mergedInto === undefined)}
+      />
 
       <section aria-labelledby="leaderboard-heading" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-3">
@@ -219,6 +243,12 @@ export function OverallPage() {
           </table>
         )}
       </section>
+
+      <LatestResults
+        results={state.data.results}
+        players={players}
+        games={new Map(manifest.games.map((game) => [game.id, game]))}
+      />
 
       <section aria-labelledby="head-to-head-heading">
         <h2 id="head-to-head-heading" className="text-lg font-semibold">
