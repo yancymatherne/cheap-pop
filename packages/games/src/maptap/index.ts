@@ -18,4 +18,10 @@ export default defineGame<MapTapMeta>({
   parse,
   points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
+  rounds: {
+    name: "Round",
+    measure: "Average score out of 100",
+    of: (round) =>
+      round.value === undefined || !round.max ? undefined : (100 * round.value) / round.max,
+  },
 });

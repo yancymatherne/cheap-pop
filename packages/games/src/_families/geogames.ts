@@ -129,4 +129,11 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
     parse: (text) => parseGeoGames(config, text),
     points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
     score: { label: "score", max: MAX, of: (result) => result.meta?.score },
+    // Only the tier is shared, and it is a range: 90 or more is the one exact line to count.
+    rounds: {
+      name: "Round",
+      measure: "Rounds scoring 90 or more, as a percentage",
+      of: (round) =>
+        round.tier === undefined ? undefined : [config.theme, "🟢"].includes(round.tier) ? 100 : 0,
+    },
   });

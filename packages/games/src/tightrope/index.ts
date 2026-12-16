@@ -19,4 +19,9 @@ export default defineGame<TightropeMeta>({
   parse,
   points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
+  rounds: {
+    name: "Question",
+    measure: "Answered right, as a percentage",
+    of: (round) => ({ "✅": 100, "💔": 0 })[round.tier ?? ""],
+  },
 });
