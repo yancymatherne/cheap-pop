@@ -53,7 +53,7 @@ export function GamePage() {
       <Shell>
         <Notice title="Game not found">
           There is no game called “{id}”.{" "}
-          <Link href="/" className="underline underline-offset-2">
+          <Link href="/card" className="underline underline-offset-2">
             See all games
           </Link>
           .
@@ -189,8 +189,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <main className="mx-auto flex w-full flex-1 max-w-xl flex-col gap-6 p-4 sm:p-6">
       <nav className="text-sm">
-        <Link href="/" className="text-muted-foreground underline-offset-2 hover:underline">
-          ← All games
+        <Link href="/card" className="text-muted-foreground underline-offset-2 hover:underline">
+          ← The Card
         </Link>
       </nav>
       {children}

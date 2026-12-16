@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { AppNav } from "@/components/app-nav";
 import { ThemeProvider, ThemeSwitch } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -20,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`font-sans ${inter.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-dvh flex-col">
+      {/* Room at the bottom on phones for the fixed nav. */}
+      <body className="flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -28,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           {children}
+          <AppNav />
           <footer className="mx-auto w-full max-w-2xl p-4 sm:p-6">
             <ThemeSwitch />
           </footer>

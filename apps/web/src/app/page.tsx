@@ -1,20 +1,6 @@
-import Link from "next/link";
-import { GameList } from "@/components/game-list";
+import { OverallPage } from "@/components/overall-page";
 
-// A basic home: every game, linking to its page. The real Home replaces it in M4.
-export default function Home() {
-  return (
-    <main className="mx-auto flex w-full flex-1 max-w-xl flex-col gap-6 p-4 sm:p-6">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Cheap Pop</h1>
-        <p className="text-sm text-muted-foreground">Daily puzzle scores from the group chat.</p>
-        <p className="mt-2 text-sm">
-          <Link href="/overall" className="font-medium underline underline-offset-2">
-            Overall: how everyone compares
-          </Link>
-        </p>
-      </header>
-      <GameList />
-    </main>
-  );
+// Boards: the Overall tables until the Home screen (#132) takes their place.
+export default function Boards() {
+  return <OverallPage />;
 }

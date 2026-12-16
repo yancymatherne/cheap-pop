@@ -17,7 +17,7 @@ const THEMES = [
 
 const subscribe = () => () => {};
 
-/** System / Light / Dark. Until the app shell (#126) gives it a place, it sits in the footer. */
+/** System / Light / Dark, in the footer of every page. */
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme();
   // The saved choice is only known in the browser: render no selection on the server.
