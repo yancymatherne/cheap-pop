@@ -7,7 +7,8 @@ import type { Round } from "@cheap-pop/core";
 import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { POINTS, leaderboard, type Scale } from "@/lib/leaderboard";
-import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
+import { Notice, loadSiteData, pendingView } from "./data-view";
+import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
 
 const RECENT = 20;

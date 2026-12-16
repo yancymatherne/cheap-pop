@@ -1,11 +1,12 @@
 "use client";
 
+import { Users } from "lucide-react";
 import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { playerShades, type Player, type Result } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
-import { PlayerName } from "./data-view";
+import { PlayerName } from "./player-name";
 
 const GROUP = "group";
 const whole = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));
@@ -152,8 +153,10 @@ export function RoundChart({
                     <span className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="size-2.5 shrink-0 rounded-full bg-muted-foreground"
-                      />
+                        className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-muted"
+                      >
+                        <Users className="size-3 text-muted-foreground" />
+                      </span>
                       Group
                     </span>
                   )}

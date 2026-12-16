@@ -1,0 +1,62 @@
+import type { Player } from "@cheap-pop/core";
+import { playerStyle } from "@/lib/player-color";
+
+/**
+ * A player's initials on their color, for beside their name (research/05). The initials are
+ * hidden from screen readers, since the name is right there; the champion's belt is not, so
+ * "current champion" is read out.
+ */
+export function Avatar({
+  player,
+  size = 20,
+  champion = false,
+}: {
+  player: Player;
+  /** Width and height in pixels, 20 to 64. */
+  size?: number;
+  /** Wears the title belt. Set by the belt engine (CH-073) once there is one. */
+  champion?: boolean;
+}) {
+  return (
+    <span
+      className="player relative inline-flex shrink-0 items-center justify-center rounded-full bg-(--player) font-semibold text-(--player-ink)"
+      style={{ ...playerStyle(player.color), width: size, height: size, fontSize: size * 0.42 }}
+    >
+      <span aria-hidden="true">{player.initials}</span>
+      {champion && <Belt />}
+    </span>
+  );
+}
+
+/** A gold strap wrapped around the lower part of the circle, with a starred center plate. */
+function Belt() {
+  return (
+    <>
+      <svg viewBox="0 0 40 40" aria-hidden="true" className="absolute inset-0 size-full">
+        {/* A band around the lower half: its ends follow the circle, its edges curve with it. */}
+        <path
+          d="M1.27,27 Q20,31 38.73,27 A20,20 0 0,1 34.28,34 Q20,38 5.72,34 A20,20 0 0,1 1.27,27z"
+          fill="#C9A227"
+          stroke="#6B5208"
+          strokeWidth="0.8"
+        />
+        <rect
+          x="14.5"
+          y="28"
+          width="11"
+          height="10"
+          rx="3.5"
+          fill="#E9C54A"
+          stroke="#6B5208"
+          strokeWidth="1"
+        />
+        <path
+          d="M20,31.2 l1.3,2.5 2.8,.4 -2,1.9 .5,2.7 -2.6,-1.4 -2.6,1.4 .5,-2.7 -2,-1.9 2.8,-.4z"
+          transform="translate(0,-2)"
+          fill="#6B5208"
+        />
+      </svg>
+      <span className="sr-only">current champion</span>
+    </>
+  );
+}

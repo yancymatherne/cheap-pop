@@ -1,10 +1,9 @@
 "use client";
 
-import type { Player, Result } from "@cheap-pop/core";
+import type { Result } from "@cheap-pop/core";
 import { MANIFEST_FILE, type Manifest } from "@cheap-pop/schema";
 import { api } from "@/lib/data/client";
 import type { Loaded } from "@/lib/data/use-data";
-import { playerStyle } from "@/lib/player-color";
 
 /** Everything the basic pages show: the manifest and every result. */
 export interface SiteData {
@@ -46,19 +45,4 @@ export function pendingView(state: Loaded<unknown>): React.ReactNode {
     );
   }
   return null;
-}
-
-/** A player's color dot and name. The name truncates; the color is never the only label. */
-export function PlayerName({ player }: { player: Player | undefined }) {
-  if (!player) return <span className="text-muted-foreground">Unknown</span>;
-  return (
-    <span className="flex min-w-0 items-center gap-2">
-      <span
-        aria-hidden="true"
-        className="player size-2.5 shrink-0 rounded-full bg-(--player)"
-        style={playerStyle(player.color)}
-      />
-      <span className="truncate">{player.name}</span>
-    </span>
-  );
 }
