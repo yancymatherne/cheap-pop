@@ -6,7 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
+import { latestDate } from "@cheap-pop/stats";
 import { Avatar } from "./avatar";
+import { CalendarHeatmap } from "./calendar-heatmap";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 
 /**
@@ -44,6 +46,9 @@ export function PlayerPage() {
   const theirs = state.data.results.filter((result) => result.player === player.id);
   const games = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
+  const perDay = new Map(
+    [...Map.groupBy(theirs, (result) => result.date)].map(([date, own]) => [date, own.length]),
+  );
   return (
     <Shell>
       <header className="flex items-center gap-4">
@@ -56,6 +61,21 @@ export function PlayerPage() {
           </p>
         </div>
       </header>
+
+      <section aria-labelledby="days-heading" className="rounded-2xl border bg-card p-4">
+        <h2 id="days-heading" className="font-heading text-lg font-bold">
+          Results per day · 15 weeks
+        </h2>
+        <div className="mt-3">
+          <CalendarHeatmap
+            values={perDay}
+            end={latestDate(state.data.results)}
+            color={player.color}
+            label={`${player.name}'s results per day`}
+            describe={(count) => `${count} ${count === 1 ? "result" : "results"}`}
+          />
+        </div>
+      </section>
     </Shell>
   );
 }
