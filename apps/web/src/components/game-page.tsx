@@ -8,6 +8,7 @@ import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { POINTS, leaderboard, type Scale } from "@/lib/leaderboard";
 import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
+import { RoundChart } from "./round-chart";
 
 const RECENT = 20;
 
@@ -63,6 +64,11 @@ export function GamePage() {
   const results = state.data.results.filter((result) => result.game === game.id);
   const players = new Map(manifest.players.map((player) => [player.id, player]));
   const { scale, caption } = scaleOf(game.id);
+  const roundsView = getGame(game.id)?.rounds;
+  const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
+  const roundPlayers = manifest.players
+    .filter((player) => withRounds.some((result) => result.player === player.id))
+    .toSorted((a, b) => a.name.localeCompare(b.name));
   const standings = leaderboard(results, manifest.players, scale);
   const recent = results.toReversed().slice(0, RECENT);
   // The result column is as wide as its longest entry, so the round detail beside it lines up.
@@ -137,6 +143,10 @@ export function GamePage() {
               </tbody>
             </table>
           </section>
+
+          {roundsView && withRounds.length > 0 && (
+            <RoundChart results={withRounds} view={roundsView} players={roundPlayers} />
+          )}
 
           <section aria-labelledby="recent-heading">
             <h2 id="recent-heading" className="text-lg font-semibold">

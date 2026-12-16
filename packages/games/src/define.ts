@@ -62,6 +62,19 @@ export interface ScoreRule<Meta extends ResultMeta = ResultMeta> {
 }
 
 /**
+ * How a game's page charts results round by round (`Result.rounds`): one number out of 100 per
+ * round, averaged over each round position.
+ */
+export interface RoundsView {
+  /** What one round is called, as in "Round 3": `"Round"`, `"Question"`, `"Prompt"`. */
+  name: string;
+  /** What the averages are, as the chart's caption: "Average score out of 100". */
+  measure: string;
+  /** One round's number, 0 to 100. Undefined leaves the round out. */
+  of: (round: Round) => number | undefined;
+}
+
+/**
  * Everything about one game: what it is, how to read its shares and how to score them.
  *
  * @typeParam Meta - The game's own extras, carried on each share and result.
@@ -91,6 +104,8 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   points: PointsRule<Meta>;
   /** The game's own score, which its page ranks on, in the direction of `better`. */
   score: ScoreRule<Meta>;
+  /** How its page breaks results down by round. Games without rounds leave it out. */
+  rounds?: RoundsView;
   /** Badges that only make sense for this game. None yet: the first arrive with CH-083. */
   achievements?: Achievement[];
 }
