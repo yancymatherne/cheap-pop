@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 16 |
+| M4 · Core screens | 17 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -880,7 +880,7 @@ Initials from nickname (override supported), player color, sizes 20–64 px, cha
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-048 (Theme tokens, player colors and dark mode)
-**Blocks:** CH-052, CH-053, CH-055, CH-056, CH-074, CH-078, CH-079, CH-080, CH-081, CH-090
+**Blocks:** CH-052, CH-114, CH-053, CH-055, CH-056, CH-074, CH-078, CH-079, CH-080, CH-081, CH-090
 
 Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug routes (`/player?p=`, `/game?id=`), slug redirects, `404.html` fallback, desktop layout.
 
@@ -908,6 +908,22 @@ Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category 
 - [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-114 — Simpler player merges
+
+**Labels:** `area:core`, `area:ingest`, `area:web`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-051 (App shell, navigation and routing)
+
+Merging two players keeps the absorbed one as an entry with `mergedInto`, in `aliases.yaml` and the published manifest, so its senders and slugs still resolve to the survivor. Neither needs it: ingest assigns every message from its sender on each run, and a slug works from any player's `slugs` list, as renames already do. Make a merge moving the absorbed player's senders and slugs (after the survivor's current slug) onto the survivor and deleting the entry. Drop `mergedInto` from `aliases.yaml`, the manifest schema and its checks, the core `Player` type, the site's slug lookup and the Players list. Correct research/02, which says both. No player has been merged yet, so no published data changes. Until CH-113 pins colors, deleting an entry shifts the colors of players listed after it.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` on the real export reports `data/ changes  none`
+- [ ] `mergedInto` appears nowhere in code, schema or docs
+- [ ] Merging two players in a test `aliases.yaml` puts both senders' results under the survivor, and the absorbed player's old slug opens the survivor's page
+- [ ] A sender or slug listed under two players still stops ingest with a clear error
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ### CH-111 — Group activity: calendar and day of week
 
