@@ -9,7 +9,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 18 |
-| M5 · Ingest done properly | 9 |
+| M5 · Ingest done properly | 10 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 11 |
 
@@ -896,7 +896,7 @@ Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug rou
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-111, CH-115, CH-057, CH-077, CH-082, CH-086
+**Blocks:** CH-111, CH-115, CH-057, CH-116, CH-077, CH-082, CH-086
 
 Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
@@ -1105,7 +1105,7 @@ Leftovers from the M2 pre-release review, none blocking. Games: a comment typed 
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105
+**Sub-issues:** CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
 
 Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues).
 
@@ -1205,6 +1205,20 @@ Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
+### CH-116 — Remove the /overall redirect
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-052 (Home / Boards screen)
+
+Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open `/overall` and see the 404 page
+- [ ] `overall` appears nowhere in `apps/web/src`
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+
 ## M6 · Fun features
 
 The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
@@ -1260,7 +1274,7 @@ Hall of fame entries (best ever per metric plus custom records) with holder, val
 A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004).
 
 **Done when:**
-- [ ] Check: on the Overall page, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points
+- [ ] Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
