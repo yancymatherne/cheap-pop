@@ -11,6 +11,9 @@ import { Avatar } from "./avatar";
 import { CalendarHeatmap } from "./calendar-heatmap";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 
+// The heatmap's span, ending with the latest week in the data.
+const WEEKS = 15;
+
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
  * swapped in the address bar for the current one. The profile screen (#131) fills it in.
@@ -64,12 +67,13 @@ export function PlayerPage() {
 
       <section aria-labelledby="days-heading" className="rounded-2xl border bg-card p-4">
         <h2 id="days-heading" className="font-heading text-lg font-bold">
-          Results per day · 15 weeks
+          Results per day · {WEEKS} weeks
         </h2>
         <div className="mt-3">
           <CalendarHeatmap
             values={perDay}
             end={latestDate(state.data.results)}
+            weeks={WEEKS}
             color={player.color}
             label={`${player.name}'s results per day`}
             describe={(count) => `${count} ${count === 1 ? "result" : "results"}`}
