@@ -18,7 +18,8 @@ import {
 } from "@cheap-pop/stats";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data/use-data";
-import { Notice, PlayerName, loadSiteData, pendingView } from "./data-view";
+import { Notice, loadSiteData, pendingView } from "./data-view";
+import { PlayerName } from "./player-name";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
