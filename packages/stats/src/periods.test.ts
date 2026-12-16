@@ -13,6 +13,10 @@ describe("periodKey", () => {
     expect(periodKey("week", "2027-01-03")).toBe("2026-12-28");
   });
 
+  test("a day is keyed by itself", () => {
+    expect(periodKey("day", "2026-12-13")).toBe("2026-12-13");
+  });
+
   test("a month is keyed by its first day; all time is one period", () => {
     expect(periodKey("month", "2026-12-31")).toBe("2026-12-01");
     expect(periodKey("all", "2026-12-31")).toBe("all");
@@ -23,6 +27,10 @@ describe("periodLabel", () => {
   test("a week is labelled by its dates, with the month again only when it changes", () => {
     expect(periodLabel("week", "2026-12-07")).toBe("Dec 7 – 13");
     expect(periodLabel("week", "2026-12-28")).toBe("Dec 28 – Jan 3");
+  });
+
+  test("a day by weekday and date", () => {
+    expect(periodLabel("day", "2026-12-06")).toBe("Sun, Dec 6");
   });
 
   test("a month by name and year; all time as such", () => {
@@ -54,7 +62,8 @@ describe("latestDate", () => {
 });
 
 describe("previousPeriod", () => {
-  test("is the week or month before, across New Year; all time has none", () => {
+  test("is the day, week or month before, across New Year; all time has none", () => {
+    expect(previousPeriod("day", "2027-01-01")).toBe("2026-12-31");
     expect(previousPeriod("week", "2027-01-04")).toBe("2026-12-28");
     expect(previousPeriod("month", "2027-01-01")).toBe("2026-12-01");
     expect(previousPeriod("month", "2026-03-01")).toBe("2026-02-01");
