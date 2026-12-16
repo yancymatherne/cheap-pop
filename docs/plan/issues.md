@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 17 |
+| M4 · Core screens | 18 |
 | M5 · Ingest done properly | 9 |
 | M6 · Fun features | 15 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-115, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -896,7 +896,7 @@ Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug rou
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-111, CH-057, CH-077, CH-082, CH-086
+**Blocks:** CH-111, CH-115, CH-057, CH-077, CH-082, CH-086
 
 Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
@@ -930,6 +930,7 @@ Merging two players keeps the absorbed one as an entry with `mergedInto`, in `al
 **Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-054 (Calendar heatmap component)
+**Blocks:** CH-115
 
 Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday).
 
@@ -945,7 +946,7 @@ Which days are hot for puzzles, on Home beside the boards: the group's results p
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-041 (Puzzler Rating), CH-039 (Same-day head-to-head), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
-**Blocks:** CH-057, CH-077, CH-086
+**Blocks:** CH-115, CH-057, CH-077, CH-086
 
 Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.
 
@@ -978,7 +979,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
-**Blocks:** CH-057, CH-086
+**Blocks:** CH-115, CH-057, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
@@ -1010,7 +1011,7 @@ For games whose results have `rounds`, a section on the game page showing each r
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-057
+**Blocks:** CH-115, CH-057
 
 Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.
 
@@ -1018,6 +1019,21 @@ Play links for active games sorted by recent popularity, who played today, “I'
 - [ ] Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted
 - [ ] Matches The Card mockup
 - [ ] Picker highlights remaining games
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-115 — UX review of the core screens
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
+
+Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
+
+**Done when:**
+- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
+- [ ] Every finding is fixed or filed as an issue, listed in the PR
+- [ ] At least one person from the group has tried it on their phone
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 

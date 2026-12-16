@@ -225,6 +225,7 @@ flowchart TD
   CH055["CH-055<br/>Game detail screen"]
   CH100["CH-100<br/>Round breakdown on the game page"]
   CH056["CH-056<br/>The Card screen"]
+  CH115["CH-115<br/>UX review of the core screens"]
   CH057["CH-057<br/>Accessibility and responsive pass"]
   CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
   CH110 --> CH112
@@ -252,6 +253,11 @@ flowchart TD
   CH099 --> CH100
   CH050 --> CH056
   CH051 --> CH056
+  CH052 --> CH115
+  CH053 --> CH115
+  CH055 --> CH115
+  CH056 --> CH115
+  CH111 --> CH115
   CH052 --> CH057
   CH053 --> CH057
   CH055 --> CH057
