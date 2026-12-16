@@ -1,0 +1,53 @@
+import type { Result } from "@cheap-pop/core";
+import { describe, expect, test } from "vitest";
+import { CATEGORIES, boardRows, places } from "./boards";
+
+const result = (player: string, puzzle: string, points: number): Result => ({
+  date: puzzle,
+  game: "wordle",
+  puzzle,
+  player,
+  raw: "",
+  points,
+  solved: points > 0,
+  perfect: points === 100,
+});
+const category = (id: string) => CATEGORIES.find((option) => option.id === id)!;
+
+describe("boardRows", () => {
+  test("gives everyone with a result their metrics and rating", () => {
+    const rows = boardRows(
+      [result("p_dave001", "2026-12-07", 90), result("p_mel0001", "2026-12-07", 60)],
+      "2026-12-07",
+    );
+    expect(rows.map((row) => [row.player, row.totalPoints, row.headToHeadWins])).toEqual([
+      ["p_dave001", 90, 1],
+      ["p_mel0001", 60, 0],
+    ]);
+    expect(rows[0]!.rating).toBeGreaterThan(rows[1]!.rating);
+  });
+});
+
+describe("places", () => {
+  test("ranks best first on the category, ties sharing a place", () => {
+    const rows = boardRows(
+      [
+        result("p_dave001", "2026-12-07", 90),
+        result("p_mel0001", "2026-12-07", 90),
+        result("p_mel0001", "2026-12-08", 50),
+        result("p_sam0001", "2026-12-08", 40),
+      ],
+      "2026-12-08",
+    );
+    expect(Object.fromEntries(places(rows, category("points")))).toEqual({
+      p_mel0001: 1,
+      p_dave001: 2,
+      p_sam0001: 3,
+    });
+    expect(Object.fromEntries(places(rows, category("played")))).toEqual({
+      p_mel0001: 1,
+      p_dave001: 2,
+      p_sam0001: 2,
+    });
+  });
+});

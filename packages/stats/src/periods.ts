@@ -5,7 +5,7 @@
  */
 import { Temporal } from "@cheap-pop/core";
 
-export type Period = "week" | "month" | "all";
+export type Period = "day" | "week" | "month" | "all";
 
 const day = (date: string) => Temporal.PlainDate.from(date);
 const short = (date: Temporal.PlainDate, withMonth: boolean) =>
@@ -18,32 +18,35 @@ const short = (date: Temporal.PlainDate, withMonth: boolean) =>
 export const latestDate = (results: readonly { date: string }[]): string =>
   results.reduce((max, result) => (result.date > max ? result.date : max), "");
 
-/** The key of the period a puzzle date falls in: a week's Monday, a month's first day. */
+/** The key of the period a puzzle date falls in: the day itself, a week's Monday, a month's first day. */
 export function periodKey(period: Period, date: string): string {
   if (period === "all") return "all";
+  if (period === "day") return date;
   const plain = day(date);
   if (period === "month") return plain.with({ day: 1 }).toString();
   // dayOfWeek is 1 on Monday.
   return plain.subtract({ days: plain.dayOfWeek - 1 }).toString();
 }
 
-/** A period's label from its key: "Dec 28 – Jan 3", "December 2026", "All time". */
+/** A period's label from its key: "Sun, Dec 6", "Dec 28 – Jan 3", "December 2026", "All time". */
 export function periodLabel(period: Period, key: string): string {
   if (period === "all") return "All time";
   const start = day(key);
+  if (period === "day")
+    return start.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric" });
   if (period === "month") return start.toLocaleString("en-US", { month: "long", year: "numeric" });
   const end = start.add({ days: 6 });
   return `${short(start, true)} – ${short(end, end.month !== start.month)}`;
 }
 
 /**
- * The key of the period before the one keyed `key`: the week before, the month before.
+ * The key of the period before the one keyed `key`: the day, week or month before.
  * All time has none.
  */
 export function previousPeriod(period: Period, key: string): string | undefined {
   if (period === "all") return undefined;
   return day(key)
-    .subtract(period === "week" ? { weeks: 1 } : { months: 1 })
+    .subtract({ day: { days: 1 }, week: { weeks: 1 }, month: { months: 1 } }[period])
     .toString();
 }
 

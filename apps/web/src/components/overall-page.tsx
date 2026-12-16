@@ -1,21 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import type { Result } from "@cheap-pop/core";
 import {
-  coreMetrics,
   headToHead,
   inPeriod,
   latestDate,
   periodKey,
   periodLabel,
   previousPeriod,
-  puzzlerRating,
-  ranks,
   type PairRecord,
   type Period,
 } from "@cheap-pop/stats";
 import { Button } from "@/components/ui/button";
+import { CATEGORIES, boardRows, places } from "@/lib/boards";
 import { useData } from "@/lib/data/use-data";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { PlayerName } from "./player-name";
@@ -26,36 +23,58 @@ const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 const leading = (pair: PairRecord) =>
   pair.wins > pair.losses || (pair.wins === pair.losses && pair.player < pair.opponent);
 
-const percent = (rate: number) => `${Math.round(rate * 100)}%`;
-const whole = (value: number) => Math.round(value).toLocaleString("en-US");
-const oneDecimal = (value: number) =>
-  value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-// Head-to-head wins are whole or end in a half: show the half only when there is one.
-const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
-
-/** Each player's place by total points among the results, ties sharing a place. */
-function placesByPoints(results: readonly Result[], latest: string): Map<string, number> {
-  const rows = coreMetrics(results, latest);
-  const places = ranks(rows.map((row) => row.totalPoints));
-  return new Map(rows.map((row, index) => [row.player, places[index] ?? 0]));
-}
-
 const PERIODS: { period: Period; name: string }[] = [
+  { period: "day", name: "Day" },
   { period: "week", name: "Week" },
   { period: "month", name: "Month" },
-  { period: "all", name: "All time" },
+  { period: "all", name: "All" },
 ];
 
+type Direction = "best" | "worst";
+
+/** The board on show: period, category and order. Kept for the visit (the tab's session). */
+interface Choice {
+  period: Period;
+  category: string;
+  direction: Direction;
+}
+
+const CHOICE_KEY = "boards";
+const DEFAULT_CHOICE: Choice = { period: "week", category: "rating", direction: "best" };
+
+function savedChoice(): Choice {
+  if (typeof sessionStorage === "undefined") return DEFAULT_CHOICE;
+  try {
+    return { ...DEFAULT_CHOICE, ...JSON.parse(sessionStorage.getItem(CHOICE_KEY) ?? "{}") };
+  } catch {
+    return DEFAULT_CHOICE;
+  }
+}
+
 /**
- * The Overall page: how the group compares across every game, in the latest week, the
- * latest month or all time. Everyone is ranked: there is no minimum to qualify (ADR-005).
+ * The boards: how the group compares across every game, by category and period (research/03).
+ * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
 export function OverallPage() {
-  const [period, setPeriod] = useState<Period>("all");
+  const [choice, setChoice] = useState(savedChoice);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
+  const choose = (change: Partial<Choice>) => {
+    const next = { ...choice, ...change };
+    sessionStorage.setItem(CHOICE_KEY, JSON.stringify(next));
+    setChoice(next);
+  };
+  // A new category starts best first; the same one again turns the order around.
+  const sortBy = (id: string) =>
+    choose({
+      category: id,
+      direction: id === choice.category && choice.direction === "best" ? "worst" : "best",
+    });
+
+  const { period, direction } = choice;
+  const category = CATEGORIES.find((option) => option.id === choice.category) ?? CATEGORIES[0]!;
   const { manifest } = state.data;
   const latest = latestDate(state.data.results);
   const results = inPeriod(state.data.results, period, latest);
@@ -64,20 +83,20 @@ export function OverallPage() {
   const pairs = headToHead(results)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
-  const metrics = coreMetrics(results, latest).toSorted((a, b) => b.totalPoints - a.totalPoints);
-  const places = ranks(metrics.map((row) => row.totalPoints));
-  // Places in the week or month before, for each player's move; all time has none.
+
+  const rows = boardRows(results, latest);
+  const placed = places(rows, category);
+  const sign = direction === "best" ? 1 : -1;
+  const sorted = rows.toSorted(
+    (a, b) =>
+      sign * ((placed.get(a.player) ?? 0) - (placed.get(b.player) ?? 0)) || b.played - a.played,
+  );
+  // Places in the day, week or month before, for each player's move; all time has none.
   const before = previousPeriod(period, periodKey(period, latest));
-  const previousPlaces =
+  const placedBefore =
     before === undefined
       ? undefined
-      : placesByPoints(inPeriod(state.data.results, period, before), latest);
-  const ratings = new Map(
-    [...Map.groupBy(results, (result) => result.player)].map(([player, own]) => [
-      player,
-      puzzlerRating(own)?.rating ?? 0,
-    ]),
-  );
+      : places(boardRows(inPeriod(state.data.results, period, before), latest), category);
 
   return (
     <Shell>
@@ -86,115 +105,119 @@ export function OverallPage() {
         <p className="text-sm text-muted-foreground">Everyone, across every game.</p>
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xl font-semibold" aria-live="polite">
-          {label}
-        </p>
-        <fieldset className="flex gap-2">
+      <section aria-labelledby="leaderboard-heading" className="flex flex-col gap-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="leaderboard-heading" className="text-lg font-semibold">
+            Leaderboard
+          </h2>
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            {label}
+          </p>
+        </div>
+
+        <fieldset className="grid grid-cols-4 rounded-lg bg-muted p-1">
           <legend className="sr-only">Period</legend>
           {PERIODS.map((option) => (
-            <Button
+            <button
               key={option.period}
-              size="sm"
-              variant={option.period === period ? "default" : "outline"}
+              type="button"
               aria-pressed={option.period === period}
-              onClick={() => setPeriod(option.period)}
+              onClick={() => choose({ period: option.period })}
+              className={`h-9 rounded-md text-sm ${option.period === period ? "bg-card font-semibold shadow-sm" : "text-muted-foreground"}`}
+            >
+              {option.name}
+            </button>
+          ))}
+        </fieldset>
+
+        <fieldset className="-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          <legend className="sr-only">Category</legend>
+          {CATEGORIES.map((option) => (
+            <Button
+              key={option.id}
+              size="sm"
+              variant={option.id === category.id ? "default" : "outline"}
+              aria-pressed={option.id === category.id}
+              onClick={() => choose({ category: option.id, direction: "best" })}
+              className="shrink-0 rounded-full"
             >
               {option.name}
             </Button>
           ))}
         </fieldset>
-      </div>
+        <p className="text-sm text-muted-foreground">{category.about}</p>
 
-      <section aria-labelledby="players-heading">
-        <h2 id="players-heading" className="text-lg font-semibold">
-          Players
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Every game, ranked by points. Points are each result&apos;s score out of the best
-          possible, added up. The rating is passer rating for puzzles: solves, points per result and
-          perfects push it up, and botches (a fail or under 40 points) pull it down; 158.3 is the
-          best. Head-to-head is a win for every friend beaten on the same puzzle, half for a tie. A
-          streak is days in a row with a result, still current if it reaches the latest day or the
-          day before.
-        </p>
-        <table className="mt-3 w-full text-sm">
-          <thead className="text-left text-muted-foreground">
-            <tr className="border-b">
-              <th scope="col" className="w-6 py-2 sm:w-8 font-normal">
-                #
-              </th>
-              <th scope="col" className="w-full py-2 font-normal">
-                Player
-              </th>
-              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
-                Played
-              </th>
-              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                Days
-              </th>
-              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                Solved
-              </th>
-              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
-                Points
-              </th>
-              <th scope="col" className="py-2 pl-2 text-right sm:pl-3 font-normal">
-                Rating
-              </th>
-              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                H2H
-              </th>
-              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                Streak
-              </th>
-              <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                Longest
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {metrics.map((row, index) => (
-              <tr key={row.player} className="border-b last:border-0">
-                <td className="py-2 pr-2 whitespace-nowrap text-muted-foreground tabular-nums">
-                  {places[index]}
-                  {previousPlaces && (
-                    <Move
-                      now={places[index] ?? 0}
-                      before={previousPlaces.get(row.player)}
-                      period={period}
-                    />
-                  )}
-                </td>
-                <td className="w-full max-w-0 py-2 font-medium">
-                  <PlayerName player={players.get(row.player)} />
-                </td>
-                <td className="py-2 pl-2 text-right sm:pl-3 tabular-nums">{row.played}</td>
-                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
-                  {row.activeDays}
-                </td>
-                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
-                  {percent(row.solveRate)}
-                </td>
-                <td className="py-2 pl-2 text-right sm:pl-3 font-semibold tabular-nums">
-                  {whole(row.totalPoints)}
-                </td>
-                <td className="py-2 pl-2 text-right sm:pl-3 font-semibold tabular-nums">
-                  {oneDecimal(ratings.get(row.player) ?? 0)}
-                </td>
-                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
-                  {halves(row.headToHeadWins)}
-                </td>
-                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
-                  {row.currentStreak}
-                </td>
-                <td className="hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
-                  {row.longestStreak}
-                </td>
+        {rows.length === 0 ? (
+          <Notice title="No results">Nobody has a result in this period yet.</Notice>
+        ) : (
+          <table className="w-full text-sm">
+            <thead className="text-left text-muted-foreground">
+              <tr className="border-b">
+                <th scope="col" className="w-6 py-2 font-normal sm:w-8">
+                  #
+                </th>
+                <th scope="col" className="w-full py-2 font-normal">
+                  Player
+                </th>
+                {CATEGORIES.map((option) => {
+                  const on = option.id === category.id;
+                  return (
+                    <th
+                      key={option.id}
+                      scope="col"
+                      aria-sort={
+                        on ? (direction === "best" ? "descending" : "ascending") : undefined
+                      }
+                      className={`py-2 pl-2 text-right font-normal sm:pl-3 ${on ? "" : "hidden sm:table-cell"}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => sortBy(option.id)}
+                        className={`inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground ${on ? "font-semibold text-foreground" : ""}`}
+                      >
+                        {option.column}
+                        {on && <span aria-hidden="true">{direction === "best" ? "▼" : "▲"}</span>}
+                      </button>
+                    </th>
+                  );
+                })}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {sorted.map((row) => (
+                <tr key={row.player} className="border-b last:border-0">
+                  <td className="py-2 pr-2 whitespace-nowrap text-muted-foreground tabular-nums">
+                    {placed.get(row.player)}
+                    {placedBefore && (
+                      <Move
+                        now={placed.get(row.player) ?? 0}
+                        before={placedBefore.get(row.player)}
+                        period={period}
+                      />
+                    )}
+                  </td>
+                  <td className="w-full max-w-0 py-2 font-medium">
+                    <PlayerName player={players.get(row.player)} />
+                    <span className="ml-7 block text-xs font-normal text-muted-foreground sm:hidden">
+                      {row.played} {row.played === 1 ? "result" : "results"}
+                    </span>
+                  </td>
+                  {CATEGORIES.map((option) => {
+                    const on = option.id === category.id;
+                    return (
+                      <td
+                        key={option.id}
+                        className={`py-2 pl-2 text-right tabular-nums sm:pl-3 ${on ? "font-semibold" : "hidden sm:table-cell"}`}
+                      >
+                        {option.format(option.of(row))}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
 
       <section aria-labelledby="head-to-head-heading">
@@ -264,7 +287,7 @@ function Move({
   before: number | undefined;
   period: Period;
 }) {
-  const last = period === "week" ? "last week" : "last month";
+  const last = { day: "the day before", week: "last week", month: "last month", all: "" }[period];
   if (before === undefined) return null;
   if (before === now) return <span className="sr-only">, same as {last}</span>;
   const up = before > now;
