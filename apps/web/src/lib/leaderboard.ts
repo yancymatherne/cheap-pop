@@ -78,7 +78,7 @@ export function leaderboard(
   return sorted;
 }
 
-const formatAverage = (value: number | undefined) =>
+export const formatAverage = (value: number | undefined) =>
   value === undefined
     ? "–"
     : value.toLocaleString("en-US", { maximumFractionDigits: value < 100 ? 1 : 0 });
