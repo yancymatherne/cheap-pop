@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { cn } from "cn";
 import { Temporal } from "@cheap-pop/core";
 import {
   headToHead,
@@ -13,12 +13,15 @@ import {
   type Period,
 } from "@cheap-pop/stats";
 import { Button } from "@/components/ui/button";
-import { CATEGORIES, boardRows, places } from "@/lib/boards";
+import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { useData } from "@/lib/data/use-data";
+import { useSessionState } from "@/lib/session-state";
+import { nextSort, type Sort } from "@/lib/sort";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "./latest-results";
 import { PlayerName } from "./player-name";
+import { SortHeader } from "./sort-header";
 import { TodayCard } from "./today-card";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
@@ -47,26 +50,15 @@ const PERIODS: { period: Period; name: string }[] = [
   { period: "all", name: "All" },
 ];
 
-type Direction = "best" | "worst";
-
-/** The board on show: period, category and order. Kept for the visit (the tab's session). */
-interface Choice {
+/**
+ * The board on show: its period, and the category it is sorted on and which way. Kept for the
+ * visit (the tab's session).
+ */
+interface Choice extends Sort {
   period: Period;
-  category: string;
-  direction: Direction;
 }
 
-const CHOICE_KEY = "boards";
-const DEFAULT_CHOICE: Choice = { period: "week", category: "rating", direction: "best" };
-
-function savedChoice(): Choice {
-  if (typeof sessionStorage === "undefined") return DEFAULT_CHOICE;
-  try {
-    return { ...DEFAULT_CHOICE, ...JSON.parse(sessionStorage.getItem(CHOICE_KEY) ?? "{}") };
-  } catch {
-    return DEFAULT_CHOICE;
-  }
-}
+const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "best" };
 
 /**
  * Home, the Boards tab: the latest day, the leaderboard by category and period (research/03), the
@@ -74,29 +66,24 @@ function savedChoice(): Choice {
  * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
 export function HomePage() {
-  const [choice, setChoice] = useState(savedChoice);
+  const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
-  const choose = (change: Partial<Choice>) => {
-    const next = { ...choice, ...change };
-    sessionStorage.setItem(CHOICE_KEY, JSON.stringify(next));
-    setChoice(next);
-  };
-  // A new category starts best first; the same one again turns the order around.
-  const sortBy = (id: string) =>
-    choose({
-      category: id,
-      direction: id === choice.category && choice.direction === "best" ? "worst" : "best",
-    });
-
-  const { period, direction } = choice;
-  const category = CATEGORIES.find((option) => option.id === choice.category) ?? CATEGORIES[0]!;
+  const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
+  const { period } = choice;
+  // A saved category this build no longer has falls back to the first.
+  const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0]!;
+  const sort: Sort = { column: category.id, direction: choice.direction };
+  const sortBy = (id: string) => choose(nextSort(sort, id));
+  // Only the sorted category's column shows on a phone.
+  const narrow = (id: string) => id !== category.id && "hidden sm:table-cell";
   const { manifest } = state.data;
   const latest = latestDate(state.data.results);
   const results = inPeriod(state.data.results, period, latest);
-  const label = periodLabel(period, periodKey(period, latest));
+  const key = periodKey(period, latest);
+  const label = periodLabel(period, key);
   const players = new Map(manifest.players.map((player) => [player.id, player]));
   const pairs = headToHead(results)
     .filter(leading)
@@ -104,13 +91,9 @@ export function HomePage() {
 
   const rows = boardRows(results, latest);
   const placed = places(rows, category);
-  const sign = direction === "best" ? 1 : -1;
-  const sorted = rows.toSorted(
-    (a, b) =>
-      sign * ((placed.get(a.player) ?? 0) - (placed.get(b.player) ?? 0)) || b.played - a.played,
-  );
+  const sorted = sortRows(rows, placed, sort.direction);
   // Places in the day, week or month before, for each player's move; all time has none.
-  const before = previousPeriod(period, periodKey(period, latest));
+  const before = previousPeriod(period, key);
   const placedBefore =
     before === undefined
       ? undefined
@@ -148,7 +131,12 @@ export function HomePage() {
               type="button"
               aria-pressed={option.period === period}
               onClick={() => choose({ period: option.period })}
-              className={`h-9 rounded-md text-sm ${option.period === period ? "bg-card font-semibold shadow-sm" : "text-muted-foreground"}`}
+              className={cn(
+                "h-9 rounded-md text-sm",
+                option.period === period
+                  ? "bg-card font-semibold shadow-sm"
+                  : "text-muted-foreground",
+              )}
             >
               {option.name}
             </button>
@@ -163,7 +151,7 @@ export function HomePage() {
               size="sm"
               variant={option.id === category.id ? "default" : "outline"}
               aria-pressed={option.id === category.id}
-              onClick={() => choose({ category: option.id, direction: "best" })}
+              onClick={() => choose({ column: option.id, direction: "best" })}
               className="shrink-0 rounded-full"
             >
               {option.name}
@@ -184,28 +172,16 @@ export function HomePage() {
                 <th scope="col" className="w-full py-2 font-normal">
                   Player
                 </th>
-                {CATEGORIES.map((option) => {
-                  const on = option.id === category.id;
-                  return (
-                    <th
-                      key={option.id}
-                      scope="col"
-                      aria-sort={
-                        on ? (direction === "best" ? "descending" : "ascending") : undefined
-                      }
-                      className={`py-2 pl-2 text-right font-normal sm:pl-3 ${on ? "" : "hidden sm:table-cell"}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => sortBy(option.id)}
-                        className={`inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground ${on ? "font-semibold text-foreground" : ""}`}
-                      >
-                        {option.column}
-                        {on && <span aria-hidden="true">{direction === "best" ? "▼" : "▲"}</span>}
-                      </button>
-                    </th>
-                  );
-                })}
+                {CATEGORIES.map((option) => (
+                  <SortHeader
+                    key={option.id}
+                    column={option.id}
+                    name={option.column}
+                    sort={sort}
+                    onSort={sortBy}
+                    className={cn("pl-2 sm:pl-3", narrow(option.id))}
+                  />
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -227,17 +203,18 @@ export function HomePage() {
                       {row.played} {row.played === 1 ? "result" : "results"}
                     </span>
                   </td>
-                  {CATEGORIES.map((option) => {
-                    const on = option.id === category.id;
-                    return (
-                      <td
-                        key={option.id}
-                        className={`py-2 pl-2 text-right tabular-nums sm:pl-3 ${on ? "font-semibold" : "hidden sm:table-cell"}`}
-                      >
-                        {option.format(option.of(row))}
-                      </td>
-                    );
-                  })}
+                  {CATEGORIES.map((option) => (
+                    <td
+                      key={option.id}
+                      className={cn(
+                        "py-2 pl-2 text-right tabular-nums sm:pl-3",
+                        option.id === category.id && "font-semibold",
+                        narrow(option.id),
+                      )}
+                    >
+                      {option.format(option.of(row))}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -327,7 +304,7 @@ function Move({
   // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
   const color = up ? "text-up" : "text-down";
   return (
-    <span className={`ml-1 hidden text-xs sm:inline ${color}`}>
+    <span className={cn("ml-1 hidden text-xs sm:inline", color)}>
       <span aria-hidden="true">{up ? "▲" : "▼"}</span>
       {Math.abs(before - now)}
       <span className="sr-only">
