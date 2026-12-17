@@ -341,7 +341,7 @@ issue("CH-116", "Remove the /overall redirect", "M5", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -361,6 +361,10 @@ issue("CH-073", "Title belt engine and belt badges", "M6", ["area:stats", "type:
       "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).",
       ["Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
       ["CH-039", "CH-072", "CH-045"], ["score"])
+issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
+      "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.",
+      ["Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns", "A day's champion is readable as text, not only as color", "Works at 320 px and in light and dark"],
+      ["CH-073", "CH-111"], ["ux"])
 issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web", "type:feature"],
       "Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar.",
       ["Matches the Belt mockup", "Champion shown on all screens"],

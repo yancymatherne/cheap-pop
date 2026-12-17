@@ -791,7 +791,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
     body: "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -845,6 +845,16 @@ issues:
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks)."
     done: ["Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
+  - id: CH-117
+    title: "Champion calendar"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-073", "CH-111"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day."
+    done: ["Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns", "A day's champion is readable as text, not only as color", "Works at 320 px and in light and dark"]
   - id: CH-074
     title: "Belt screen and champion overlay everywhere"
     milestone: M6
