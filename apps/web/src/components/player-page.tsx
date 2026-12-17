@@ -1,5 +1,6 @@
 "use client";
 
+import { count } from "@cheap-pop/core";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -89,7 +90,7 @@ export function PlayerPage() {
         </Tile>
         <Tile label="Current streak">
           <span className="font-heading text-2xl font-bold tabular-nums">
-            {week.currentStreak} {week.currentStreak === 1 ? "day" : "days"}
+            {count(week.currentStreak, "day")}
           </span>
           <span className="text-xs text-muted-foreground">Best: {week.longestStreak}</span>
         </Tile>
@@ -100,7 +101,7 @@ export function PlayerPage() {
         </Tile>
         <Tile label="Results this week">
           <span className="font-heading text-2xl font-bold tabular-nums">
-            {week.played} · {week.games} {week.games === 1 ? "game" : "games"}
+            {week.played} · {count(week.games, "game")}
           </span>
         </Tile>
       </div>
@@ -109,7 +110,7 @@ export function PlayerPage() {
         <Card
           id="parts-heading"
           title="Rating parts · this week"
-          about={`From ${week.played} ${week.played === 1 ? "result" : "results"} · each part 0–2.375 · (sum ÷ 6) × 100`}
+          about={`From ${count(week.played, "result")} · each part 0–2.375 · (sum ÷ 6) × 100`}
         >
           <div className="player" style={playerStyle(player.color)}>
             <RatingParts rating={week.rating} />

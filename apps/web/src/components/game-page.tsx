@@ -1,5 +1,6 @@
 "use client";
 
+import { count } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -105,7 +106,7 @@ export function GamePage() {
         </div>
         <p className="text-sm text-muted-foreground">
           {getGame(game.id)?.better === "lower" && "Lower is better · "}
-          {results.length.toLocaleString("en-US")} {results.length === 1 ? "result" : "results"}
+          {count(results.length, "result")}
           {results.length > 0 && ` since ${formatDay(first)}`}
         </p>
         {latest && (

@@ -1,13 +1,11 @@
 "use client";
 
+import { count } from "@cheap-pop/core";
 import Link from "next/link";
 import { useData } from "@/lib/data/use-data";
 import { playerHref } from "@/lib/players";
 import { Avatar } from "./avatar";
 import { loadSiteData, pendingView } from "./data-view";
-
-const plural = (count: number) =>
-  `${count.toLocaleString("en-US")} result${count === 1 ? "" : "s"}`;
 
 /** Everyone in the published data, by name, each linking to their page. Merged players are left out. */
 export function PlayerList() {
@@ -31,7 +29,7 @@ export function PlayerList() {
             <Avatar player={player} size={36} />
             <span className="flex-1 font-medium">{player.name}</span>
             <span className="text-muted-foreground tabular-nums">
-              {plural(results.filter((result) => result.player === player.id).length)}
+              {count(results.filter((result) => result.player === player.id).length, "result")}
             </span>
           </Link>
         </li>

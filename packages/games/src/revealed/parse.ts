@@ -19,6 +19,7 @@
  *
  * @see docs/research/07-game-catalog.md
  */
+import { count } from "@cheap-pop/core";
 import type { Share } from "../define";
 import { isBritannicaLink, nextLine, type Line } from "../_families/britannica";
 import { SHARE_DATE_PATTERN, keycapNumber, toShareDate } from "../_text";
@@ -53,10 +54,6 @@ const FAILED = /^I couldn['’]t solve it\.(?: Can you\?)?/u;
 const LINK_PATH = /^games\/revealed(?:\/\d+)?$/u;
 
 /** `1 reveal`, `2 reveals`. */
-function count(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
-
 /** Whether `text` is a link to Revealed, with or without the puzzle number. */
 function isRevealedLink(text: string): boolean {
   const path = text.replace(/^https?:\/\/(www\.)?britannica\.com\//i, "").replace(/\/$/, "");
