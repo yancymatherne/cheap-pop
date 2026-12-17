@@ -225,6 +225,7 @@ flowchart TD
   CH053["CH-053<br/>Player profile screen"]
   CH054["CH-054<br/>Calendar heatmap component"]
   CH055["CH-055<br/>Game detail screen"]
+  CH119["CH-119<br/>Game detail: distribution, points table and game stats"]
   CH100["CH-100<br/>Round breakdown on the game page"]
   CH056["CH-056<br/>The Card screen"]
   CH115["CH-115<br/>UX review of the core screens"]
@@ -254,6 +255,7 @@ flowchart TD
   CH038 --> CH055
   CH051 --> CH055
   CH099 --> CH055
+  CH055 --> CH119
   CH099 --> CH100
   CH050 --> CH056
   CH051 --> CH056

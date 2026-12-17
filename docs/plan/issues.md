@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 19 |
+| M4 · Core screens | 20 |
 | M5 · Ingest done properly | 10 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-115, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-115, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -994,7 +994,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
-**Blocks:** CH-118, CH-115, CH-057, CH-086
+**Blocks:** CH-118, CH-119, CH-115, CH-057, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
@@ -1003,6 +1003,22 @@ Grows the basic game page (CH-099): play link, today's results (tiles in the gam
 - [ ] Matches the Game mockup
 - [ ] Result always readable as text
 - [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-119 — Game detail: distribution, points table and game stats
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-055 (Game detail screen)
+
+The rest of the game screen (CH-055 built the header, latest puzzle and sortable leaderboard). A distribution of each player's results on the game's own score: a bar per value for small whole-number scores (a Wordle's guesses, Connections' mistakes), bins for wide ones (GeoSports out of 1,000). A points table, score to points, where the score is a small whole number. Game stats tiles, such as the hardest day and the group's solve rate. Links to the other games. Decide whether Recent results stays once the distribution is there.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Connections, GeoSports and Krillion beside the Game mockup and see each one's distribution, points table where it applies, stats and other games
+- [ ] Every bar's value is readable as text, not only as length
+- [ ] Per-player bars use the player's color from the manifest
+- [ ] Works at 320 px and in light and dark
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
