@@ -22,7 +22,6 @@ const LEVELS = [
 // Arrow keys move a day up or down, a week left or right.
 const MOVES: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
 
-/** A value's step on the ramp, from 0 for none to 4 for `max`. */
 /**
  * A day's step on the ramp: 0 for no value, then 1 to 4 from the span's least to its most, so
  * values that sit close together, such as average points, still spread across it.
@@ -36,8 +35,9 @@ const levelOf = (value: number | undefined, least: number, most: number) =>
 
 /**
  * A value per day as a grid: a row per weekday from Monday, a column per week, the last `weeks`
- * weeks up to `end`. Days in `selected`, such as the leaderboard's period, are outlined. Each day says its value in a tooltip and to screen readers; the grid is one tab stop, and
- * arrow keys move between days.
+ * weeks up to `end`. Days in `selected`, such as the leaderboard's period, are outlined. Each
+ * day says its value in a tooltip and to screen readers; the grid is one tab stop, and arrow
+ * keys move between days.
  */
 export function CalendarHeatmap({
   values,
