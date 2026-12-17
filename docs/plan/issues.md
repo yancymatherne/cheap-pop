@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 20 |
+| M4 · Core screens | 22 |
 | M5 · Ingest done properly | 10 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-115, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-115, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -1011,6 +1011,7 @@ Grows the basic game page (CH-099): play link, today's results (tiles in the gam
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-055 (Game detail screen)
+**Blocks:** CH-120, CH-121
 
 The rest of the game screen (CH-055 built the header, latest puzzle and sortable leaderboard). A distribution of each player's results on the game's own score: a bar per value for small whole-number scores (a Wordle's guesses, Connections' mistakes), bins for wide ones (GeoSports out of 1,000). A points table, score to points, where the score is a small whole number. Game stats tiles, such as the hardest day and the group's solve rate. Links to the other games. Decide whether Recent results stays once the distribution is there.
 
@@ -1021,6 +1022,35 @@ The rest of the game screen (CH-055 built the header, latest puzzle and sortable
 - [ ] Works at 320 px and in light and dark
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-120 — Puzzle dialog from the hardest day
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-119 (Game detail: distribution, points table and game stats)
+
+The game page's Hardest day tile names a puzzle but shows nothing of it. Tapping it opens a dialog (shadcn Dialog) with that puzzle's results, the same view as the latest-puzzle card: each player's tiles, result as text and points, and who didn't post. The card takes any puzzle, not only the latest, so later places that name a puzzle (a player's best result) can open the same dialog.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open a game, tap Hardest day and see that puzzle's results; close it with Escape and with the close button
+- [ ] Focus moves into the dialog and back to the tile on close
+- [ ] Works at 320 px and in light and dark
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-121 — One way to count things in words
+
+**Labels:** `area:web`, `area:games`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-119 (Game detail: distribution, points table and game stats)
+
+"1 result" against "2 results" is written a dozen ways: `count` on The Card, `fails` in the game stats, `games` on the today card, `plural` on the players list, and inline in the game, home, player and round-chart pages and the activity measures. One `count(n, word)` in `apps/web/src/lib/format.ts` replaces them: the number with `toLocaleString`, and the word made plural by `Intl.PluralRules` (so "1.0 results" reads right where counts have decimals). Every word is a regular plural, so no library (`pluralize` is unmaintained and its value is irregular nouns). The games package cannot import from the site, and its Connections and Revealed parsers have identical helpers of their own: they share one in `games/src/_text`. Nothing changes on screen, and no raw result text changes.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Home, The Card, a game and a player, and see every count read as before
+- [ ] Check: `pnpm ingest <export> --dry-run` on the real export reports `data/ changes  none`
+- [ ] No `=== 1 ?` singular/plural choice is left in the site or the games package
+- [ ] `count` has tests, decimals included
 
 ### CH-100 — Round breakdown on the game page
 
