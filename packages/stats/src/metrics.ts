@@ -27,6 +27,12 @@ export interface PlayerMetrics {
   longestStreak: number;
 }
 
+/** Mean points of some results, 0 to 100; 0 for none. */
+export const averagePoints = (results: readonly Pick<Result, "points">[]): number =>
+  results.length === 0
+    ? 0
+    : results.reduce((sum, result) => sum + result.points, 0) / results.length;
+
 type Counted = Pick<Result, "game" | "puzzle" | "player" | "points" | "date" | "solved">;
 
 /**
@@ -57,7 +63,7 @@ export function coreMetrics(
       activeDays: new Set(own.map((result) => result.date)).size,
       solveRate: own.filter((result) => result.solved).length / own.length,
       totalPoints,
-      averagePoints: totalPoints / own.length,
+      averagePoints: averagePoints(own),
       headToHeadWins: wins.get(player) ?? 0,
       currentStreak: current,
       longestStreak: longest,

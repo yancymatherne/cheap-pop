@@ -11,6 +11,19 @@ const day = (date: string) => Temporal.PlainDate.from(date);
 const short = (date: Temporal.PlainDate, withMonth: boolean) =>
   date.toLocaleString("en-US", { ...(withMonth && { month: "short" }), day: "numeric" });
 
+/** The days of the week in the order weeks run, Monday first: "M" and "Monday". */
+export const WEEKDAYS: readonly { letter: string; name: string }[] = Array.from(
+  { length: 7 },
+  (_, index) => {
+    // Any Monday will do.
+    const date = Temporal.PlainDate.from("2026-01-05").add({ days: index });
+    return {
+      letter: date.toLocaleString("en-US", { weekday: "narrow" }),
+      name: date.toLocaleString("en-US", { weekday: "long" }),
+    };
+  },
+);
+
 /**
  * The latest puzzle date in the results: where the data ends, which the latest week and month
  * and current streaks are measured to. An empty string for no results.

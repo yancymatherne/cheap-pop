@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { CATEGORIES, boardRows, places } from "@/lib/boards";
 import { useData } from "@/lib/data/use-data";
 import { Notice, loadSiteData, pendingView } from "./data-view";
+import { GroupActivity } from "./group-activity";
 import { LatestResults } from "./latest-results";
 import { PlayerName } from "./player-name";
 import { TodayCard } from "./today-card";
@@ -243,6 +244,8 @@ export function HomePage() {
           </table>
         )}
       </section>
+
+      <GroupActivity results={state.data.results} period={period} latest={latest} />
 
       <LatestResults
         results={state.data.results}

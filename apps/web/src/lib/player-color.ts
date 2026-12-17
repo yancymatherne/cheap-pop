@@ -22,3 +22,9 @@ export function playerStyle(color: string): PlayerStyle {
     "--player-ink-dark": shades.inkDark,
   };
 }
+
+/** The group's color, which is no player's: the page's grey, for the same `player` utilities. */
+export const GROUP_STYLE: CSSProperties & Record<`--${string}`, string> = {
+  "--player-light": "var(--muted-foreground)",
+  "--player-dark": "var(--muted-foreground)",
+};
