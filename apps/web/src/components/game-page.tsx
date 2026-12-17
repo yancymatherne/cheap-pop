@@ -19,7 +19,7 @@ import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { GameStats } from "./game-stats";
-import { LatestPuzzleCard } from "./latest-puzzle";
+import { LatestPuzzleCard } from "./puzzle-results";
 import { PlayLink } from "./play-link";
 import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
@@ -119,7 +119,7 @@ export function GamePage() {
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} />
+          <GameStats results={results} scale={scale} players={players} dataEnds={dataEnds} />
           {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
 
           <section aria-labelledby="leaderboard-heading">

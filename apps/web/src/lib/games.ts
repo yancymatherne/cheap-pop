@@ -12,28 +12,27 @@ export function formatDay(date: string): string {
   return Temporal.PlainDate.from(date).toLocaleString("en-US", { month: "short", day: "numeric" });
 }
 
-/** The latest puzzle of a game: who posted it and who has not. */
-export interface LatestPuzzle {
+/** One puzzle of a game: who posted it and who has not. */
+export interface PuzzleResults {
   puzzle: string;
   date: IsoDate;
   /** Everyone who has ever played the game: those who posted, most points first, then the rest. */
   rows: { player: PlayerId; result: Result | undefined }[];
 }
 
-/** The game's latest puzzle by date, from one game's results. Undefined for none. */
-export function latestPuzzle(results: readonly Result[]): LatestPuzzle | undefined {
-  const last = results.reduce<Result | undefined>(
-    (latest, result) => (latest === undefined || result.date > latest.date ? result : latest),
-    undefined,
-  );
-  if (!last) return undefined;
+/** A puzzle's results, from one game's results. Undefined when nobody posted it. */
+export function puzzleResults(
+  results: readonly Result[],
+  puzzle: string,
+): PuzzleResults | undefined {
   const posted = results
-    .filter((result) => result.puzzle === last.puzzle)
+    .filter((result) => result.puzzle === puzzle)
     .toSorted((a, b) => b.points - a.points);
+  if (posted.length === 0) return undefined;
   const players = [...new Set(results.map((result) => result.player))];
   return {
-    puzzle: last.puzzle,
-    date: last.date,
+    puzzle,
+    date: posted[0]!.date,
     rows: [
       ...posted.map((result) => ({ player: result.player, result })),
       ...players
@@ -42,6 +41,15 @@ export function latestPuzzle(results: readonly Result[]): LatestPuzzle | undefin
         .map((player) => ({ player, result: undefined })),
     ],
   };
+}
+
+/** The game's latest puzzle by date, from one game's results. Undefined for none. */
+export function latestPuzzle(results: readonly Result[]): PuzzleResults | undefined {
+  const last = results.reduce<Result | undefined>(
+    (latest, result) => (latest === undefined || result.date > latest.date ? result : latest),
+    undefined,
+  );
+  return last && puzzleResults(results, last.puzzle);
 }
 
 /** A numbered puzzle's number as "#1,276"; undefined for a daily puzzle, keyed by its date. */

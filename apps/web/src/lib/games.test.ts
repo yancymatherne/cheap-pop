@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { formatDay, latestPuzzle, puzzleNumber, resultCounts } from "./games";
+import { formatDay, latestPuzzle, puzzleNumber, puzzleResults, resultCounts } from "./games";
 
 const result = (game: string): Result => ({
   date: "2026-12-08",
@@ -58,6 +58,20 @@ describe("latestPuzzle", () => {
 
   test("has none without results", () => {
     expect(latestPuzzle([])).toBeUndefined();
+  });
+});
+
+describe("puzzleResults", () => {
+  test("lists any puzzle's results, and nothing for a puzzle nobody posted", () => {
+    const results = [
+      played("p_dave01", "1275", "2026-12-07", 100),
+      played("p_mel001", "1276", "2026-12-08", 60),
+    ];
+    expect(puzzleResults(results, "1275")?.rows.map((row) => row.player)).toEqual([
+      "p_dave01",
+      "p_mel001",
+    ]);
+    expect(puzzleResults(results, "1274")).toBeUndefined();
   });
 });
 
