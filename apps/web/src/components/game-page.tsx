@@ -2,7 +2,6 @@
 
 import { cn } from "cn";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
 import { useData } from "@/lib/data/use-data";
@@ -20,7 +19,7 @@ import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { LatestPuzzleCard } from "./latest-puzzle";
-import { buttonVariants } from "./ui/button";
+import { PlayLink } from "./play-link";
 import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
 import { RoundDetail } from "./round-detail";
@@ -115,16 +114,7 @@ export function GamePage() {
             </p>
           )}
         </div>
-        <a
-          href={game.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ className: "shrink-0 rounded-full" })}
-        >
-          Play
-          <ExternalLink aria-hidden="true" />
-          <span className="sr-only"> {game.name} (opens in a new tab)</span>
-        </a>
+        <PlayLink game={game} />
       </header>
 
       {results.length === 0 ? (

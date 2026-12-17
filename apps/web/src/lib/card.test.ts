@@ -1,0 +1,51 @@
+import type { Result } from "@cheap-pop/core";
+import { describe, expect, test } from "vitest";
+import { theCard } from "./card";
+
+const result = (game: string, date: string, player = "p_dave001"): Result => ({
+  date,
+  game,
+  puzzle: date,
+  player,
+  raw: "",
+  points: 50,
+  solved: true,
+  perfect: false,
+});
+
+describe("theCard", () => {
+  const results = [
+    result("wordle", "2026-12-08"),
+    result("wordle", "2026-12-08", "p_mel0001"),
+    result("wordle", "2026-12-07"),
+    result("strands", "2026-11-09"),
+    result("strands", "2026-12-01"),
+    result("framed", "2026-11-08"),
+    result("worldle", "2026-10-01"),
+  ];
+  const card = theCard(
+    ["framed", "strands", "wordle", "worldle", "costcodle"],
+    results,
+    "2026-12-08",
+  );
+
+  test("puts games played in the last 30 days on, most results first, new games last", () => {
+    expect(card.active.map(({ game, recent }) => [game, recent])).toEqual([
+      ["wordle", 3],
+      ["strands", 2],
+      ["costcodle", 0],
+    ]);
+  });
+
+  test("marks who played on the data's last day", () => {
+    expect([...card.active[0]!.played]).toEqual(["p_dave001", "p_mel0001"]);
+    expect(card.active[1]!.played.size).toBe(0);
+  });
+
+  test("retires games not played in 30 days, most recently played first", () => {
+    expect(card.retired).toEqual([
+      { game: "framed", last: "2026-11-08" },
+      { game: "worldle", last: "2026-10-01" },
+    ]);
+  });
+});
