@@ -11,6 +11,10 @@ export interface Scale {
 /** Points, 0 to 100: the scale that compares across games. */
 export const POINTS: Scale = { of: (result) => result.points, better: "higher" };
 
+/** A number on a scale, turned so higher is better; no value ranks below any value. */
+const better = (scale: Scale, value: number | undefined) =>
+  value === undefined ? -Infinity : (scale.better === "higher" ? 1 : -1) * value;
+
 /** One player's line in a leaderboard. */
 export interface Standing {
   /** 1 for the best; tied players share a place, and the next place skips (1, 2, 2, 4). */
@@ -37,9 +41,7 @@ export function leaderboard(
   scale: Scale = POINTS,
 ): Standing[] {
   const byId = new Map(players.map((player) => [player.id, player]));
-  const sign = scale.better === "higher" ? 1 : -1;
-  // Higher is better after the sign is applied; a missing value ranks below any value.
-  const rank = (value: number | undefined) => (value === undefined ? -Infinity : sign * value);
+  const rank = (value: number | undefined) => better(scale, value);
 
   const grouped = new Map<string, { player: Player; results: Result[] }>();
   for (const result of results) {
@@ -73,4 +75,58 @@ export function leaderboard(
   // The standings were made above, so setting their place in turn changes nothing else.
   for (const [index, standing] of sorted.entries()) standing.place = places[index] ?? index + 1;
   return sorted;
+}
+
+const formatAverage = (value: number | undefined) =>
+  value === undefined
+    ? "–"
+    : value.toLocaleString("en-US", { maximumFractionDigits: value < 100 ? 1 : 0 });
+
+/** A game leaderboard's sortable column: its heading, what it ranks on and how it reads. */
+export interface Column {
+  id: "played" | "best" | "average";
+  name: string;
+  /** The standing's value, higher is better whichever way the game's scale runs. */
+  rank: (standing: Standing, scale: Scale) => number;
+  text: (standing: Standing) => string;
+}
+
+export const COLUMNS: readonly Column[] = [
+  {
+    id: "played",
+    name: "Played",
+    rank: (standing) => standing.played,
+    text: (standing) => standing.played.toString(),
+  },
+  {
+    id: "best",
+    name: "Best",
+    rank: (standing, scale) => better(scale, scale.of(standing.best)),
+    text: (standing) => standing.best.raw,
+  },
+  {
+    id: "average",
+    name: "Average",
+    rank: (standing, scale) => better(scale, standing.average),
+    text: (standing) => formatAverage(standing.average),
+  },
+];
+
+/**
+ * Standings sorted on a column, `best` first or `worst` first, each placed on that column:
+ * the most played is 1st when sorting on Played. Ties share a place and keep the order
+ * `leaderboard` gave them.
+ */
+export function sortStandings(
+  standings: readonly Standing[],
+  column: Column,
+  direction: "best" | "worst",
+  scale: Scale,
+): Standing[] {
+  const places = ranks(standings.map((standing) => column.rank(standing, scale)));
+  const placed = standings.map((standing, index) =>
+    Object.assign({}, standing, { place: places[index]! }),
+  );
+  const order = direction === "best" ? 1 : -1;
+  return placed.toSorted((a, b) => order * (a.place - b.place));
 }
