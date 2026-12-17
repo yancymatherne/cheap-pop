@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { CATEGORIES, boardRows, places } from "./boards";
+import { CATEGORIES, boardRows, places, sortRows } from "./boards";
 
 const result = (player: string, puzzle: string, points: number): Result => ({
   date: puzzle,
@@ -49,5 +49,32 @@ describe("places", () => {
       p_dave001: 2,
       p_sam0001: 2,
     });
+  });
+});
+
+describe("sortRows", () => {
+  const rows = boardRows(
+    [
+      result("p_dave001", "2026-12-07", 90),
+      result("p_mel0001", "2026-12-07", 50),
+      result("p_mel0001", "2026-12-08", 40),
+      result("p_sam0001", "2026-12-08", 90),
+    ],
+    "2026-12-08",
+  );
+  const placed = new Map([
+    ["p_dave001", 1],
+    ["p_mel0001", 1],
+    ["p_sam0001", 3],
+  ]);
+  const order = (direction: "best" | "worst") =>
+    sortRows(rows, placed, direction).map((row) => row.player);
+
+  test("orders by place, the most played first within a place", () => {
+    expect(order("best")).toEqual(["p_mel0001", "p_dave001", "p_sam0001"]);
+  });
+
+  test("turns the places around for worst first, still the most played first", () => {
+    expect(order("worst")).toEqual(["p_sam0001", "p_mel0001", "p_dave001"]);
   });
 });

@@ -1,5 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { coreMetrics, puzzlerRating, ranks, type PlayerMetrics } from "@cheap-pop/stats";
+import type { Direction } from "./sort";
 
 /** One player's row on the boards: their core metrics and Puzzler Rating. */
 export interface BoardRow extends PlayerMetrics {
@@ -106,4 +107,18 @@ export function boardRows(results: readonly Result[], latest: string): BoardRow[
 export function places(rows: readonly BoardRow[], category: Category): Map<string, number> {
   const placed = ranks(rows.map(category.of));
   return new Map(rows.map((row, index) => [row.player, placed[index] ?? 0]));
+}
+
+/**
+ * Rows in order of their places, `best` first or `worst` first. Players sharing a place go
+ * the most played first, whichever way the order runs.
+ */
+export function sortRows(
+  rows: readonly BoardRow[],
+  placed: ReadonlyMap<string, number>,
+  direction: Direction,
+): BoardRow[] {
+  const order = direction === "best" ? 1 : -1;
+  const place = (row: BoardRow) => placed.get(row.player) ?? 0;
+  return rows.toSorted((a, b) => order * (place(a) - place(b)) || b.played - a.played);
 }
