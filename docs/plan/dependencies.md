@@ -228,6 +228,8 @@ flowchart TD
   CH119["CH-119<br/>Game detail: distribution, points table and game stats"]
   CH120["CH-120<br/>Puzzle dialog from the hardest day"]
   CH121["CH-121<br/>One way to count things in words"]
+  CH122["CH-122<br/>Shared stat tile, section card and page shell"]
+  CH123["CH-123<br/>Components in screen folders"]
   CH100["CH-100<br/>Round breakdown on the game page"]
   CH056["CH-056<br/>The Card screen"]
   CH115["CH-115<br/>UX review of the core screens"]
@@ -260,6 +262,9 @@ flowchart TD
   CH055 --> CH119
   CH119 --> CH120
   CH119 --> CH121
+  CH120 --> CH122
+  CH121 --> CH122
+  CH122 --> CH123
   CH099 --> CH100
   CH050 --> CH056
   CH051 --> CH056
