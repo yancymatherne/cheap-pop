@@ -18,14 +18,14 @@ import {
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { Notice, loadSiteData, pendingView } from "./data-view";
+import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./latest-puzzle";
 import { PlayLink } from "./play-link";
 import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
-import { RoundDetail } from "./round-detail";
+import { PointsTable, ScoreDistribution } from "./score-distribution";
 import { SortHeader } from "./sort-header";
 
-const RECENT = 20;
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
 /**
@@ -33,12 +33,13 @@ const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" 
  * guesses), in the game's own direction. A game this build does not know falls back to
  * points, 0 to 100.
  */
-function scaleOf(id: string): { scale: Scale; caption: string } {
+function scaleOf(id: string): { scale: Scale; label: string; caption: string } {
   const def = getGame(id);
-  if (!def) return { scale: POINTS, caption: "Average points out of 100" };
+  if (!def) return { scale: POINTS, label: "points", caption: "Average points out of 100" };
   const { label, max } = def.score;
   return {
     scale: { of: (result) => def.score.of(result), better: def.better },
+    label,
     caption:
       `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}` +
       (def.better === "lower" ? ". Lower is better" : ""),
@@ -46,8 +47,8 @@ function scaleOf(id: string): { scale: Scale; caption: string } {
 }
 
 /**
- * A basic page for any game: its leaderboard and latest results, straight from the
- * published data. Every new game is checked here; the full game screen grows from it.
+ * A game's page: where to play it, its stats, its latest puzzle, the leaderboard, rounds where
+ * it has them, how each player's scores spread, and its points table.
  */
 export function GamePage() {
   const id = useSearchParams().get("id") ?? "";
@@ -75,7 +76,7 @@ export function GamePage() {
 
   const results = state.data.results.filter((result) => result.game === game.id);
   const players = new Map(manifest.players.map((player) => [player.id, player]));
-  const { scale, caption } = scaleOf(game.id);
+  const { scale, label, caption } = scaleOf(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
   const roundPlayers = manifest.players
@@ -94,33 +95,31 @@ export function GamePage() {
   const latest = latestPuzzle(results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
   const dataEnds = latestDate(state.data.results);
-  const recent = results.toReversed().slice(0, RECENT);
-  // The result column is as wide as its longest entry, so the round detail beside it lines up.
-  const rawWidth = `${Math.max(0, ...recent.map((result) => result.raw.length))}ch`;
 
   return (
     <Shell>
-      <header className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
-          <p className="text-sm text-muted-foreground">
-            {getGame(game.id)?.better === "lower" && "Lower is better · "}
-            {results.length.toLocaleString("en-US")} {results.length === 1 ? "result" : "results"}
-            {results.length > 0 && ` since ${formatDay(first)}`}
-          </p>
-          {latest && (
-            <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
-              {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
-            </p>
-          )}
+      <header>
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="min-w-0 font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
+          <PlayLink game={game} />
         </div>
-        <PlayLink game={game} />
+        <p className="text-sm text-muted-foreground">
+          {getGame(game.id)?.better === "lower" && "Lower is better · "}
+          {results.length.toLocaleString("en-US")} {results.length === 1 ? "result" : "results"}
+          {results.length > 0 && ` since ${formatDay(first)}`}
+        </p>
+        {latest && (
+          <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
+            {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
+          </p>
+        )}
       </header>
 
       {results.length === 0 ? (
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
+          <GameStats results={results} scale={scale} />
           {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
 
           <section aria-labelledby="leaderboard-heading">
@@ -180,36 +179,8 @@ export function GamePage() {
             <RoundChart results={withRounds} view={roundsView} players={roundPlayers} />
           )}
 
-          <section aria-labelledby="recent-heading">
-            <h2 id="recent-heading" className="text-lg font-semibold">
-              Recent results
-            </h2>
-            <ul className="mt-3 divide-y text-sm">
-              {recent.map((result) => (
-                <li
-                  key={`${result.puzzle}|${result.player}`}
-                  className="flex items-center gap-3 py-2"
-                >
-                  <span className="w-14 shrink-0 text-muted-foreground">
-                    {formatDay(result.date)}
-                  </span>
-                  <span className="min-w-0 flex-1 font-medium">
-                    <PlayerName player={players.get(result.player)} />
-                  </span>
-                  {/* Round detail, the first thing to go on a narrow screen. */}
-                  <span className="hidden shrink-0 sm:inline" aria-hidden="true">
-                    <RoundDetail rounds={result.rounds} />
-                  </span>
-                  <span
-                    className="shrink-0 text-right whitespace-nowrap tabular-nums"
-                    style={{ minWidth: rawWidth }}
-                  >
-                    {result.raw}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ScoreDistribution results={results} scale={scale} label={label} players={players} />
+          <PointsTable results={results} scale={scale} />
         </>
       )}
     </Shell>
