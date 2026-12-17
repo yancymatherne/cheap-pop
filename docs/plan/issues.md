@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 18 |
 | M5 · Ingest done properly | 10 |
-| M6 · Fun features | 15 |
+| M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
 
 ## M0 · Foundations
@@ -930,7 +930,7 @@ Merging two players keeps the absorbed one as an entry with `mergedInto`, in `al
 **Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-054 (Calendar heatmap component)
-**Blocks:** CH-115
+**Blocks:** CH-115, CH-117
 
 Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday).
 
@@ -1226,7 +1226,7 @@ The achievements and records engines, then title belt, badges, rivalry, hall of 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-046, CH-109, CH-072, CH-073, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1297,7 +1297,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Achievements engine)
-**Blocks:** CH-074
+**Blocks:** CH-117, CH-074
 
 Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).
 
@@ -1307,6 +1307,21 @@ Daily defenses and title changes from head-to-head; reigns, defenses, longest re
 - [ ] Belt badges tested against fixture belt histories
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-117 — Champion calendar
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-073 (Title belt engine and belt badges), CH-111 (Group activity: calendar and day of week)
+
+Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns
+- [ ] A day's champion is readable as text, not only as color
+- [ ] Works at 320 px and in light and dark
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-074 — Belt screen and champion overlay everywhere
 
