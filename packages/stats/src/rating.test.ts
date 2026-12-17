@@ -34,6 +34,14 @@ describe("puzzlerRating", () => {
     expect(rated?.rating).toBeCloseTo(110.8, 1);
   });
 
+  test("gives what the parts were worked out from", () => {
+    const rated = puzzlerRating([result(90), result(30), result(100, { perfect: true })]);
+    expect(rated?.inputs.solveRate).toBe(1);
+    expect(rated?.inputs.pointsPerResult).toBeCloseTo(73.3, 1);
+    expect(rated?.inputs.perfectRate).toBeCloseTo(1 / 3);
+    expect(rated?.inputs.botchRate).toBeCloseTo(1 / 3);
+  });
+
   test("a botch is a fail or under 40 points, and pulls the rating down", () => {
     const clean = puzzlerRating([result(40), ...Array.from({ length: 19 }, () => result(80))]);
     const botched = puzzlerRating([result(39.9), ...Array.from({ length: 19 }, () => result(80))]);

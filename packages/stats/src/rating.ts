@@ -5,12 +5,13 @@
  */
 import type { Result } from "@cheap-pop/core";
 import { isBotch } from "@cheap-pop/games";
+import { averagePoints } from "./metrics";
 
 /** Raised whenever a constant below changes, so old ratings are not compared with new. */
 export const RATING_VERSION = 1;
 
 /** The most any component scores, as in passer rating. */
-const MOST = 2.375;
+export const MOST_PER_PART = 2.375;
 
 /** Each component from 0 to 2.375, about 1.0 for a typical result. */
 export interface RatingComponents {
@@ -24,15 +25,24 @@ export interface RatingComponents {
   botch: number;
 }
 
+/** What the components are worked out from: shares from 0 to 1, and mean points. */
+export interface RatingInputs {
+  solveRate: number;
+  pointsPerResult: number;
+  perfectRate: number;
+  botchRate: number;
+}
+
 export interface PuzzlerRating {
   /** (sum of the components ÷ 6) × 100: from 0 to 158.3. */
   rating: number;
   components: RatingComponents;
+  inputs: RatingInputs;
 }
 
 type Rated = Pick<Result, "points" | "solved" | "perfect">;
 
-const clamp = (value: number) => Math.min(MOST, Math.max(0, value));
+const clamp = (value: number) => Math.min(MOST_PER_PART, Math.max(0, value));
 
 /**
  * The rating of a span's results, from their totals: never an average of daily ratings.
@@ -44,14 +54,19 @@ export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefi
   if (results.length === 0) return undefined;
   const share = (counts: (result: Rated) => boolean) =>
     results.filter(counts).length / results.length;
-  const pointsPerResult = results.reduce((sum, result) => sum + result.points, 0) / results.length;
+  const inputs: RatingInputs = {
+    solveRate: share((result) => result.solved),
+    pointsPerResult: averagePoints(results),
+    perfectRate: share((result) => result.perfect),
+    botchRate: share(isBotch),
+  };
 
   const components: RatingComponents = {
-    solve: clamp((share((result) => result.solved) - 0.86) * 17),
-    points: clamp((pointsPerResult - 65) * 0.068),
-    perfect: clamp(share((result) => result.perfect) * 7.5),
-    botch: clamp(MOST - share(isBotch) * 28.5),
+    solve: clamp((inputs.solveRate - 0.86) * 17),
+    points: clamp((inputs.pointsPerResult - 65) * 0.068),
+    perfect: clamp(inputs.perfectRate * 7.5),
+    botch: clamp(MOST_PER_PART - inputs.botchRate * 28.5),
   };
   const sum = components.solve + components.points + components.perfect + components.botch;
-  return { rating: (sum / 6) * 100, components };
+  return { rating: (sum / 6) * 100, components, inputs };
 }

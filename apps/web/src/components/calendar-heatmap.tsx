@@ -42,7 +42,7 @@ const levelOf = (value: number | undefined, least: number, most: number) =>
 export function CalendarHeatmap({
   values,
   end,
-  weeks = 15,
+  weeks,
   selected,
   color,
   label,
@@ -50,7 +50,7 @@ export function CalendarHeatmap({
 }: {
   values: ReadonlyMap<IsoDate, number>;
   end: IsoDate;
-  weeks?: number;
+  weeks: number;
   /** First and last day to outline. */
   selected?: readonly [IsoDate, IsoDate];
   /** The hue of the ramp: a player's color, or grey for the group. */

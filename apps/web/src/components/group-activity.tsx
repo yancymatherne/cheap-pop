@@ -3,10 +3,8 @@
 import { useState } from "react";
 import type { IsoDate, Result } from "@cheap-pop/core";
 import { WEEKDAYS, inPeriod, periodKey, periodLabel, type Period } from "@cheap-pop/stats";
-import { MEASURES, formatValue, perDay, perWeekday } from "@/lib/activity";
+import { MEASURES, RECENT_WEEKS, formatValue, perDay, perWeekday } from "@/lib/activity";
 import { CalendarHeatmap } from "./calendar-heatmap";
-
-const WEEKS = 15;
 
 /**
  * Which days are busy, easy or hard (research/03): a value per puzzle date for the whole group
@@ -34,7 +32,7 @@ export function GroupActivity({
         <h2 id="activity-heading" className="text-lg font-semibold">
           Group activity
         </h2>
-        <p className="text-sm text-muted-foreground">Last {WEEKS} weeks</p>
+        <p className="text-sm text-muted-foreground">Last {RECENT_WEEKS} weeks</p>
       </div>
       <fieldset className="grid grid-cols-3 rounded-lg bg-muted p-1">
         <legend className="sr-only">Show</legend>
@@ -57,7 +55,7 @@ export function GroupActivity({
       <CalendarHeatmap
         values={perDay(results, measure)}
         end={latest}
-        weeks={WEEKS}
+        weeks={RECENT_WEEKS}
         selected={period === "all" ? undefined : [periodKey(period, latest), latest]}
         label={`The group's ${measure.name.toLowerCase()} per day`}
         describe={measure.describe}
