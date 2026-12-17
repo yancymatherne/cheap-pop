@@ -1,6 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { leaderboard, type Scale } from "./leaderboard";
+import { COLUMNS, POINTS, leaderboard, sortStandings, type Scale } from "./leaderboard";
 
 const player = (id: string, extra: Partial<Player> = {}): Player => ({
   id,
@@ -105,5 +105,45 @@ describe("leaderboard", () => {
         ["c", 1, undefined, undefined],
       ],
     );
+  });
+});
+
+const column = (id: string) => COLUMNS.find((option) => option.id === id)!;
+
+// Each row as its place and player: "1b".
+const order = (sorted: { player: Player; place: number }[]) =>
+  sorted.map((row) => `${row.place}${row.player.id}`);
+
+describe("sortStandings", () => {
+  // A averages 60 over two, B 80 over one; A's best is 70, B's 80.
+  const standings = leaderboard(
+    [result("a", 1, 50), result("a", 2, 70), result("b", 1, 80)],
+    [player("a"), player("b")],
+  );
+
+  test("places on the column sorted, best first", () => {
+    expect(order(sortStandings(standings, column("average"), "best", POINTS))).toEqual([
+      "1b",
+      "2a",
+    ]);
+    expect(order(sortStandings(standings, column("played"), "best", POINTS))).toEqual(["1a", "2b"]);
+    expect(order(sortStandings(standings, column("best"), "best", POINTS))).toEqual(["1b", "2a"]);
+  });
+
+  test("turns the order around, keeping the places", () => {
+    expect(order(sortStandings(standings, column("played"), "worst", POINTS))).toEqual([
+      "2b",
+      "1a",
+    ]);
+  });
+
+  test("on a lower-is-better scale, the lowest best comes first", () => {
+    const guesses: Scale = { of: (one) => one.attempts, better: "lower" };
+    const rows = leaderboard(
+      [withGuesses("a", 1, 3), withGuesses("b", 1, 5)],
+      [player("a"), player("b")],
+      guesses,
+    );
+    expect(order(sortStandings(rows, column("best"), "best", guesses))).toEqual(["1a", "2b"]);
   });
 });

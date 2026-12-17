@@ -1,15 +1,28 @@
 "use client";
 
+import { useState } from "react";
+import { cn } from "cn";
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { getGame, splitEmoji } from "@cheap-pop/games";
-import type { Round } from "@cheap-pop/core";
+import { getGame } from "@cheap-pop/games";
 import { useData } from "@/lib/data/use-data";
-import { formatDay } from "@/lib/games";
-import { POINTS, leaderboard, type Scale } from "@/lib/leaderboard";
+import { formatDay, latestPuzzle } from "@/lib/games";
+import { latestDate } from "@cheap-pop/stats";
+import {
+  COLUMNS,
+  POINTS,
+  leaderboard,
+  sortStandings,
+  type Column,
+  type Scale,
+} from "@/lib/leaderboard";
 import { Notice, loadSiteData, pendingView } from "./data-view";
+import { LatestPuzzleCard } from "./latest-puzzle";
+import { buttonVariants } from "./ui/button";
 import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
+import { RoundDetail } from "./round-detail";
 
 const RECENT = 20;
 
@@ -30,11 +43,6 @@ function scaleOf(id: string): { scale: Scale; caption: string } {
   };
 }
 
-const formatAverage = (value: number | undefined) =>
-  value === undefined
-    ? "–"
-    : value.toLocaleString("en-US", { maximumFractionDigits: value < 100 ? 1 : 0 });
-
 /**
  * A basic page for any game: its leaderboard and latest results, straight from the
  * published data. Every new game is checked here; the full game screen grows from it.
@@ -42,6 +50,7 @@ const formatAverage = (value: number | undefined) =>
 export function GamePage() {
   const id = useSearchParams().get("id") ?? "";
   const state = useData(loadSiteData);
+  const [sort, setSort] = useState(() => savedSort(id));
 
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
@@ -70,39 +79,68 @@ export function GamePage() {
   const roundPlayers = manifest.players
     .filter((player) => withRounds.some((result) => result.player === player.id))
     .toSorted((a, b) => a.name.localeCompare(b.name));
-  const standings = leaderboard(results, manifest.players, scale);
+  const standings = sortStandings(
+    leaderboard(results, manifest.players, scale),
+    COLUMNS.find((column) => column.id === sort.column) ?? COLUMNS[2]!,
+    sort.direction,
+    scale,
+  );
+  // A new column starts best first; the same one again turns the order around.
+  const sortBy = (column: Column["id"]) => {
+    const next: Sort = {
+      column,
+      direction: column === sort.column && sort.direction === "best" ? "worst" : "best",
+    };
+    sessionStorage.setItem(`${SORT_KEY}:${id}`, JSON.stringify(next));
+    setSort(next);
+  };
+  const latest = latestPuzzle(results);
+  const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
+  const dataEnds = latestDate(state.data.results);
   const recent = results.toReversed().slice(0, RECENT);
   // The result column is as wide as its longest entry, so the round detail beside it lines up.
   const rawWidth = `${Math.max(0, ...recent.map((result) => result.raw.length))}ch`;
 
   return (
     <Shell>
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">{game.name}</h1>
-        <p className="text-sm text-muted-foreground">
-          <a
-            href={game.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2"
-          >
-            Play {game.name}
-            <span aria-hidden="true"> ↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </p>
+      <header className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
+          <p className="text-sm text-muted-foreground">
+            {getGame(game.id)?.better === "lower" && "Lower is better · "}
+            {results.length.toLocaleString("en-US")} {results.length === 1 ? "result" : "results"}
+            {results.length > 0 && ` since ${formatDay(first)}`}
+          </p>
+          {latest && (
+            <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
+              {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
+            </p>
+          )}
+        </div>
+        <a
+          href={game.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ className: "shrink-0 rounded-full" })}
+        >
+          Play
+          <ExternalLink aria-hidden="true" />
+          <span className="sr-only"> {game.name} (opens in a new tab)</span>
+        </a>
       </header>
 
       {results.length === 0 ? (
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
+          {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
+
           <section aria-labelledby="leaderboard-heading">
             <h2 id="leaderboard-heading" className="text-lg font-semibold">
               Leaderboard
             </h2>
             <p className="text-sm text-muted-foreground">
-              {caption}, all time. Best is the result as it was shared.
+              {caption}, all time. Best is the result as it was shared. Sort by any column.
             </p>
             <table className="mt-3 w-full text-sm">
               <thead className="text-left text-muted-foreground">
@@ -113,16 +151,9 @@ export function GamePage() {
                   <th scope="col" className="w-full py-2 font-normal">
                     Player
                   </th>
-                  <th scope="col" className="py-2 pl-3 text-right font-normal">
-                    Played
-                  </th>
-                  {/* The widest column, so it gives way to names on a narrow screen. */}
-                  <th scope="col" className="hidden py-2 pl-3 text-right font-normal sm:table-cell">
-                    Best
-                  </th>
-                  <th scope="col" className="py-2 pl-3 text-right font-normal">
-                    Average
-                  </th>
+                  {COLUMNS.map((column) => (
+                    <SortHeader key={column.id} column={column} sort={sort} onSort={sortBy} />
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -132,13 +163,18 @@ export function GamePage() {
                     <td className="w-full max-w-0 py-2 font-medium">
                       <PlayerName player={row.player} />
                     </td>
-                    <td className="py-2 pl-3 text-right tabular-nums">{row.played}</td>
-                    <td className="hidden py-2 pl-3 text-right whitespace-nowrap tabular-nums sm:table-cell">
-                      {row.best.raw}
-                    </td>
-                    <td className="py-2 pl-3 text-right font-semibold tabular-nums">
-                      {formatAverage(row.average)}
-                    </td>
+                    {COLUMNS.map((column) => (
+                      <td
+                        key={column.id}
+                        className={cn(
+                          "py-2 pl-3 text-right whitespace-nowrap tabular-nums",
+                          column.id === sort.column && "font-semibold",
+                          column.id === "best" && sort.column !== "best" && "hidden sm:table-cell",
+                        )}
+                      >
+                        {column.text(row)}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -198,43 +234,58 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
+interface Sort {
+  column: Column["id"];
+  direction: "best" | "worst";
+}
+
+const SORT_KEY = "game-sort";
+const DEFAULT_SORT: Sort = { column: "average", direction: "best" };
+
+/** The order a game's leaderboard was last left in, kept for the visit (the tab's session). */
+function savedSort(id: string): Sort {
+  if (typeof sessionStorage === "undefined") return DEFAULT_SORT;
+  try {
+    return { ...DEFAULT_SORT, ...JSON.parse(sessionStorage.getItem(`${SORT_KEY}:${id}`) ?? "{}") };
+  } catch {
+    return DEFAULT_SORT;
+  }
+}
+
 /**
- * A result's rounds, left to right. A round with a score shows the score, its emoji on
- * hover. A round shared as a row of squares, as in Connections, shows its one colour, or a
- * muted ✕ when the row is mixed: a mistake. Otherwise each round is its emoji.
+ * A column heading that sorts on click: ▼ best first, ▲ worst first, `aria-sort` for screen
+ * readers. Best, the widest, gives way to names on a narrow screen unless it is the sort.
  */
-function RoundDetail({ rounds }: { rounds: readonly Round[] | undefined }) {
-  if (!rounds?.length) return null;
-  // A round is its position: the list is fixed and never reordered, hence index keys.
-  if (rounds.some((round) => round.value !== undefined)) {
-    return (
-      <span className="flex gap-1 text-muted-foreground tabular-nums">
-        {rounds.map((round, i) => (
-          // oxlint-disable-next-line react/no-array-index-key
-          <span key={i} title={round.tier} className="w-7 text-right">
-            {round.value ?? round.tier}
-          </span>
-        ))}
-      </span>
-    );
-  }
-  const rows = rounds.map((round) => splitEmoji(round.tier ?? ""));
-  if (rows.some((row) => row.length > 1)) {
-    return (
-      <span className="flex items-center gap-0.5">
-        {rows.map((row, i) =>
-          row.every((cell) => cell === row[0]) ? (
-            // oxlint-disable-next-line react/no-array-index-key
-            <span key={i}>{row[0]}</span>
-          ) : (
-            // oxlint-disable-next-line react/no-array-index-key
-            <span key={i} className="w-[1.25em] text-center text-muted-foreground">
-              ✕
-            </span>
-          ),
+function SortHeader({
+  column,
+  sort,
+  onSort,
+}: {
+  column: Column;
+  sort: Sort;
+  onSort: (column: Column["id"]) => void;
+}) {
+  const on = column.id === sort.column;
+  return (
+    <th
+      scope="col"
+      aria-sort={on ? (sort.direction === "best" ? "descending" : "ascending") : undefined}
+      className={cn(
+        "py-2 pl-3 text-right font-normal",
+        column.id === "best" && !on && "hidden sm:table-cell",
+      )}
+    >
+      <button
+        type="button"
+        onClick={() => onSort(column.id)}
+        className={cn(
+          "inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground",
+          on && "font-semibold text-foreground",
         )}
-      </span>
-    );
-  }
-  return <span className="tracking-tight">{rounds.map((round) => round.tier).join("")}</span>;
+      >
+        {column.name}
+        {on && <span aria-hidden="true">{sort.direction === "best" ? "▼" : "▲"}</span>}
+      </button>
+    </th>
+  );
 }
