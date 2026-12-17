@@ -42,16 +42,14 @@ export function LatestPuzzleCard({
               )}
             </span>
             {result ? (
-              <>
-                <span className="shrink-0 text-right">
-                  <span className="block font-semibold whitespace-nowrap tabular-nums">
-                    {result.raw}
-                  </span>
-                  <span className="block text-xs text-muted-foreground tabular-nums">
-                    {Math.round(result.points)} pts
-                  </span>
+              <span className="shrink-0 text-right">
+                <span className="block font-semibold whitespace-nowrap tabular-nums">
+                  {result.raw}
                 </span>
-              </>
+                <span className="block text-xs text-muted-foreground tabular-nums">
+                  {Math.round(result.points)} pts
+                </span>
+              </span>
             ) : (
               <span className="text-muted-foreground">
                 {latest.date === dataEnds ? "not yet" : "no result"}
