@@ -309,7 +309,7 @@ issue("CH-069", "Discover games from the full export", "M2", ["area:games", "typ
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M5 Ingest done properly
-epic("CH-026", "M5", ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"])
+epic("CH-026", "M5", ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"])
 issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:feature"],
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
@@ -335,6 +335,11 @@ issue("CH-098", "Small web and repo fixes from the M1 review", "M5", ["area:web"
       ["Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`", "Each item done or consciously declined in the pull request"],
       ["CH-025"], ["arch"])
 
+issue("CH-116", "Remove the /overall redirect", "M5", ["area:web", "type:chore"],
+      "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.",
+      ["Check: `pnpm dev`, open `/overall` and see the 404 page", "`overall` appears nowhere in `apps/web/src`"],
+      ["CH-052"], ["ux"])
+
 # ---------------- M6 Fun features
 epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
@@ -347,7 +352,7 @@ issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       ["CH-044"], ["score"])
 issue("CH-109", "Head-to-head over everyone's total", "M6", ["area:stats", "area:web", "type:feature"],
       "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004).",
-      ["Check: on the Overall page, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"],
+      ["Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"],
       ["CH-108"], ["score", "ux"])
 issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision"],
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",

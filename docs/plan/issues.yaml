@@ -711,7 +711,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105"]
+    sub_issues: ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"]
     refs: []
     body: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -775,6 +775,16 @@ issues:
     refs: ["docs/research/04-architecture-and-stack.md"]
     body: "Web: fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the \"Updated\" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; keep one Node/pnpm version pin; delete GitHub's default labels."
     done: ["Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`", "Each item done or consciously declined in the pull request"]
+  - id: CH-116
+    title: "Remove the /overall redirect"
+    milestone: M5
+    labels: ["area:web", "type:chore"]
+    epic: "CH-026"
+    blocked_by: ["CH-052"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it."
+    done: ["Check: `pnpm dev`, open `/overall` and see the 404 page", "`overall` appears nowhere in `apps/web/src`"]
   - id: CH-071
     title: "Epic: Fun features"
     milestone: M6
@@ -814,7 +824,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
     body: "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004)."
-    done: ["Check: on the Overall page, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"]
+    done: ["Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"]
   - id: CH-072
     title: "Decision: title belt rules"
     milestone: M6
