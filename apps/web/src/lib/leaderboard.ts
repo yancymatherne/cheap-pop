@@ -1,5 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { ranks } from "@cheap-pop/stats";
+import type { Direction } from "./sort";
 
 /** What a leaderboard ranks on: a number per result, and which way is better. */
 export interface Scale {
@@ -120,7 +121,7 @@ export const COLUMNS: readonly Column[] = [
 export function sortStandings(
   standings: readonly Standing[],
   column: Column,
-  direction: "best" | "worst",
+  direction: Direction,
   scale: Scale,
 ): Standing[] {
   const places = ranks(standings.map((standing) => column.rank(standing, scale)));

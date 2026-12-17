@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { cn } from "cn";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
@@ -17,14 +16,18 @@ import {
   type Column,
   type Scale,
 } from "@/lib/leaderboard";
+import { nextSort, type Sort } from "@/lib/sort";
+import { useSessionState } from "@/lib/session-state";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { LatestPuzzleCard } from "./latest-puzzle";
 import { buttonVariants } from "./ui/button";
 import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
 import { RoundDetail } from "./round-detail";
+import { SortHeader } from "./sort-header";
 
 const RECENT = 20;
+const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
 /**
  * How a game's page ranks: on the game's own score (GeoSports out of 1,000, a Wordle's
@@ -50,7 +53,7 @@ function scaleOf(id: string): { scale: Scale; caption: string } {
 export function GamePage() {
   const id = useSearchParams().get("id") ?? "";
   const state = useData(loadSiteData);
-  const [sort, setSort] = useState(() => savedSort(id));
+  const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
 
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
@@ -85,15 +88,10 @@ export function GamePage() {
     sort.direction,
     scale,
   );
-  // A new column starts best first; the same one again turns the order around.
-  const sortBy = (column: Column["id"]) => {
-    const next: Sort = {
-      column,
-      direction: column === sort.column && sort.direction === "best" ? "worst" : "best",
-    };
-    sessionStorage.setItem(`${SORT_KEY}:${id}`, JSON.stringify(next));
-    setSort(next);
-  };
+  const sortBy = (column: Column["id"]) => setSort(nextSort(sort, column));
+  // Best, the widest, gives way to names on a narrow screen unless it is the sort.
+  const narrow = (column: Column) =>
+    column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
   const latest = latestPuzzle(results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
   const dataEnds = latestDate(state.data.results);
@@ -152,7 +150,14 @@ export function GamePage() {
                     Player
                   </th>
                   {COLUMNS.map((column) => (
-                    <SortHeader key={column.id} column={column} sort={sort} onSort={sortBy} />
+                    <SortHeader
+                      key={column.id}
+                      column={column.id}
+                      name={column.name}
+                      sort={sort}
+                      onSort={sortBy}
+                      className={cn("pl-3", narrow(column))}
+                    />
                   ))}
                 </tr>
               </thead>
@@ -169,7 +174,7 @@ export function GamePage() {
                         className={cn(
                           "py-2 pl-3 text-right whitespace-nowrap tabular-nums",
                           column.id === sort.column && "font-semibold",
-                          column.id === "best" && sort.column !== "best" && "hidden sm:table-cell",
+                          narrow(column),
                         )}
                       >
                         {column.text(row)}
@@ -231,61 +236,5 @@ function Shell({ children }: { children: React.ReactNode }) {
       </nav>
       {children}
     </main>
-  );
-}
-
-interface Sort {
-  column: Column["id"];
-  direction: "best" | "worst";
-}
-
-const SORT_KEY = "game-sort";
-const DEFAULT_SORT: Sort = { column: "average", direction: "best" };
-
-/** The order a game's leaderboard was last left in, kept for the visit (the tab's session). */
-function savedSort(id: string): Sort {
-  if (typeof sessionStorage === "undefined") return DEFAULT_SORT;
-  try {
-    return { ...DEFAULT_SORT, ...JSON.parse(sessionStorage.getItem(`${SORT_KEY}:${id}`) ?? "{}") };
-  } catch {
-    return DEFAULT_SORT;
-  }
-}
-
-/**
- * A column heading that sorts on click: ▼ best first, ▲ worst first, `aria-sort` for screen
- * readers. Best, the widest, gives way to names on a narrow screen unless it is the sort.
- */
-function SortHeader({
-  column,
-  sort,
-  onSort,
-}: {
-  column: Column;
-  sort: Sort;
-  onSort: (column: Column["id"]) => void;
-}) {
-  const on = column.id === sort.column;
-  return (
-    <th
-      scope="col"
-      aria-sort={on ? (sort.direction === "best" ? "descending" : "ascending") : undefined}
-      className={cn(
-        "py-2 pl-3 text-right font-normal",
-        column.id === "best" && !on && "hidden sm:table-cell",
-      )}
-    >
-      <button
-        type="button"
-        onClick={() => onSort(column.id)}
-        className={cn(
-          "inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground",
-          on && "font-semibold text-foreground",
-        )}
-      >
-        {column.name}
-        {on && <span aria-hidden="true">{sort.direction === "best" ? "▼" : "▲"}</span>}
-      </button>
-    </th>
   );
 }
