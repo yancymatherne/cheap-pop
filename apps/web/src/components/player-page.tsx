@@ -7,7 +7,7 @@ import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { latestDate } from "@cheap-pop/stats";
-import { MEASURES, perDay } from "@/lib/activity";
+import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { playerStyle } from "@/lib/player-color";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "./avatar";
@@ -16,9 +16,6 @@ import { Notice, loadSiteData, pendingView } from "./data-view";
 import { PlayerName } from "./player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
-
-// The span of the rating trend and the calendar, ending with the latest week in the data.
-const WEEKS = 15;
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -122,17 +119,20 @@ export function PlayerPage() {
 
       <Card
         id="trend-heading"
-        title={`Rating, last ${WEEKS} weeks`}
+        title={`Rating, last ${RECENT_WEEKS} weeks`}
         about="Each week's rating beside the group's."
       >
-        <RatingTrend trend={ratingTrend(results, player.id, latest, WEEKS)} player={player} />
+        <RatingTrend
+          trend={ratingTrend(results, player.id, latest, RECENT_WEEKS)}
+          player={player}
+        />
       </Card>
 
-      <Card id="days-heading" title={`Avg points per day · ${WEEKS} weeks`}>
+      <Card id="days-heading" title={`Avg points per day · ${RECENT_WEEKS} weeks`}>
         <CalendarHeatmap
           values={perDay(theirs, points)}
           end={latest}
-          weeks={WEEKS}
+          weeks={RECENT_WEEKS}
           color={player.color}
           label={`${player.name}'s average points per day`}
           describe={points.describe}

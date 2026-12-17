@@ -1,6 +1,9 @@
 import { Temporal, type IsoDate, type Result } from "@cheap-pop/core";
 import { WEEKDAYS, averagePoints, puzzlerRating } from "@cheap-pop/stats";
 
+/** How far back the calendars and the rating trend look: the last 15 weeks, Monday to the latest day. */
+export const RECENT_WEEKS = 15;
+
 const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
 /** A measure's value as a number to read: at most one decimal, as "17.8". */
