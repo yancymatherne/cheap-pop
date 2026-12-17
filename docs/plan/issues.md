@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 18 |
+| M4 · Core screens | 19 |
 | M5 · Ingest done properly | 10 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-056, CH-115, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-115, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -896,7 +896,7 @@ Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug rou
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-111, CH-115, CH-057, CH-116, CH-077, CH-082, CH-086
+**Blocks:** CH-118, CH-111, CH-115, CH-057, CH-116, CH-077, CH-082, CH-086
 
 Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
@@ -908,6 +908,21 @@ Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category 
 - [ ] Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-118 — Shared sortable tables
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-047
+**Blocked by:** CH-052 (Home / Boards screen), CH-055 (Game detail screen)
+
+Home's leaderboard and the game page's each sort their own way: each reads and writes its choice to `sessionStorage` with its own fallback for bad JSON, each spells out "a new column starts best first, the same one again turns it around", and each draws a sortable heading with `aria-sort` and ▼/▲. One `useSessionState(key, initial)` hook, one `nextSort`, and one `SortHeader` serve both, and any later table. Nothing changes on screen, and the saved keys stay as they are, so a visit's choices survive.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, sort Home's leaderboard and a game's, reload, and see both orders kept and marked as before
+- [ ] `sessionStorage` appears only in the hook
+- [ ] The hook and `nextSort` have tests
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-114 — Simpler player merges
 
@@ -979,7 +994,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
-**Blocks:** CH-115, CH-057, CH-086
+**Blocks:** CH-118, CH-115, CH-057, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
