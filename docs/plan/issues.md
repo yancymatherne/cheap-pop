@@ -9,9 +9,9 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
-| M5 · Ingest done properly | 12 |
+| M5 · Ingest done properly | 6 |
 | M6 · Fun features | 16 |
-| M7 · Year in review and later | 11 |
+| M7 · Year in review and later | 14 |
 
 ## M0 · Foundations
 
@@ -322,7 +322,7 @@ Data client: fetch `data/*.json` at runtime, validate with the shared schema, re
 **Labels:** `area:ingest`, `type:chore`
 **Epic:** CH-010
 **Blocked by:** CH-022 (ingest: CLI command and publish flow), CH-023 (web: data client and first GeoSports page), CH-007 (Deploy workflow to GitHub Pages), CH-093 (Data files named by kind and year)
-**Blocks:** CH-094, CH-092, CH-099, CH-097, CH-095, CH-069, CH-098
+**Blocks:** CH-094, CH-092, CH-099, CH-097, CH-095, CH-069
 
 Milestone gate: run ingest on the real export, review the summary and leak check, push `data/`, confirm the live page. Friends' consent for nicknames confirmed first.
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-039, CH-104, CH-105, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
+**Blocks:** CH-039, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -1211,76 +1211,31 @@ Each heatmap day shows its value in a tooltip on hover and keyboard focus, but B
 
 ## M5 · Ingest done properly
 
-Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews.
-
-### CH-104 — Web fixes from the M2 review
-
-**Labels:** `area:web`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-099 (Basic page for any game)
-
-Leftovers from the M2 pre-release review, none blocking, on the basic game page. Say in the caption when fails are not averaged (Revealed); fix the caption's "Lower is better, all time" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Decline any item the game screen (CH-055, M4) has already replaced. (Players under a minimum number of plays: CH-043.)
-
-**Done when:**
-- [ ] Check: on `pnpm dev`, Revealed's caption says fails are not averaged and the browser tab shows the game's name
-- [ ] Each item done or consciously declined in the pull request
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
-
-### CH-105 — Parser and ingest fixes from the M2 review
-
-**Labels:** `area:games`, `area:ingest`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-099 (Basic page for any game)
-
-Leftovers from the M2 pre-release review, none blocking. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. (The dry run's side effects: CH-096.)
-
-**Done when:**
-- [ ] Check: `printf 'GeoSports · Dec 7th\n693 / 1,000 ugh' | pnpm parse-share` reads the share and leaves the comment out
-- [ ] Each item done or consciously declined in the pull request
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-115 — UX review of the core screens
-
-**Labels:** `area:web`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
-**Blocks:** CH-124, CH-125, CH-126, CH-128
-
-Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
-
-**Done when:**
-- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
-- [ ] Every finding is fixed or filed as an issue, listed in the PR
-- [ ] At least one person from the group has tried it on their phone
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
-
-### CH-128 — Web fixes from the M4 review
-
-**Labels:** `area:web`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-115 (UX review of the core screens)
-
-Leftovers from the M4 pre-release review, none blocking. A player's "Best games" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections: fewer mistakes but lower points); use the game page's order. Home and the Card throw when the data has players but no results (`latestDate([])` is empty and `Temporal.PlainDate.from("")` throws); show the empty notice instead. Say points one way (today "pts avg", "avg … points", "pts" and "avg 41.3"), call a count of posts results everywhere (the Today card says games, and the "Games played" chip says "Results posted"), "no result" or "no results" in one form, and one rule for decimals in percentages. One helper each for game links (built three ways today, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters (`whole`, `oneDecimal` and "at most one decimal" are each written two or three times), and the rating's 2.375 and 158.3 from the stats package instead of typed in. Do it after CH-115, whose review may change the same copy.
-
-**Done when:**
-- [ ] Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, and points and counts read the same on Home, the Card, a player and a game
-- [ ] Home and the Card show a notice, not an error, for a manifest with players and no results (test)
-- [ ] Each item done or consciously declined in the pull request
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats.
 
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-115, CH-128, CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
+**Sub-issues:** CH-129, CH-027, CH-033, CH-096, CH-031
 
-Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues).
+The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
+
+### CH-129 — Leftovers from the M1, M2 and M4 reviews
+
+**Labels:** `area:web`, `area:games`, `area:ingest`, `area:infra`, `type:chore`
+**Epic:** CH-026
+
+The non-blocking leftovers of three pre-release reviews, in one place so they stop piling up; first in M5. Decline in the pull request any item that no longer applies. Web: fetch the manifest with `cache: "no-cache"`, so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line; each page's `<title>`; `/game` with no id; whether a game page says when fails are not averaged (Revealed). M4: a player's "Best games" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections); Home and the Card throw for a manifest with players and no results (`latestDate([])` is empty); say points one way ("pts avg", "avg … points", "pts", "avg 41.3" today), call a count of posts results everywhere, "no result" in one form, one rule for percentage decimals; one helper each for game links (built three ways, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters, and the rating's 2.375 and 158.3 from the stats package. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. Repo: pin third-party actions to a commit SHA; decide the ruleset's "require up to date"; one Node/pnpm version pin; delete GitHub's default labels. After each later milestone, its review's leftovers become one issue like this, first in the next milestone.
+
+**Done when:**
+- [ ] Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, the tab shows each page's title, and `printf 'GeoSports · Dec 7th\n693 / 1,000 ugh' | pnpm parse-share` reads the share
+- [ ] Home and the Card show a notice, not an error, for a manifest with players and no results (test)
+- [ ] Each item done or consciously declined in the pull request
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [07-game-catalog.md](../research/07-game-catalog.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-027 — Partial and overlapping exports
 
@@ -1296,21 +1251,6 @@ Dedupe key = minute timestamp + resolved player + normalized text; per-minute oc
 - [ ] Fixture: full export then partial post-phone-reset export merges correctly
 - [ ] Contact renamed on a new phone still dedupes
 - [ ] Repeated identical messages counted correctly
-
-**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
-
-### CH-030 — Player slugs and merges in the manifest
-
-**Labels:** `area:ingest`, `type:feature`
-**Epic:** CH-026
-**Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
-
-Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.
-
-**Done when:**
-- [ ] Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`
-- [ ] Rename keeps the old slug resolvable
-- [ ] Collision produces a clear error
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
@@ -1360,34 +1300,6 @@ From the M1 review. A way to remove one import from the store (`first_import_id`
 - [ ] Each case above has a test
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
-
-### CH-098 — Small web and repo fixes from the M1 review
-
-**Labels:** `area:web`, `area:infra`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-025 (First real data publish)
-
-Web: fetch the manifest with `cache: "no-cache"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the "Updated" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's "require up to date" setting; keep one Node/pnpm version pin; delete GitHub's default labels.
-
-**Done when:**
-- [ ] Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`
-- [ ] Each item done or consciously declined in the pull request
-
-**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
-
-### CH-116 — Remove the /overall redirect
-
-**Labels:** `area:web`, `type:chore`
-**Epic:** CH-026
-**Blocked by:** CH-052 (Home / Boards screen)
-
-Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.
-
-**Done when:**
-- [ ] Check: `pnpm dev`, open `/overall` and see the 404 page
-- [ ] `overall` appears nowhere in `apps/web/src`
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ## M6 · Fun features
 
@@ -1623,14 +1535,59 @@ Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope),
 
 ## M7 · Year in review and later
 
-Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats.
+The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats.
+
+### CH-115 — UX review of the core screens
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
+**Blocks:** CH-124, CH-125, CH-126
+
+Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
+
+**Done when:**
+- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
+- [ ] Every finding is fixed or filed as an issue, listed in the PR
+- [ ] At least one person from the group has tried it on their phone
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-030 — Player slugs and merges in the manifest
+
+**Labels:** `area:ingest`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
+
+Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.
+
+**Done when:**
+- [ ] Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`
+- [ ] Rename keeps the old slug resolvable
+- [ ] Collision produces a clear error
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-116 — Remove the /overall redirect
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-052 (Home / Boards screen)
+
+Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open `/overall` and see the 404 page
+- [ ] `overall` appears nowhere in `apps/web/src`
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091
+**Sub-issues:** CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091
 
-Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
+The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed

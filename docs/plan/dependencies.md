@@ -26,19 +26,17 @@ flowchart LR
   M1 --> M7
   M2 --> M3
   M2 --> M4
-  M2 --> M5
   M2 --> M6
   M2 --> M7
   M3 --> M4
   M3 --> M6
   M3 --> M7
-  M4 --> M5
   M4 --> M6
   M4 --> M7
-  M5 --> M4
   M5 --> M6
   M5 --> M7
   M6 --> M7
+  M7 --> M4
 ```
 
 ## M0 · Foundations
@@ -301,46 +299,21 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  CH104["CH-104<br/>Web fixes from the M2 review"]
-  CH105["CH-105<br/>Parser and ingest fixes from the M2 review"]
-  CH115["CH-115<br/>UX review of the core screens"]
-  CH128["CH-128<br/>Web fixes from the M4 review"]
+  CH129["CH-129<br/>Leftovers from the M1, M2 and M4 reviews"]
   CH027["CH-027<br/>Partial and overlapping exports"]
-  CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH031["CH-031<br/>Chat stats"]
   CH033["CH-033<br/>Duplicate, corrected and forwarded results"]
   CH096["CH-096<br/>Import robustness"]
-  CH098["CH-098<br/>Small web and repo fixes from the M1 review"]
-  CH116["CH-116<br/>Remove the /overall redirect"]
-  CH099 --> CH104
-  CH099 --> CH105
-  CH052 --> CH115
-  CH053 --> CH115
-  CH055 --> CH115
-  CH056 --> CH115
-  CH111 --> CH115
-  CH115 --> CH128
   CH016 --> CH027
   CH018 --> CH027
-  CH018 --> CH030
-  CH020 --> CH030
   CH019 --> CH031
   CH020 --> CH031
   CH019 --> CH033
   CH027 --> CH096
-  CH025 --> CH098
-  CH052 --> CH116
   CH016["CH-016<br/>ingest: export reader and local SQLite store"]:::ext
   CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
   CH019["CH-019<br/>ingest: parse pipeline"]:::ext
   CH020["CH-020<br/>ingest: write data/ files"]:::ext
-  CH025["CH-025<br/>First real data publish"]:::ext
-  CH052["CH-052<br/>Home / Boards screen"]:::ext
-  CH053["CH-053<br/>Player profile screen"]:::ext
-  CH055["CH-055<br/>Game detail screen"]:::ext
-  CH056["CH-056<br/>The Card screen"]:::ext
-  CH099["CH-099<br/>Basic page for any game"]:::ext
-  CH111["CH-111<br/>Group activity: calendar and day of week"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
@@ -416,6 +389,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+  CH115["CH-115<br/>UX review of the core screens"]
+  CH030["CH-030<br/>Player slugs and merges in the manifest"]
+  CH116["CH-116<br/>Remove the /overall redirect"]
   CH085["CH-085<br/>Story engine and interest scoring"]
   CH086["CH-086<br/>Player year in review"]
   CH087["CH-087<br/>Group year in review"]
@@ -426,6 +402,14 @@ flowchart TD
   CH103["CH-103<br/>Stat Sharks"]
   CH113["CH-113<br/>Player colors by name, pinned per player"]
   CH091["CH-091<br/>Post-time stats, local only"]
+  CH052 --> CH115
+  CH053 --> CH115
+  CH055 --> CH115
+  CH056 --> CH115
+  CH111 --> CH115
+  CH018 --> CH030
+  CH020 --> CH030
+  CH052 --> CH116
   CH045 --> CH085
   CH044 --> CH085
   CH046 --> CH085
@@ -451,6 +435,8 @@ flowchart TD
   CH048 --> CH113
   CH044 --> CH091
   CH082 --> CH091
+  CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
+  CH020["CH-020<br/>ingest: write data/ files"]:::ext
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
@@ -463,11 +449,13 @@ flowchart TD
   CH052["CH-052<br/>Home / Boards screen"]:::ext
   CH053["CH-053<br/>Player profile screen"]:::ext
   CH055["CH-055<br/>Game detail screen"]:::ext
+  CH056["CH-056<br/>The Card screen"]:::ext
   CH070["CH-070<br/>Scaffold command for new games"]:::ext
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]:::ext
   CH077["CH-077<br/>Badges UI"]:::ext
   CH082["CH-082<br/>Streak at risk banner"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
+  CH111["CH-111<br/>Group activity: calendar and day of week"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
