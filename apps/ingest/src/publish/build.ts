@@ -81,7 +81,6 @@ function toPlayer(player: AliasPlayer, index: number): Player {
     color: PLAYER_COLORS[index % PLAYER_COLORS.length] ?? "#0072b2",
     ...(zone && player.location?.city ? { city: player.location.city } : {}),
     ...(zone ? { tz: zone } : {}),
-    ...(player.mergedInto ? { mergedInto: player.mergedInto } : {}),
   };
 }
 

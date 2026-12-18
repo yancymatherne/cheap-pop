@@ -18,13 +18,9 @@ players:
     location: { city: Seattle, tz: America/Los_Angeles, precision: city }
   p_mel002:
     name: Mel
-    slugs: [mel]
-    senders: ["+1 (312) 555-0101"]
-  p_old003:
-    name: Old Mel
-    slugs: [old-mel]
-    senders: ["+1 (312) 555-0199"]
-    mergedInto: p_mel002
+    # Merged with Old Mel: their sender and slug moved here, after Mel's own.
+    slugs: [mel, old-mel]
+    senders: ["+1 (312) 555-0101", "+1 (312) 555-0199"]
 `;
 
 function aliases(yaml = ALIASES) {
@@ -56,7 +52,7 @@ const MESSAGES: StoredMessage[] = [
   ),
   // A repeat of the same puzzle later: the first one posted counts.
   msg("+1 (312) 555-0101", "2026-12-08T15:00Z", "GeoSports · Dec 8th\n990 / 1,000"),
-  // An old number of Mel's, merged into Mel.
+  // An old number of Mel's, from a player merged into Mel.
   msg("+1 (312) 555-0199", "2026-12-07T14:00Z", "GeoSports · Dec 7th\n512 / 1,000"),
   msg("Dave Work", "2026-12-08T16:00Z", "nice one", { occurrences: 2 }),
   msg("Dave Work", "2026-12-08T16:01Z", "IMG-0001.jpg (file attached)", { kind: "media" }),
@@ -118,7 +114,7 @@ describe("buildData", () => {
     expect(mel).not.toHaveProperty("postedLocalHour");
   });
 
-  test("lists every player with initials, a color in file order, and merges", () => {
+  test("lists every player with initials and a color in file order", () => {
     const { manifest } = build();
 
     expect(manifest.players).toEqual([
@@ -131,14 +127,12 @@ describe("buildData", () => {
         city: "Seattle",
         tz: "America/Los_Angeles",
       },
-      { id: "p_mel002", name: "Mel", slugs: ["mel"], initials: "M", color: PLAYER_COLORS[1] },
       {
-        id: "p_old003",
-        name: "Old Mel",
-        slugs: ["old-mel"],
-        initials: "OM",
-        color: PLAYER_COLORS[2],
-        mergedInto: "p_mel002",
+        id: "p_mel002",
+        name: "Mel",
+        slugs: ["mel", "old-mel"],
+        initials: "M",
+        color: PLAYER_COLORS[1],
       },
     ]);
     // Every registered game, whether or not it has results yet.

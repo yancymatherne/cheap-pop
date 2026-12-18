@@ -30,7 +30,6 @@ export function CardPage() {
 
   const { manifest, results } = state.data;
   const latest = latestDate(results);
-  const players = manifest.players.filter((player) => player.mergedInto === undefined);
   const games = new Map(manifest.games.map((game) => [game.id, game]));
   const { active, retired } = theCard([...games.keys()], results, latest);
 
@@ -50,7 +49,7 @@ export function CardPage() {
               key={entry.game}
               entry={entry}
               game={games.get(entry.game)!}
-              players={players}
+              players={manifest.players}
             />
           ))}
         </ul>

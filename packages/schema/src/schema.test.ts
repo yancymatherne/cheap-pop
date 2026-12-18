@@ -262,30 +262,12 @@ describe("manifest fields", () => {
     ["long initials", { initials: "DAVE" }],
     ["an avatar that is a URL", { avatar: "https://example.com/dave.png" }],
     ["a slug another player has", { slugs: ["sleepy-otter"] }],
-    ["merged into a player that is not in the file", { mergedInto: "p_zzzzzz" }],
-    ["merged into itself", { mergedInto: "p_7kq2xw" }],
   ])("a player with %s fails", (_what, change) => {
     expect(withPlayer(change).success).toBe(false);
   });
 
-  test("a player merged into another player passes", () => {
-    expect(withPlayer({ mergedInto: "p_m3c9da" }).success).toBe(true);
-  });
-
   test("a player in UTC passes", () => {
     expect(withPlayer({ tz: "UTC" }).success).toBe(true);
-  });
-
-  test("a merge into a player who is merged themselves fails", () => {
-    const third = { ...otter, id: "p_q8n4tb", slugs: ["third"], mergedInto: "p_m3c9da" };
-    const parsed = manifestSchema.safeParse({
-      ...manifest,
-      players: [{ ...dave, mergedInto: "p_q8n4tb" }, otter, third],
-    });
-
-    expect(parsed.error?.issues.map((issue) => issue.message)).toEqual([
-      "mergedInto must name a player who is not merged: p_q8n4tb is merged into p_m3c9da",
-    ]);
   });
 
   test("two players with the same ID fail", () => {
