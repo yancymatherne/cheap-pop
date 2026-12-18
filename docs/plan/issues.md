@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 24 |
+| M4 · Core screens | 27 |
 | M5 · Ingest done properly | 10 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-115, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-115, CH-124, CH-125, CH-126, CH-049, CH-057, CH-114, CH-092
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -1085,6 +1085,51 @@ Three pieces are drawn separately on each screen. Stat tiles: the player page's 
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
+### CH-124 — Theme switch placement
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-115 (UX review of the core screens)
+
+The System/Light/Dark switch sits at the bottom of every page, under the content, where few will find it; the mockups have no theme switch at all. Move it into the top bar on desktop, beside the nav, and keep it reachable on phones, at the bottom or behind an icon in the header. Found in the UX review (CH-115).
+
+**Done when:**
+- [ ] Check: `pnpm dev`, switch theme from the top bar at 1440 px and on a phone at 360 px, and see the choice kept on reload
+- [ ] The switch shows on every screen at both widths
+- [ ] The bottom of each page ends with its content
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-125 — Desktop layout
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-115 (UX review of the core screens)
+
+At 1440 px every screen is one narrow column (`max-w-xl`, Home `max-w-2xl`), and the top bar's left edge starts about 48 px left of it. Decide one width for every screen with the top bar lined up to it, or two columns on wide screens (Home: boards beside activity and latest results; a game: leaderboard beside distribution), and build it. Found in the UX review (CH-115).
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Home, The Card, Players, a game and a player at 1024 and 1440 px and see the top bar line up with the content
+- [ ] No screen changes at 360 px
+- [ ] No horizontal overflow at any width
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-126 — Home leaderboard as cards on phones
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-115 (UX review of the core screens)
+
+On phones the Home mockup draws the leaderboard as card rows: place and move, a larger avatar, the name with a line under it, and the value with its change under it ("▲ 4.1" against the previous period). Use that on phones and keep the table on desktop. Leave out the mockup's progress bar: it is the rating out of 158.3, repeats the number beside it, and means nothing for categories with no maximum (wins, streaks). Found in the UX review (CH-115).
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Home at 360 px and at 1440 px, switch period and category, and see cards on the phone and the table on desktop
+- [ ] The value's change against the previous period reads as text, ▲/▼ never alone
+- [ ] Sorting and the saved choice work at both widths
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
 ### CH-100 — Round breakdown on the game page
 
 **Labels:** `area:web`, `type:feature`
@@ -1121,6 +1166,7 @@ Play links for active games sorted by recent popularity, who played today, “I'
 **Labels:** `area:web`, `type:chore`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
+**Blocks:** CH-124, CH-125, CH-126
 
 Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
 

@@ -1,5 +1,5 @@
-import { Temporal, type Player, type Result, count } from "@cheap-pop/core";
-import { formatDay } from "@/lib/games";
+import { count, type Player, type Result } from "@cheap-pop/core";
+import { formatDay, isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
 
 const average = (own: readonly Result[]) =>
@@ -22,7 +22,9 @@ export function TodayCard({
   const byPlayer = Map.groupBy(day, (result) => result.player);
   const [leader] = [...byPlayer].toSorted(([, a], [, b]) => average(b) - average(a));
   const leading = leader && players.find((player) => player.id === leader[0]);
-  const today = Temporal.Now.plainDateISO().toString() === date;
+  const today = isToday(date);
+  // Someone who has not posted may still post today; an earlier day is over.
+  const absent = today ? "not yet" : "no results";
   // Who posted first, most games first; everyone else after, dimmed.
   const posted = players
     .filter((player) => byPlayer.has(player.id))
@@ -55,7 +57,7 @@ export function TodayCard({
               className={`flex items-center gap-1.5 rounded-full bg-background/10 py-1 pr-2.5 pl-1 dark:bg-foreground/10 ${played ? "" : "opacity-50"}`}
             >
               <Avatar player={player} />
-              {player.name} · {played ? count(played, "game") : today ? "not yet" : "no results"}
+              {player.name} · {played ? count(played, "game") : absent}
             </li>
           );
         })}

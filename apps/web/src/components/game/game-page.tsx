@@ -6,8 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
 import { useData } from "@/lib/data/use-data";
-import { formatDay, latestPuzzle } from "@/lib/games";
-import { latestDate } from "@cheap-pop/stats";
+import { formatDay, isToday, latestPuzzle } from "@/lib/games";
 import {
   COLUMNS,
   POINTS,
@@ -28,6 +27,9 @@ import { PointsTable, ScoreDistribution } from "./score-distribution";
 import { SortHeader } from "../sort-header";
 import { Shell } from "../shell";
 import { Section } from "../section";
+import { PageHeader } from "../page-header";
+
+const TO_CARD = { href: "/card", label: "The Card" };
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
@@ -59,13 +61,13 @@ export function GamePage() {
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={TO_CARD}>{pending}</Shell>;
 
   const { manifest } = state.data;
   const game = manifest.games.find((candidate) => candidate.id === id);
   if (!game) {
     return (
-      <Shell>
+      <Shell back={TO_CARD}>
         <Notice title="Game not found">
           There is no game called “{id}”.{" "}
           <Link href="/card" className="underline underline-offset-2">
@@ -97,33 +99,33 @@ export function GamePage() {
     column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
   const latest = latestPuzzle(results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
-  const dataEnds = latestDate(state.data.results);
 
   return (
-    <Shell>
-      <header>
-        <div className="flex items-center justify-between gap-4">
-          <h1 className="min-w-0 font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
-          <PlayLink game={game} />
-        </div>
-        <p className="text-sm text-muted-foreground">
-          {getGame(game.id)?.better === "lower" && "Lower is better · "}
-          {count(results.length, "result")}
-          {results.length > 0 && ` since ${formatDay(first)}`}
-        </p>
+    <Shell back={TO_CARD}>
+      <PageHeader
+        title={game.name}
+        action={<PlayLink game={game} />}
+        subtitle={
+          <>
+            {getGame(game.id)?.better === "lower" && "Lower is better · "}
+            {count(results.length, "result")}
+            {results.length > 0 && ` since ${formatDay(first)}`}
+          </>
+        }
+      >
         {latest && (
           <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
-            {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
+            {isToday(latest.date) ? "Played today" : `Last played ${formatDay(latest.date)}`}
           </p>
         )}
-      </header>
+      </PageHeader>
 
       {results.length === 0 ? (
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} players={players} dataEnds={dataEnds} />
-          {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
+          <GameStats results={results} scale={scale} players={players} />
+          {latest && <LatestPuzzleCard latest={latest} players={players} />}
 
           <Section
             id="leaderboard-heading"

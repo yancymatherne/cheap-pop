@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { count, type IsoDate, type Player, type Result } from "@cheap-pop/core";
+import { count, type Player, type Result } from "@cheap-pop/core";
 import { hardestDay } from "@/lib/game-stats";
 import { formatDay, puzzleNumber, puzzleResults } from "@/lib/games";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
@@ -22,12 +22,10 @@ export function GameStats({
   results,
   scale,
   players,
-  dataEnds,
 }: {
   results: readonly Result[];
   scale: Scale;
   players: ReadonlyMap<string, Player>;
-  dataEnds: IsoDate;
 }) {
   const hardest = hardestDay(results, scale);
   const puzzle = hardest && puzzleResults(results, hardest.puzzle);
@@ -58,7 +56,7 @@ export function GameStats({
               </DialogTitle>
               <DialogDescription>Hardest day · {postedLine(puzzle)}</DialogDescription>
             </DialogHeader>
-            <PuzzleRows puzzle={puzzle} players={players} dataEnds={dataEnds} />
+            <PuzzleRows puzzle={puzzle} players={players} />
           </DialogContent>
         </Dialog>
       )}

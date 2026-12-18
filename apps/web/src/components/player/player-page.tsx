@@ -20,6 +20,9 @@ import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { PageHeader } from "../page-header";
+
+const TO_PLAYERS = { href: "/players", label: "Players" };
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -40,10 +43,10 @@ export function PlayerPage() {
   }, [player, current, slug, router]);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={TO_PLAYERS}>{pending}</Shell>;
   if (!player) {
     return (
-      <Shell>
+      <Shell back={TO_PLAYERS}>
         <Notice title="Player not found">
           There is no player called “{slug}”.{" "}
           <Link href="/players" className="underline underline-offset-2">
@@ -68,17 +71,16 @@ export function PlayerPage() {
   const records = rivals(results, player.id);
 
   return (
-    <Shell>
-      <header className="flex items-center gap-4">
-        <Avatar player={player} size={64} />
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{player.name}</h1>
-          <p className="text-sm text-muted-foreground">
-            {theirs.length.toLocaleString("en-US")} results in {games} games
-            {first && `, since ${formatDay(first)}`}
-          </p>
-        </div>
-      </header>
+    <Shell back={TO_PLAYERS}>
+      <PageHeader
+        title={player.name}
+        avatar={<Avatar player={player} size={64} />}
+        subtitle={
+          count(theirs.length, "result") +
+          (first ? ` since ${formatDay(first)}` : "") +
+          ` · ${count(games, "game")}`
+        }
+      />
 
       <div className="player grid grid-cols-2 gap-3" style={playerStyle(player.color)}>
         <StatTile

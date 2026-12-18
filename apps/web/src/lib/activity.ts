@@ -1,5 +1,5 @@
 import { Temporal, type IsoDate, type Result, count } from "@cheap-pop/core";
-import { WEEKDAYS, averagePoints, puzzlerRating } from "@cheap-pop/stats";
+import { WEEKDAYS, averagePoints, periodKey, puzzlerRating, type Period } from "@cheap-pop/stats";
 
 /** How far back the calendars and the rating trend look: the last 15 weeks, Monday to the latest day. */
 export const RECENT_WEEKS = 15;
@@ -73,4 +73,19 @@ export function perWeekday(results: readonly Result[], measure: Measure): (numbe
         )
       : undefined;
   });
+}
+
+/**
+ * Which weekdays, Monday first, the period has reached by `latest`: Monday to Wednesday on a
+ * Wednesday's week, the one day for a day, all seven once a month or all time spans a week.
+ */
+export function coveredWeekdays(period: Period, latest: IsoDate): boolean[] {
+  const key = periodKey(period, latest);
+  const last = Temporal.PlainDate.from(latest);
+  const covered = new Set(
+    WEEKDAYS.map((_, back) => last.subtract({ days: back }))
+      .filter((date) => periodKey(period, date.toString()) === key)
+      .map((date) => date.dayOfWeek - 1),
+  );
+  return WEEKDAYS.map((_, weekday) => covered.has(weekday));
 }

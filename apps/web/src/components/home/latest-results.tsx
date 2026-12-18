@@ -1,6 +1,6 @@
 import type { Game, Player, Result } from "@cheap-pop/core";
 import Link from "next/link";
-import { formatDay } from "@/lib/games";
+import { formatDay, puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
 import { Section } from "../section";
 
@@ -23,6 +23,7 @@ export function LatestResults({
         {latest.map((result) => {
           const player = players.get(result.player);
           const game = games.get(result.game);
+          const number = puzzleNumber(result.puzzle);
           return (
             <li key={`${result.game}|${result.puzzle}|${result.player}`}>
               <Link
@@ -37,6 +38,7 @@ export function LatestResults({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">
                     {player?.name ?? "Unknown"} · {game?.name ?? result.game}
+                    {number && ` ${number}`}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">
                     {result.raw} · {formatDay(result.date)}

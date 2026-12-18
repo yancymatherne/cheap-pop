@@ -169,7 +169,7 @@ issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"]
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-115", "CH-049", "CH-057", "CH-114", "CH-092"])
+epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-115", "CH-124", "CH-125", "CH-126", "CH-049", "CH-057", "CH-114", "CH-092"])
 issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
       "Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.",
       ["The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic", "Check: `pnpm check` passes and a dry-run ingest's data is unchanged", "Check: the Overall page's periods and the game pages' dates read as before on Safari"],
@@ -251,6 +251,18 @@ issue("CH-123", "Components in screen folders", "M4", ["area:web", "type:chore"]
       "`apps/web/src/components` holds 23 files: whole screens, their parts and shared pieces side by side. Each screen's own parts move into a folder for it (`home/`, `game/`, `player/`, `card/`, `players/`); anything two screens use stays at the top, beside `ui/` (shadcn, untouched). Not `app/<route>/_components`: Home is the `app/` root, which makes that awkward. `lib/` stays flat, its logic with a test beside each file. Only moves and their imports; nothing changes on screen.",
       ["Check: `pnpm dev`, open Home, The Card, Players, a game and a player, and see each as before", "Every file at the top of `components/` is used by at least two screens", "`pnpm check` passes with no other change"],
       ["CH-122"], ["arch"])
+issue("CH-124", "Theme switch placement", "M4", ["area:web", "type:feature"],
+      "The System/Light/Dark switch sits at the bottom of every page, under the content, where few will find it; the mockups have no theme switch at all. Move it into the top bar on desktop, beside the nav, and keep it reachable on phones, at the bottom or behind an icon in the header. Found in the UX review (CH-115).",
+      ["Check: `pnpm dev`, switch theme from the top bar at 1440 px and on a phone at 360 px, and see the choice kept on reload", "The switch shows on every screen at both widths", "The bottom of each page ends with its content"],
+      ["CH-115"], ["ux", "design"])
+issue("CH-125", "Desktop layout", "M4", ["area:web", "type:feature"],
+      "At 1440 px every screen is one narrow column (`max-w-xl`, Home `max-w-2xl`), and the top bar's left edge starts about 48 px left of it. Decide one width for every screen with the top bar lined up to it, or two columns on wide screens (Home: boards beside activity and latest results; a game: leaderboard beside distribution), and build it. Found in the UX review (CH-115).",
+      ["Check: `pnpm dev`, open Home, The Card, Players, a game and a player at 1024 and 1440 px and see the top bar line up with the content", "No screen changes at 360 px", "No horizontal overflow at any width"],
+      ["CH-115"], ["ux", "design"])
+issue("CH-126", "Home leaderboard as cards on phones", "M4", ["area:web", "type:feature"],
+      "On phones the Home mockup draws the leaderboard as card rows: place and move, a larger avatar, the name with a line under it, and the value with its change under it (\"▲ 4.1\" against the previous period). Use that on phones and keep the table on desktop. Leave out the mockup's progress bar: it is the rating out of 158.3, repeats the number beside it, and means nothing for categories with no maximum (wins, streaks). Found in the UX review (CH-115).",
+      ["Check: `pnpm dev`, open Home at 360 px and at 1440 px, switch period and category, and see cards on the phone and the table on desktop", "The value's change against the previous period reads as text, ▲/▼ never alone", "Sorting and the saved choice work at both widths"],
+      ["CH-115"], ["ux", "design"])
 issue("CH-100", "Round breakdown on the game page", "M4", ["area:web", "type:feature"],
       "For games whose results have `rounds`, a section on the game page showing each round position across all results: the mix of tiers (GeoGames, Krillion, The Loop), the average value (MapTap), the hit rate (Tightrope) or which group is solved in which row (Connections). Group by default, with a player picker to compare one player against the group. One component driven by the shared `rounds` shape, not one per game; tiers show in the game's own order and colors, with the counts as text. Needs only the published results, so it can be built any time after CH-099.",
       ["Check: `pnpm dev`, open GeoSports, see each of the five rounds' tier mix for the group, pick a player and see theirs beside it",

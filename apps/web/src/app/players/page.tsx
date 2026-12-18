@@ -1,13 +1,11 @@
 import { PlayerList } from "@/components/players/player-list";
 import { Shell } from "@/components/shell";
+import { PageHeader } from "@/components/page-header";
 
 export default function Players() {
   return (
     <Shell>
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Players</h1>
-        <p className="text-sm text-muted-foreground">Everyone in the group.</p>
-      </header>
+      <PageHeader title="Players" subtitle="Everyone in the group." />
       <PlayerList />
     </Shell>
   );
