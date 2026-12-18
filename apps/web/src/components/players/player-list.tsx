@@ -7,16 +7,14 @@ import { playerHref } from "@/lib/players";
 import { Avatar } from "../avatar";
 import { loadSiteData, pendingView } from "../data-view";
 
-/** Everyone in the published data, by name, each linking to their page. Merged players are left out. */
+/** Everyone in the published data, by name, each linking to their page. */
 export function PlayerList() {
   const state = useData(loadSiteData);
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return pending;
 
   const { manifest, results } = state.data;
-  const players = manifest.players
-    .filter((player) => player.mergedInto === undefined)
-    .toSorted((a, b) => a.name.localeCompare(b.name));
+  const players = manifest.players.toSorted((a, b) => a.name.localeCompare(b.name));
 
   return (
     <ul className="divide-y text-sm">

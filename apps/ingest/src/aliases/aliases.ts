@@ -43,8 +43,6 @@ const playerSchema = z.strictObject({
   /** Phone numbers and contact names this player has posted as. */
   senders: z.array(z.string().min(1).max(80)).default([]),
   location: locationSchema.optional(),
-  /** The player this one was merged into, if any. */
-  mergedInto: playerIdSchema.nullish(),
 });
 
 const fileSchema = z.strictObject({
@@ -59,7 +57,6 @@ export interface AliasPlayer {
   initials?: string;
   senders: string[];
   location?: { city?: string; tz: string; precision: "city" | "none" };
-  mergedInto?: string;
 }
 
 /**
@@ -127,7 +124,6 @@ export class Aliases {
                 ...(entry.location.city === undefined ? {} : { city: entry.location.city }),
               },
             }),
-        ...(entry.mergedInto ? { mergedInto: entry.mergedInto } : {}),
       });
     }
     this.#check();
@@ -145,8 +141,9 @@ export class Aliases {
         if (other !== undefined && other !== player.id) {
           throw new AliasesError(
             `${this.path}: the sender "${sender}" is listed under two players, ${other} and ` +
-              `${player.id}. A sender belongs to one player. To merge two players, move all ` +
-              `senders to the one that survives and set mergedInto on the other.`,
+              `${player.id}. A sender belongs to one player. To merge two players, move the ` +
+              `other's senders and slugs to the one that survives, after its own slugs, and ` +
+              `delete the other.`,
           );
         }
         this.#bySender.set(key, player.id);
@@ -163,50 +160,25 @@ export class Aliases {
         slugOwner.set(slug, player.id);
       }
 
-      if (player.mergedInto === undefined) {
-        const key = player.name.toLowerCase();
-        const other = nameOwner.get(key);
-        if (other !== undefined) {
-          throw new AliasesError(
-            `${this.path}: two players are both named "${player.name}", ${other} and ${player.id}.`,
-          );
-        }
-        nameOwner.set(key, player.id);
-      }
-    }
-
-    for (const player of this.#players.values()) {
-      if (player.mergedInto === undefined) continue;
-      const target = this.#players.get(player.mergedInto);
-      if (!target || target.id === player.id) {
+      const key = player.name.toLowerCase();
+      const other = nameOwner.get(key);
+      if (other !== undefined) {
         throw new AliasesError(
-          `${this.path}: ${player.id} has mergedInto ${player.mergedInto}, which is not another ` +
-            `player in the file.`,
+          `${this.path}: two players are both named "${player.name}", ${other} and ${player.id}.`,
         );
       }
-      if (target.mergedInto !== undefined) {
-        throw new AliasesError(
-          `${this.path}: ${player.id} is merged into ${target.id}, which is itself merged into ` +
-            `${target.mergedInto}. Point ${player.id} at the surviving player directly.`,
-        );
-      }
+      nameOwner.set(key, player.id);
     }
   }
 
-  /** Every player in the file, including merged ones. */
+  /** Every player in the file. */
   players(): AliasPlayer[] {
     return [...this.#players.values()];
   }
 
-  /**
-   * The player a sender posts as, or `undefined` for a sender not in the file.
-   *
-   * A sender still listed under a merged player resolves to the player that survived.
-   */
+  /** The player a sender posts as, or `undefined` for a sender not in the file. */
   resolve(sender: string): string | undefined {
-    const id = this.#bySender.get(senderKey(sender));
-    if (id === undefined) return undefined;
-    return this.#players.get(id)?.mergedInto ?? id;
+    return this.#bySender.get(senderKey(sender));
   }
 
   /**
@@ -292,8 +264,8 @@ export class Aliases {
  * Reads and checks `aliases.yaml`. A file that does not exist yet is an empty one.
  *
  * @param path - Where the file is; defaults to `~/.cheap-pop/aliases.yaml`.
- * @throws {AliasesError} If the file is malformed, a sender or slug appears under two
- *   players, or a merge points nowhere.
+ * @throws {AliasesError} If the file is malformed, or a sender, slug or name appears
+ *   under two players.
  * @throws {StoreLocationError} If the path is inside a git repository.
  */
 export function loadAliases(path?: string): Aliases {

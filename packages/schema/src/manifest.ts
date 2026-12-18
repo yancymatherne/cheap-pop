@@ -17,7 +17,6 @@ export const playerSchema = z.strictObject({
     .optional(),
   city: z.string().min(1).max(60).optional(),
   tz: timeZone.optional(),
-  mergedInto: playerId.optional(),
 }) satisfies z.ZodType<Player>;
 
 /** A published game. See `Game` in `@cheap-pop/core`. */
@@ -44,9 +43,8 @@ function duplicates(values: string[]): string[] {
 /**
  * `data/manifest.json`: the players, the games and which yearly files exist.
  *
- * Beyond the shape, it checks that IDs and slugs are unique (a slug must lead to one
- * player) and that every `mergedInto` points at another player in the file who is not
- * merged themselves, so a merge resolves in one step.
+ * Beyond the shape, it checks that IDs and slugs are unique, since a slug must lead to
+ * one player.
  */
 export const manifestSchema = z
   .strictObject({
@@ -84,21 +82,6 @@ export const manifestSchema = z
     );
     report("gameResultYears", "year", manifest.gameResultYears.map(String));
     report("chatStatsYears", "year", manifest.chatStatsYears.map(String));
-
-    const byId = new Map(manifest.players.map((player) => [player.id, player]));
-    manifest.players.forEach((player, index) => {
-      if (player.mergedInto === undefined) return;
-      const target = byId.get(player.mergedInto);
-      const problem =
-        player.mergedInto === player.id || !target
-          ? `mergedInto must name another player in the manifest: ${player.mergedInto}`
-          : target.mergedInto === undefined
-            ? undefined
-            : `mergedInto must name a player who is not merged: ${player.mergedInto} is merged into ${target.mergedInto}`;
-      if (problem) {
-        ctx.addIssue({ code: "custom", path: ["players", index, "mergedInto"], message: problem });
-      }
-    });
   });
 
 /** The contents of `data/manifest.json`. */

@@ -823,7 +823,7 @@ issues:
     blocked_by: ["CH-018", "CH-020"]
     sub_issues: []
     refs: ["docs/research/02-data-pipeline-and-privacy.md"]
-    body: "Slug collisions already stop ingest, and a merged player's old links already redirect through `mergedInto`. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand."
+    body: "Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand."
     done: ["Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`", "Rename keeps the old slug resolvable", "Collision produces a clear error"]
   - id: CH-031
     title: "Chat stats"

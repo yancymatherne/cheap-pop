@@ -97,14 +97,14 @@ describe("resolving a sender", () => {
     expect(sample().resolve("Dave")).toBeUndefined();
   });
 
-  test("a sender left under a merged player goes to the survivor", () => {
+  test("after a merge, both players' senders resolve to the survivor", () => {
     const merged = loadAliases(
       aliasesFile(`players:
-  p_7kq2xw: { name: Dave, slugs: [dave, sleepy-otter], senders: ["+1 555 0101"] }
-  p_m3c9da: { name: Sleepy Otter, slugs: [old-otter], senders: ["+44 7700 900123"], mergedInto: p_7kq2xw }
+  p_7kq2xw: { name: Dave, slugs: [dave, sleepy-otter], senders: ["+1 555 0101", "+44 7700 900123"] }
 `),
     );
 
+    expect(merged.resolve("+1 555 0101")).toBe("p_7kq2xw");
     expect(merged.resolve("+44 7700 900123")).toBe("p_7kq2xw");
   });
 });
@@ -324,32 +324,6 @@ describe("mistakes in the file", () => {
   p_m3c9da: { name: dave, slugs: [dave-2] }
 `),
     ).toThrow('two players are both named "dave"');
-  });
-
-  test.each([
-    [
-      "a merge into a player that is not there",
-      "p_zzzzzz",
-      "which is not another player in the file",
-    ],
-    ["a merge into itself", "p_m3c9da", "which is not another player in the file"],
-  ])("%s", (_label, target, message) => {
-    expect(
-      load(`players:
-  p_7kq2xw: { name: Dave, slugs: [dave] }
-  p_m3c9da: { name: Otter, slugs: [otter], mergedInto: ${target} }
-`),
-    ).toThrow(message);
-  });
-
-  test("a merge into a player that is itself merged", () => {
-    expect(
-      load(`players:
-  p_aaaaaa: { name: A, slugs: [a] }
-  p_bbbbbb: { name: B, slugs: [b], mergedInto: p_aaaaaa }
-  p_cccccc: { name: C, slugs: [c], mergedInto: p_bbbbbb }
-`),
-    ).toThrow("Point p_cccccc at the surviving player directly");
   });
 
   test.each([

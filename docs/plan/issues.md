@@ -1275,7 +1275,7 @@ Dedupe key = minute timestamp + resolved player + normalized text; per-minute oc
 **Epic:** CH-026
 **Blocked by:** CH-018 (ingest: aliases, player IDs and anonymous names), CH-020 (ingest: write data/ files)
 
-Slug collisions already stop ingest, and a merged player's old links already redirect through `mergedInto`. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.
+Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.
 
 **Done when:**
 - [ ] Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`

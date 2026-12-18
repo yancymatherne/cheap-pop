@@ -69,7 +69,6 @@ players:
     name: Sleepy Otter
     slugs: [sleepy-otter]
     senders: ["+44 7700 900123"]
-    mergedInto: null      # set to another player id when merged
 ```
 
 - Each player has a **permanent random ID** (e.g. `p_7kq2xw`) created with the entry and never derived from a phone number or name. Display names can change freely; data and URLs use the ID.
@@ -78,7 +77,7 @@ players:
 - **Merging is manual only.** The script never guesses that two senders are the same person.
 - **Unknown senders are never dropped.** On first sight they get a **random** adjective + animal/food name ("Sleepy Otter", "Turbo Muffin"), stored in `aliases.yaml` so it is stable across runs. Names are unique.
 - Names are **random, not derived from a hash of the number**: phone numbers are a small space, so a hash could be brute-forced back.
-- To merge, move the senders into the surviving player's list and set the absorbed entry's `mergedInto` to the survivor's ID. The survivor keeps their ID; the absorbed ID is published as merged so old links still resolve. History follows on the next rebuild.
+- To merge, move the absorbed player's senders and slugs onto the survivor (the slugs after the survivor's current one) and delete the absorbed entry. The survivor keeps their ID. The absorbed player's old links still work, because a past slug leads to its player, and their history follows on the next rebuild, because every result is assigned by its sender.
 - The same sender listed under two players is a **hard error**.
 - Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates. It is published, with the player's city, only when they agreed, for the map and local clocks.
 - **When anyone posted is never published**, as an hour, an order or a time after a reset. Results carry only what the share says.
@@ -107,7 +106,7 @@ Only nickname-keyed, derived data in `data/`:
 data/                          # flat; every file is named for what it holds
   manifest.json                # { kind: "manifest", schemaVersion, lastUpdated, players, games,
                                #   gameResultYears, chatStatsYears }
-                               #   player: id, name, slugs, initials, color, avatar?, city?, tz?, mergedInto?
+                               #   player: id, name, slugs, initials, color, avatar?, city?, tz?
                                #   game:   id, name, url, tags
   game-results-2026.json       # { kind: "game-results", year, schemaVersion, results }
                                #   result: date, game (id), puzzle, player (id), raw, points, solved, perfect,

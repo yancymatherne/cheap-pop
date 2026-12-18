@@ -112,11 +112,7 @@ export function HomePage() {
         subtitle={`Updated ${updated(manifest.lastUpdated)}`}
       />
 
-      <TodayCard
-        results={state.data.results}
-        date={latest}
-        players={manifest.players.filter((player) => player.mergedInto === undefined)}
-      />
+      <TodayCard results={state.data.results} date={latest} players={manifest.players} />
 
       <Section
         id="leaderboard-heading"

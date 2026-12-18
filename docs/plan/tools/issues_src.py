@@ -351,7 +351,7 @@ issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:f
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
       ["CH-016", "CH-018"], ["pipe"])
 issue("CH-030", "Player slugs and merges in the manifest", "M5", ["area:ingest", "type:feature"],
-      "Slug collisions already stop ingest, and a merged player's old links already redirect through `mergedInto`. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.",
+      "Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.",
       ["Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`", "Rename keeps the old slug resolvable", "Collision produces a clear error"],
       ["CH-018", "CH-020"], ["pipe"])
 issue("CH-031", "Chat stats", "M5", ["area:ingest", "type:feature"],

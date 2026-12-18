@@ -129,8 +129,6 @@ export interface Player {
   city?: string;
   /** IANA time zone, for example `America/Los_Angeles`. */
   tz?: string;
-  /** Set when this player was merged into another; the ID of the surviving player. */
-  mergedInto?: PlayerId;
 }
 
 /** A game as published. Scoring rules live in the game's code, not here. */
