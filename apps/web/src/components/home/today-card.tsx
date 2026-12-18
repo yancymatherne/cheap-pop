@@ -2,9 +2,7 @@ import { cn } from "cn";
 import { count, type Player, type Result } from "@cheap-pop/core";
 import { formatDay, isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
-
-const average = (own: readonly Result[]) =>
-  own.reduce((sum, result) => sum + result.points, 0) / own.length;
+import { averagePoints } from "@cheap-pop/stats";
 
 /**
  * The latest puzzle day at a glance: who leads on average points, and who has posted. Called
@@ -21,7 +19,7 @@ export function TodayCard({
 }) {
   const day = results.filter((result) => result.date === date);
   const byPlayer = Map.groupBy(day, (result) => result.player);
-  const [leader] = [...byPlayer].toSorted(([, a], [, b]) => average(b) - average(a));
+  const [leader] = [...byPlayer].toSorted(([, a], [, b]) => averagePoints(b) - averagePoints(a));
   const leading = leader && players.find((player) => player.id === leader[0]);
   const today = isToday(date);
   // Someone who has not posted may still post today; an earlier day is over.
@@ -44,7 +42,7 @@ export function TodayCard({
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-heading text-2xl font-bold">{leading.name} leads</span>
           <span className="text-sm opacity-70">
-            {Math.round(average(leader[1]))} pts avg · {count(leader[1].length, "game")}
+            {Math.round(averagePoints(leader[1]))} pts avg · {count(leader[1].length, "game")}
           </span>
         </p>
       )}

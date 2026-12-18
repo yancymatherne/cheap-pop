@@ -6,8 +6,10 @@ import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { playerShades, type Player } from "@cheap-pop/core";
 import { formatDay } from "@/lib/games";
 import type { TrendWeek } from "@/lib/profile";
+import { formatRating } from "@/lib/boards";
+import { orDash } from "@/lib/format";
 
-const oneDecimal = (value: number | undefined) => (value === undefined ? "–" : value.toFixed(1));
+const ratingOrDash = orDash(formatRating);
 
 /**
  * A player's weekly Puzzler Rating beside the group's, each line named at its end, the group's
@@ -51,7 +53,7 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
           />
           <Tooltip
             labelFormatter={(label) => `Week of ${typeof label === "string" ? label : ""}`}
-            formatter={(value) => oneDecimal(Number(value))}
+            formatter={(value) => ratingOrDash(Number(value))}
             contentStyle={TOOLTIP_STYLE}
           />
           {lines.map((line) => {
@@ -89,8 +91,8 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
           {data.map((week) => (
             <tr key={week.week}>
               <th scope="row">{week.label}</th>
-              <td>{oneDecimal(week.player)}</td>
-              <td>{oneDecimal(week.group)}</td>
+              <td>{ratingOrDash(week.player)}</td>
+              <td>{ratingOrDash(week.group)}</td>
             </tr>
           ))}
         </tbody>

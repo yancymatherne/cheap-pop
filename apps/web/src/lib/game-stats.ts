@@ -1,5 +1,5 @@
 import type { PlayerId, Result } from "@cheap-pop/core";
-import type { Scale } from "./leaderboard";
+import { scaleAverage, type Scale } from "./leaderboard";
 
 /**
  * One bar of a game's distribution: a range of its score, both ends included, or the
@@ -87,9 +87,8 @@ export function hardestDay(results: readonly Result[], scale: Scale): HardestDay
   const sign = scale.better === "higher" ? 1 : -1;
   let hardest: HardestDay | undefined;
   for (const [puzzle, own] of Map.groupBy(results, (result) => result.puzzle)) {
-    const values = own.map((result) => scale.of(result)).filter((value) => value !== undefined);
-    if (own.length < 2 || values.length === 0) continue;
-    const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+    const average = scaleAverage(own, scale);
+    if (own.length < 2 || average === undefined) continue;
     if (hardest === undefined || sign * average < sign * hardest.average) {
       const fails = own.filter((result) => !result.solved).length;
       hardest = { puzzle, date: own[0]!.date, average, fails };

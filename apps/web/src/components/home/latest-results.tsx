@@ -1,6 +1,6 @@
 import type { Game, Player, Result } from "@cheap-pop/core";
 import Link from "next/link";
-import { formatDay, puzzleNumber } from "@/lib/games";
+import { formatDay, gameHref, puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
 import { Section } from "../section";
 
@@ -27,7 +27,7 @@ export function LatestResults({
           return (
             <li key={`${result.game}|${result.puzzle}|${result.player}`}>
               <Link
-                href={{ pathname: "/game", query: { id: result.game } }}
+                href={gameHref(result.game)}
                 className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 hover:bg-muted/50"
               >
                 <span

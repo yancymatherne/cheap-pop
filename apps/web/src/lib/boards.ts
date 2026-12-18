@@ -1,19 +1,21 @@
 import type { Result } from "@cheap-pop/core";
-import { coreMetrics, puzzlerRating, ranks, type PlayerMetrics } from "@cheap-pop/stats";
+import {
+  BEST_RATING,
+  coreMetrics,
+  puzzlerRating,
+  ranks,
+  type PlayerMetrics,
+} from "@cheap-pop/stats";
 import type { Direction } from "./sort";
+import { atMostOneDecimal, oneDecimal, whole } from "./format";
 
 /** One player's row on the boards: their core metrics and Puzzler Rating. */
 export interface BoardRow extends PlayerMetrics {
   rating: number;
 }
 
-const whole = (value: number) => Math.round(value).toLocaleString("en-US");
-const oneDecimal = (value: number) =>
-  value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** How the Puzzler Rating reads, wherever it shows. */
 export const formatRating = oneDecimal;
-// Head-to-head wins are whole or end in a half: show the half only when there is one.
-const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
 /** A leaderboard (research/03): what it ranks on, best first, and how it reads. */
 export interface Category {
@@ -39,7 +41,8 @@ export const CATEGORIES: readonly Category[] = [
     name: "Puzzler Rating",
     column: "Rating",
     about:
-      "Passer rating for puzzles: solves, points per result and perfects push it up, and botches (a fail or under 40 points) pull it down. 158.3 is the best.",
+      "Passer rating for puzzles: solves, points per result and perfects push it up, and botches (a fail or under 40 points) pull it down. " +
+      `${oneDecimal(BEST_RATING)} is the best.`,
     of: (row) => row.rating,
     format: oneDecimal,
     average: true,
@@ -58,7 +61,8 @@ export const CATEGORIES: readonly Category[] = [
     column: "Wins",
     about: "Head-to-head: a win for every friend beaten on the same puzzle, half for a tie.",
     of: (row) => row.headToHeadWins,
-    format: halves,
+    // Head-to-head wins are whole or end in a half: the half shows only when there is one.
+    format: atMostOneDecimal,
   },
   {
     id: "played",

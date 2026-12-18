@@ -1,13 +1,9 @@
 import { Temporal, type IsoDate, type Result, count } from "@cheap-pop/core";
 import { WEEKDAYS, averagePoints, periodKey, puzzlerRating, type Period } from "@cheap-pop/stats";
+import { formatRating } from "./boards";
 
 /** How far back the calendars and the rating trend look: the last 15 weeks, Monday to the latest day. */
 export const RECENT_WEEKS = 15;
-
-const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
-
-/** A measure's value as a number to read: at most one decimal, as "17.8". */
-export const formatValue = (value: number) => decimal.format(value);
 
 /** What group activity shows of some results, from one day or several (research/03). */
 export interface Measure {
@@ -42,7 +38,7 @@ export const MEASURES: readonly Measure[] = [
     name: "Rating",
     about: "The group's Puzzler Rating, from all its results on the day.",
     of: (results) => puzzlerRating(results)?.rating ?? 0,
-    describe: (value) => `rating ${decimal.format(value)}`,
+    describe: (value) => `rating ${formatRating(value)}`,
   },
 ];
 

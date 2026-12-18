@@ -1,0 +1,23 @@
+import { describe, expect, test } from "vitest";
+import { atMostOneDecimal, oneDecimal, orDash, whole } from "./format";
+
+describe("number formatters", () => {
+  test("whole rounds and separates thousands", () => {
+    expect(whole(1276.4)).toBe("1,276");
+  });
+
+  test("oneDecimal always shows one decimal", () => {
+    expect(oneDecimal(70)).toBe("70.0");
+    expect(oneDecimal(68.84)).toBe("68.8");
+  });
+
+  test("atMostOneDecimal drops a zero decimal", () => {
+    expect(atMostOneDecimal(18)).toBe("18");
+    expect(atMostOneDecimal(2.5)).toBe("2.5");
+  });
+
+  test("orDash reads a missing value as a dash", () => {
+    expect(orDash(whole)(undefined)).toBe("–");
+    expect(orDash(whole)(3.6)).toBe("4");
+  });
+});

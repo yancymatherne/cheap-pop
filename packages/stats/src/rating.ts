@@ -13,6 +13,9 @@ export const RATING_VERSION = 1;
 /** The most any component scores, as in passer rating. */
 export const MOST_PER_PART = 2.375;
 
+/** The best rating there is, every part at its most: 158.3. */
+export const BEST_RATING = ((4 * MOST_PER_PART) / 6) * 100;
+
 /** Each component from 0 to 2.375, about 1.0 for a typical result. */
 export interface RatingComponents {
   /** (solve % − 86%) × 17. */
