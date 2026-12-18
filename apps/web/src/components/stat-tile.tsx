@@ -3,7 +3,7 @@ import { cn } from "cn";
 interface StatTileProps {
   label: string;
   value: string;
-  detail?: string;
+  detail?: React.ReactNode;
   /** The screen's headline number, in the ink color. */
   strong?: boolean;
 }

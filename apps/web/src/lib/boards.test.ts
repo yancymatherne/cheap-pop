@@ -1,6 +1,14 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { CATEGORIES, boardRows, change, places, sortRows } from "./boards";
+import {
+  CATEGORIES,
+  boardRows,
+  deltaSince,
+  formatRating,
+  places,
+  formatDelta,
+  sortRows,
+} from "./boards";
 
 const result = (player: string, puzzle: string, points: number): Result => ({
   date: puzzle,
@@ -79,21 +87,32 @@ describe("sortRows", () => {
   });
 });
 
-describe("change", () => {
+describe("deltaSince", () => {
   const [now] = boardRows([result("p_dave001", "2026-12-08", 100)], "2026-12-08");
   const [before] = boardRows(
     [result("p_dave001", "2026-12-01", 100), result("p_dave001", "2026-12-02", 0)],
     "2026-12-02",
   );
 
-  test("reads an average's move since the period before", () => {
-    expect(change(category("solved"), now!, before)).toEqual({ up: true, by: "50%" });
-    expect(change(category("solved"), before!, now)).toEqual({ up: false, by: "50%" });
+  test("is an average's move since the period before", () => {
+    expect(deltaSince(category("solved"), now!, before)).toBe(0.5);
+    expect(deltaSince(category("solved"), before!, now)).toBe(-0.5);
   });
 
-  test("shows nothing for a total, a newcomer, or no move", () => {
-    expect(change(category("points"), now!, before)).toBeUndefined();
-    expect(change(category("solved"), now!, undefined)).toBeUndefined();
-    expect(change(category("solved"), now!, now)).toBeUndefined();
+  test("is nothing for a total or a newcomer", () => {
+    expect(deltaSince(category("points"), now!, before)).toBeUndefined();
+    expect(deltaSince(category("solved"), now!, undefined)).toBeUndefined();
+  });
+});
+
+describe("formatDelta", () => {
+  test("says which way and by how much, as it reads", () => {
+    expect(formatDelta(7.43, formatRating)).toEqual({ up: true, by: "7.4" });
+    expect(formatDelta(-0.3, formatRating)).toEqual({ up: false, by: "0.3" });
+  });
+
+  test("is no move when it reads as none", () => {
+    expect(formatDelta(0, formatRating)).toBeUndefined();
+    expect(formatDelta(-0.03, formatRating)).toBeUndefined();
   });
 });

@@ -90,7 +90,7 @@
 
 /*
  * A player's color: the element sets --player-light and --player-dark (see playerStyle), and
- * bg-player / text-player / border-player use whichever fits the theme.
+ * --player and --player-ink, as in bg-(--player), follow whichever fits the theme.
  */
 @utility player {
   --player: var(--player-light);

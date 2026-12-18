@@ -199,7 +199,8 @@ export function HomePage() {
       <Section
         id="head-to-head-heading"
         title="Head-to-head"
-        about="Every time two players did the same puzzle. More points wins."
+        aside={label}
+        about="Each puzzle two players both did in the leaderboard's period. More points wins."
       >
         {pairs.length === 0 ? (
           <Notice title="No matchups yet">No two players have done the same puzzle.</Notice>

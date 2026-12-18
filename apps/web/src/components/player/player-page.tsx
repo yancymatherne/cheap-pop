@@ -9,10 +9,12 @@ import { formatDay } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
+import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
+import { Delta } from "../delta";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
@@ -82,14 +84,19 @@ export function PlayerPage() {
         }
       />
 
-      <div className="player grid grid-cols-2 gap-3" style={playerStyle(player.color)}>
+      <div className="grid grid-cols-2 gap-3">
         <StatTile
           label="Puzzler Rating · week"
-          value={week.rating ? week.rating.rating.toFixed(1) : "–"}
+          value={week.rating ? formatRating(week.rating.rating) : "–"}
           detail={
-            week.change === undefined
-              ? undefined
-              : `${week.change >= 0 ? "▲" : "▼"} ${Math.abs(week.change).toFixed(1)} vs last week`
+            // The tile's own color: the arrow's blue and orange do not read on its fill.
+            <Delta
+              delta={week.change}
+              format={formatRating}
+              period="week"
+              visibleSince
+              className="text-inherit"
+            />
           }
           strong
         />
