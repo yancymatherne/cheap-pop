@@ -1,6 +1,13 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { COLUMNS, POINTS, leaderboard, sortStandings, type Scale } from "./leaderboard";
+import {
+  COLUMNS,
+  POINTS,
+  leaderboard,
+  scaleAverage,
+  sortStandings,
+  type Scale,
+} from "./leaderboard";
 
 const player = (id: string, extra: Partial<Player> = {}): Player => ({
   id,
@@ -145,5 +152,23 @@ describe("sortStandings", () => {
       guesses,
     );
     expect(order(sortStandings(rows, column("best"), "best", guesses))).toEqual(["1a", "2b"]);
+  });
+});
+
+describe("scaleAverage", () => {
+  const mistakes: Scale = {
+    of: (one) => (one.points === 0 ? undefined : 100 - one.points),
+    better: "lower",
+  };
+
+  test("averages the results with a value, leaving the rest out", () => {
+    expect(
+      scaleAverage([result("a", 1, 90), result("a", 2, 70), result("a", 3, 0)], mistakes),
+    ).toBe(20);
+  });
+
+  test("is undefined when no result has a value", () => {
+    expect(scaleAverage([result("a", 1, 0)], mistakes)).toBeUndefined();
+    expect(scaleAverage([], POINTS)).toBeUndefined();
   });
 });

@@ -5,9 +5,9 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/lib/data/use-data";
-import { formatDay } from "@/lib/games";
+import { formatDay, gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { latestDate } from "@cheap-pop/stats";
+import { MOST_PER_PART, latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
@@ -122,7 +122,7 @@ export function PlayerPage() {
           boxed
           id="parts-heading"
           title="Rating parts · this week"
-          about={`From ${count(week.played, "result")} · each part 0–2.375 · (sum ÷ 6) × 100`}
+          about={`From ${count(week.played, "result")} · each part 0–${MOST_PER_PART} · (sum ÷ 6) × 100`}
         >
           <div className="player" style={playerStyle(player.color)}>
             <RatingParts rating={week.rating} />
@@ -209,7 +209,7 @@ export function PlayerPage() {
             {best.map((game) => (
               <li key={game.game}>
                 <Link
-                  href={`/game?id=${game.game}`}
+                  href={gameHref(game.game)}
                   className="flex items-baseline justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-sm hover:bg-muted"
                 >
                   <span className="font-medium">{gameNames.get(game.game) ?? game.game}</span>

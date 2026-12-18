@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { Player, Result } from "@cheap-pop/core";
 import { buckets, byPlayer, counts, pointsTable } from "@/lib/game-stats";
-import { formatAverage, type Scale } from "@/lib/leaderboard";
+import { formatAverage, scaleAverage, type Scale } from "@/lib/leaderboard";
 import { playerStyle } from "@/lib/player-color";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
@@ -32,8 +32,7 @@ export function ScoreDistribution({
       <div className="grid gap-6 sm:grid-cols-2">
         {byPlayer(results).map(([id, own]) => {
           const player = players.get(id);
-          const values = own.map((result) => scale.of(result)).filter((v) => v !== undefined);
-          const average = values.reduce((sum, v) => sum + v, 0) / values.length;
+          const average = scaleAverage(own, scale);
           const tally = counts(own, scale, bars);
           const most = Math.max(...tally);
           return (
@@ -41,7 +40,7 @@ export function ScoreDistribution({
               <h3 className="flex items-baseline gap-2 text-sm font-medium">
                 <PlayerName player={player} />
                 <span className="shrink-0 font-normal text-muted-foreground">
-                  avg {formatAverage(values.length > 0 ? average : undefined)}
+                  avg {formatAverage(average)}
                 </span>
               </h3>
               <dl className="mt-1 grid grid-cols-[auto_1fr] items-center gap-x-2 text-xs tabular-nums">

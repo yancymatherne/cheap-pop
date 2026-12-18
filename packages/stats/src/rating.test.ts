@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { puzzlerRating } from "./rating";
+import { BEST_RATING, puzzlerRating } from "./rating";
 
 const result = (points: number, { solved = true, perfect = false } = {}) => ({
   points,
@@ -61,4 +61,9 @@ describe("puzzlerRating", () => {
     expect(week).toBeCloseTo(((2.375 + 0.544 + 0.75 + 2.375) / 6) * 100, 1);
     expect(week).not.toBeCloseTo((mondays + tuesdays) / 2, 1);
   });
+});
+
+test("BEST_RATING is the rating of all perfect results", () => {
+  expect(BEST_RATING).toBeCloseTo(158.33, 2);
+  expect(puzzlerRating([result(100, { perfect: true })])?.rating).toBeCloseTo(BEST_RATING);
 });

@@ -9,9 +9,10 @@ import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
+import { orDash, whole } from "@/lib/format";
 
 const GROUP = "group";
-const whole = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));
+const wholeOrDash = orDash(whole);
 
 /**
  * Each player's line gets its own marker as well as its color, so the lines tell apart without
@@ -204,7 +205,7 @@ export function RoundChart({
           />
           <Tooltip
             labelFormatter={(position) => `${view.name} ${Number(position)}`}
-            formatter={(value) => whole(Number(value))}
+            formatter={(value) => wholeOrDash(Number(value))}
             contentStyle={TOOLTIP_STYLE}
           />
           {series.map((line) => (
@@ -265,7 +266,7 @@ export function RoundChart({
                 </th>
                 {positions.map((position) => (
                   <td key={position} className="py-1.5 pl-3 text-right">
-                    {whole(line.averages[position - 1])}
+                    {wholeOrDash(line.averages[position - 1])}
                   </td>
                 ))}
               </tr>

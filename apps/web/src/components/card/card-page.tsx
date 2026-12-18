@@ -6,7 +6,7 @@ import type { Manifest } from "@cheap-pop/schema";
 import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { useData } from "@/lib/data/use-data";
-import { formatDay } from "@/lib/games";
+import { formatDay, gameHref } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { loadSiteData, pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
@@ -113,10 +113,7 @@ function CardRow({
 /** The game's name, linking to its page; the link covers its whole row. */
 function GameLink({ game }: { game: Game }) {
   return (
-    <Link
-      href={{ pathname: "/game", query: { id: game.id } }}
-      className="font-semibold after:absolute after:inset-0"
-    >
+    <Link href={gameHref(game.id)} className="font-semibold after:absolute after:inset-0">
       {game.name}
     </Link>
   );

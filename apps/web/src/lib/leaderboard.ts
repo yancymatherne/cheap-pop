@@ -2,6 +2,7 @@ import type { Player, Result } from "@cheap-pop/core";
 import { getGame } from "@cheap-pop/games";
 import { ranks } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
+import { atMostOneDecimal, orDash, whole } from "./format";
 
 /** What a leaderboard ranks on: a number per result, and which way is better. */
 export interface Scale {
@@ -31,6 +32,14 @@ export function gameScale(id: string): { scale: Scale; label: string; caption: s
       (def.better === "lower" ? ". Lower is better" : "") +
       (failsLeftOut ? ". Fails are left out" : ""),
   };
+}
+
+/** The mean of a scale over the results that have a value on it; `undefined` when none do. */
+export function scaleAverage(results: readonly Result[], scale: Scale): number | undefined {
+  const values = results.map((result) => scale.of(result)).filter((value) => value !== undefined);
+  return values.length > 0
+    ? values.reduce((sum, value) => sum + value, 0) / values.length
+    : undefined;
 }
 
 /** A number on a scale, turned so higher is better; no value ranks below any value. */
@@ -82,10 +91,7 @@ export function leaderboard(
         (top, result) => (rank(scale.of(result)) > rank(scale.of(top)) ? result : top),
         first,
       );
-      const values = own.map((result) => scale.of(result)).filter((v) => v !== undefined);
-      const average =
-        values.length > 0 ? values.reduce((sum, v) => sum + v, 0) / values.length : undefined;
-      return [{ player, played: own.length, average, best, place: 0 }];
+      return [{ player, played: own.length, average: scaleAverage(own, scale), best, place: 0 }];
     })
     .toSorted(
       (a, b) =>
@@ -99,10 +105,9 @@ export function leaderboard(
   return sorted;
 }
 
-export const formatAverage = (value: number | undefined) =>
-  value === undefined
-    ? "–"
-    : value.toLocaleString("en-US", { maximumFractionDigits: value < 100 ? 1 : 0 });
+export const formatAverage = orDash((value) =>
+  value < 100 ? atMostOneDecimal(value) : whole(value),
+);
 
 /** A game leaderboard's sortable column: its heading, what it ranks on and how it reads. */
 export interface Column {
