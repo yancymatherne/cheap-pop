@@ -8,7 +8,7 @@ import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
 import { Avatar } from "../avatar";
-import { Notice, loadSiteData, pendingView } from "../data-view";
+import { loadSiteData, pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
@@ -40,9 +40,7 @@ export function CardPage() {
         subtitle={`${formatDay(latest)} · ${count(active.length, "game")} on the card`}
       />
 
-      {active.length === 0 ? (
-        <Notice title="No games yet">Nobody has posted a result so far.</Notice>
-      ) : (
+      {active.length > 0 && (
         <ul className="flex flex-col gap-2">
           {active.map((entry) => (
             <CardRow
