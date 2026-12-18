@@ -10,6 +10,7 @@ import { formatDay } from "@/lib/games";
 import { Avatar } from "./avatar";
 import { Notice, loadSiteData, pendingView } from "./data-view";
 import { PlayLink } from "./play-link";
+import { Shell } from "./shell";
 
 type Game = Manifest["games"][number];
 
@@ -122,13 +123,5 @@ function GameLink({ game }: { game: Game }) {
     >
       {game.name}
     </Link>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 p-4 sm:p-6">
-      {children}
-    </main>
   );
 }

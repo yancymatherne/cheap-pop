@@ -7,6 +7,7 @@ import { playerShades, type Player, type Result, count } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "./player-name";
+import { Section } from "./section";
 
 const GROUP = "group";
 const whole = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));
@@ -71,13 +72,12 @@ export function RoundChart({
   const name = view.name.toLowerCase();
 
   return (
-    <section aria-labelledby="rounds-heading">
-      <h2 id="rounds-heading" className="text-lg font-semibold">
-        {view.name} by {name}
-      </h2>
-      <p className="text-sm text-muted-foreground">{view.measure}, all time.</p>
-
-      <div aria-hidden="true" className="mt-3">
+    <Section
+      id="rounds-heading"
+      title={`${view.name} by ${name}`}
+      about={`${view.measure}, all time.`}
+    >
+      <div aria-hidden="true">
         <LineChart
           responsive
           data={data}
@@ -126,7 +126,7 @@ export function RoundChart({
         </LineChart>
       </div>
 
-      <div className="mt-3 overflow-x-auto">
+      <div className="overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
           <thead className="text-muted-foreground">
             <tr>
@@ -174,6 +174,6 @@ export function RoundChart({
           </tbody>
         </table>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -23,6 +23,8 @@ import { LatestResults } from "./latest-results";
 import { PlayerName } from "./player-name";
 import { SortHeader } from "./sort-header";
 import { TodayCard } from "./today-card";
+import { Shell } from "./shell";
+import { Section } from "./section";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
@@ -69,7 +71,7 @@ export function HomePage() {
   const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell wide>{pending}</Shell>;
 
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
@@ -100,7 +102,7 @@ export function HomePage() {
       : places(boardRows(inPeriod(state.data.results, period, before), latest), category);
 
   return (
-    <Shell>
+    <Shell wide>
       <header>
         {/* The top bar names the site on wide screens. */}
         <h1 className="font-heading text-2xl font-bold tracking-tight md:sr-only">Cheap Pop</h1>
@@ -113,16 +115,11 @@ export function HomePage() {
         players={manifest.players.filter((player) => player.mergedInto === undefined)}
       />
 
-      <section aria-labelledby="leaderboard-heading" className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="leaderboard-heading" className="text-lg font-semibold">
-            Leaderboard
-          </h2>
-          <p className="text-sm text-muted-foreground" aria-live="polite">
-            {label}
-          </p>
-        </div>
-
+      <Section
+        id="leaderboard-heading"
+        title="Leaderboard"
+        aside={<span aria-live="polite">{label}</span>}
+      >
         <fieldset className="grid grid-cols-4 rounded-lg bg-muted p-1">
           <legend className="sr-only">Period</legend>
           {PERIODS.map((option) => (
@@ -220,7 +217,7 @@ export function HomePage() {
             </tbody>
           </table>
         )}
-      </section>
+      </Section>
 
       <GroupActivity results={state.data.results} period={period} latest={latest} />
 
@@ -230,19 +227,15 @@ export function HomePage() {
         games={new Map(manifest.games.map((game) => [game.id, game]))}
       />
 
-      <section aria-labelledby="head-to-head-heading">
-        <h2 id="head-to-head-heading" className="text-lg font-semibold">
-          Head-to-head
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Every time two players did the same puzzle. More points wins.
-        </p>
+      <Section
+        id="head-to-head-heading"
+        title="Head-to-head"
+        about="Every time two players did the same puzzle. More points wins."
+      >
         {pairs.length === 0 ? (
-          <div className="mt-3">
-            <Notice title="No matchups yet">No two players have done the same puzzle.</Notice>
-          </div>
+          <Notice title="No matchups yet">No two players have done the same puzzle.</Notice>
         ) : (
-          <table className="mt-3 w-full text-sm">
+          <table className="w-full text-sm">
             <thead className="text-left text-muted-foreground">
               <tr className="border-b">
                 <th scope="col" className="w-full py-2 font-normal">
@@ -279,7 +272,7 @@ export function HomePage() {
             </tbody>
           </table>
         )}
-      </section>
+      </Section>
     </Shell>
   );
 }
@@ -311,13 +304,5 @@ function Move({
         , {up ? "up" : "down"} from {last}
       </span>
     </span>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="mx-auto flex w-full flex-1 max-w-2xl flex-col gap-6 p-4 sm:p-6">
-      {children}
-    </main>
   );
 }

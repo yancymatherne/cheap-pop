@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import { ChevronRight } from "lucide-react";
 import { count, type IsoDate, type Player, type Result } from "@cheap-pop/core";
 import { hardestDay } from "@/lib/game-stats";
@@ -13,6 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
+import { StatTile, StatTileText, statTile } from "./stat-tile";
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
@@ -37,15 +37,13 @@ export function GameStats({
     <section aria-label="Game stats" className="grid grid-cols-2 gap-3">
       {hardest && puzzle && (
         <Dialog>
-          <DialogTrigger
-            className={cn("relative rounded-xl border bg-card p-3 text-left", "hover:bg-muted/50")}
-          >
+          <DialogTrigger className={statTile(false, "relative hover:bg-muted/50")}>
             <ChevronRight
               aria-hidden="true"
               className="absolute top-3 right-2 size-4 text-muted-foreground"
             />
-            <TileText
-              name="Hardest day"
+            <StatTileText
+              label="Hardest day"
               value={puzzleNumber(hardest.puzzle) ?? formatDay(hardest.date)}
               detail={
                 `group avg ${formatAverage(hardest.average)}` +
@@ -64,24 +62,11 @@ export function GameStats({
           </DialogContent>
         </Dialog>
       )}
-      <div className="rounded-xl border bg-card p-3">
-        <TileText
-          name="Group solve rate"
-          value={rate.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 })}
-          detail={`${count(failed, "fail")} all time`}
-        />
-      </div>
+      <StatTile
+        label="Group solve rate"
+        value={rate.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 })}
+        detail={`${count(failed, "fail")} all time`}
+      />
     </section>
-  );
-}
-
-/** A tile's name, value and detail, as spans so a tile can be a button. */
-function TileText({ name, value, detail }: { name: string; value: string; detail: string }) {
-  return (
-    <>
-      <span className="block text-xs text-muted-foreground">{name}</span>
-      <span className="block font-heading text-2xl font-bold tabular-nums">{value}</span>
-      <span className="block text-xs text-muted-foreground">{detail}</span>
-    </>
   );
 }

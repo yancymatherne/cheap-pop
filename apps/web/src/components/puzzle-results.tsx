@@ -1,8 +1,8 @@
-import { cn } from "cn";
 import type { IsoDate, Player } from "@cheap-pop/core";
 import { formatDay, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "./player-name";
 import { RoundDetail } from "./round-detail";
+import { Section } from "./section";
 
 /** A puzzle's name: "Puzzle #1,276" for a numbered one, else `daily` ("Latest puzzle"). */
 export const puzzleName = (puzzle: PuzzleResults, daily: string) => {
@@ -28,15 +28,13 @@ export function LatestPuzzleCard({
   dataEnds: IsoDate;
 }) {
   return (
-    <section aria-labelledby="latest-heading">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="latest-heading" className="font-heading text-lg font-bold">
-          {puzzleName(latest, "Latest puzzle")}
-        </h2>
-        <p className="text-sm text-muted-foreground">{postedLine(latest)}</p>
-      </div>
-      <PuzzleRows puzzle={latest} players={players} dataEnds={dataEnds} className="mt-2" />
-    </section>
+    <Section
+      id="latest-heading"
+      title={puzzleName(latest, "Latest puzzle")}
+      aside={postedLine(latest)}
+    >
+      <PuzzleRows puzzle={latest} players={players} dataEnds={dataEnds} />
+    </Section>
   );
 }
 
@@ -48,15 +46,13 @@ export function PuzzleRows({
   puzzle,
   players,
   dataEnds,
-  className,
 }: {
   puzzle: PuzzleResults;
   players: ReadonlyMap<string, Player>;
   dataEnds: IsoDate;
-  className?: string;
 }) {
   return (
-    <ul className={cn("divide-y rounded-2xl border bg-card", className)}>
+    <ul className="divide-y rounded-2xl border bg-card">
       {puzzle.rows.map(({ player, result }) => (
         <li key={player} className="flex items-center gap-3 px-4 py-3 text-sm">
           <span className="flex min-w-0 flex-1 flex-col gap-1 font-medium">
