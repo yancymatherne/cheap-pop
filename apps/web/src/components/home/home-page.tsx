@@ -72,7 +72,7 @@ export function HomePage() {
   const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell wide>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
@@ -103,7 +103,7 @@ export function HomePage() {
       : places(boardRows(inPeriod(state.data.results, period, before), latest), category);
 
   return (
-    <Shell wide>
+    <Shell>
       <PageHeader
         title="Cheap Pop"
         titleClassName="md:sr-only"
@@ -141,7 +141,13 @@ export function HomePage() {
           ))}
         </fieldset>
 
-        <fieldset className="-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {/* On phones the chips scroll sideways with no scrollbar: the chip cut off at the edge shows there is more. */}
+        <fieldset
+          className={cn(
+            "-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 [scrollbar-width:none]",
+            "sm:mx-0 sm:flex-wrap sm:px-0",
+          )}
+        >
           <legend className="sr-only">Category</legend>
           {CATEGORIES.map((option) => (
             <Button

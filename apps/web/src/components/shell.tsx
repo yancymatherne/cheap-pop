@@ -1,26 +1,21 @@
-import { cn } from "cn";
 import Link from "next/link";
+import { ThemeSwitch } from "./theme-provider";
 
 /**
- * A screen's main column: one width for reading, `wide` for Home's leaderboard. `back` links
+ * A screen's main column, the same width as the top bar so their edges line up. `back` links
  * to the screen above it, for a visitor who arrived from a shared link.
  */
 export function Shell({
-  wide = false,
   back,
   children,
 }: {
-  wide?: boolean;
   back?: { href: string; label: string };
   children: React.ReactNode;
 }) {
   return (
-    <main
-      className={cn(
-        "mx-auto flex w-full flex-1 flex-col gap-6 p-4 sm:p-6",
-        wide ? "max-w-2xl" : "max-w-xl",
-      )}
-    >
+    <main className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 sm:p-6">
+      {/* On phones, where the nav is at the bottom, the theme sits at the column's top right. */}
+      <ThemeSwitch className="absolute top-4 right-4 sm:top-6 sm:right-6 md:hidden" />
       {back && (
         <nav className="text-sm">
           <Link
