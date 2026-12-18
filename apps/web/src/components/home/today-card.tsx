@@ -1,6 +1,6 @@
 import { Temporal, type Player, type Result, count } from "@cheap-pop/core";
 import { formatDay } from "@/lib/games";
-import { Avatar } from "./avatar";
+import { Avatar } from "../avatar";
 
 const average = (own: readonly Result[]) =>
   own.reduce((sum, result) => sum + result.points, 0) / own.length;

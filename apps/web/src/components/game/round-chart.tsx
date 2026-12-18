@@ -6,8 +6,8 @@ import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts"
 import { playerShades, type Player, type Result, count } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
-import { PlayerName } from "./player-name";
-import { Section } from "./section";
+import { PlayerName } from "../player-name";
+import { Section } from "../section";
 
 const GROUP = "group";
 const whole = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));

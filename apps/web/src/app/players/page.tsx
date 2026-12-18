@@ -1,4 +1,4 @@
-import { PlayerList } from "@/components/player-list";
+import { PlayerList } from "@/components/players/player-list";
 import { Shell } from "@/components/shell";
 
 export default function Players() {

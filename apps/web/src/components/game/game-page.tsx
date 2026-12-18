@@ -18,16 +18,16 @@ import {
 } from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
-import { Notice, loadSiteData, pendingView } from "./data-view";
+import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
-import { PlayLink } from "./play-link";
-import { PlayerName } from "./player-name";
+import { PlayLink } from "../play-link";
+import { PlayerName } from "../player-name";
 import { RoundChart } from "./round-chart";
 import { PointsTable, ScoreDistribution } from "./score-distribution";
-import { SortHeader } from "./sort-header";
-import { Shell } from "./shell";
-import { Section } from "./section";
+import { SortHeader } from "../sort-header";
+import { Shell } from "../shell";
+import { Section } from "../section";
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 

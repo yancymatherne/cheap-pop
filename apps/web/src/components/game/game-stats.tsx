@@ -11,8 +11,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "./ui/dialog";
-import { StatTile, StatTileText, statTile } from "./stat-tile";
+} from "../ui/dialog";
+import { StatTile, StatTileText, statTile } from "../stat-tile";
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
