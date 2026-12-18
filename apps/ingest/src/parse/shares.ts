@@ -2,6 +2,7 @@
  * Running every registered game over a message.
  */
 import { games, isBotch, normalizeText, type GameDef, type Share } from "@cheap-pop/games";
+import { compareText } from "../compare";
 
 /** One share found in a message, with the game that read it and how it scores. */
 export interface FoundShare {
@@ -27,7 +28,7 @@ export function findShares(message: string, gameList: readonly GameDef[] = games
         points: game.points.of(share),
       })),
     )
-    .toSorted((a, b) => a.share.start - b.share.start || a.game.id.localeCompare(b.game.id));
+    .toSorted((a, b) => a.share.start - b.share.start || compareText(a.game.id, b.game.id));
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");

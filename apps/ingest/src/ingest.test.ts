@@ -162,6 +162,22 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data");
   });
 
+  test("a failed commit leaves nothing staged, and the next run publishes", async () => {
+    const { root, origin, options } = setup();
+    const hook = join(root, ".git", "hooks", "pre-commit");
+    writeFileSync(hook, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+
+    expect(await ingest(options({ yes: true }))).toMatchObject({
+      status: "failed",
+      reason: expect.stringContaining("The commit failed"),
+    });
+    expect(git(root, "diff", "--cached", "--name-only")).toBe("");
+
+    writeFileSync(hook, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    expect(await ingest(options({ yes: true }))).toEqual({ status: "published" });
+    expect(git(origin, "log", "--oneline", "-1", "main")).toContain("Update data");
+  });
+
   test("refuses to publish from another branch", async () => {
     const { root, options } = setup();
     git(root, "checkout", "-q", "-b", "feature");

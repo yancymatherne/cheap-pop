@@ -10,6 +10,7 @@
  */
 import { Temporal, dayOf, type GameId, type IsoDate } from "@cheap-pop/core";
 import { games, resolvePuzzle, type GameDef, type Share } from "@cheap-pop/games";
+import { compareText } from "../compare";
 import type { StoredMessage } from "../store/store";
 import { findShares } from "./shares";
 
@@ -82,7 +83,7 @@ export function parseMessages(
   };
   const ordered = messages
     .filter((message) => message.kind === "text")
-    .toSorted((a, b) => a.tsUtc.localeCompare(b.tsUtc) || a.id - b.id);
+    .toSorted((a, b) => compareText(a.tsUtc, b.tsUtc) || a.id - b.id);
 
   for (const message of ordered) {
     run.messages.text += 1;
