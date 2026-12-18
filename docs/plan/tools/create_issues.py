@@ -146,6 +146,11 @@ def order_sub_issues(epic):
     want = [numbers[c] for c in epic['children'] if c in numbers]
     path = 'repos/%s/issues/%d/sub_issues' % (repo, numbers[epic['id']])
     have = json.loads(gh('api', path + '?per_page=100'))
+    # An issue moved here from another milestone already exists: make it a sub-issue first.
+    for n in set(want) - {x['number'] for x in have}:
+        sub = json.loads(gh('api', 'repos/%s/issues/%d' % (repo, n)))['id']
+        gh('api', '-X', 'POST', path, '-F', 'sub_issue_id=%d' % sub, '-F', 'replace_parent=true')
+        have = json.loads(gh('api', path + '?per_page=100'))
     if [x['number'] for x in have if x['number'] in want] == want:
         return
     ids = {x['number']: x['id'] for x in have}

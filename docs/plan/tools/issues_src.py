@@ -169,7 +169,7 @@ issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"]
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-115", "CH-124", "CH-125", "CH-126", "CH-049", "CH-057", "CH-114", "CH-092", "CH-127"])
+epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-124", "CH-125", "CH-126", "CH-049", "CH-057", "CH-114", "CH-092", "CH-127"])
 issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
       "Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.",
       ["The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic", "Check: `pnpm check` passes and a dry-run ingest's data is unchanged", "Check: the Overall page's periods and the game pages' dates read as before on Safari"],
@@ -273,7 +273,7 @@ issue("CH-056", "The Card screen", "M4", ["area:web", "type:feature"],
       "Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.",
       ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"],
       ["CH-050", "CH-051"], ["ux", "design"])
-issue("CH-115", "UX review of the core screens", "M4", ["area:web", "type:chore"],
+issue("CH-115", "UX review of the core screens", "M5", ["area:web", "type:chore"],
       "Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).",
       ["Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups", "Every finding is fixed or filed as an issue, listed in the PR", "At least one person from the group has tried it on their phone"],
       ["CH-052", "CH-053", "CH-055", "CH-056", "CH-111"], ["ux", "design"])
@@ -349,7 +349,7 @@ issue("CH-069", "Discover games from the full export", "M2", ["area:games", "typ
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M5 Ingest done properly
-epic("CH-026", "M5", ["CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"])
+epic("CH-026", "M5", ["CH-115", "CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"])
 issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:feature"],
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],

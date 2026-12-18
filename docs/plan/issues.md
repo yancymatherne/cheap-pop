@@ -8,8 +8,8 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 28 |
-| M5 · Ingest done properly | 10 |
+| M4 · Core screens | 27 |
+| M5 · Ingest done properly | 11 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
 
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-115, CH-124, CH-125, CH-126, CH-049, CH-057, CH-114, CH-092, CH-127
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-124, CH-125, CH-126, CH-049, CH-057, CH-114, CH-092, CH-127
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -1161,22 +1161,6 @@ Play links for active games sorted by recent popularity, who played today, “I'
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
-### CH-115 — UX review of the core screens
-
-**Labels:** `area:web`, `type:chore`
-**Epic:** CH-047
-**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
-**Blocks:** CH-124, CH-125, CH-126
-
-Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
-
-**Done when:**
-- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
-- [ ] Every finding is fixed or filed as an issue, listed in the PR
-- [ ] At least one person from the group has tried it on their phone
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
-
 ### CH-057 — Accessibility and responsive pass
 
 **Labels:** `area:web`, `type:chore`
@@ -1257,10 +1241,26 @@ Leftovers from the M2 pre-release review, none blocking. Games: a comment typed 
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
 
+### CH-115 — UX review of the core screens
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
+**Blocks:** CH-124, CH-125, CH-126
+
+Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
+
+**Done when:**
+- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
+- [ ] Every finding is fixed or filed as an issue, listed in the PR
+- [ ] At least one person from the group has tried it on their phone
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
+**Sub-issues:** CH-115, CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
 
 Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues).
 

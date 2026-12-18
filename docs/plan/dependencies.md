@@ -35,6 +35,7 @@ flowchart LR
   M4 --> M5
   M4 --> M6
   M4 --> M7
+  M5 --> M4
   M5 --> M6
   M5 --> M7
   M6 --> M7
@@ -235,7 +236,6 @@ flowchart TD
   CH126["CH-126<br/>Home leaderboard as cards on phones"]
   CH100["CH-100<br/>Round breakdown on the game page"]
   CH056["CH-056<br/>The Card screen"]
-  CH115["CH-115<br/>UX review of the core screens"]
   CH057["CH-057<br/>Accessibility and responsive pass"]
   CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
   CH127["CH-127<br/>Heatmap values on a tap"]
@@ -275,11 +275,6 @@ flowchart TD
   CH099 --> CH100
   CH050 --> CH056
   CH051 --> CH056
-  CH052 --> CH115
-  CH053 --> CH115
-  CH055 --> CH115
-  CH056 --> CH115
-  CH111 --> CH115
   CH052 --> CH057
   CH053 --> CH057
   CH055 --> CH057
@@ -298,6 +293,7 @@ flowchart TD
   CH041["CH-041<br/>Puzzler Rating"]:::ext
   CH043["CH-043<br/>Leaderboards"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
+  CH115["CH-115<br/>UX review of the core screens"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
@@ -307,6 +303,7 @@ flowchart TD
 flowchart TD
   CH104["CH-104<br/>Web fixes from the M2 review"]
   CH105["CH-105<br/>Parser and ingest fixes from the M2 review"]
+  CH115["CH-115<br/>UX review of the core screens"]
   CH027["CH-027<br/>Partial and overlapping exports"]
   CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH031["CH-031<br/>Chat stats"]
@@ -316,6 +313,11 @@ flowchart TD
   CH116["CH-116<br/>Remove the /overall redirect"]
   CH099 --> CH104
   CH099 --> CH105
+  CH052 --> CH115
+  CH053 --> CH115
+  CH055 --> CH115
+  CH056 --> CH115
+  CH111 --> CH115
   CH016 --> CH027
   CH018 --> CH027
   CH018 --> CH030
@@ -332,7 +334,11 @@ flowchart TD
   CH020["CH-020<br/>ingest: write data/ files"]:::ext
   CH025["CH-025<br/>First real data publish"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
+  CH053["CH-053<br/>Player profile screen"]:::ext
+  CH055["CH-055<br/>Game detail screen"]:::ext
+  CH056["CH-056<br/>The Card screen"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
+  CH111["CH-111<br/>Group activity: calendar and day of week"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
