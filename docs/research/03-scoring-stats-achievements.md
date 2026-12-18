@@ -15,7 +15,7 @@ Rejected: z-scores or percentiles against a game's **full** history, because eve
 
 ### 1. Daily points (per game, fixed tables)
 
-**Decided in [ADR-004](../adr/004-points-out-of-the-best-possible.md):** each game's points are the result's score ÷ the best possible, × 100, with no curve: if the group is bad at a game, its points are low. A day is the game and each puzzle a scoring play; the Overall page shows total points and the Puzzler Rating. It replaced [ADR-003](../adr/003-calibrated-points.md)'s calibrated 75 + 15 × z. The original idea of hand-tuned tables follows.
+**Decided in [ADR-004](../adr/004-points-out-of-the-best-possible.md):** each game's points are the result's score ÷ the best possible, × 100, with no curve: if the group is bad at a game, its points are low. A day is the game and each puzzle a scoring play; Home's leaderboard shows total points and the Puzzler Rating. It replaced [ADR-003](../adr/003-calibrated-points.md)'s calibrated 75 + 15 × z. The original idea of hand-tuned tables follows.
 
 Each game defines a fixed table from raw result to 0–100 points. Example, Wordle v1:
 

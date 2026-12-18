@@ -9,6 +9,7 @@ import { formatDay } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
+import { formatRating, moved } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
@@ -23,6 +24,12 @@ import { StatTile } from "../stat-tile";
 import { PageHeader } from "../page-header";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
+
+/** The rating's move since last week, as the tile reads it; nothing when it reads 0.0. */
+function changeText(change: number | undefined) {
+  const move = change === undefined ? undefined : moved(change, formatRating);
+  return move && `${move.up ? "▲" : "▼"} ${move.by} vs last week`;
+}
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -82,15 +89,11 @@ export function PlayerPage() {
         }
       />
 
-      <div className="player grid grid-cols-2 gap-3" style={playerStyle(player.color)}>
+      <div className="grid grid-cols-2 gap-3">
         <StatTile
           label="Puzzler Rating · week"
-          value={week.rating ? week.rating.rating.toFixed(1) : "–"}
-          detail={
-            week.change === undefined
-              ? undefined
-              : `${week.change >= 0 ? "▲" : "▼"} ${Math.abs(week.change).toFixed(1)} vs last week`
-          }
+          value={week.rating ? formatRating(week.rating.rating) : "–"}
+          detail={changeText(week.change)}
           strong
         />
         <StatTile

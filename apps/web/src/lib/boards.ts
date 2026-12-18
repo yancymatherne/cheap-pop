@@ -10,6 +10,8 @@ export interface BoardRow extends PlayerMetrics {
 const whole = (value: number) => Math.round(value).toLocaleString("en-US");
 const oneDecimal = (value: number) =>
   value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+/** How the Puzzler Rating reads, wherever it shows. */
+export const formatRating = oneDecimal;
 // Head-to-head wins are whole or end in a half: show the half only when there is one.
 const halves = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
@@ -130,18 +132,20 @@ export function sortRows(
   return rows.toSorted((a, b) => order * (place(a) - place(b)) || b.played - a.played);
 }
 
+/** Which way a value moved and by how much, as it reads; `undefined` when it reads as no move. */
+export function moved(
+  delta: number,
+  format: (value: number) => string,
+): { up: boolean; by: string } | undefined {
+  const by = format(Math.abs(delta));
+  return by === format(0) ? undefined : { up: delta > 0, by };
+}
+
 /**
  * How far a player's value on an averaged category moved since the period before, as it reads:
  * `undefined` for a total, for someone who did not play then, or when it reads the same.
  */
-export function change(
-  category: Category,
-  row: BoardRow,
-  before: BoardRow | undefined,
-): { up: boolean; by: string } | undefined {
+export function change(category: Category, row: BoardRow, before: BoardRow | undefined) {
   if (!category.average || !before) return undefined;
-  const delta = category.of(row) - category.of(before);
-  const by = category.format(Math.abs(delta));
-  if (by === category.format(0)) return undefined;
-  return { up: delta > 0, by };
+  return moved(category.of(row) - category.of(before), category.format);
 }

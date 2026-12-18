@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { CATEGORIES, boardRows, change, places, sortRows } from "./boards";
+import { CATEGORIES, boardRows, change, formatRating, moved, places, sortRows } from "./boards";
 
 const result = (player: string, puzzle: string, points: number): Result => ({
   date: puzzle,
@@ -95,5 +95,17 @@ describe("change", () => {
     expect(change(category("points"), now!, before)).toBeUndefined();
     expect(change(category("solved"), now!, undefined)).toBeUndefined();
     expect(change(category("solved"), now!, now)).toBeUndefined();
+  });
+});
+
+describe("moved", () => {
+  test("says which way and by how much, as it reads", () => {
+    expect(moved(7.43, formatRating)).toEqual({ up: true, by: "7.4" });
+    expect(moved(-0.3, formatRating)).toEqual({ up: false, by: "0.3" });
+  });
+
+  test("is no move when it reads as none", () => {
+    expect(moved(0, formatRating)).toBeUndefined();
+    expect(moved(-0.03, formatRating)).toBeUndefined();
   });
 });
