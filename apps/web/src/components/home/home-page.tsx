@@ -14,6 +14,7 @@ import {
 } from "@cheap-pop/stats";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
+import { Leaderboard } from "./leaderboard";
 import { useData } from "@/lib/data/use-data";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
@@ -21,7 +22,6 @@ import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "./latest-results";
 import { PlayerName } from "../player-name";
-import { SortHeader } from "../sort-header";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
 import { Section } from "../section";
@@ -80,8 +80,6 @@ export function HomePage() {
   const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0]!;
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
-  // Only the sorted category's column shows on a phone.
-  const narrow = (id: string) => id !== category.id && "hidden sm:table-cell";
   const { manifest } = state.data;
   const latest = latestDate(state.data.results);
   const results = inPeriod(state.data.results, period, latest);
@@ -95,12 +93,16 @@ export function HomePage() {
   const rows = boardRows(results, latest);
   const placed = places(rows, category);
   const sorted = sortRows(rows, placed, sort.direction);
-  // Places in the day, week or month before, for each player's move; all time has none.
-  const before = previousPeriod(period, key);
-  const placedBefore =
-    before === undefined
+  // The day, week or month before, for each player's move; all time has none.
+  const previous = previousPeriod(period, key);
+  const rowsBefore =
+    previous === undefined
       ? undefined
-      : places(boardRows(inPeriod(state.data.results, period, before), latest), category);
+      : boardRows(inPeriod(state.data.results, period, previous), latest);
+  const before = rowsBefore && {
+    rows: new Map(rowsBefore.map((row) => [row.player, row])),
+    placed: places(rowsBefore, category),
+  };
 
   return (
     <Shell>
@@ -155,10 +157,17 @@ export function HomePage() {
               size="sm"
               variant={option.id === category.id ? "default" : "outline"}
               aria-pressed={option.id === category.id}
-              onClick={() => choose({ column: option.id, direction: "best" })}
+              onClick={() => sortBy(option.id)}
               className="shrink-0 rounded-full"
             >
               {option.name}
+              {/* Tapping the chosen chip again turns the order around, as its column heading does. */}
+              {option.id === category.id && (
+                <>
+                  <span aria-hidden="true">{sort.direction === "best" ? "▼" : "▲"}</span>
+                  <span className="sr-only">, {sort.direction} first</span>
+                </>
+              )}
             </Button>
           ))}
         </fieldset>
@@ -167,59 +176,16 @@ export function HomePage() {
         {rows.length === 0 ? (
           <Notice title="No results">Nobody has a result in this period yet.</Notice>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="text-left text-muted-foreground">
-              <tr className="border-b">
-                <th scope="col" className="py-2 pr-2 font-normal">
-                  #
-                </th>
-                <th scope="col" className="w-full py-2 font-normal">
-                  Player
-                </th>
-                {CATEGORIES.map((option) => (
-                  <SortHeader
-                    key={option.id}
-                    column={option.id}
-                    name={option.column}
-                    sort={sort}
-                    onSort={sortBy}
-                    className={cn("pl-2 sm:pl-3", narrow(option.id))}
-                  />
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((row) => (
-                <tr key={row.player} className="border-b last:border-0">
-                  <td className="py-2 pr-2 whitespace-nowrap text-muted-foreground tabular-nums">
-                    {placed.get(row.player)}
-                    {placedBefore && (
-                      <Move
-                        now={placed.get(row.player) ?? 0}
-                        before={placedBefore.get(row.player)}
-                        period={period}
-                      />
-                    )}
-                  </td>
-                  <td className="w-full max-w-0 py-2 font-medium">
-                    <PlayerName player={players.get(row.player)} />
-                  </td>
-                  {CATEGORIES.map((option) => (
-                    <td
-                      key={option.id}
-                      className={cn(
-                        "py-2 pl-2 text-right tabular-nums sm:pl-3",
-                        option.id === category.id && "font-semibold",
-                        narrow(option.id),
-                      )}
-                    >
-                      {option.format(option.of(row))}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Leaderboard
+            rows={sorted}
+            placed={placed}
+            before={before}
+            category={category}
+            sort={sort}
+            onSort={sortBy}
+            players={players}
+            period={period}
+          />
         )}
       </Section>
 
@@ -278,35 +244,5 @@ export function HomePage() {
         )}
       </Section>
     </Shell>
-  );
-}
-
-/**
- * A player's move since the period before, beside their place: ▲2 up, ▼1 down; nothing if they
- * held their place or did not play then.
- */
-function Move({
-  now,
-  before,
-  period,
-}: {
-  now: number;
-  before: number | undefined;
-  period: Period;
-}) {
-  const last = { day: "the day before", week: "last week", month: "last month", all: "" }[period];
-  if (before === undefined) return null;
-  if (before === now) return <span className="sr-only">, same as {last}</span>;
-  const up = before > now;
-  // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
-  const color = up ? "text-up" : "text-down";
-  return (
-    <span className={cn("ml-1 text-xs", color)}>
-      <span aria-hidden="true">{up ? "▲" : "▼"}</span>
-      {Math.abs(before - now)}
-      <span className="sr-only">
-        , {up ? "up" : "down"} from {last}
-      </span>
-    </span>
   );
 }

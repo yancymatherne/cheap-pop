@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { CATEGORIES, boardRows, places, sortRows } from "./boards";
+import { CATEGORIES, boardRows, change, places, sortRows } from "./boards";
 
 const result = (player: string, puzzle: string, points: number): Result => ({
   date: puzzle,
@@ -76,5 +76,24 @@ describe("sortRows", () => {
 
   test("turns the places around for worst first, still the most played first", () => {
     expect(order("worst")).toEqual(["p_sam0001", "p_mel0001", "p_dave001"]);
+  });
+});
+
+describe("change", () => {
+  const [now] = boardRows([result("p_dave001", "2026-12-08", 100)], "2026-12-08");
+  const [before] = boardRows(
+    [result("p_dave001", "2026-12-01", 100), result("p_dave001", "2026-12-02", 0)],
+    "2026-12-02",
+  );
+
+  test("reads an average's move since the period before", () => {
+    expect(change(category("solved"), now!, before)).toEqual({ up: true, by: "50%" });
+    expect(change(category("solved"), before!, now)).toEqual({ up: false, by: "50%" });
+  });
+
+  test("shows nothing for a total, a newcomer, or no move", () => {
+    expect(change(category("points"), now!, before)).toBeUndefined();
+    expect(change(category("solved"), now!, undefined)).toBeUndefined();
+    expect(change(category("solved"), now!, now)).toBeUndefined();
   });
 });

@@ -24,6 +24,11 @@ export interface Category {
   about: string;
   of: (row: BoardRow) => number;
   format: (value: number) => string;
+  /**
+   * An average, so a period part way through compares fairly with the whole one before: its
+   * change since then is shown. A total (points, games) would always look down mid-week.
+   */
+  average?: true;
 }
 
 export const CATEGORIES: readonly Category[] = [
@@ -35,6 +40,7 @@ export const CATEGORIES: readonly Category[] = [
       "Passer rating for puzzles: solves, points per result and perfects push it up, and botches (a fail or under 40 points) pull it down. 158.3 is the best.",
     of: (row) => row.rating,
     format: oneDecimal,
+    average: true,
   },
   {
     id: "points",
@@ -75,6 +81,7 @@ export const CATEGORIES: readonly Category[] = [
     about: "The share of results solved.",
     of: (row) => row.solveRate,
     format: (rate) => `${Math.round(rate * 100)}%`,
+    average: true,
   },
   {
     id: "streak",
@@ -121,4 +128,20 @@ export function sortRows(
   const order = direction === "best" ? 1 : -1;
   const place = (row: BoardRow) => placed.get(row.player) ?? 0;
   return rows.toSorted((a, b) => order * (place(a) - place(b)) || b.played - a.played);
+}
+
+/**
+ * How far a player's value on an averaged category moved since the period before, as it reads:
+ * `undefined` for a total, for someone who did not play then, or when it reads the same.
+ */
+export function change(
+  category: Category,
+  row: BoardRow,
+  before: BoardRow | undefined,
+): { up: boolean; by: string } | undefined {
+  if (!category.average || !before) return undefined;
+  const delta = category.of(row) - category.of(before);
+  const by = category.format(Math.abs(delta));
+  if (by === category.format(0)) return undefined;
+  return { up: delta > 0, by };
 }
