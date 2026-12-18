@@ -10,6 +10,7 @@
 import { dayOf } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import { PATTERN_RULES, nameRule } from "../leak/patterns";
+import { compareText } from "../compare";
 import { findShares } from "./shares";
 
 /** What the report needs from a message. */
@@ -172,5 +173,5 @@ export function unknownScores(
     })
     .filter((group) => group.count >= MIN_COUNT && group.days >= MIN_DAYS)
     .map(({ days: _days, ...group }) => group)
-    .toSorted((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    .toSorted((a, b) => b.count - a.count || compareText(a.label, b.label));
 }

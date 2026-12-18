@@ -4,8 +4,9 @@ description: Installs the pinned Node and pnpm versions and the project's depend
 runs:
   using: composite
   steps:
-    # Installs the Node and pnpm versions pinned in mise.toml.
-    - uses: jdx/mise-action@v5
+    # Installs Node as mise.toml pins it, and pnpm as package.json's packageManager does.
+    # Pinned to a commit, not a tag: a third-party action runs before the Pages build.
+    - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2 (leak-check: fake)
 
     - name: Find the pnpm store
       id: pnpm-store

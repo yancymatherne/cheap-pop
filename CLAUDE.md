@@ -13,7 +13,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before starting work: it is the proces
 
 ## Tools
 
-- Node and pnpm come from mise (`mise.toml`). If `pnpm` is not on the PATH, run it as `mise exec -- pnpm <command>`.
+- Node and pnpm come from mise: Node's version is in `mise.toml`, pnpm's in `package.json`'s `packageManager`. If `pnpm` is not on the PATH, run it as `mise exec -- pnpm <command>`.
 - `pnpm check` runs everything CI runs. Run it before proposing a commit.
 - Use current stable versions of libraries, and check the registry for them (`npm view <pkg> version`) instead of relying on memory.
 - The repo is on TypeScript 7, which is why linting is Oxlint and not ESLint (ADR-002). Check a tool's TypeScript support before adding it.

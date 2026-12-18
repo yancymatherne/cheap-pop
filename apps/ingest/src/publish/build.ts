@@ -33,6 +33,7 @@ import {
   type GameResultsFile,
 } from "@cheap-pop/schema";
 import type { AliasPlayer, Aliases } from "../aliases/aliases";
+import { compareText } from "../compare";
 import { initialsOf } from "../aliases/names";
 import type { ParseRun } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
@@ -89,7 +90,7 @@ const yearsOf = (files: Map<number, unknown>) => [...files.keys()].toSorted((a, 
 const byKey =
   <T>(key: (item: T) => string) =>
   (a: T, b: T) =>
-    key(a).localeCompare(key(b));
+    compareText(key(a), key(b));
 
 /**
  * Builds the published files from a parse run.

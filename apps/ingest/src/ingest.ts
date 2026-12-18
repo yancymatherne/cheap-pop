@@ -266,12 +266,21 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     return fail("Something outside data/ was staged; nothing was committed.");
   }
   const total = [...files.gameResults.values()].reduce((n, f) => n + f.results.length, 0);
-  git(
-    "commit",
-    "--quiet",
-    "-m",
-    `Update data: ${total} results, through ${dayOf(files.manifest.lastUpdated)}`,
-  );
+  try {
+    git(
+      "commit",
+      "--quiet",
+      "-m",
+      `Update data: ${total} results, through ${dayOf(files.manifest.lastUpdated)}`,
+    );
+  } catch (error) {
+    // Unstage data/ so a failed commit leaves the index as it was.
+    git("reset", "--quiet", "--", "data");
+    const said = String(Object(error).stderr ?? "").trim();
+    return fail(
+      `The commit failed, so data/ was unstaged. data/ is written; run again.${said ? `\n${said}` : ""}`,
+    );
+  }
   try {
     git("push", "--quiet", "origin", `HEAD:${branch}`);
   } catch (error) {

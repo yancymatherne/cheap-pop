@@ -80,7 +80,7 @@ This creates `packages/games/src/<id>` with a `defineGame` stub, a parser stub, 
 
 ## Quick start
 
-You need [mise](https://mise.jdx.dev), which installs the pinned versions of Node (26) and pnpm (12) from `mise.toml`.
+You need [mise](https://mise.jdx.dev), which installs the pinned versions of Node (26, from `mise.toml`) and pnpm (12, from `packageManager` in `package.json`).
 
 ```
 git clone https://github.com/yancymatherne/cheap-pop.git

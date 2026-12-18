@@ -18,7 +18,8 @@ import { MENTION_WRAPPED, PATTERN_RULES, nameRule, type LeakRule } from "./patte
 
 /**
  * Marks a line whose phone-shaped text, mention or hash is a deliberate fake, such as
- * the leak check's own tests. The pattern rules skip that line; name rules still run.
+ * the leak check's own tests, or public, such as an action's commit SHA. The pattern
+ * rules skip that line; name rules still run.
  */
 export const FAKE_MARKER = "leak-check: fake";
 const patternRules = new Set(PATTERN_RULES);

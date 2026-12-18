@@ -4,7 +4,7 @@ Cheap Pop is a hobby project with one owner, but it is built to be easy to pick 
 
 ## Setup
 
-You need [mise](https://mise.jdx.dev), which installs the pinned Node and pnpm versions from `mise.toml`.
+You need [mise](https://mise.jdx.dev), which installs the pinned Node version from `mise.toml` and pnpm's from `packageManager` in `package.json`.
 
 ```
 mise install
