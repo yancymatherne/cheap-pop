@@ -92,3 +92,17 @@ describe("maptap", () => {
     expect(game.parse("maptap 878 today")).toEqual([]);
   });
 });
+
+test("a comment typed after the rounds ends the share there", () => {
+  const text = "www.maptap.gg December 7\n87🎓 87🎓 75😂 91👑 85💫 not bad\nFinal score: 852";
+  const [share] = game.parse(text);
+
+  expect(share?.meta).toEqual({ score: 852 });
+  expect(text.slice(share?.start, share?.end)).toBe(
+    "www.maptap.gg December 7\n87🎓 87🎓 75😂 91👑 85💫",
+  );
+});
+
+test("a round's tier is one emoji and nothing else", () => {
+  expect(withRounds("87abc🎓 87 75 91 85")).toEqual([]);
+});

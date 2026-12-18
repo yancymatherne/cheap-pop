@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { canonicalEmoji, sameEmoji, splitEmoji, standardContrast } from "./emoji";
+import { canonicalEmoji, splitEmoji } from "./emoji";
 
 describe("canonicalEmoji", () => {
   test.each([
@@ -19,28 +19,6 @@ describe("canonicalEmoji", () => {
 
   test("rewrites inside longer text and leaves the rest", () => {
     expect(canonicalEmoji("Dalí: Dec 7 ✔️")).toBe("Dalí: Dec 7 ✅");
-  });
-});
-
-describe("sameEmoji", () => {
-  test("the pairs called out in the catalog", () => {
-    expect(sameEmoji("⬜️", "⬜")).toBe(true);
-    expect(sameEmoji("✅", "✔️")).toBe(true);
-  });
-
-  test("different emoji stay different", () => {
-    expect(sameEmoji("✅", "❌")).toBe(false);
-    expect(sameEmoji("🟢", "🟡")).toBe(false);
-  });
-});
-
-describe("standardContrast", () => {
-  test("maps the high-contrast palette to the standard one", () => {
-    expect(standardContrast("🟧⬛🟦🟧🟧")).toBe("🟩⬛🟨🟩🟩");
-  });
-
-  test("leaves standard colors alone", () => {
-    expect(standardContrast("🟩⬛🟨⬜🟪")).toBe("🟩⬛🟨⬜🟪");
   });
 });
 

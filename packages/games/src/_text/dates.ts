@@ -18,15 +18,6 @@ export interface ShareDate {
   year?: number;
 }
 
-/** A date found inside a longer text, with where it was. */
-export interface FoundDate {
-  date: ShareDate;
-  /** Index of the date's first character. */
-  start: number;
-  /** Index just past its last character. */
-  end: number;
-}
-
 const MONTHS = [
   ["january", "jan"],
   ["february", "feb"],
@@ -53,9 +44,6 @@ const MONTH_NUMBER = new Map<string, number>(
  */
 export const SHARE_DATE_PATTERN = String.raw`\b(${[...MONTH_NUMBER.keys()].join("|")})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4})\b)?`;
 
-const ANYWHERE = new RegExp(SHARE_DATE_PATTERN, "i");
-const WHOLE = new RegExp(`^\\s*${SHARE_DATE_PATTERN}\\s*$`, "i");
-
 /**
  * Builds a date from the three groups of {@link SHARE_DATE_PATTERN}.
  *
@@ -81,26 +69,4 @@ export function toShareDate(
   } catch {
     return null;
   }
-}
-
-/**
- * Reads text that is a date and nothing else.
- *
- * @returns `null` if the text is not a date in an accepted shape.
- */
-export function parseShareDate(text: string): ShareDate | null {
-  const match = WHOLE.exec(text);
-  return match ? toShareDate(match[1], match[2], match[3]) : null;
-}
-
-/**
- * Finds the first date in a longer text, such as a header line.
- *
- * @returns `null` if there is none.
- */
-export function findShareDate(text: string): FoundDate | null {
-  const match = ANYWHERE.exec(text);
-  if (!match) return null;
-  const date = toShareDate(match[1], match[2], match[3]);
-  return date ? { date, start: match.index, end: match.index + match[0].length } : null;
 }

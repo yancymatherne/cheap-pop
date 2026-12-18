@@ -27,7 +27,7 @@ export type TheLoopMeta = {
 export const ATTEMPTS = 5;
 
 const HEADER = new RegExp(
-  `^THE LOOP\\n([^\\n]{1,40}): ${SHARE_DATE_PATTERN} (✅|❌)\\n(🟢{0,5}⚪{0,5})`,
+  `^THE LOOP\\n([^\\n]{1,40}): ${SHARE_DATE_PATTERN} (✅|❌)\\n(🟢{0,5}⚪{0,5})(?![🟢⚪])`,
   "gimu",
 );
 const LINK = /^ ?(?:https?:\/\/)?(?:www\.)?britannica\.com\/games\/loop(?:\/\d+)?\/?$/iu;

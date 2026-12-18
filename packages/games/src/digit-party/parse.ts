@@ -15,7 +15,8 @@
  * that day's best possible score. Points are not comparable across days, since each day's
  * best differs; the percent is. The grid above (5×5, coloured by digit) and the link below
  * are taken when present, and at least one of them must be: the grid is drawn from the
- * player's board and carries no result, so it is not kept.
+ * player's board and carries no result, so it is not kept. A comment typed on the `day`
+ * line ends the share there, so the grid must be above it.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -28,7 +29,7 @@ export type DigitPartyMeta = {
   percent: number;
 };
 
-const DAY = /^day (\d{1,5}): (\d{1,4}) points (\d{1,3})%$/gmu;
+const DAY = /^day (\d{1,5}): (\d{1,4}) points (\d{1,3})%(?= |$)/gmu;
 const ROW = /^[🟥🟧🟨🟩🟦🟪🟫⬛⬜]{5}$/u;
 const LINK = /^(?:https?:\/\/)?(?:www\.)?digit\.party\/?$/iu;
 const SIZE = 5;

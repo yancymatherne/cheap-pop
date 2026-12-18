@@ -53,3 +53,9 @@ describe("krillion", () => {
     expect(game.parse("Krillion #150 🦐\n300\n\n🐟🐟🐟")[0]?.rounds).toBeUndefined();
   });
 });
+
+test("reads the tiers when one is a look-alike emoji", () => {
+  const [share] = game.parse("Krillion #126 🦐\n265\n\n◼🫧🦑🫧🫧🐟🦑");
+
+  expect(share?.rounds?.map((round) => round.tier).join("")).toBe("⬛🫧🦑🫧🫧🐟🦑");
+});

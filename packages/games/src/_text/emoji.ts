@@ -36,28 +36,6 @@ export function canonicalEmoji(text: string): string {
   );
 }
 
-/** Whether two emoji (or strings of them) are the same once look-alikes are unified. */
-export function sameEmoji(a: string, b: string): boolean {
-  return canonicalEmoji(a) === canonicalEmoji(b);
-}
-
-/**
- * The high-contrast palette some games offer, mapped to the standard one: orange
- * stands in for green and blue for yellow.
- */
-const HIGH_CONTRAST: Record<string, string> = { "🟧": "🟩", "🟦": "🟨" };
-
-/**
- * Rewrites a high-contrast grid in standard colors (`🟧` to `🟩`, `🟦` to `🟨`).
- *
- * Only for games that offer a high-contrast mode and do not use orange or blue for
- * anything else. Connections and digit.party use those squares as colors of their
- * own, so they must not call this.
- */
-export function standardContrast(text: string): string {
-  return text.replace(/[🟧🟦]/gu, (match) => HIGH_CONTRAST[match] ?? match);
-}
-
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|⃣/u;
 

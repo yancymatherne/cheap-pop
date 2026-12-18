@@ -112,3 +112,11 @@ describe("revealed", () => {
     expect(share?.meta).toEqual({ reveals: 1 });
   });
 });
+
+test("reads 🔟 in the counts", () => {
+  const [share] = game.parse(
+    "REVEALED: Oct 20, 2026\nPerson:\n⬜⬜\n\nI solved it in 🔟 Reveals & 0️⃣ Hints!",
+  );
+
+  expect(share?.meta).toMatchObject({ reveals: 10 });
+});

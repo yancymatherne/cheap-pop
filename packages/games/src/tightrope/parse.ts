@@ -50,14 +50,15 @@ export function parse(text: string): Share<TightropeMeta>[] {
     const link = nextLine(text, scoreEnd);
     const answers = splitEmoji((match[1] ?? "").replaceAll(" ", "")).filter((a) => a !== "⎵");
     const score = Number(match[3]);
+    const solved = match[2] === "🎉";
 
     shares.push({
       start,
       end: link && isBritannicaLink(link.text, "quiz/tightrope") ? link.end : scoreEnd,
       puzzle: dated ?? { posted: true },
       raw: String(score),
-      solved: match[2] === "🎉",
-      perfect: answers.length === 9 && answers.every((a) => a === "✅"),
+      solved,
+      perfect: solved && answers.length === 9 && answers.every((a) => a === "✅"),
       rounds: answers.map((tier) => ({ tier })),
       meta: { score },
     });

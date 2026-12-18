@@ -116,3 +116,9 @@ describe("tightrope", () => {
     expect(share && game.points.of(share)).toBe(100);
   });
 });
+
+test("a lost game is never perfect", () => {
+  const [share] = withRounds("✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 🤕");
+
+  expect(share).toMatchObject({ solved: false, perfect: false });
+});
