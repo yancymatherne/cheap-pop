@@ -40,7 +40,8 @@ export function ThemeSwitch({ className }: { className?: string }) {
     <Button
       variant="outline"
       size="icon"
-      className={cn("rounded-full", className)}
+      // Looks 32 px; taps land in 44.
+      className={cn("relative rounded-full after:absolute after:-inset-2", className)}
       aria-label={current ? `Theme: ${current.name}. Switch to ${next.name}` : "Theme"}
       onClick={() => setTheme(next.theme)}
     >

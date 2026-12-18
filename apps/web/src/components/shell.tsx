@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import Link from "next/link";
 import { ThemeSwitch } from "./theme-provider";
 
@@ -13,14 +14,21 @@ export function Shell({
   children: React.ReactNode;
 }) {
   return (
-    <main className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 sm:p-6">
+    <main
+      id="content"
+      className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-4 sm:p-6"
+    >
       {/* On phones, where the nav is at the bottom, the theme sits at the column's top right. */}
       <ThemeSwitch className="absolute top-4 right-4 sm:top-6 sm:right-6 md:hidden" />
       {back && (
         <nav className="text-sm">
           <Link
             href={back.href}
-            className="text-muted-foreground underline-offset-2 hover:underline"
+            // A tap area 44 px tall around the small text.
+            className={cn(
+              "relative text-muted-foreground underline-offset-2 hover:underline",
+              "after:absolute after:-inset-x-2 after:-inset-y-3.5",
+            )}
           >
             ← {back.label}
           </Link>
