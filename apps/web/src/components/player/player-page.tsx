@@ -11,15 +11,15 @@ import { latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { playerStyle } from "@/lib/player-color";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
-import { Avatar } from "./avatar";
-import { CalendarHeatmap } from "./calendar-heatmap";
-import { Notice, loadSiteData, pendingView } from "./data-view";
-import { PlayerName } from "./player-name";
+import { Avatar } from "../avatar";
+import { CalendarHeatmap } from "../calendar-heatmap";
+import { Notice, loadSiteData, pendingView } from "../data-view";
+import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
-import { Shell } from "./shell";
-import { Section } from "./section";
-import { StatTile } from "./stat-tile";
+import { Shell } from "../shell";
+import { Section } from "../section";
+import { StatTile } from "../stat-tile";
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is

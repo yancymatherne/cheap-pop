@@ -4,8 +4,8 @@ import { useState } from "react";
 import type { IsoDate, Result } from "@cheap-pop/core";
 import { WEEKDAYS, inPeriod, periodKey, periodLabel, type Period } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, formatValue, perDay, perWeekday } from "@/lib/activity";
-import { CalendarHeatmap } from "./calendar-heatmap";
-import { Section } from "./section";
+import { CalendarHeatmap } from "../calendar-heatmap";
+import { Section } from "../section";
 
 /**
  * Which days are busy, easy or hard (research/03): a value per puzzle date for the whole group

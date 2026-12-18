@@ -4,8 +4,8 @@ import { count } from "@cheap-pop/core";
 import Link from "next/link";
 import { useData } from "@/lib/data/use-data";
 import { playerHref } from "@/lib/players";
-import { Avatar } from "./avatar";
-import { loadSiteData, pendingView } from "./data-view";
+import { Avatar } from "../avatar";
+import { loadSiteData, pendingView } from "../data-view";
 
 /** Everyone in the published data, by name, each linking to their page. Merged players are left out. */
 export function PlayerList() {

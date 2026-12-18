@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { GamePage } from "@/components/game-page";
+import { GamePage } from "@/components/game/game-page";
 
 // One static page for every game; `?id=` picks the game in the browser, so a new game
 // needs no rebuild. The search params are only known in the browser, hence Suspense.

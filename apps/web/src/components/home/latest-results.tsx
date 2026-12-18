@@ -2,7 +2,7 @@ import type { Game, Player, Result } from "@cheap-pop/core";
 import Link from "next/link";
 import { formatDay } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
-import { Section } from "./section";
+import { Section } from "../section";
 
 const LATEST = 6;
 

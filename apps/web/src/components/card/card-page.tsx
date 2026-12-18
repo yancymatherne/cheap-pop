@@ -7,10 +7,10 @@ import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { useData } from "@/lib/data/use-data";
 import { formatDay } from "@/lib/games";
-import { Avatar } from "./avatar";
-import { Notice, loadSiteData, pendingView } from "./data-view";
-import { PlayLink } from "./play-link";
-import { Shell } from "./shell";
+import { Avatar } from "../avatar";
+import { Notice, loadSiteData, pendingView } from "../data-view";
+import { PlayLink } from "../play-link";
+import { Shell } from "../shell";
 
 type Game = Manifest["games"][number];
 

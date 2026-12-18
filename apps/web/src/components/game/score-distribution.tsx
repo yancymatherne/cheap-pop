@@ -3,8 +3,8 @@ import type { Player, Result } from "@cheap-pop/core";
 import { buckets, byPlayer, counts, pointsTable } from "@/lib/game-stats";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
 import { playerStyle } from "@/lib/player-color";
-import { PlayerName } from "./player-name";
-import { Section } from "./section";
+import { PlayerName } from "../player-name";
+import { Section } from "../section";
 
 /**
  * How each player's results spread over the game's own score, the most played first: a bar

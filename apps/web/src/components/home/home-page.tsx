@@ -17,14 +17,14 @@ import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { useData } from "@/lib/data/use-data";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
-import { Notice, loadSiteData, pendingView } from "./data-view";
+import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "./latest-results";
-import { PlayerName } from "./player-name";
-import { SortHeader } from "./sort-header";
+import { PlayerName } from "../player-name";
+import { SortHeader } from "../sort-header";
 import { TodayCard } from "./today-card";
-import { Shell } from "./shell";
-import { Section } from "./section";
+import { Shell } from "../shell";
+import { Section } from "../section";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
