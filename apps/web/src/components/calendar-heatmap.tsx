@@ -1,11 +1,19 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Temporal, type IsoDate } from "@cheap-pop/core";
+import { DefaultTooltipContent } from "recharts";
+import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { formatDay } from "@/lib/games";
 import { GROUP_STYLE, playerStyle } from "@/lib/player-color";
 import { WEEKDAYS } from "@cheap-pop/stats";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  createTooltipHandle,
+} from "./ui/tooltip";
 
 /**
  * Steps of one hue, from none to most (research/05): the player's color mixed into the page,
@@ -36,8 +44,8 @@ const levelOf = (value: number | undefined, least: number, most: number) =>
 /**
  * A value per day as a grid: a row per weekday from Monday, a column per week, the last `weeks`
  * weeks up to `end`. Days in `selected`, such as the leaderboard's period, are outlined. Each
- * day says its value in a tooltip and to screen readers; the grid is one tab stop, and arrow
- * keys move between days.
+ * day says its value to screen readers, and in a tooltip on hover, focus or a tap; the grid is
+ * one tab stop, and arrow keys move between days.
  */
 export function CalendarHeatmap({
   values,
@@ -67,6 +75,15 @@ export function CalendarHeatmap({
   const least = Math.min(...shown);
   const most = Math.max(...shown);
   const [focused, setFocused] = useState(end);
+  // One tooltip for the grid, so a tap on another day moves it there.
+  const [tooltip] = useState(() => createTooltipHandle<{ day: string; value: string }>());
+  const ids = useId();
+
+  // Base UI's tooltip ignores touch, so a tap opens it. A drag that scrolls ends in
+  // pointercancel, not pointerup, so it opens nothing.
+  const tap = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") tooltip.open(event.currentTarget.id);
+  };
 
   const move = (event: KeyboardEvent) => {
     const step = MOVES[event.key];
@@ -128,20 +145,27 @@ export function CalendarHeatmap({
                   const value = values.get(date);
                   const inSelection =
                     selected !== undefined && date >= selected[0] && date <= selected[1];
-                  const text = `${formatDay(date)}: ${value === undefined ? "no results" : describe(value)}`;
+                  const tip = {
+                    day: formatDay(date),
+                    value: value === undefined ? "no results" : describe(value),
+                  };
+                  const text = `${tip.day}: ${tip.value}`;
                   return (
                     <td key={date} className="p-0">
-                      <Tooltip>
-                        <TooltipTrigger
-                          data-date={date}
-                          tabIndex={date === focused ? 0 : -1}
-                          aria-label={inSelection ? `${text}, selected` : text}
-                          onFocus={() => setFocused(date)}
-                          onKeyDown={move}
-                          className={`block h-4 w-full rounded-[3px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring ${inSelection ? "ring-2 ring-foreground" : ""} ${LEVELS[levelOf(value, least, most)]}`}
-                        />
-                        <TooltipContent>{text}</TooltipContent>
-                      </Tooltip>
+                      <TooltipTrigger
+                        handle={tooltip}
+                        payload={tip}
+                        id={`${ids}-${date}`}
+                        data-date={date}
+                        tabIndex={date === focused ? 0 : -1}
+                        aria-label={inSelection ? `${text}, selected` : text}
+                        onFocus={() => setFocused(date)}
+                        onKeyDown={move}
+                        onPointerUp={tap}
+                        // Or the tap's own click would close what the tap opened.
+                        closeOnClick={false}
+                        className={`block h-4 w-full rounded-[3px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring ${inSelection ? "ring-2 ring-foreground" : ""} ${LEVELS[levelOf(value, least, most)]}`}
+                      />
                     </td>
                   );
                 })}
@@ -149,6 +173,24 @@ export function CalendarHeatmap({
             ))}
           </tbody>
         </table>
+        <Tooltip handle={tooltip}>
+          {({ payload }) => (
+            // Outside the grid, so it carries the hue itself.
+            <TooltipContent className="player" style={color ? playerStyle(color) : GROUP_STYLE}>
+              <DefaultTooltipContent
+                label={payload?.day}
+                payload={[
+                  {
+                    value: payload?.value,
+                    graphicalItemId: "day",
+                    color: "var(--player)",
+                  },
+                ]}
+                contentStyle={TOOLTIP_STYLE}
+              />
+            </TooltipContent>
+          )}
+        </Tooltip>
       </TooltipProvider>
       <div
         aria-hidden="true"
