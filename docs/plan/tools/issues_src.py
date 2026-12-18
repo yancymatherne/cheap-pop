@@ -169,7 +169,7 @@ issue("CH-043", "Leaderboards", "M3", ["area:stats", "area:web", "type:feature"]
       ["CH-041", "CH-044"], ["score", "open"])
 
 # ---------------- M4 Core screens
-epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-115", "CH-124", "CH-125", "CH-126", "CH-049", "CH-057", "CH-114", "CH-092"])
+epic("CH-047", "M4", ["CH-110", "CH-112", "CH-048", "CH-100", "CH-050", "CH-051", "CH-052", "CH-054", "CH-111", "CH-053", "CH-055", "CH-118", "CH-056", "CH-119", "CH-120", "CH-121", "CH-122", "CH-123", "CH-115", "CH-124", "CH-125", "CH-126", "CH-049", "CH-057", "CH-114", "CH-092", "CH-127"])
 issue("CH-110", "One way to handle dates", "M4", ["area:core", "type:chore"],
       "Seven files do date arithmetic or formatting their own way, each careful to treat a puzzle date as UTC midnight: puzzle numbers (games), streaks and periods (stats), day labels (web), and message times, the store and the parse pipeline (ingest). Before M4's screens add more, pick one approach and move them all to it. Temporal is first to check: `Temporal.PlainDate` is a date with no time zone, exactly what a puzzle date is, and Node 26 has it; check whether the browsers the group uses (Safari on iPhone included) ship it, else weigh a polyfill against date-fns. An ADR if the choice needs explaining.",
       ["The chosen approach is used in every file that handles dates, and none does its own UTC arithmetic", "Check: `pnpm check` passes and a dry-run ingest's data is unchanged", "Check: the Overall page's periods and the game pages' dates read as before on Safari"],
@@ -285,6 +285,10 @@ issue("CH-092", "README: screenshots, how it works and ingest guide", "M4", ["ar
       "Make the root `README.md` portfolio-ready once the core screens exist: light and dark screenshots of Home, Player and Game, a short \"how it works\" section with a pipeline diagram (export → local store → parsers → `data/` → static site), the ingest walkthrough (`pnpm ingest`, `--dry-run`, `--yes`), the privacy model in a few lines, and how to add a game. Screenshots show sample data or published nicknames only.",
       ["Check: open the README on GitHub and see the screenshots, the rendered diagram and working links", "Screenshots are current and contain no real names, numbers or chat text", "Pipeline diagram renders on GitHub", "Ingest steps verified against the real CLI", "Links to research, design and plan docs resolve"],
       ["CH-009", "CH-025", "CH-057"], ["req", "pipe", "ux"])
+issue("CH-127", "Heatmap values on a tap", "M4", ["area:web", "type:feature"],
+      "Each heatmap day shows its value in a tooltip on hover and keyboard focus, but Base UI's Tooltip ignores touch, so on a phone the daily values cannot be reached (the group calendar on Home, a player's calendar). Show the same box on a tap: above the square and on screen at the edges, a tap on another square moves it in one tap, a tap elsewhere closes it without swallowing that tap or a scroll, and hover and keyboard focus keep working as now (likely a Popover opened on hover and on press in place of the Tooltip). Found on a Pixel after the UX review (CH-115).",
+      ["Check: `pnpm dev` at 360 px, tap a day on Home's calendar and a player's, then another day, then a chip, and see the value move in one tap and the chip respond to the closing tap", "At 1440 px hover and arrow keys still show each day's value", "Screen readers still read each day's label"],
+      ["CH-111"], ["ux"])
 
 # ---------------- M2 Every game, visible
 # Parsers in the order of the unknown-score report on the real export (Sep-Dec 2026),

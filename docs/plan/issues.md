@@ -8,7 +8,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M1 · Thin end-to-end (GeoSports) | 15 |
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
-| M4 · Core screens | 27 |
+| M4 · Core screens | 28 |
 | M5 · Ingest done properly | 10 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
@@ -789,7 +789,7 @@ Theme, accessibility, avatars, app shell, Home, Player, Game, The Card.
 ### CH-047 — Epic: Core screens
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-115, CH-124, CH-125, CH-126, CH-049, CH-057, CH-114, CH-092
+**Sub-issues:** CH-110, CH-112, CH-048, CH-100, CH-050, CH-051, CH-052, CH-054, CH-111, CH-053, CH-055, CH-118, CH-056, CH-119, CH-120, CH-121, CH-122, CH-123, CH-115, CH-124, CH-125, CH-126, CH-049, CH-057, CH-114, CH-092, CH-127
 
 Theme, accessibility, avatars, app shell, Home, Player, Game, The Card. Parent of this milestone's issues (sub-issues).
 
@@ -945,7 +945,7 @@ Merging two players keeps the absorbed one as an entry with `mergedInto`, in `al
 **Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-054 (Calendar heatmap component)
-**Blocks:** CH-115, CH-117
+**Blocks:** CH-115, CH-127, CH-117
 
 Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday).
 
@@ -1209,6 +1209,21 @@ Make the root `README.md` portfolio-ready once the core screens exist: light and
 - [ ] Links to research, design and plan docs resolve
 
 **Refs:** [01-overview-and-requirements.md](../research/01-overview-and-requirements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-127 — Heatmap values on a tap
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-047
+**Blocked by:** CH-111 (Group activity: calendar and day of week)
+
+Each heatmap day shows its value in a tooltip on hover and keyboard focus, but Base UI's Tooltip ignores touch, so on a phone the daily values cannot be reached (the group calendar on Home, a player's calendar). Show the same box on a tap: above the square and on screen at the edges, a tap on another square moves it in one tap, a tap elsewhere closes it without swallowing that tap or a scroll, and hover and keyboard focus keep working as now (likely a Popover opened on hover and on press in place of the Tooltip). Found on a Pixel after the UX review (CH-115).
+
+**Done when:**
+- [ ] Check: `pnpm dev` at 360 px, tap a day on Home's calendar and a player's, then another day, then a chip, and see the value move in one tap and the chip respond to the closing tap
+- [ ] At 1440 px hover and arrow keys still show each day's value
+- [ ] Screen readers still read each day's label
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ## M5 · Ingest done properly
 

@@ -238,6 +238,7 @@ flowchart TD
   CH115["CH-115<br/>UX review of the core screens"]
   CH057["CH-057<br/>Accessibility and responsive pass"]
   CH092["CH-092<br/>README: screenshots, how it works and ingest guide"]
+  CH127["CH-127<br/>Heatmap values on a tap"]
   CH110 --> CH112
   CH006 --> CH048
   CH048 --> CH049
@@ -286,6 +287,7 @@ flowchart TD
   CH009 --> CH092
   CH025 --> CH092
   CH057 --> CH092
+  CH111 --> CH127
   CH003["CH-003<br/>Tooling and CI: lint, format, boundaries, tests"]:::ext
   CH006["CH-006<br/>Scaffold Next.js static-export app with shadcn"]:::ext
   CH009["CH-009<br/>README: quick start and development"]:::ext
