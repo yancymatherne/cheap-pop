@@ -51,14 +51,14 @@ When anyone posted is never published (doc 03), so the mockups' post-time panels
 
   | Player | Light | Avatar text | Dark | Avatar text |
   |--------|-------|-------------|------|-------------|
-  | Dave | `#0072B2` | white | `#3D9BE0` | `#0F1115` |
-  | Mel | `#E69F00` | `#16181D` | `#F0B23A` | `#0F1115` |
-  | Priya | `#CC79A7` | `#16181D` | `#E39AC4` | `#0F1115` |
-  | Sam | `#009E73` | `#16181D` | `#2DBE95` | `#0F1115` |
-  | Turbo Muffin | `#56B4E9` | `#16181D` | `#9AD3F5` | `#0F1115` |
-  | (sixth player) | `#D55E00` | `#16181D` | `#F2803A` | `#0F1115` |
+  | Dave | `#0072B2` | white | `#4291DE` | `#0F1115` |
+  | Mel | `#E69F00` | `#16181D` | `#EDBD47` | `#0F1115` |
+  | Priya | `#D57FAC` | `#16181D` | `#E39AC4` | `#0F1115` |
+  | Sam | `#0B9D6C` | `#16181D` | `#1DB77D` | `#0F1115` |
+  | Turbo Muffin | `#52B5EF` | `#16181D` | `#A6DBFF` | `#0F1115` |
+  | (sixth player) | `#D55E00` | `#16181D` | `#F27F37` | `#0F1115` |
 
-  These are six of the eight colors in Okabe and Ito's "Color Universal Design" palette (black is the ink, yellow is too faint on the light background); the dark shades and avatar text are ours. The palette lives in `packages/core/src/palette.ts`. Ingest publishes each player's light color; the site looks up the dark shade and avatar text there.
+  These are six of the eight colors in Okabe and Ito's "Color Universal Design" palette (black is the ink, yellow is too faint on the light background), three of them nudged slightly so that every two colors stay apart with protanopia and deuteranopia, which CI checks (`palette.test.ts`); the dark shades and avatar text are ours. The mockups still show the original values. The palette lives in `packages/core/src/palette.ts`. Ingest publishes each player's light color; the site looks up the dark shade and avatar text there.
 
   **Colors follow the order of players in `aliases.yaml`:** the first gets blue, the second orange, and so on. Reordering, inserting or removing a player changes the colors of everyone after them, so add new players at the end. Pinning a color per player is CH-113 (M7).
 

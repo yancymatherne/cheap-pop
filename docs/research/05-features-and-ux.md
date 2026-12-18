@@ -29,8 +29,8 @@ At least one player has red-green color vision deficiency. Rule: **color is neve
 - **Heatmaps:** single-hue light-to-dark ramps (already the case).
 - **Game colors are never changed.** Result tiles render exactly as posted, so they match what everyone sees in the game. A player using a game's high-contrast mode (e.g. Wordle 🟧🟦 instead of 🟩🟨) sees their tiles that way. The actual result ("3/6", "0:48", "perfect") is always shown as text beside the tiles, so tiles are decorative.
 - **Parsers accept both standard and high-contrast emoji sets** for every game that has them, covered by fixtures in each game's tests.
-- **Setting:** a "colorblind-friendly" toggle beside the theme switch, saved in the browser, that swaps Cheap Pop's own colors to the safest palette and adds patterns. It never changes game colors.
-- **Checks:** review every screen in light and dark with a colorblindness simulator (Chrome DevTools), and add an automated palette check (distinguishability under protanopia and deuteranopia first, tritanopia as a bonus) to CI.
+- **No setting:** a "colorblind-friendly" toggle was planned, to swap in the safest palette and add patterns. It was dropped in CH-049 (#124): the default palette already is the safest Okabe–Ito set, nudged until it passes the check below, and the one chart where color alone told players apart (a game's round chart) now gives each player a marker shape. A safe default helps everyone, including anyone who would not look for a toggle.
+- **Checks:** review every screen in light and dark with a colorblindness simulator (Chrome DevTools). `packages/core/src/palette.test.ts` checks in CI that every two player colors, in both themes, stay at least 10 apart (OKLab × 100) with normal vision, protanopia and deuteranopia, and 6 with tritanopia.
 
 ## Core screens
 
