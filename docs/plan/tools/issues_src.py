@@ -5,9 +5,9 @@ MILESTONES = [
     ("M2", "Every game, visible", "A basic page for any game first, then the game checks, leak hardening and the unknown-score report, then one parser per known game, most-played first. Every pull request is checked on the page."),
     ("M3", "Scoring and stats engine", "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page."),
     ("M4", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
-    ("M5", "Ingest done properly", "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews."),
+    ("M5", "Ingest done properly", "The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats."),
     ("M6", "Fun features", "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
-    ("M7", "Year in review and later", "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats."),
+    ("M7", "Year in review and later", "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."),
 ]
 
 R = {  # doc refs
@@ -218,15 +218,6 @@ issue("CH-054", "Calendar heatmap component", "M4", ["area:web", "type:feature"]
       "CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when anyone posted is never published.)",
       ["Check: `pnpm dev`, tab through a heatmap of real results and read each day's count from its tooltip, in light and dark", "Keyboard and screen-reader accessible", "Works in light and dark"],
       ["CH-048"], ["ux"])
-issue("CH-104", "Web fixes from the M2 review", "M5", ["area:web", "type:chore"],
-      "Leftovers from the M2 pre-release review, none blocking, on the basic game page. Say in the caption when fails are not averaged (Revealed); fix the caption's \"Lower is better, all time\" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Decline any item the game screen (CH-055, M4) has already replaced. (Players under a minimum number of plays: CH-043.)",
-      ["Check: on `pnpm dev`, Revealed's caption says fails are not averaged and the browser tab shows the game's name", "Each item done or consciously declined in the pull request"],
-      ["CH-099"], ["ux"])
-issue("CH-105", "Parser and ingest fixes from the M2 review", "M5", ["area:games", "area:ingest", "type:chore"],
-      "Leftovers from the M2 pre-release review, none blocking. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. (The dry run's side effects: CH-096.)",
-      ["Check: `printf 'GeoSports · Dec 7th\\n693 / 1,000 ugh' | pnpm parse-share` reads the share and leaves the comment out", "Each item done or consciously declined in the pull request"],
-      ["CH-099"], ["cat"])
-
 issue("CH-055", "Game detail screen", "M4", ["area:web", "type:feature"],
       "Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.",
       ["Check: `pnpm dev`, open each game beside the Game mockup and see its play link, today's tiles, distribution and points table", "Matches the Game mockup", "Result always readable as text", "Leaderboard columns sort on click, ascending or descending, with the sorted column marked and the order kept per visit"],
@@ -273,14 +264,10 @@ issue("CH-056", "The Card screen", "M4", ["area:web", "type:feature"],
       "Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.",
       ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"],
       ["CH-050", "CH-051"], ["ux", "design"])
-issue("CH-115", "UX review of the core screens", "M5", ["area:web", "type:chore"],
+issue("CH-115", "UX review of the core screens", "M7", ["area:web", "type:chore"],
       "Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).",
       ["Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups", "Every finding is fixed or filed as an issue, listed in the PR", "At least one person from the group has tried it on their phone"],
       ["CH-052", "CH-053", "CH-055", "CH-056", "CH-111"], ["ux", "design"])
-issue("CH-128", "Web fixes from the M4 review", "M5", ["area:web", "type:chore"],
-      "Leftovers from the M4 pre-release review, none blocking. A player's \"Best games\" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections: fewer mistakes but lower points); use the game page's order. Home and the Card throw when the data has players but no results (`latestDate([])` is empty and `Temporal.PlainDate.from(\"\")` throws); show the empty notice instead. Say points one way (today \"pts avg\", \"avg … points\", \"pts\" and \"avg 41.3\"), call a count of posts results everywhere (the Today card says games, and the \"Games played\" chip says \"Results posted\"), \"no result\" or \"no results\" in one form, and one rule for decimals in percentages. One helper each for game links (built three ways today, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters (`whole`, `oneDecimal` and \"at most one decimal\" are each written two or three times), and the rating's 2.375 and 158.3 from the stats package instead of typed in. Do it after CH-115, whose review may change the same copy.",
-      ["Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, and points and counts read the same on Home, the Card, a player and a game", "Home and the Card show a notice, not an error, for a manifest with players and no results (test)", "Each item done or consciously declined in the pull request"],
-      ["CH-115"], ["ux"])
 issue("CH-057", "Accessibility and responsive pass", "M4", ["area:web", "type:chore"],
       "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.",
       ["Check: the checklist in the pull request, with each screen's result at 320 px and 1440 px in light and dark", "Issues found are fixed or filed", "Checklist recorded in the PR"],
@@ -353,12 +340,16 @@ issue("CH-069", "Discover games from the full export", "M2", ["area:games", "typ
       ["CH-025", "CH-029", "CH-070"], ["cat", "pipe"])
 
 # ---------------- M5 Ingest done properly
-epic("CH-026", "M5", ["CH-115", "CH-128", "CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"])
+epic("CH-026", "M5", ["CH-129", "CH-027", "CH-033", "CH-096", "CH-031"])
+issue("CH-129", "Leftovers from the M1, M2 and M4 reviews", "M5", ["area:web", "area:games", "area:ingest", "area:infra", "type:chore"],
+      "The non-blocking leftovers of three pre-release reviews, in one place so they stop piling up; first in M5. Decline in the pull request any item that no longer applies. Web: fetch the manifest with `cache: \"no-cache\"`, so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line; each page's `<title>`; `/game` with no id; whether a game page says when fails are not averaged (Revealed). M4: a player's \"Best games\" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections); Home and the Card throw for a manifest with players and no results (`latestDate([])` is empty); say points one way (\"pts avg\", \"avg … points\", \"pts\", \"avg 41.3\" today), call a count of posts results everywhere, \"no result\" in one form, one rule for percentage decimals; one helper each for game links (built three ways, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters, and the rating's 2.375 and 158.3 from the stats package. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. Repo: pin third-party actions to a commit SHA; decide the ruleset's \"require up to date\"; one Node/pnpm version pin; delete GitHub's default labels. After each later milestone, its review's leftovers become one issue like this, first in the next milestone.",
+      ["Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, the tab shows each page's title, and `printf 'GeoSports · Dec 7th\\n693 / 1,000 ugh' | pnpm parse-share` reads the share", "Home and the Card show a notice, not an error, for a manifest with players and no results (test)", "Each item done or consciously declined in the pull request"],
+      [], ["ux", "cat", "arch"])
 issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:feature"],
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
       ["CH-016", "CH-018"], ["pipe"])
-issue("CH-030", "Player slugs and merges in the manifest", "M5", ["area:ingest", "type:feature"],
+issue("CH-030", "Player slugs and merges in the manifest", "M7", ["area:ingest", "type:feature"],
       "Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.",
       ["Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`", "Rename keeps the old slug resolvable", "Collision produces a clear error"],
       ["CH-018", "CH-020"], ["pipe"])
@@ -374,12 +365,7 @@ issue("CH-096", "Import robustness", "M5", ["area:ingest", "type:chore"],
       "From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports. From the M2 review: `--dry-run` writes to the store and `aliases.yaml`, so a dry run with the wrong `--tz` changes the next real run; a dry run should change neither (work on a copy, or roll back), and its output should say how to restore `data/`.",
       ["Check: importing a fixture export with the wrong `--tz` warns, and removing that import brings the dry-run counts back", "Check: the store and `aliases.yaml` are byte-identical before and after `pnpm ingest <export> --dry-run`", "Each case above has a test"],
       ["CH-027"], ["pipe"])
-issue("CH-098", "Small web and repo fixes from the M1 review", "M5", ["area:web", "area:infra", "type:chore"],
-      "Web: fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the \"Updated\" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; keep one Node/pnpm version pin; delete GitHub's default labels.",
-      ["Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`", "Each item done or consciously declined in the pull request"],
-      ["CH-025"], ["arch"])
-
-issue("CH-116", "Remove the /overall redirect", "M5", ["area:web", "type:chore"],
+issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"],
       "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.",
       ["Check: `pnpm dev`, open `/overall` and see the 404 page", "`overall` appears nowhere in `apps/web/src`"],
       ["CH-052"], ["ux"])
@@ -437,7 +423,7 @@ issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"])
+epic("CH-084", "M7", ["CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],

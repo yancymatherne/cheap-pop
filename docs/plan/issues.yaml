@@ -17,13 +17,13 @@ milestones:
     description: "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."
   - key: M5
     title: "Ingest done properly"
-    description: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews."
+    description: "The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats."
   - key: M6
     title: "Fun features"
     description: "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."
   - key: M7
     title: "Year in review and later"
-    description: "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats."
+    description: "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."
 issues:
   - id: CH-001
     title: "Epic: Foundations"
@@ -475,26 +475,6 @@ issues:
     refs: ["docs/research/05-features-and-ux.md"]
     body: "CSS grid with shadcn Tooltip, single-hue ramp. (No hour \u00d7 weekday view: when anyone posted is never published.)"
     done: ["Check: `pnpm dev`, tab through a heatmap of real results and read each day's count from its tooltip, in light and dark", "Keyboard and screen-reader accessible", "Works in light and dark"]
-  - id: CH-104
-    title: "Web fixes from the M2 review"
-    milestone: M5
-    labels: ["area:web", "type:chore"]
-    epic: "CH-026"
-    blocked_by: ["CH-099"]
-    sub_issues: []
-    refs: ["docs/research/05-features-and-ux.md"]
-    body: "Leftovers from the M2 pre-release review, none blocking, on the basic game page. Say in the caption when fails are not averaged (Revealed); fix the caption's \"Lower is better, all time\" punctuation; consistent decimals; each page's `<title>`; the static game page's empty body before JavaScript (a Suspense fallback); `/game` with no id; drop the unused `button.tsx`, `recharts`, `lucide-react` and `@cheap-pop/stats` until used. Decline any item the game screen (CH-055, M4) has already replaced. (Players under a minimum number of plays: CH-043.)"
-    done: ["Check: on `pnpm dev`, Revealed's caption says fails are not averaged and the browser tab shows the game's name", "Each item done or consciously declined in the pull request"]
-  - id: CH-105
-    title: "Parser and ingest fixes from the M2 review"
-    milestone: M5
-    labels: ["area:games", "area:ingest", "type:chore"]
-    epic: "CH-026"
-    blocked_by: ["CH-099"]
-    sub_issues: []
-    refs: ["docs/research/07-game-catalog.md"]
-    body: "Leftovers from the M2 pre-release review, none blocking. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. (The dry run's side effects: CH-096.)"
-    done: ["Check: `printf 'GeoSports \u00b7 Dec 7th\\n693 / 1,000 ugh' | pnpm parse-share` reads the share and leaves the comment out", "Each item done or consciously declined in the pull request"]
   - id: CH-055
     title: "Game detail screen"
     milestone: M4
@@ -607,24 +587,14 @@ issues:
     done: ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"]
   - id: CH-115
     title: "UX review of the core screens"
-    milestone: M5
+    milestone: M7
     labels: ["area:web", "type:chore"]
-    epic: "CH-026"
+    epic: "CH-084"
     blocked_by: ["CH-052", "CH-053", "CH-055", "CH-056", "CH-111"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057)."
     done: ["Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups", "Every finding is fixed or filed as an issue, listed in the PR", "At least one person from the group has tried it on their phone"]
-  - id: CH-128
-    title: "Web fixes from the M4 review"
-    milestone: M5
-    labels: ["area:web", "type:chore"]
-    epic: "CH-026"
-    blocked_by: ["CH-115"]
-    sub_issues: []
-    refs: ["docs/research/05-features-and-ux.md"]
-    body: "Leftovers from the M4 pre-release review, none blocking. A player's \"Best games\" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections: fewer mistakes but lower points); use the game page's order. Home and the Card throw when the data has players but no results (`latestDate([])` is empty and `Temporal.PlainDate.from(\"\")` throws); show the empty notice instead. Say points one way (today \"pts avg\", \"avg \u2026 points\", \"pts\" and \"avg 41.3\"), call a count of posts results everywhere (the Today card says games, and the \"Games played\" chip says \"Results posted\"), \"no result\" or \"no results\" in one form, and one rule for decimals in percentages. One helper each for game links (built three ways today, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters (`whole`, `oneDecimal` and \"at most one decimal\" are each written two or three times), and the rating's 2.375 and 158.3 from the stats package instead of typed in. Do it after CH-115, whose review may change the same copy."
-    done: ["Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, and points and counts read the same on Home, the Card, a player and a game", "Home and the Card show a notice, not an error, for a manifest with players and no results (test)", "Each item done or consciously declined in the pull request"]
   - id: CH-057
     title: "Accessibility and responsive pass"
     milestone: M4
@@ -821,10 +791,20 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-115", "CH-128", "CH-027", "CH-030", "CH-031", "CH-033", "CH-096", "CH-098", "CH-104", "CH-105", "CH-116"]
+    sub_issues: ["CH-129", "CH-027", "CH-033", "CH-096", "CH-031"]
     refs: []
-    body: "Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues)."
+    body: "The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
+  - id: CH-129
+    title: "Leftovers from the M1, M2 and M4 reviews"
+    milestone: M5
+    labels: ["area:web", "area:games", "area:ingest", "area:infra", "type:chore"]
+    epic: "CH-026"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md", "docs/research/07-game-catalog.md", "docs/research/04-architecture-and-stack.md"]
+    body: "The non-blocking leftovers of three pre-release reviews, in one place so they stop piling up; first in M5. Decline in the pull request any item that no longer applies. Web: fetch the manifest with `cache: \"no-cache\"`, so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line; each page's `<title>`; `/game` with no id; whether a game page says when fails are not averaged (Revealed). M4: a player's \"Best games\" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections); Home and the Card throw for a manifest with players and no results (`latestDate([])` is empty); say points one way (\"pts avg\", \"avg \u2026 points\", \"pts\", \"avg 41.3\" today), call a count of posts results everywhere, \"no result\" in one form, one rule for percentage decimals; one helper each for game links (built three ways, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters, and the rating's 2.375 and 158.3 from the stats package. Games: a comment typed on a required line (GeoGames score, MapTap rounds, digit.party `day`) loses the share; The Loop accepts six greens; Tightrope can mark a lost game perfect; MapTap and Krillion tier checks; Revealed's keycap pattern duplicates `_text`; unused exports in `_text`. Ingest: a failed commit leaves `data/` staged; sort without `localeCompare`. Repo: pin third-party actions to a commit SHA; decide the ruleset's \"require up to date\"; one Node/pnpm version pin; delete GitHub's default labels. After each later milestone, its review's leftovers become one issue like this, first in the next milestone."
+    done: ["Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, the tab shows each page's title, and `printf 'GeoSports \u00b7 Dec 7th\\n693 / 1,000 ugh' | pnpm parse-share` reads the share", "Home and the Card show a notice, not an error, for a manifest with players and no results (test)", "Each item done or consciously declined in the pull request"]
   - id: CH-027
     title: "Partial and overlapping exports"
     milestone: M5
@@ -837,9 +817,9 @@ issues:
     done: ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"]
   - id: CH-030
     title: "Player slugs and merges in the manifest"
-    milestone: M5
+    milestone: M7
     labels: ["area:ingest", "type:feature"]
-    epic: "CH-026"
+    epic: "CH-084"
     blocked_by: ["CH-018", "CH-020"]
     sub_issues: []
     refs: ["docs/research/02-data-pipeline-and-privacy.md"]
@@ -875,21 +855,11 @@ issues:
     refs: ["docs/research/02-data-pipeline-and-privacy.md"]
     body: "From the M1 review. A way to remove one import from the store (`first_import_id` already exists), for an import run with the wrong `--tz`, and a warning when an import adds copies of stored messages at a whole-hour offset. Run the time-never-runs-backwards check even when only one date order is possible. Count as media only known placeholders, not any short text in angle brackets. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Mask the sender in the duplicate-sender error. Resolve symlinks before the outside-any-repo check. Drop the unused `player` column and test-only exports. From the M2 review: `--dry-run` writes to the store and `aliases.yaml`, so a dry run with the wrong `--tz` changes the next real run; a dry run should change neither (work on a copy, or roll back), and its output should say how to restore `data/`."
     done: ["Check: importing a fixture export with the wrong `--tz` warns, and removing that import brings the dry-run counts back", "Check: the store and `aliases.yaml` are byte-identical before and after `pnpm ingest <export> --dry-run`", "Each case above has a test"]
-  - id: CH-098
-    title: "Small web and repo fixes from the M1 review"
-    milestone: M5
-    labels: ["area:web", "area:infra", "type:chore"]
-    epic: "CH-026"
-    blocked_by: ["CH-025"]
-    sub_issues: []
-    refs: ["docs/research/04-architecture-and-stack.md"]
-    body: "Web: fetch the manifest with `cache: \"no-cache\"` so a visitor never pairs an old manifest with new results during Pages' 10-minute cache; a `<noscript>` line. (Tied ranks moved to CH-043 and the \"Updated\" date to CH-052, since the current board is temporary.) Repo: pin third-party actions (at least `jdx/mise-action`) to a commit SHA; decide on the ruleset's \"require up to date\" setting; keep one Node/pnpm version pin; delete GitHub's default labels."
-    done: ["Check: with JavaScript off the built site shows the `<noscript>` line; the data client test shows the manifest fetched with `no-cache`", "Each item done or consciously declined in the pull request"]
   - id: CH-116
     title: "Remove the /overall redirect"
-    milestone: M5
+    milestone: M7
     labels: ["area:web", "type:chore"]
-    epic: "CH-026"
+    epic: "CH-084"
     blocked_by: ["CH-052"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
@@ -1061,9 +1031,9 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"]
+    sub_issues: ["CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"]
     refs: []
-    body: "Stories, year in review, recap image, link previews, the map, then parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
+    body: "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
   - id: CH-085
     title: "Story engine and interest scoring"
