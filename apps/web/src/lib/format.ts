@@ -11,6 +11,10 @@ export const oneDecimal = (value: number) =>
 export const atMostOneDecimal = (value: number) =>
   value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
+/** A share as a whole percent: 0.875 reads "88%". */
+export const percent = (share: number) =>
+  share.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 0 });
+
 /** A formatter that reads a missing value as "–". */
 export const orDash =
   (format: (value: number) => string) =>

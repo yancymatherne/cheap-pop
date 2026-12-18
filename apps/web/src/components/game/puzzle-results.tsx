@@ -65,7 +65,7 @@ export function PuzzleRows({
                 {result.raw}
               </span>
               <span className="block text-xs text-muted-foreground tabular-nums">
-                {Math.round(result.points)} pts
+                {Math.round(result.points)} points
               </span>
             </span>
           ) : (

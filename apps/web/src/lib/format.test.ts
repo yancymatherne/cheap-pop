@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { atMostOneDecimal, oneDecimal, orDash, whole } from "./format";
+import { atMostOneDecimal, oneDecimal, orDash, percent, whole } from "./format";
 
 describe("number formatters", () => {
   test("whole rounds and separates thousands", () => {
@@ -20,4 +20,9 @@ describe("number formatters", () => {
     expect(orDash(whole)(undefined)).toBe("–");
     expect(orDash(whole)(3.6)).toBe("4");
   });
+});
+
+test("percent is whole", () => {
+  expect(percent(0.875)).toBe("88%");
+  expect(percent(1)).toBe("100%");
 });

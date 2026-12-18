@@ -42,7 +42,7 @@ export function TodayCard({
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-heading text-2xl font-bold">{leading.name} leads</span>
           <span className="text-sm opacity-70">
-            {Math.round(averagePoints(leader[1]))} pts avg · {count(leader[1].length, "game")}
+            avg {Math.round(averagePoints(leader[1]))} points · {count(leader[1].length, "result")}
           </span>
         </p>
       )}
@@ -64,7 +64,7 @@ export function TodayCard({
             >
               <Avatar player={player} />
               <span className={cn(!played && "opacity-75")}>
-                {player.name} · {played ? count(played, "game") : absent}
+                {player.name} · {played ? count(played, "result") : absent}
               </span>
             </li>
           );
