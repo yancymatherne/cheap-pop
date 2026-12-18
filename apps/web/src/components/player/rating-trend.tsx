@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
+import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { playerShades, type Player } from "@cheap-pop/core";
 import { formatDay } from "@/lib/games";
 import type { TrendWeek } from "@/lib/profile";
@@ -51,12 +52,7 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
           <Tooltip
             labelFormatter={(label) => `Week of ${typeof label === "string" ? label : ""}`}
             formatter={(value) => oneDecimal(Number(value))}
-            contentStyle={{
-              background: "var(--popover)",
-              borderColor: "var(--border)",
-              borderRadius: 8,
-              fontSize: 12,
-            }}
+            contentStyle={TOOLTIP_STYLE}
           />
           {lines.map((line) => {
             const last = data.findLastIndex((week) => week[line.key] !== undefined);

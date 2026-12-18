@@ -3,6 +3,7 @@
 import { Users } from "lucide-react";
 import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
+import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { count, playerShades, type Player, type Result } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
@@ -204,12 +205,7 @@ export function RoundChart({
           <Tooltip
             labelFormatter={(position) => `${view.name} ${Number(position)}`}
             formatter={(value) => whole(Number(value))}
-            contentStyle={{
-              background: "var(--popover)",
-              borderColor: "var(--border)",
-              borderRadius: 8,
-              fontSize: 12,
-            }}
+            contentStyle={TOOLTIP_STYLE}
           />
           {series.map((line) => (
             <Line
