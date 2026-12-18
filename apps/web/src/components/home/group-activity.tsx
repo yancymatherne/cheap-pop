@@ -3,7 +3,14 @@
 import { useState } from "react";
 import type { IsoDate, Result } from "@cheap-pop/core";
 import { WEEKDAYS, inPeriod, periodKey, periodLabel, type Period } from "@cheap-pop/stats";
-import { MEASURES, RECENT_WEEKS, formatValue, perDay, perWeekday } from "@/lib/activity";
+import {
+  MEASURES,
+  RECENT_WEEKS,
+  coveredWeekdays,
+  formatValue,
+  perDay,
+  perWeekday,
+} from "@/lib/activity";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Section } from "../section";
 
@@ -26,6 +33,7 @@ export function GroupActivity({
 
   // The weekdays cover the leaderboard's period, as its numbers do.
   const weekdays = perWeekday(inPeriod(results, period, latest), measure);
+  const covered = coveredWeekdays(period, latest);
 
   return (
     <Section id="activity-heading" title="Group activity" aside={`Last ${RECENT_WEEKS} weeks`}>
@@ -62,15 +70,18 @@ export function GroupActivity({
         <ul className="mt-2 grid grid-cols-7 gap-1 text-center">
           {WEEKDAYS.map(({ letter, name }, weekday) => {
             const value = weekdays[weekday];
+            const reached = covered[weekday];
             return (
               <li key={name} className="flex flex-col items-center gap-1">
                 <span aria-hidden="true" className="text-[11px] text-muted-foreground">
                   {letter}
                 </span>
                 <span className="sr-only">{name}:</span>
+                {/* A blank for a day the period has not reached; a dash for one with no results. */}
                 <span className="text-sm font-semibold tabular-nums">
-                  {value === undefined ? "–" : formatValue(value)}
+                  {reached && (value === undefined ? "–" : formatValue(value))}
                 </span>
+                {!reached && <span className="sr-only">not yet</span>}
               </li>
             );
           })}

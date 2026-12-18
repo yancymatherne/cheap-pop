@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { MEASURES, perDay, perWeekday } from "./activity";
+import { MEASURES, coveredWeekdays, perDay, perWeekday } from "./activity";
 
 const result = (date: string, points: number): Result => ({
   date,
@@ -57,5 +57,47 @@ describe("perWeekday", () => {
     const averageOfDays = (days[0]![1] + days[1]![1]) / 2;
     expect(monday).toBeGreaterThan(0);
     expect(monday).not.toBeCloseTo(averageOfDays);
+  });
+});
+
+describe("coveredWeekdays", () => {
+  test("a week reaches Monday to the latest day", () => {
+    // 2026-12-08 is a Tuesday.
+    expect(coveredWeekdays("week", "2026-12-08")).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  test("a day reaches only its own weekday", () => {
+    expect(coveredWeekdays("day", "2026-12-08")).toEqual([
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  test("a month reaches only the weekdays since its 1st, then all of them", () => {
+    // 2026-12-01 is a Tuesday.
+    expect(coveredWeekdays("month", "2026-12-02")).toEqual([
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    expect(coveredWeekdays("month", "2026-12-08").every(Boolean)).toBe(true);
+    expect(coveredWeekdays("all", "2026-12-08").every(Boolean)).toBe(true);
   });
 });
