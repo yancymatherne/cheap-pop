@@ -21,6 +21,8 @@ import { Shell } from "../shell";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
 
+const TO_PLAYERS = { href: "/players", label: "Players" };
+
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
  * swapped in the address bar for the current one. The profile (research/05, the Player mockup):
@@ -40,10 +42,10 @@ export function PlayerPage() {
   }, [player, current, slug, router]);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={TO_PLAYERS}>{pending}</Shell>;
   if (!player) {
     return (
-      <Shell>
+      <Shell back={TO_PLAYERS}>
         <Notice title="Player not found">
           There is no player called “{slug}”.{" "}
           <Link href="/players" className="underline underline-offset-2">
@@ -68,7 +70,7 @@ export function PlayerPage() {
   const records = rivals(results, player.id);
 
   return (
-    <Shell>
+    <Shell back={TO_PLAYERS}>
       <header className="flex items-center gap-4">
         <Avatar player={player} size={64} />
         <div>

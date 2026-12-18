@@ -29,6 +29,8 @@ import { SortHeader } from "../sort-header";
 import { Shell } from "../shell";
 import { Section } from "../section";
 
+const TO_CARD = { href: "/card", label: "The Card" };
+
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
 /**
@@ -59,13 +61,13 @@ export function GamePage() {
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={TO_CARD}>{pending}</Shell>;
 
   const { manifest } = state.data;
   const game = manifest.games.find((candidate) => candidate.id === id);
   if (!game) {
     return (
-      <Shell>
+      <Shell back={TO_CARD}>
         <Notice title="Game not found">
           There is no game called “{id}”.{" "}
           <Link href="/card" className="underline underline-offset-2">
@@ -100,7 +102,7 @@ export function GamePage() {
   const dataEnds = latestDate(state.data.results);
 
   return (
-    <Shell>
+    <Shell back={TO_CARD}>
       <header>
         <div className="flex items-center justify-between gap-4">
           <h1 className="min-w-0 font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
