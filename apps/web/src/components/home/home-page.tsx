@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { Temporal, count } from "@cheap-pop/core";
+import { Temporal } from "@cheap-pop/core";
 import {
   headToHead,
   inPeriod,
@@ -164,7 +164,7 @@ export function HomePage() {
           <table className="w-full text-sm">
             <thead className="text-left text-muted-foreground">
               <tr className="border-b">
-                <th scope="col" className="w-6 py-2 font-normal sm:w-8">
+                <th scope="col" className="py-2 pr-2 font-normal">
                   #
                 </th>
                 <th scope="col" className="w-full py-2 font-normal">
@@ -197,9 +197,6 @@ export function HomePage() {
                   </td>
                   <td className="w-full max-w-0 py-2 font-medium">
                     <PlayerName player={players.get(row.player)} />
-                    <span className="ml-7 block text-xs font-normal text-muted-foreground sm:hidden">
-                      {count(row.played, "result")}
-                    </span>
                   </td>
                   {CATEGORIES.map((option) => (
                     <td
@@ -279,8 +276,8 @@ export function HomePage() {
 }
 
 /**
- * A player's move since the period before: ▲2 up, ▼1 down; nothing if they held their place
- * or did not play then. Shown from the `sm` width up: on a phone it would squeeze the names.
+ * A player's move since the period before, beside their place: ▲2 up, ▼1 down; nothing if they
+ * held their place or did not play then.
  */
 function Move({
   now,
@@ -298,7 +295,7 @@ function Move({
   // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
   const color = up ? "text-up" : "text-down";
   return (
-    <span className={cn("ml-1 hidden text-xs sm:inline", color)}>
+    <span className={cn("ml-1 text-xs", color)}>
       <span aria-hidden="true">{up ? "▲" : "▼"}</span>
       {Math.abs(before - now)}
       <span className="sr-only">
