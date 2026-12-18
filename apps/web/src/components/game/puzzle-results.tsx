@@ -1,5 +1,5 @@
-import type { IsoDate, Player } from "@cheap-pop/core";
-import { formatDay, puzzleNumber, type PuzzleResults } from "@/lib/games";
+import type { Player } from "@cheap-pop/core";
+import { formatDay, isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "../player-name";
 import { RoundDetail } from "./round-detail";
 import { Section } from "../section";
@@ -20,12 +20,9 @@ export function postedLine(puzzle: PuzzleResults): string {
 export function LatestPuzzleCard({
   latest,
   players,
-  dataEnds,
 }: {
   latest: PuzzleResults;
   players: ReadonlyMap<string, Player>;
-  /** The newest date in all the data: a puzzle from that day may still be posted. */
-  dataEnds: IsoDate;
 }) {
   return (
     <Section
@@ -33,7 +30,7 @@ export function LatestPuzzleCard({
       title={puzzleName(latest, "Latest puzzle")}
       aside={postedLine(latest)}
     >
-      <PuzzleRows puzzle={latest} players={players} dataEnds={dataEnds} />
+      <PuzzleRows puzzle={latest} players={players} />
     </Section>
   );
 }
@@ -45,11 +42,9 @@ export function LatestPuzzleCard({
 export function PuzzleRows({
   puzzle,
   players,
-  dataEnds,
 }: {
   puzzle: PuzzleResults;
   players: ReadonlyMap<string, Player>;
-  dataEnds: IsoDate;
 }) {
   return (
     <ul className="divide-y rounded-2xl border bg-card">
@@ -75,7 +70,7 @@ export function PuzzleRows({
             </span>
           ) : (
             <span className="text-muted-foreground">
-              {puzzle.date === dataEnds ? "not yet" : "no result"}
+              {isToday(puzzle.date) ? "not yet" : "no result"}
             </span>
           )}
         </li>

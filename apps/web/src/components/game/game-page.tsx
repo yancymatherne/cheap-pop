@@ -6,8 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
 import { useData } from "@/lib/data/use-data";
-import { formatDay, latestPuzzle } from "@/lib/games";
-import { latestDate } from "@cheap-pop/stats";
+import { formatDay, isToday, latestPuzzle } from "@/lib/games";
 import {
   COLUMNS,
   POINTS,
@@ -100,7 +99,6 @@ export function GamePage() {
     column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
   const latest = latestPuzzle(results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
-  const dataEnds = latestDate(state.data.results);
 
   return (
     <Shell back={TO_CARD}>
@@ -117,7 +115,7 @@ export function GamePage() {
       >
         {latest && (
           <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
-            {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
+            {isToday(latest.date) ? "Played today" : `Last played ${formatDay(latest.date)}`}
           </p>
         )}
       </PageHeader>
@@ -126,8 +124,8 @@ export function GamePage() {
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} players={players} dataEnds={dataEnds} />
-          {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
+          <GameStats results={results} scale={scale} players={players} />
+          {latest && <LatestPuzzleCard latest={latest} players={players} />}
 
           <Section
             id="leaderboard-heading"
