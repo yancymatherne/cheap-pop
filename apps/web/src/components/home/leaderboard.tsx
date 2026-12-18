@@ -43,9 +43,7 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
         const moved = change(category, row, before?.rows.get(row.player));
         return (
           <li key={row.player} className="flex items-center gap-3 px-3 py-3">
-            <span className="w-10 shrink-0 whitespace-nowrap">
-              <Place player={row.player} placed={placed} before={before} period={period} />
-            </span>
+            <Place player={row.player} placed={placed} before={before} period={period} large />
             {player ? (
               <Link
                 href={playerHref(player)}
@@ -62,19 +60,15 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
             ) : (
               <span className="flex-1 text-muted-foreground">Unknown</span>
             )}
-            <span className="shrink-0 text-right">
-              <span className="block font-heading text-lg leading-tight font-bold tabular-nums">
+            <span className="flex shrink-0 flex-col items-end">
+              <span className="font-heading text-lg leading-6 font-bold tabular-nums">
                 {category.format(category.of(row))}
                 <span className="sr-only"> {category.column}</span>
               </span>
-              {moved && (
-                <span className={cn("block text-xs", moved.up ? "text-up" : "text-down")}>
-                  <span aria-hidden="true">{moved.up ? "▲" : "▼"} </span>
-                  <span className="sr-only">{moved.up ? "up" : "down"} </span>
-                  {moved.by}
-                  <span className="sr-only"> from {LAST[period]}</span>
-                </span>
-              )}
+              {/* Kept when empty, so every value sits on its name's line. */}
+              <span className="h-4 text-xs">
+                {moved && <Delta up={moved.up} by={moved.by} period={period} />}
+              </span>
             </span>
           </li>
         );
@@ -110,7 +104,7 @@ function BoardTable({ rows, placed, before, category, sort, onSort, players, per
       <tbody>
         {rows.map((row) => (
           <tr key={row.player} className="border-b last:border-0">
-            <td className="py-2 pr-2 whitespace-nowrap">
+            <td className="py-2 pr-2">
               <Place player={row.player} placed={placed} before={before} period={period} />
             </td>
             <td className="w-full max-w-0 py-2 font-medium">
@@ -134,31 +128,36 @@ function BoardTable({ rows, placed, before, category, sort, onSort, players, per
   );
 }
 
-/** A player's place, first in gold, and their move beside it. */
+/**
+ * A player's place, first in gold, with their move centred beside it. On a card (`large`) it
+ * is the row's biggest number.
+ */
 function Place({
   player,
   placed,
   before,
   period,
-}: Pick<Board, "placed" | "before" | "period"> & { player: string }) {
+  large = false,
+}: Pick<Board, "placed" | "before" | "period"> & { player: string; large?: boolean }) {
   const place = placed.get(player) ?? 0;
   return (
-    <>
+    <span className={cn("flex items-center gap-1 whitespace-nowrap", large && "w-12 shrink-0")}>
       <span
         className={cn(
-          "font-heading text-base font-bold tabular-nums",
+          "font-heading font-bold tabular-nums",
+          large ? "text-2xl" : "text-base",
           place === 1 ? "text-gold" : "text-muted-foreground",
         )}
       >
         {place}
       </span>
       {before && <Move now={place} before={before.placed.get(player)} period={period} />}
-    </>
+    </span>
   );
 }
 
 /**
- * A player's move since the period before, beside their place: ▲2 up, ▼1 down; nothing if they
+ * A player's move in place since the period before: ▲2 up, ▼1 down; nothing shown if they
  * held their place or did not play then.
  */
 function Move({
@@ -172,16 +171,20 @@ function Move({
 }) {
   if (before === undefined) return null;
   if (before === now) return <span className="sr-only">, same as {LAST[period]}</span>;
-  const up = before > now;
-  // Blue up, orange down, never red and green (ADR-001): the arrow carries the meaning.
-  const color = up ? "text-up" : "text-down";
+  return <Delta up={before > now} by={String(Math.abs(before - now))} period={period} />;
+}
+
+/**
+ * ▲ or ▼ and how far, read out as "up 2 from last week". Blue up, orange down, never red and
+ * green (ADR-001): the arrow carries the meaning.
+ */
+function Delta({ up, by, period }: { up: boolean; by: string; period: Period }) {
   return (
-    <span className={cn("ml-1 text-xs", color)}>
+    <span className={cn("text-xs", up ? "text-up" : "text-down")}>
       <span aria-hidden="true">{up ? "▲" : "▼"}</span>
-      {Math.abs(before - now)}
-      <span className="sr-only">
-        , {up ? "up" : "down"} from {LAST[period]}
-      </span>
+      <span className="sr-only">{up ? " up " : " down "}</span>
+      {by}
+      <span className="sr-only"> from {LAST[period]}</span>
     </span>
   );
 }
