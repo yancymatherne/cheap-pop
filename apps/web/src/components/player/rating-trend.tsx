@@ -26,6 +26,8 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
     <>
       <div aria-hidden="true">
         <LineChart
+          // The chart is hidden from screen readers (its numbers are in a table), so it takes no focus.
+          accessibilityLayer={false}
           responsive
           data={data}
           style={{ width: "100%", height: 200 }}

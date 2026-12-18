@@ -177,6 +177,8 @@ export function RoundChart({
     >
       <div aria-hidden="true">
         <LineChart
+          // The chart is hidden from screen readers (its numbers are in a table), so it takes no focus.
+          accessibilityLayer={false}
           responsive
           data={data}
           style={{ width: "100%", height: 220 }}
@@ -243,7 +245,7 @@ export function RoundChart({
               <tr key={line.key}>
                 <th
                   scope="row"
-                  className="sticky left-0 max-w-32 bg-background py-1.5 pr-2 text-left font-normal"
+                  className="sticky left-0 max-w-40 bg-background py-1.5 pr-2 text-left font-normal"
                 >
                   <span className="flex min-w-0 items-center gap-1.5">
                     <MarkerKey shape={line.shape} color={line.color} dashed={!line.player} />
