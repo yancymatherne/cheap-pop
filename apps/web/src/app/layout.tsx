@@ -22,18 +22,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       {/* Room at the bottom on phones for the fixed nav. */}
-      <body className="flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <body className="relative flex min-h-dvh flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
+          {/* On phones, where the nav is at the bottom, the theme sits at the page's top right. */}
+          <ThemeSwitch className="absolute top-4 right-4 md:hidden" />
           {children}
           <AppNav />
-          <footer className="mx-auto w-full max-w-2xl p-4 sm:p-6">
-            <ThemeSwitch />
-          </footer>
         </ThemeProvider>
       </body>
     </html>
