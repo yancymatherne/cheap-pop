@@ -6,11 +6,77 @@
 
 **Live site: <https://yancymatherne.github.io/cheap-pop/>**
 
-Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsApp chat (Wordle, Connections, Strands, the Mini and about 20 others) into leaderboards, player and game stats, a title belt, badges and a year in review. It is a hobby project, published as a free static site on GitHub Pages.
+Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsApp chat into leaderboards, player and game stats, and a daily scorecard. It is a hobby project, published as a free static site on GitHub Pages.
+
+|           | Home                                                                                                                                  | Player                                                                                                                                    | Game                                                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Light** | <img src="docs/screenshots/home-light.png" alt="Home in light mode: the latest day's results and the weekly leaderboard" width="240"> | <img src="docs/screenshots/player-light.png" alt="A player's page in light mode: rating, streak and the parts of the rating" width="240"> | <img src="docs/screenshots/game-light.png" alt="The Connections page in light mode: hardest day, the latest puzzle and the leaderboard" width="240"> |
+| **Dark**  | <img src="docs/screenshots/home-dark.png" alt="Home in dark mode" width="240">                                                        | <img src="docs/screenshots/player-dark.png" alt="A player's page in dark mode" width="240">                                               | <img src="docs/screenshots/game-dark.png" alt="The Connections page in dark mode" width="240">                                                       |
+
+The names in the screenshots are the random nicknames the site publishes, not real names.
 
 ## Status
 
-Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop and Krillion. `pnpm ingest` reads a WhatsApp export into a local store, parses every game's results across the whole history, and publishes `data/` behind a schema whitelist and a leak check. Each result's points are its score out of the best possible. The live site has a basic page for each game, its leaderboard and latest results, and an Overall page comparing everyone by week, month or all time: total points, the passer-style Puzzler Rating, solve rate, streaks and same-puzzle head-to-head. The real screens, the title belt and badges come milestone by milestone; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop and Krillion. Each result's points are its score out of the best possible.
+
+The site has:
+
+- **Home**: the latest day, and a leaderboard by day, week, month or all time.
+- **The Card**: today's games, and who has played each.
+- **Players**: each player's rating, streaks, results and a calendar of when they played.
+- **Games**: each game's latest puzzle, hardest days and leaderboard.
+
+The title belt, badges and a year in review come later; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["WhatsApp export<br>(.txt)"] --> B[("Local store<br>~/.cheap-pop")]
+  B --> C["Parsers<br>one per game"]
+  N["aliases.yaml<br>sender → nickname"] --> D
+  C --> D["data/*.json<br>schema + leak check"]
+  D --> E["Static site<br>GitHub Pages"]
+```
+
+1. The owner exports the chat from WhatsApp and runs `pnpm ingest` on their laptop.
+2. The export is merged into a local SQLite store, and every stored message is parsed again by one parser per game. Rebuilding from everything means a parser fix reaches old results.
+3. Results are keyed by player ID and nickname, then written to `data/*.json`. Every file must pass a schema whitelist and a leak check first.
+4. The site is a static export that fetches `data/` when it loads. A push to `main` deploys it.
+
+### Privacy
+
+The repo and the site are public, so only scores and nicknames leave the laptop. The export, the message store and `aliases.yaml`, which maps senders to nicknames, all live in `~/.cheap-pop`, outside the repo. Phone numbers, WhatsApp IDs, real names and chat text are never committed or published. The leak check also runs before every commit. A new sender gets a random nickname, never one derived from their number. More in [research/02](docs/research/02-data-pipeline-and-privacy.md).
+
+## Ingesting a chat
+
+1. In WhatsApp, open the group, choose **Export chat**, then **Without media**, and save the `.txt` in `~/.cheap-pop/exports`.
+2. Try it without publishing:
+
+   ```
+   pnpm ingest ~/.cheap-pop/exports/<chat>.txt --dry-run
+   ```
+
+   This imports new messages into the store and gives each new sender a random nickname in `~/.cheap-pop/aliases.yaml`. It then rebuilds `data/`, runs the leak check, and prints a summary: messages imported, players, results per game, and which `data/` files changed. Run `pnpm dev` to see the result.
+
+3. Edit `aliases.yaml` if needed. You can rename a player, or merge two by moving one's senders and slugs onto the other and deleting its entry.
+4. Publish:
+
+   ```
+   pnpm ingest ~/.cheap-pop/exports/<chat>.txt
+   ```
+
+   This needs `main`, up to date with `origin`, and nothing else staged. It asks before committing and pushing `data/`; `--yes` answers for you. The push deploys the site.
+
+Export times are in the exporting phone's time zone, which ingest takes to be this computer's. Pass `--tz <IANA zone>` (for example `--tz America/Chicago`) if they differ. Ingesting the same export twice changes nothing.
+
+## Adding a game
+
+```
+pnpm new:game <id>
+```
+
+This creates `packages/games/src/<id>` with a `defineGame` stub, a parser stub, a test file and a fixtures folder, and adds the game to the registry. Add anonymized sample shares as fixtures, write the parser, and check the game's page with `pnpm dev`. The steps are in [`CONTRIBUTING.md`](CONTRIBUTING.md#adding-a-game) and [`packages/games/README.md`](packages/games/README.md).
 
 ## Quick start
 
@@ -45,16 +111,8 @@ Run these from the repo root.
 | `pnpm inspect-export <file>`       | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                        |
 | `pbpaste \| pnpm parse-share`      | Shows what the game parsers read from a pasted message                                                                                    |
 | `pnpm unknown-scores <export.txt>` | Prints the games in an export that no parser reads yet, most posted first, with counts and first/last seen. Local only                    |
+| `pnpm new:game <id>`               | Scaffolds a new game's folder and adds it to the registry                                                                                 |
 | `pnpm leak-check`                  | Scans the repo's text files for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit       |
-
-## How it works
-
-1. The owner exports the WhatsApp chat and runs one local command.
-2. The export is merged into a local SQLite store that never leaves the laptop, and every stored message is re-parsed by one parser per game.
-3. Derived, nickname-keyed results are written to `data/*.json`, behind a schema whitelist and a leak check.
-4. The static site fetches that data at runtime and renders the boards, profiles and stats.
-
-Raw messages, phone numbers, WhatsApp IDs and real names are never committed or published.
 
 ## Layout
 
