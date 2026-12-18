@@ -10,9 +10,11 @@ const sample = (file: string): unknown =>
 /** A stand-in server: answers from `files` and records what was asked for. */
 function server(files: Record<string, unknown>) {
   const requests: string[] = [];
-  const fakeFetch: typeof fetch = (input) => {
+  const caches: (RequestCache | undefined)[] = [];
+  const fakeFetch: typeof fetch = (input, init) => {
     const url = typeof input === "string" ? input : "";
     requests.push(url);
+    caches.push(init?.cache);
     const file = url.replace("/base/data/", "");
     if (!(file in files)) return Promise.resolve(new Response("Not found", { status: 404 }));
     const body = files[file];
@@ -20,7 +22,11 @@ function server(files: Record<string, unknown>) {
       body instanceof Response ? body : new Response(JSON.stringify(body), { status: 200 }),
     );
   };
-  return { requests, client: createDataClient({ baseUrl: "/base/data", fetch: fakeFetch }) };
+  return {
+    requests,
+    caches,
+    client: createDataClient({ baseUrl: "/base/data", fetch: fakeFetch }),
+  };
 }
 
 const sampleFiles = () => ({
@@ -109,6 +115,15 @@ describe("reading the sample data", () => {
 });
 
 describe("caching", () => {
+  test("every file is checked with the server, past the browser's cache", async () => {
+    const { client, caches } = server(sampleFiles());
+
+    await Promise.all([client.getManifest(), client.getResults()]);
+
+    expect(caches.length).toBeGreaterThan(1);
+    expect(new Set(caches)).toEqual(new Set(["no-cache"]));
+  });
+
   test("each file is fetched once, however often it is asked for", async () => {
     const { client, requests } = server(sampleFiles());
 

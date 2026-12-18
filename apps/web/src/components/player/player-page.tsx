@@ -11,6 +11,7 @@ import { latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
+import { usePageTitle } from "@/lib/use-page-title";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
@@ -39,6 +40,7 @@ export function PlayerPage() {
   const player =
     state.status === "ready" ? findPlayer(state.data.manifest.players, slug) : undefined;
   const current = player?.slugs[0];
+  usePageTitle(player?.name);
 
   useEffect(() => {
     if (player && current !== slug) router.replace(playerHref(player));
@@ -49,8 +51,8 @@ export function PlayerPage() {
   if (!player) {
     return (
       <Shell back={TO_PLAYERS}>
-        <Notice title="Player not found">
-          There is no player called “{slug}”.{" "}
+        <Notice title={slug ? "Player not found" : "No player chosen"}>
+          {slug && `There is no player called “${slug}”. `}
           <Link href="/players" className="underline underline-offset-2">
             See everyone
           </Link>

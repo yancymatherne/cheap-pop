@@ -30,6 +30,7 @@ export default defineGame<RevealedMeta>({
   },
   score: {
     label: "reveals + 2 × hints",
+    failsLeftOut: true,
     of: (result) => (result.solved ? cost(result.meta?.reveals, result.hints) : undefined),
   },
 });

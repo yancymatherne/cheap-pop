@@ -30,6 +30,10 @@ export function gameProblems(game: GameDef, texts: readonly string[]): string[] 
       if (score !== undefined && !Number.isFinite(score)) {
         problems.push(`score must be a number or undefined, got ${score} for "${share.raw}"`);
       }
+      // A page's caption says when fails are left out of the average; it must not miss one.
+      if (score === undefined && !share.solved && !game.score.failsLeftOut) {
+        problems.push(`score gives a fail no number, so set score.failsLeftOut: "${share.raw}"`);
+      }
     }
   }
   return problems;

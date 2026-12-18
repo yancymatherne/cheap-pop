@@ -9,7 +9,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 
 export const metadata: Metadata = {
-  title: "Cheap Pop",
+  // Each screen's name first: "The Card · Cheap Pop".
+  title: { default: "Cheap Pop", template: "%s · Cheap Pop" },
   description: "Daily puzzle scores, for the cheap pop.",
 };
 
@@ -37,6 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
+          <noscript>
+            <p className="p-4 text-sm">Cheap Pop needs JavaScript to show the scores.</p>
+          </noscript>
           <AppNav />
           {children}
         </ThemeProvider>
