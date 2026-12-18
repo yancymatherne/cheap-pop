@@ -26,6 +26,8 @@ import { PlayerName } from "./player-name";
 import { RoundChart } from "./round-chart";
 import { PointsTable, ScoreDistribution } from "./score-distribution";
 import { SortHeader } from "./sort-header";
+import { Shell } from "./shell";
+import { Section } from "./section";
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
@@ -123,14 +125,12 @@ export function GamePage() {
           <GameStats results={results} scale={scale} players={players} dataEnds={dataEnds} />
           {latest && <LatestPuzzleCard latest={latest} players={players} dataEnds={dataEnds} />}
 
-          <section aria-labelledby="leaderboard-heading">
-            <h2 id="leaderboard-heading" className="text-lg font-semibold">
-              Leaderboard
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              {caption}, all time. Best is the result as it was shared. Sort by any column.
-            </p>
-            <table className="mt-3 w-full text-sm">
+          <Section
+            id="leaderboard-heading"
+            title="Leaderboard"
+            about={`${caption}, all time. Best is the result as it was shared. Sort by any column.`}
+          >
+            <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground">
                 <tr className="border-b">
                   <th scope="col" className="w-8 py-2 font-normal">
@@ -174,7 +174,7 @@ export function GamePage() {
                 ))}
               </tbody>
             </table>
-          </section>
+          </Section>
 
           {roundsView && withRounds.length > 0 && (
             <RoundChart results={withRounds} view={roundsView} players={roundPlayers} />
@@ -185,18 +185,5 @@ export function GamePage() {
         </>
       )}
     </Shell>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="mx-auto flex w-full flex-1 max-w-xl flex-col gap-6 p-4 sm:p-6">
-      <nav className="text-sm">
-        <Link href="/card" className="text-muted-foreground underline-offset-2 hover:underline">
-          ← The Card
-        </Link>
-      </nav>
-      {children}
-    </main>
   );
 }

@@ -2,6 +2,7 @@ import type { Game, Player, Result } from "@cheap-pop/core";
 import Link from "next/link";
 import { formatDay } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
+import { Section } from "./section";
 
 const LATEST = 6;
 
@@ -17,11 +18,8 @@ export function LatestResults({
 }) {
   const latest = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
   return (
-    <section aria-labelledby="latest-heading">
-      <h2 id="latest-heading" className="text-lg font-semibold">
-        Latest results
-      </h2>
-      <ul className="mt-3 flex flex-col gap-2">
+    <Section id="latest-heading" title="Latest results">
+      <ul className="flex flex-col gap-2">
         {latest.map((result) => {
           const player = players.get(result.player);
           const game = games.get(result.game);
@@ -53,6 +51,6 @@ export function LatestResults({
           );
         })}
       </ul>
-    </section>
+    </Section>
   );
 }

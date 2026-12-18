@@ -4,6 +4,7 @@ import { buckets, byPlayer, counts, pointsTable } from "@/lib/game-stats";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
 import { playerStyle } from "@/lib/player-color";
 import { PlayerName } from "./player-name";
+import { Section } from "./section";
 
 /**
  * How each player's results spread over the game's own score, the most played first: a bar
@@ -23,12 +24,12 @@ export function ScoreDistribution({
 }) {
   const bars = buckets(results, scale);
   return (
-    <section aria-labelledby="distribution-heading">
-      <h2 id="distribution-heading" className="text-lg font-semibold">
-        Distribution
-      </h2>
-      <p className="text-sm text-muted-foreground">Results by {label}, all time.</p>
-      <div className="mt-3 grid gap-6 sm:grid-cols-2">
+    <Section
+      id="distribution-heading"
+      title="Distribution"
+      about={`Results by ${label}, all time.`}
+    >
+      <div className="grid gap-6 sm:grid-cols-2">
         {byPlayer(results).map(([id, own]) => {
           const player = players.get(id);
           const values = own.map((result) => scale.of(result)).filter((v) => v !== undefined);
@@ -62,7 +63,7 @@ export function ScoreDistribution({
           );
         })}
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -75,12 +76,12 @@ export function PointsTable({ results, scale }: { results: readonly Result[]; sc
   if (bars.some((bucket) => bucket.from !== bucket.to)) return null;
   const rows = pointsTable(results, scale, bars);
   return (
-    <section aria-labelledby="points-heading">
-      <h2 id="points-heading" className="text-lg font-semibold">
-        Points table
-      </h2>
-      <p className="text-sm text-muted-foreground">Fixed per game, so past days never change.</p>
-      <dl className="mt-3 flex flex-wrap gap-2">
+    <Section
+      id="points-heading"
+      title="Points table"
+      about="Fixed per game, so past days never change."
+    >
+      <dl className="flex flex-wrap gap-2">
         {rows.map((row) => (
           <div key={row.label} className="min-w-12 rounded-lg bg-muted px-3 py-2 text-center">
             <dt className="font-heading text-lg font-bold">{row.label}</dt>
@@ -88,6 +89,6 @@ export function PointsTable({ results, scale }: { results: readonly Result[]; sc
           </div>
         ))}
       </dl>
-    </section>
+    </Section>
   );
 }

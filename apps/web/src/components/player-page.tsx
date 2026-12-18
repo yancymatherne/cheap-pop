@@ -17,6 +17,9 @@ import { Notice, loadSiteData, pendingView } from "./data-view";
 import { PlayerName } from "./player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
+import { Shell } from "./shell";
+import { Section } from "./section";
+import { StatTile } from "./stat-tile";
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -78,36 +81,34 @@ export function PlayerPage() {
       </header>
 
       <div className="player grid grid-cols-2 gap-3" style={playerStyle(player.color)}>
-        <Tile label="Puzzler Rating · week" strong>
-          <span className="font-heading text-3xl font-bold tabular-nums">
-            {week.rating ? week.rating.rating.toFixed(1) : "–"}
-          </span>
-          {week.change !== undefined && (
-            <span className="text-xs">
-              {week.change >= 0 ? "▲" : "▼"} {Math.abs(week.change).toFixed(1)} vs last week
-            </span>
-          )}
-        </Tile>
-        <Tile label="Current streak">
-          <span className="font-heading text-2xl font-bold tabular-nums">
-            {count(week.currentStreak, "day")}
-          </span>
-          <span className="text-xs text-muted-foreground">Best: {week.longestStreak}</span>
-        </Tile>
-        <Tile label="Avg points · week">
-          <span className="font-heading text-2xl font-bold tabular-nums">
-            {week.averagePoints === undefined ? "–" : Math.round(week.averagePoints)}
-          </span>
-        </Tile>
-        <Tile label="Results this week">
-          <span className="font-heading text-2xl font-bold tabular-nums">
-            {week.played} · {count(week.games, "game")}
-          </span>
-        </Tile>
+        <StatTile
+          label="Puzzler Rating · week"
+          value={week.rating ? week.rating.rating.toFixed(1) : "–"}
+          detail={
+            week.change === undefined
+              ? undefined
+              : `${week.change >= 0 ? "▲" : "▼"} ${Math.abs(week.change).toFixed(1)} vs last week`
+          }
+          strong
+        />
+        <StatTile
+          label="Current streak"
+          value={count(week.currentStreak, "day")}
+          detail={`Best: ${week.longestStreak}`}
+        />
+        <StatTile
+          label="Avg points · week"
+          value={week.averagePoints === undefined ? "–" : `${Math.round(week.averagePoints)}`}
+        />
+        <StatTile
+          label="Results this week"
+          value={`${week.played} · ${count(week.games, "game")}`}
+        />
       </div>
 
       {week.rating && (
-        <Card
+        <Section
+          boxed
           id="parts-heading"
           title="Rating parts · this week"
           about={`From ${count(week.played, "result")} · each part 0–2.375 · (sum ÷ 6) × 100`}
@@ -115,10 +116,11 @@ export function PlayerPage() {
           <div className="player" style={playerStyle(player.color)}>
             <RatingParts rating={week.rating} />
           </div>
-        </Card>
+        </Section>
       )}
 
-      <Card
+      <Section
+        boxed
         id="trend-heading"
         title={`Rating, last ${RECENT_WEEKS} weeks`}
         about="Each week's rating beside the group's."
@@ -127,9 +129,9 @@ export function PlayerPage() {
           trend={ratingTrend(results, player.id, latest, RECENT_WEEKS)}
           player={player}
         />
-      </Card>
+      </Section>
 
-      <Card id="days-heading" title={`Avg points per day · ${RECENT_WEEKS} weeks`}>
+      <Section boxed id="days-heading" title={`Avg points per day · ${RECENT_WEEKS} weeks`}>
         <CalendarHeatmap
           values={perDay(theirs, points)}
           end={latest}
@@ -138,15 +140,11 @@ export function PlayerPage() {
           label={`${player.name}'s average points per day`}
           describe={points.describe}
         />
-      </Card>
+      </Section>
 
       {records.length > 0 && (
-        <section aria-labelledby="rivals-heading">
-          <h2 id="rivals-heading" className="font-heading text-lg font-bold">
-            Head-to-head
-          </h2>
-          <p className="text-xs text-muted-foreground">Won–lost–tied on the same puzzle.</p>
-          <ul className="mt-2 divide-y rounded-2xl border bg-card">
+        <Section id="rivals-heading" title="Head-to-head" about="Won–lost–tied on the same puzzle.">
+          <ul className="divide-y rounded-2xl border bg-card">
             {records.map((pair) => {
               const opponent = players.get(pair.opponent);
               const played = pair.wins + pair.losses + pair.ties;
@@ -191,15 +189,12 @@ export function PlayerPage() {
               );
             })}
           </ul>
-        </section>
+        </Section>
       )}
 
       {best.length > 0 && (
-        <section aria-labelledby="best-heading">
-          <h2 id="best-heading" className="font-heading text-lg font-bold">
-            Best games
-          </h2>
-          <ul className="mt-2 flex flex-col gap-2">
+        <Section id="best-heading" title="Best games">
+          <ul className="flex flex-col gap-2">
             {best.map((game) => (
               <li key={game.game}>
                 <Link
@@ -214,63 +209,8 @@ export function PlayerPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
     </Shell>
-  );
-}
-
-/** One of the profile's stat tiles; the first, `strong`, in the ink color. */
-function Tile({
-  label,
-  strong = false,
-  children,
-}: {
-  label: string;
-  strong?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={`flex flex-col gap-1 rounded-2xl border p-4 ${strong ? "bg-primary text-primary-foreground" : "bg-card"}`}
-    >
-      <span className={`text-xs ${strong ? "" : "text-muted-foreground"}`}>{label}</span>
-      {children}
-    </div>
-  );
-}
-
-function Card({
-  id,
-  title,
-  about,
-  children,
-}: {
-  id: string;
-  title: string;
-  about?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="rounded-2xl border bg-card p-4">
-      <h2 id={id} className="font-heading text-lg font-bold">
-        {title}
-      </h2>
-      {about && <p className="text-xs text-muted-foreground">{about}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 p-4 sm:p-6">
-      <nav className="text-sm">
-        <Link href="/players" className="text-muted-foreground underline-offset-2 hover:underline">
-          ← Players
-        </Link>
-      </nav>
-      {children}
-    </main>
   );
 }

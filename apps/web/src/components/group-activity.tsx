@@ -5,6 +5,7 @@ import type { IsoDate, Result } from "@cheap-pop/core";
 import { WEEKDAYS, inPeriod, periodKey, periodLabel, type Period } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, formatValue, perDay, perWeekday } from "@/lib/activity";
 import { CalendarHeatmap } from "./calendar-heatmap";
+import { Section } from "./section";
 
 /**
  * Which days are busy, easy or hard (research/03): a value per puzzle date for the whole group
@@ -27,13 +28,7 @@ export function GroupActivity({
   const weekdays = perWeekday(inPeriod(results, period, latest), measure);
 
   return (
-    <section aria-labelledby="activity-heading" className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="activity-heading" className="text-lg font-semibold">
-          Group activity
-        </h2>
-        <p className="text-sm text-muted-foreground">Last {RECENT_WEEKS} weeks</p>
-      </div>
+    <Section id="activity-heading" title="Group activity" aside={`Last ${RECENT_WEEKS} weeks`}>
       <fieldset className="grid grid-cols-3 rounded-lg bg-muted p-1">
         <legend className="sr-only">Show</legend>
         {MEASURES.map((option) => (
@@ -81,6 +76,6 @@ export function GroupActivity({
           })}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }
