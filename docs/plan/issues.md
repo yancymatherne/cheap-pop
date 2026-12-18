@@ -9,7 +9,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M2 · Every game, visible | 16 |
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
-| M5 · Ingest done properly | 11 |
+| M5 · Ingest done properly | 12 |
 | M6 · Fun features | 16 |
 | M7 · Year in review and later | 11 |
 
@@ -1246,7 +1246,7 @@ Leftovers from the M2 pre-release review, none blocking. Games: a comment typed 
 **Labels:** `area:web`, `type:chore`
 **Epic:** CH-026
 **Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
-**Blocks:** CH-124, CH-125, CH-126
+**Blocks:** CH-124, CH-125, CH-126, CH-128
 
 Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
 
@@ -1257,10 +1257,25 @@ Once Home, Player, Game and the Card are built, review the site as a whole rathe
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
+### CH-128 — Web fixes from the M4 review
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-026
+**Blocked by:** CH-115 (UX review of the core screens)
+
+Leftovers from the M4 pre-release review, none blocking. A player's "Best games" place ranks by average points while the game page ranks by the game's own score, so they can disagree (Connections: fewer mistakes but lower points); use the game page's order. Home and the Card throw when the data has players but no results (`latestDate([])` is empty and `Temporal.PlainDate.from("")` throws); show the empty notice instead. Say points one way (today "pts avg", "avg … points", "pts" and "avg 41.3"), call a count of posts results everywhere (the Today card says games, and the "Games played" chip says "Results posted"), "no result" or "no results" in one form, and one rule for decimals in percentages. One helper each for game links (built three ways today, one unencoded), averages (the Today card re-writes `averagePoints`; the scale average is written three times) and the number formatters (`whole`, `oneDecimal` and "at most one decimal" are each written two or three times), and the rating's 2.375 and 158.3 from the stats package instead of typed in. Do it after CH-115, whose review may change the same copy.
+
+**Done when:**
+- [ ] Check: on `pnpm dev`, a player's Connections place in Best games matches the Connections page, and points and counts read the same on Home, the Card, a player and a game
+- [ ] Home and the Card show a notice, not an error, for a manifest with players and no results (test)
+- [ ] Each item done or consciously declined in the pull request
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
+
 ### CH-026 — Epic: Ingest done properly
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-115, CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
+**Sub-issues:** CH-115, CH-128, CH-027, CH-030, CH-031, CH-033, CH-096, CH-098, CH-104, CH-105, CH-116
 
 Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews. Parent of this milestone's issues (sub-issues).
 

@@ -304,6 +304,7 @@ flowchart TD
   CH104["CH-104<br/>Web fixes from the M2 review"]
   CH105["CH-105<br/>Parser and ingest fixes from the M2 review"]
   CH115["CH-115<br/>UX review of the core screens"]
+  CH128["CH-128<br/>Web fixes from the M4 review"]
   CH027["CH-027<br/>Partial and overlapping exports"]
   CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH031["CH-031<br/>Chat stats"]
@@ -318,6 +319,7 @@ flowchart TD
   CH055 --> CH115
   CH056 --> CH115
   CH111 --> CH115
+  CH115 --> CH128
   CH016 --> CH027
   CH018 --> CH027
   CH018 --> CH030
