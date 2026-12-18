@@ -7,7 +7,7 @@ import {
   type PlayerMetrics,
 } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
-import { atMostOneDecimal, oneDecimal, whole } from "./format";
+import { atMostOneDecimal, oneDecimal, percent, whole } from "./format";
 
 /** One player's row on the boards: their core metrics and Puzzler Rating. */
 export interface BoardRow extends PlayerMetrics {
@@ -66,7 +66,7 @@ export const CATEGORIES: readonly Category[] = [
   },
   {
     id: "played",
-    name: "Games played",
+    name: "Results",
     column: "Played",
     about: "Results posted, one per puzzle.",
     of: (row) => row.played,
@@ -86,7 +86,7 @@ export const CATEGORIES: readonly Category[] = [
     column: "Solved",
     about: "The share of results solved.",
     of: (row) => row.solveRate,
-    format: (rate) => `${Math.round(rate * 100)}%`,
+    format: percent,
     average: true,
   },
   {

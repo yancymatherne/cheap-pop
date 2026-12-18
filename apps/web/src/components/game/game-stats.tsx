@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "../ui/dialog";
 import { StatTile, StatTileText, statTile } from "../stat-tile";
+import { percent } from "@/lib/format";
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
@@ -62,7 +63,7 @@ export function GameStats({
       )}
       <StatTile
         label="Group solve rate"
-        value={rate.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 })}
+        value={percent(rate)}
         detail={`${count(failed, "fail")} all time`}
       />
     </section>
