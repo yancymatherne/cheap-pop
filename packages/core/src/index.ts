@@ -22,6 +22,7 @@ export type {
   Scope,
   Story,
 } from "./plugins";
+export { count } from "./count";
 export { Temporal, dayOf } from "./dates";
 export { PLAYER_PALETTE, playerShades, type PlayerShades } from "./palette";
 export { LEADERBOARD_TIME_ZONE } from "./facts";

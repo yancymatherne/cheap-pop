@@ -1,10 +1,9 @@
-import { Temporal, type Player, type Result } from "@cheap-pop/core";
+import { Temporal, type Player, type Result, count } from "@cheap-pop/core";
 import { formatDay } from "@/lib/games";
 import { Avatar } from "./avatar";
 
 const average = (own: readonly Result[]) =>
   own.reduce((sum, result) => sum + result.points, 0) / own.length;
-const games = (count: number) => `${count} ${count === 1 ? "game" : "games"}`;
 
 /**
  * The latest puzzle day at a glance: who leads on average points, and who has posted. Called
@@ -42,21 +41,21 @@ export function TodayCard({
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-heading text-2xl font-bold">{leading.name} leads</span>
           <span className="text-sm opacity-70">
-            {Math.round(average(leader[1]))} pts avg · {games(leader[1].length)}
+            {Math.round(average(leader[1]))} pts avg · {count(leader[1].length, "game")}
           </span>
         </p>
       )}
       <h3 className="mt-4 text-xs opacity-70">Who&apos;s posted</h3>
       <ul className="mt-2 flex flex-wrap gap-2 text-xs">
         {[...posted, ...waiting].map((player) => {
-          const count = byPlayer.get(player.id)?.length;
+          const played = byPlayer.get(player.id)?.length;
           return (
             <li
               key={player.id}
-              className={`flex items-center gap-1.5 rounded-full bg-background/10 py-1 pr-2.5 pl-1 dark:bg-foreground/10 ${count ? "" : "opacity-50"}`}
+              className={`flex items-center gap-1.5 rounded-full bg-background/10 py-1 pr-2.5 pl-1 dark:bg-foreground/10 ${played ? "" : "opacity-50"}`}
             >
               <Avatar player={player} />
-              {player.name} · {count ? games(count) : today ? "not yet" : "no results"}
+              {player.name} · {played ? count(played, "game") : today ? "not yet" : "no results"}
             </li>
           );
         })}

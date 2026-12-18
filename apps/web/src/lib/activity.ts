@@ -1,4 +1,4 @@
-import { Temporal, type IsoDate, type Result } from "@cheap-pop/core";
+import { Temporal, type IsoDate, type Result, count } from "@cheap-pop/core";
 import { WEEKDAYS, averagePoints, puzzlerRating } from "@cheap-pop/stats";
 
 /** How far back the calendars and the rating trend look: the last 15 weeks, Monday to the latest day. */
@@ -28,7 +28,7 @@ export const MEASURES: readonly Measure[] = [
     name: "Results",
     about: "Results per puzzle date, and the average per weekday.",
     of: (results, days) => results.length / days,
-    describe: (value) => `${decimal.format(value)} ${value === 1 ? "result" : "results"}`,
+    describe: (value) => count(value, "result", 1),
   },
   {
     id: "points",

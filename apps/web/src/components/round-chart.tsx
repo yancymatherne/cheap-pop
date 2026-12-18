@@ -3,7 +3,7 @@
 import { Users } from "lucide-react";
 import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
-import { playerShades, type Player, type Result } from "@cheap-pop/core";
+import { playerShades, type Player, type Result, count } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "./player-name";
@@ -161,7 +161,7 @@ export function RoundChart({
                     </span>
                   )}
                   <span className="block text-xs text-muted-foreground">
-                    {line.results.length} {line.results.length === 1 ? "result" : "results"}
+                    {count(line.results.length, "result")}
                   </span>
                 </th>
                 {positions.map((position) => (

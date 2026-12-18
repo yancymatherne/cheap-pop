@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { Temporal } from "@cheap-pop/core";
+import { Temporal, count } from "@cheap-pop/core";
 import {
   headToHead,
   inPeriod,
@@ -200,7 +200,7 @@ export function HomePage() {
                   <td className="w-full max-w-0 py-2 font-medium">
                     <PlayerName player={players.get(row.player)} />
                     <span className="ml-7 block text-xs font-normal text-muted-foreground sm:hidden">
-                      {row.played} {row.played === 1 ? "result" : "results"}
+                      {count(row.played, "result")}
                     </span>
                   </td>
                   {CATEGORIES.map((option) => (

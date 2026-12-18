@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Temporal, type Player } from "@cheap-pop/core";
+import { Temporal, type Player, count } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
@@ -12,8 +12,6 @@ import { Notice, loadSiteData, pendingView } from "./data-view";
 import { PlayLink } from "./play-link";
 
 type Game = Manifest["games"][number];
-
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** A month as "Aug 2025", for when a retired game was last played. */
 const formatMonth = (date: string) =>
@@ -39,7 +37,7 @@ export function CardPage() {
       <header>
         <h1 className="font-heading text-3xl font-bold tracking-tight">The Card</h1>
         <p className="text-sm text-muted-foreground">
-          {formatDay(latest)} · {count(active.length, "game", "games")} on the card
+          {formatDay(latest)} · {count(active.length, "game")} on the card
         </p>
       </header>
 
@@ -61,9 +59,7 @@ export function CardPage() {
       {retired.length > 0 && (
         <details className="group rounded-xl border border-dashed">
           <summary className="cursor-pointer p-3 text-center text-sm font-medium">
-            <span className="group-open:hidden">
-              Show {count(retired.length, "retired game", "retired games")}
-            </span>
+            <span className="group-open:hidden">Show {count(retired.length, "retired game")}</span>
             <span className="hidden group-open:inline">Hide retired games</span>
           </summary>
           <ul className="divide-y border-t">
@@ -109,7 +105,7 @@ function CardRow({
           <span className="sr-only">
             {played.length > 0 && `Played: ${played.map((player) => player.name).join(", ")}. `}
           </span>
-          {count(entry.recent, "result", "results")} in {RECENT_DAYS} days
+          {count(entry.recent, "result")} in {RECENT_DAYS} days
         </p>
       </div>
       <PlayLink game={game} className="relative" />

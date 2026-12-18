@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { ChevronRight } from "lucide-react";
-import type { IsoDate, Player, Result } from "@cheap-pop/core";
+import { count, type IsoDate, type Player, type Result } from "@cheap-pop/core";
 import { hardestDay } from "@/lib/game-stats";
 import { formatDay, puzzleNumber, puzzleResults } from "@/lib/games";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
@@ -13,9 +13,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
-
-const fails = (count: number) =>
-  `${count.toLocaleString("en-US")} ${count === 1 ? "fail" : "fails"}`;
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
@@ -52,7 +49,7 @@ export function GameStats({
               value={puzzleNumber(hardest.puzzle) ?? formatDay(hardest.date)}
               detail={
                 `group avg ${formatAverage(hardest.average)}` +
-                (hardest.fails > 0 ? ` · ${fails(hardest.fails)}` : "")
+                (hardest.fails > 0 ? ` · ${count(hardest.fails, "fail")}` : "")
               }
             />
           </DialogTrigger>
@@ -71,7 +68,7 @@ export function GameStats({
         <TileText
           name="Group solve rate"
           value={rate.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 })}
-          detail={`${fails(failed)} all time`}
+          detail={`${count(failed, "fail")} all time`}
         />
       </div>
     </section>

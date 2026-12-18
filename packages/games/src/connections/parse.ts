@@ -18,6 +18,7 @@
  *
  * @see docs/research/07-game-catalog.md
  */
+import { count } from "@cheap-pop/core";
 import type { Share } from "../define";
 import { PUZZLE_NUMBER_PATTERN, puzzleNumber, readGrid } from "../_families/nyt";
 
@@ -47,10 +48,6 @@ function colourOf(row: string[]): Colour | null {
   const [first] = row;
   if (!first || !row.every((cell) => cell === first)) return null;
   return COLOURS.get(first) ?? null;
-}
-
-function count(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
 /** Finds every Connections share in normalized message text. */
