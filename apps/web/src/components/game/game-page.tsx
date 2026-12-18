@@ -17,6 +17,7 @@ import {
 } from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
+import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
@@ -40,14 +41,16 @@ const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" 
  */
 function scaleOf(id: string): { scale: Scale; label: string; caption: string } {
   const def = getGame(id);
-  if (!def) return { scale: POINTS, label: "points", caption: "Average points out of 100" };
-  const { label, max } = def.score;
+  if (!def)
+    return { scale: POINTS, label: "points", caption: "Average points out of 100, all time" };
+  const { label, max, failsLeftOut } = def.score;
   return {
     scale: { of: (result) => def.score.of(result), better: def.better },
     label,
     caption:
-      `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}` +
-      (def.better === "lower" ? ". Lower is better" : ""),
+      `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}, all time` +
+      (def.better === "lower" ? ". Lower is better" : "") +
+      (failsLeftOut ? ". Fails are left out" : ""),
   };
 }
 
@@ -59,17 +62,21 @@ export function GamePage() {
   const id = useSearchParams().get("id") ?? "";
   const state = useData(loadSiteData);
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
+  const game =
+    state.status === "ready"
+      ? state.data.manifest.games.find((candidate) => candidate.id === id)
+      : undefined;
+  usePageTitle(game?.name);
 
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_CARD}>{pending}</Shell>;
 
   const { manifest } = state.data;
-  const game = manifest.games.find((candidate) => candidate.id === id);
   if (!game) {
     return (
       <Shell back={TO_CARD}>
-        <Notice title="Game not found">
-          There is no game called “{id}”.{" "}
+        <Notice title={id ? "Game not found" : "No game chosen"}>
+          {id && `There is no game called “${id}”. `}
           <Link href="/card" className="underline underline-offset-2">
             See all games
           </Link>
@@ -127,7 +134,7 @@ export function GamePage() {
           <Section
             id="leaderboard-heading"
             title="Leaderboard"
-            about={`${caption}, all time. Best is the result as it was shared. Sort by any column.`}
+            about={`${caption}. Best is the result as it was shared. Sort by any column.`}
           >
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground">

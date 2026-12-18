@@ -55,6 +55,8 @@ export interface ScoreRule<Meta extends ResultMeta = ResultMeta> {
   label: string;
   /** The best possible value, when the scale has one: 1,000 for GeoSports. */
   max?: number;
+  /** Set when `of` gives a failed game no number, so a page's average leaves fails out. */
+  failsLeftOut?: true;
   /** The number for a share or a published result, or `undefined` when it has none. */
   of(
     result: Pick<Share<Meta>, "solved" | "attempts" | "timeSec" | "hints" | "meta">,

@@ -107,7 +107,9 @@ function hasVersion(value: unknown): value is { schemaVersion: unknown } {
  * Makes a data client.
  *
  * Each file is fetched once and kept in memory until the page is closed. A failed
- * fetch is not kept, so a retry asks again.
+ * fetch is not kept, so a retry asks again. The browser asks the server whether its copy is
+ * current, even within Pages' 10-minute cache, so a page never pairs a new manifest with old
+ * results; an unchanged file costs a 304.
  */
 export function createDataClient(options: DataClientOptions): DataClient {
   const cache = new Map<string, Promise<unknown>>();
@@ -116,7 +118,7 @@ export function createDataClient(options: DataClientOptions): DataClient {
     const doFetch = options.fetch ?? fetch;
     let response: Response;
     try {
-      response = await doFetch(`${options.baseUrl}/${file}`);
+      response = await doFetch(`${options.baseUrl}/${file}`, { cache: "no-cache" });
     } catch {
       throw new DataError(
         "network",

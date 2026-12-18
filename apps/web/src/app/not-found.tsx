@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { PageHeader } from "@/components/page-header";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 // Exported as 404.html, which GitHub Pages serves for any address it does not have.
 export default function NotFound() {
