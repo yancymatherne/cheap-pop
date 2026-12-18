@@ -76,10 +76,9 @@ export function PlayerPage() {
         title={player.name}
         avatar={<Avatar player={player} size={64} />}
         subtitle={
-          <>
-            {theirs.length.toLocaleString("en-US")} results in {games} games
-            {first && `, since ${formatDay(first)}`}
-          </>
+          count(theirs.length, "result") +
+          (first ? ` since ${formatDay(first)}` : "") +
+          ` · ${count(games, "game")}`
         }
       />
 
