@@ -29,8 +29,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          {/* The nav comes first, as it shows on wide screens, so keyboard order matches; the
+              skip link, shown on focus, jumps past it. */}
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow"
+          >
+            Skip to content
+          </a>
           <AppNav />
+          {children}
         </ThemeProvider>
       </body>
     </html>
