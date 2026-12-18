@@ -65,3 +65,12 @@ describe("digit-party", () => {
     expect(game.parse("day 1302: 128 points 190%\nhttps://digit.party/")).toEqual([]);
   });
 });
+
+test("a comment typed on the day line ends the share there", () => {
+  const grid = "🟦🟦🟦⬜⬜\n🟦🟦🟦🟦🟥\n🟪🟪🟪🟥🟥\n🟪🟪🟩🟩🟧\n🟪🟪🟩🟧🟧\n";
+  const text = `${grid}day 1326: 255 points 96% close one\nhttps://digit.party/`;
+  const [share] = game.parse(text);
+
+  expect(share?.meta).toMatchObject({ percent: 96 });
+  expect(text.slice(share?.start, share?.end)).toBe(`${grid}day 1326: 255 points 96%`);
+});

@@ -11,7 +11,8 @@
  * ```
  *
  * The header and score lines are required. The rounds and domain lines are taken when
- * present: players often delete the domain, or write a comment where it would be.
+ * present: players often delete the domain, or write a comment where it would be. A
+ * comment typed on the score line ends the share there.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -63,7 +64,7 @@ function lineAt(text: string, start: number): string {
 /** Finds every share of one GeoGame in normalized message text. */
 function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
   const header = new RegExp(
-    `^${escapeRegExp(config.name)} · ${SHARE_DATE_PATTERN}\n${SCORE_PATTERN}$`,
+    `^${escapeRegExp(config.name)} · ${SHARE_DATE_PATTERN}\n${SCORE_PATTERN}(?= |$)`,
     "gimu",
   );
   const tiers = new Set([config.theme, ...CIRCLES]);

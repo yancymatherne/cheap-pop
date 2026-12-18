@@ -70,3 +70,7 @@ describe("the-loop", () => {
     expect(withCircles("✅", "⚪🟢🟢🟢🟢")).toEqual([]);
   });
 });
+
+test("six circles are not a share", () => {
+  expect(withCircles("✅", "🟢🟢🟢🟢🟢🟢")).toEqual([]);
+});

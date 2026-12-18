@@ -1,10 +1,26 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { SHARE_DATE_PATTERN, findShareDate, parseShareDate, toShareDate } from "./dates";
+import { SHARE_DATE_PATTERN, toShareDate } from "./dates";
 import { normalizeText } from "./normalize";
 
-describe("parseShareDate", () => {
+/** A date read from text that is a date and nothing else, as a parser's line would. */
+const WHOLE = new RegExp(`^\\s*${SHARE_DATE_PATTERN}\\s*$`, "i");
+function parseShareDate(text: string) {
+  const match = WHOLE.exec(text);
+  return match ? toShareDate(match[1], match[2], match[3]) : null;
+}
+
+/** The first date in a longer text, as a header pattern would find it. */
+const ANYWHERE = new RegExp(SHARE_DATE_PATTERN, "i");
+function findShareDate(text: string) {
+  const match = ANYWHERE.exec(text);
+  if (!match) return null;
+  const date = toShareDate(match[1], match[2], match[3]);
+  return date ? { date, start: match.index, end: match.index + match[0].length } : null;
+}
+
+describe("SHARE_DATE_PATTERN, as a whole line", () => {
   test.each([
     // The five shapes listed in the catalog.
     ["Dec 7th", { month: 12, day: 7 }],
@@ -78,7 +94,7 @@ describe("parseShareDate", () => {
   });
 });
 
-describe("findShareDate", () => {
+describe("SHARE_DATE_PATTERN, inside a line", () => {
   test.each([
     ["GeoSports · Dec 7th", { month: 12, day: 7 }, "Dec 7th"],
     ["www.maptap.gg December 7", { month: 12, day: 7 }, "December 7"],

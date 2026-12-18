@@ -19,7 +19,7 @@
  * @see docs/research/07-game-catalog.md
  */
 import type { Share } from "../define";
-import { splitEmoji } from "../_text";
+import { canonicalEmoji, splitEmoji } from "../_text";
 
 export type KrillionMeta = {
   /** The total out of 700. */
@@ -37,7 +37,7 @@ function readTiers(text: string, start: number): { tiers: string[]; end: number 
   const stop = text.indexOf("\n", start);
   const line = text.slice(start, stop === -1 ? undefined : stop);
   const tiers = splitEmoji(line);
-  if (tiers.length !== PROMPTS || tiers.join("") !== line) return null;
+  if (tiers.length !== PROMPTS || tiers.join("") !== canonicalEmoji(line)) return null;
   return { tiers, end: start + line.length };
 }
 

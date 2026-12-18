@@ -124,3 +124,12 @@ describe("GeoSports", () => {
     ]);
   });
 });
+
+test("a comment typed on the score line ends the share there", () => {
+  const text = "GeoSports · Dec 7th\n693 / 1,000 ugh\n🟢🟡🟢🔴🟡";
+  const [share] = geosports.parse(text);
+
+  expect(share?.meta).toEqual({ score: 693 });
+  expect(text.slice(share?.start, share?.end)).toBe("GeoSports · Dec 7th\n693 / 1,000");
+  expect(geosports.parse("GeoSports · Dec 7th\n693 / 1,0000")).toEqual([]);
+});

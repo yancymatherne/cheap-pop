@@ -14,12 +14,12 @@
  * The header and rounds lines are required. The score is always worked out from the
  * rounds, as it matches every final line in the history; the final score line, when
  * present, only ends the share (two shares leave it out). A comment typed on it is not
- * part of the share.
+ * part of the share. A comment typed after the rounds ends the share there.
  *
  * @see docs/research/07-game-catalog.md
  */
 import type { Share } from "../define";
-import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
+import { SHARE_DATE_PATTERN, canonicalEmoji, splitEmoji, toShareDate } from "../_text";
 
 export type MapTapMeta = {
   /** The final score out of 1,000. */
@@ -44,20 +44,27 @@ interface Round {
   tier?: string;
 }
 
-/** Five rounds, each a score up to 100 with at most one emoji after it, or null. */
-function readRounds(line: string): Round[] | null {
-  const parts = line.split(" ");
-  if (parts.length !== ROUND_WEIGHTS.length) return null;
+/**
+ * The five rounds that start a line, each a score up to 100 with at most one emoji after
+ * it, and their length; anything after them is a comment, unless it starts with a digit.
+ * Null when there are not exactly five.
+ */
+function readRounds(line: string): { rounds: Round[]; length: number } | null {
+  const all = line.split(" ");
+  const parts = all.slice(0, ROUND_WEIGHTS.length);
+  // A sixth score is a misread line, not a comment.
+  if (parts.length !== ROUND_WEIGHTS.length || /^\d/.test(all[parts.length] ?? "")) return null;
   const rounds: Round[] = [];
   for (const part of parts) {
     const match = ROUND.exec(part);
     const value = Number(match?.[1]);
     const tier = match?.[2] ?? "";
     if (!match || value > ROUND_MAX) return null;
-    if (tier && splitEmoji(tier).length !== 1) return null;
+    const emoji = splitEmoji(tier);
+    if (tier && (emoji.length !== 1 || emoji[0] !== canonicalEmoji(tier))) return null;
     rounds.push(tier ? { value, max: ROUND_MAX, tier } : { value, max: ROUND_MAX });
   }
-  return rounds;
+  return { rounds, length: parts.join(" ").length };
 }
 
 /** The final score worked out from round scores. */
@@ -70,10 +77,13 @@ export function parse(text: string): Share<MapTapMeta>[] {
   const shares: Share<MapTapMeta>[] = [];
   for (const match of text.matchAll(HEADER)) {
     const puzzle = toShareDate(match[1], match[2], match[3]);
-    const rounds = readRounds(match[4] ?? "");
-    if (!puzzle || !rounds) continue;
+    const line = match[4] ?? "";
+    const read = readRounds(line);
+    if (!puzzle || !read) continue;
+    const { rounds } = read;
 
-    let end = match.index + match[0].length;
+    let end = match.index + match[0].length - line.length + read.length;
+    // A comment after the rounds ends the share; otherwise the final score line may follow.
     const final = text[end] === "\n" ? FINAL.exec(text.slice(end + 1)) : null;
     if (final) end += 1 + final[0].length;
     const score = weightedScore(rounds.map((round) => round.value));

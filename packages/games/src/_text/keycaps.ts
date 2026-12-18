@@ -8,21 +8,13 @@
  * @see docs/research/07-game-catalog.md
  */
 
-const KEYCAP_RUN = /(?:[0-9]️?⃣|🔟)+/gu;
+/** Regex source for a number in keycaps, such as `1️⃣2️⃣` or `🔟`. */
+export const KEYCAPS_PATTERN = String.raw`(?:[0-9]️?⃣|🔟)+`;
+const KEYCAP_RUN = new RegExp(KEYCAPS_PATTERN, "gu");
 const KEYCAP = /([0-9])️?⃣|🔟/gu;
 
 function digitsOf(run: string): string {
   return run.replace(KEYCAP, (_match, digit: string | undefined) => digit ?? "10");
-}
-
-/**
- * Replaces keycap digits with plain ones, wherever they appear.
- *
- * `"in 1️⃣2️⃣ Reveals & 0️⃣ Hints"` becomes `"in 12 Reveals & 0 Hints"`. Works whether
- * or not variation selectors have already been stripped.
- */
-export function decodeKeycaps(text: string): string {
-  return text.replace(KEYCAP_RUN, digitsOf);
 }
 
 /**

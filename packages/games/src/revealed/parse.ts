@@ -22,7 +22,7 @@
 import { count } from "@cheap-pop/core";
 import type { Share } from "../define";
 import { isBritannicaLink, nextLine, type Line } from "../_families/britannica";
-import { SHARE_DATE_PATTERN, keycapNumber, toShareDate } from "../_text";
+import { KEYCAPS_PATTERN, SHARE_DATE_PATTERN, keycapNumber, toShareDate } from "../_text";
 
 export type RevealedMeta = {
   /** Picture tiles uncovered before solving. Hints are the shared `hints` field. */
@@ -47,8 +47,7 @@ const CATEGORIES = new Set([
 const HEADER = new RegExp(`^REVEALED: ${SHARE_DATE_PATTERN}$`, "gimu");
 const CATEGORY = /^([^:\n]{1,40}):$/u;
 const GRID_ROW = /^(?:⬜️?)+$/u;
-/** Keycap counts: digits with an optional variation selector and the keycap mark. */
-const KEYCAPS = String.raw`((?:\d️?⃣)+)`;
+const KEYCAPS = `(${KEYCAPS_PATTERN})`;
 const SOLVED = new RegExp(`^I solved it in ${KEYCAPS} Reveals? & ${KEYCAPS} Hints?!?`, "u");
 const FAILED = /^I couldn['’]t solve it\.(?: Can you\?)?/u;
 const LINK_PATH = /^games\/revealed(?:\/\d+)?$/u;
