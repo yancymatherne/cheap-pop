@@ -132,20 +132,31 @@ export function sortRows(
   return rows.toSorted((a, b) => order * (place(a) - place(b)) || b.played - a.played);
 }
 
-/** Which way a value moved and by how much, as it reads; `undefined` when it reads as no move. */
-export function moved(
+/** A delta as it reads: which way it went, and by how much, formatted. */
+export interface FormattedDelta {
+  up: boolean;
+  by: string;
+}
+
+/** `delta` formatted; `undefined` when it reads as none, such as 0.0. */
+export function formatDelta(
   delta: number,
   format: (value: number) => string,
-): { up: boolean; by: string } | undefined {
+): FormattedDelta | undefined {
   const by = format(Math.abs(delta));
   return by === format(0) ? undefined : { up: delta > 0, by };
 }
 
 /**
- * How far a player's value on an averaged category moved since the period before, as it reads:
- * `undefined` for a total, for someone who did not play then, or when it reads the same.
+ * How far a player's value on an averaged category moved since the period before: `undefined`
+ * for a total, where a period part way through would always look down, or for someone who did
+ * not play then.
  */
-export function change(category: Category, row: BoardRow, before: BoardRow | undefined) {
+export function deltaSince(
+  category: Category,
+  row: BoardRow,
+  before: BoardRow | undefined,
+): number | undefined {
   if (!category.average || !before) return undefined;
-  return moved(category.of(row) - category.of(before), category.format);
+  return category.of(row) - category.of(before);
 }

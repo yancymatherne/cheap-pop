@@ -9,11 +9,12 @@ import { formatDay } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
-import { formatRating, moved } from "@/lib/boards";
+import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
+import { Delta } from "../delta";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
@@ -24,12 +25,6 @@ import { StatTile } from "../stat-tile";
 import { PageHeader } from "../page-header";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
-
-/** The rating's move since last week, as the tile reads it; nothing when it reads 0.0. */
-function changeText(change: number | undefined) {
-  const move = change === undefined ? undefined : moved(change, formatRating);
-  return move && `${move.up ? "▲" : "▼"} ${move.by} vs last week`;
-}
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -93,7 +88,16 @@ export function PlayerPage() {
         <StatTile
           label="Puzzler Rating · week"
           value={week.rating ? formatRating(week.rating.rating) : "–"}
-          detail={changeText(week.change)}
+          detail={
+            // The tile's own color: the arrow's blue and orange do not read on its fill.
+            <Delta
+              delta={week.change}
+              format={formatRating}
+              period="week"
+              visibleSince
+              className="text-inherit"
+            />
+          }
           strong
         />
         <StatTile

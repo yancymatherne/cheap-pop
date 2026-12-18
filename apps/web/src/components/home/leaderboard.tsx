@@ -2,14 +2,13 @@ import { count, type Player } from "@cheap-pop/core";
 import type { Period } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
-import { CATEGORIES, change, type BoardRow, type Category } from "@/lib/boards";
+import { CATEGORIES, deltaSince, type BoardRow, type Category } from "@/lib/boards";
 import { playerHref } from "@/lib/players";
 import type { Sort } from "@/lib/sort";
 import { Avatar } from "../avatar";
 import { PlayerName } from "../player-name";
+import { Delta } from "../delta";
 import { SortHeader } from "../sort-header";
-
-const LAST = { day: "the day before", week: "last week", month: "last month", all: "" };
 
 interface Board {
   /** In the order shown. */
@@ -40,7 +39,6 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
     <ol className="divide-y rounded-2xl border bg-card sm:hidden">
       {rows.map((row) => {
         const player = players.get(row.player);
-        const moved = change(category, row, before?.rows.get(row.player));
         return (
           <li key={row.player} className="flex items-center gap-3 px-3 py-3">
             <Place player={row.player} placed={placed} before={before} period={period} large />
@@ -67,7 +65,11 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
               </span>
               {/* Kept when empty, so every value sits on its name's line. */}
               <span className="h-4 text-xs">
-                {moved && <Delta up={moved.up} by={moved.by} period={period} />}
+                <Delta
+                  delta={deltaSince(category, row, before?.rows.get(row.player))}
+                  format={category.format}
+                  period={period}
+                />
               </span>
             </span>
           </li>
@@ -140,6 +142,7 @@ function Place({
   large = false,
 }: Pick<Board, "placed" | "before" | "period"> & { player: string; large?: boolean }) {
   const place = placed.get(player) ?? 0;
+  const was = before?.placed.get(player);
   return (
     <span className={cn("flex items-center gap-1 whitespace-nowrap", large && "w-12 shrink-0")}>
       <span
@@ -151,40 +154,8 @@ function Place({
       >
         {place}
       </span>
-      {before && <Move now={place} before={before.placed.get(player)} period={period} />}
-    </span>
-  );
-}
-
-/**
- * A player's move in place since the period before: ▲2 up, ▼1 down; nothing shown if they
- * held their place or did not play then.
- */
-function Move({
-  now,
-  before,
-  period,
-}: {
-  now: number;
-  before: number | undefined;
-  period: Period;
-}) {
-  if (before === undefined) return null;
-  if (before === now) return <span className="sr-only">, same as {LAST[period]}</span>;
-  return <Delta up={before > now} by={String(Math.abs(before - now))} period={period} />;
-}
-
-/**
- * ▲ or ▼ and how far, read out as "up 2 from last week". Blue up, orange down, never red and
- * green (ADR-001): the arrow carries the meaning.
- */
-function Delta({ up, by, period }: { up: boolean; by: string; period: Period }) {
-  return (
-    <span className={cn("text-xs", up ? "text-up" : "text-down")}>
-      <span aria-hidden="true">{up ? "▲" : "▼"}</span>
-      <span className="sr-only">{up ? " up " : " down "}</span>
-      {by}
-      <span className="sr-only"> from {LAST[period]}</span>
+      {/* A lower place is better, so going from 3rd to 1st is up 2. */}
+      <Delta delta={was === undefined ? undefined : was - place} format={String} period={period} />
     </span>
   );
 }
