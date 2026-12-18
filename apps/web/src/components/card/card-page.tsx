@@ -11,6 +11,7 @@ import { Avatar } from "../avatar";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
+import { PageHeader } from "../page-header";
 
 type Game = Manifest["games"][number];
 
@@ -35,12 +36,10 @@ export function CardPage() {
 
   return (
     <Shell>
-      <header>
-        <h1 className="font-heading text-3xl font-bold tracking-tight">The Card</h1>
-        <p className="text-sm text-muted-foreground">
-          {formatDay(latest)} · {count(active.length, "game")} on the card
-        </p>
-      </header>
+      <PageHeader
+        title="The Card"
+        subtitle={`${formatDay(latest)} · ${count(active.length, "game")} on the card`}
+      />
 
       {active.length === 0 ? (
         <Notice title="No games yet">Nobody has posted a result so far.</Notice>

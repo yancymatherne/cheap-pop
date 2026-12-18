@@ -25,6 +25,7 @@ import { SortHeader } from "../sort-header";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
 import { Section } from "../section";
+import { PageHeader } from "../page-header";
 
 const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
 
@@ -103,11 +104,11 @@ export function HomePage() {
 
   return (
     <Shell wide>
-      <header>
-        {/* The top bar names the site on wide screens. */}
-        <h1 className="font-heading text-2xl font-bold tracking-tight md:sr-only">Cheap Pop</h1>
-        <p className="text-sm text-muted-foreground">Updated {updated(manifest.lastUpdated)}</p>
-      </header>
+      <PageHeader
+        title="Cheap Pop"
+        titleClassName="md:sr-only"
+        subtitle={`Updated ${updated(manifest.lastUpdated)}`}
+      />
 
       <TodayCard
         results={state.data.results}

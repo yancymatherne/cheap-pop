@@ -28,6 +28,7 @@ import { PointsTable, ScoreDistribution } from "./score-distribution";
 import { SortHeader } from "../sort-header";
 import { Shell } from "../shell";
 import { Section } from "../section";
+import { PageHeader } from "../page-header";
 
 const TO_CARD = { href: "/card", label: "The Card" };
 
@@ -103,22 +104,23 @@ export function GamePage() {
 
   return (
     <Shell back={TO_CARD}>
-      <header>
-        <div className="flex items-center justify-between gap-4">
-          <h1 className="min-w-0 font-heading text-3xl font-bold tracking-tight">{game.name}</h1>
-          <PlayLink game={game} />
-        </div>
-        <p className="text-sm text-muted-foreground">
-          {getGame(game.id)?.better === "lower" && "Lower is better · "}
-          {count(results.length, "result")}
-          {results.length > 0 && ` since ${formatDay(first)}`}
-        </p>
+      <PageHeader
+        title={game.name}
+        action={<PlayLink game={game} />}
+        subtitle={
+          <>
+            {getGame(game.id)?.better === "lower" && "Lower is better · "}
+            {count(results.length, "result")}
+            {results.length > 0 && ` since ${formatDay(first)}`}
+          </>
+        }
+      >
         {latest && (
           <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
             {latest.date === dataEnds ? "Played today" : `Last played ${formatDay(latest.date)}`}
           </p>
         )}
-      </header>
+      </PageHeader>
 
       {results.length === 0 ? (
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>

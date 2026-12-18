@@ -20,6 +20,7 @@ import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { PageHeader } from "../page-header";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
 
@@ -71,16 +72,16 @@ export function PlayerPage() {
 
   return (
     <Shell back={TO_PLAYERS}>
-      <header className="flex items-center gap-4">
-        <Avatar player={player} size={64} />
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{player.name}</h1>
-          <p className="text-sm text-muted-foreground">
+      <PageHeader
+        title={player.name}
+        avatar={<Avatar player={player} size={64} />}
+        subtitle={
+          <>
             {theirs.length.toLocaleString("en-US")} results in {games} games
             {first && `, since ${formatDay(first)}`}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       <div className="player grid grid-cols-2 gap-3" style={playerStyle(player.color)}>
         <StatTile
