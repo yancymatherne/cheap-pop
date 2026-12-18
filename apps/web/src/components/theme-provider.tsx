@@ -2,6 +2,8 @@
 
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { useSyncExternalStore, type ComponentProps } from "react";
+import { cn } from "cn";
+import { Monitor, Moon, Sun, SunMoon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /** Light and dark follow the OS unless the visitor picks one; next-themes saves the choice. */
@@ -9,40 +11,40 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
   return <NextThemesProvider {...props} />;
 }
 
+// In the order the switch steps through them.
 const THEMES = [
-  { theme: "system", name: "System" },
-  { theme: "light", name: "Light" },
-  { theme: "dark", name: "Dark" },
+  { theme: "system", name: "System", Icon: Monitor },
+  { theme: "light", name: "Light", Icon: Sun },
+  { theme: "dark", name: "Dark", Icon: Moon },
 ];
 
 const subscribe = () => () => {};
 
-/** System / Light / Dark, in the footer of every page. */
-export function ThemeSwitch() {
+/**
+ * One round button that steps through System, Light and Dark, showing the current choice. In
+ * the top bar on wide screens, and at the top right of the page on phones.
+ */
+export function ThemeSwitch({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
-  // The saved choice is only known in the browser: render no selection on the server.
+  // The saved choice is only known in the browser: show a neutral icon on the server.
   const mounted = useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
+  const index = THEMES.findIndex((option) => option.theme === theme);
+  const current = mounted ? THEMES[index] : undefined;
+  const next = THEMES[(index + 1) % THEMES.length]!;
+  const Icon = current?.Icon ?? SunMoon;
   return (
-    <fieldset className="flex items-center gap-2">
-      <legend className="sr-only">Theme</legend>
-      {THEMES.map((option) => {
-        const selected = mounted && option.theme === theme;
-        return (
-          <Button
-            key={option.theme}
-            size="sm"
-            variant={selected ? "default" : "outline"}
-            aria-pressed={selected}
-            onClick={() => setTheme(option.theme)}
-          >
-            {option.name}
-          </Button>
-        );
-      })}
-    </fieldset>
+    <Button
+      variant="outline"
+      size="icon"
+      className={cn("rounded-full", className)}
+      aria-label={current ? `Theme: ${current.name}. Switch to ${next.name}` : "Theme"}
+      onClick={() => setTheme(next.theme)}
+    >
+      <Icon aria-hidden="true" />
+    </Button>
   );
 }

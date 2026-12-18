@@ -3,6 +3,7 @@
 import { ListChecks, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeSwitch } from "./theme-provider";
 
 // The Map joins with the map itself (M7). A game page belongs to the Card, a player's to Players.
 const TABS = [
@@ -43,6 +44,7 @@ export function AppNav() {
             );
           })}
         </ul>
+        <ThemeSwitch className="ml-auto hidden md:inline-flex" />
       </div>
     </nav>
   );
