@@ -141,7 +141,13 @@ export function HomePage() {
           ))}
         </fieldset>
 
-        <fieldset className="-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {/* On phones the chips scroll sideways with no scrollbar: the chip cut off at the edge shows there is more. */}
+        <fieldset
+          className={cn(
+            "-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 [scrollbar-width:none]",
+            "sm:mx-0 sm:flex-wrap sm:px-0",
+          )}
+        >
           <legend className="sr-only">Category</legend>
           {CATEGORIES.map((option) => (
             <Button
