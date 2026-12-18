@@ -71,7 +71,7 @@ export function PlayerPage() {
   const players = new Map(manifest.players.map((one) => [one.id, one]));
   const gameNames = new Map(manifest.games.map((game) => [game.id, game.name]));
   const points = MEASURES.find((measure) => measure.id === "points")!;
-  const best = bestGames(results, player.id).slice(0, 3);
+  const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const records = rivals(results, player.id);
 
   return (

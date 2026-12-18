@@ -1,4 +1,4 @@
-import type { Result } from "@cheap-pop/core";
+import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import { bestGames, profileWeek, ratingTrend, rivals } from "./profile";
 
@@ -56,11 +56,43 @@ describe("rivals", () => {
   });
 });
 
+const player = (id: string): Player => ({
+  id,
+  name: id,
+  slugs: [id],
+  initials: "X",
+  color: "#0072b2",
+});
+const players = ["p_dave001", "p_mel0001"].map(player);
+
 describe("bestGames", () => {
   test("places the player in each game they played, best place then most points first", () => {
-    expect(bestGames(results, "p_mel0001")).toEqual([
+    expect(bestGames(results, "p_mel0001", players)).toEqual([
       { game: "strands", averagePoints: 95, place: 1, of: 2 },
       { game: "wordle", averagePoints: 80, place: 1, of: 2 },
     ]);
   });
+});
+
+/** A Connections result: its mistakes and the points they earned. */
+const connections = (who: string, day: number, mistakes: number, points: number): Result => ({
+  ...result(who, `2026-12-0${day}`, points, "connections"),
+  solved: mistakes < 4,
+  meta: { mistakes },
+});
+
+test("bestGames places a player as the game's page does, on the game's own score", () => {
+  // Connections ranks on mistakes, fewest first. Dave averages fewer (0.75 to Mel's 1), though
+  // Mel, despite a fail, has more points (85.75 to 85): Mel is 2nd, as on the Connections page.
+  const games = [
+    ...[0, 0, 0, 4].map((mistakes, day) =>
+      connections("p_mel0001", day + 1, mistakes, mistakes < 4 ? 100 : 43),
+    ),
+    ...[1, 1, 1, 0].map((mistakes, day) =>
+      connections("p_dave001", day + 1, mistakes, mistakes === 0 ? 100 : 80),
+    ),
+  ];
+
+  expect(bestGames(games, "p_dave001", players)[0]).toMatchObject({ place: 1, of: 2 });
+  expect(bestGames(games, "p_mel0001", players)[0]).toMatchObject({ place: 2, of: 2 });
 });

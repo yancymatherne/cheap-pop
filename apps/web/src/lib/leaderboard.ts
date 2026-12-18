@@ -1,4 +1,5 @@
 import type { Player, Result } from "@cheap-pop/core";
+import { getGame } from "@cheap-pop/games";
 import { ranks } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
 
@@ -11,6 +12,26 @@ export interface Scale {
 
 /** Points, 0 to 100: the scale that compares across games. */
 export const POINTS: Scale = { of: (result) => result.points, better: "higher" };
+
+/**
+ * How a game's page ranks: on the game's own score (GeoSports out of 1,000, a Wordle's
+ * guesses), in the game's own direction. A game this build does not know falls back to
+ * points, 0 to 100.
+ */
+export function gameScale(id: string): { scale: Scale; label: string; caption: string } {
+  const def = getGame(id);
+  if (!def)
+    return { scale: POINTS, label: "points", caption: "Average points out of 100, all time" };
+  const { label, max, failsLeftOut } = def.score;
+  return {
+    scale: { of: (result) => def.score.of(result), better: def.better },
+    label,
+    caption:
+      `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}, all time` +
+      (def.better === "lower" ? ". Lower is better" : "") +
+      (failsLeftOut ? ". Fails are left out" : ""),
+  };
+}
 
 /** A number on a scale, turned so higher is better; no value ranks below any value. */
 const better = (scale: Scale, value: number | undefined) =>

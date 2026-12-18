@@ -1,4 +1,11 @@
-import { Temporal, type GameId, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
+import {
+  Temporal,
+  type GameId,
+  type IsoDate,
+  type Player,
+  type PlayerId,
+  type Result,
+} from "@cheap-pop/core";
 import {
   averagePoints,
   coreMetrics,
@@ -7,10 +14,10 @@ import {
   periodKey,
   previousPeriod,
   puzzlerRating,
-  ranks,
   type PairRecord,
   type PuzzlerRating,
 } from "@cheap-pop/stats";
+import { gameScale, leaderboard } from "./leaderboard";
 
 /** The profile's tiles: the latest week's rating and results, and the streaks. */
 export interface ProfileWeek {
@@ -89,22 +96,22 @@ export interface BestGame {
   of: number;
 }
 
-/** The player's games, best place first, then highest average points. */
-export function bestGames(results: readonly Result[], player: PlayerId): BestGame[] {
+/**
+ * The player's games, best place first, then highest average points. Each place is the one
+ * on the game's page, which ranks on the game's own score: in Connections, fewest mistakes.
+ */
+export function bestGames(
+  results: readonly Result[],
+  player: PlayerId,
+  players: readonly Player[],
+): BestGame[] {
   return [...Map.groupBy(results, (result) => result.game)]
     .flatMap(([game, all]) => {
-      const byPlayer = [...Map.groupBy(all, (result) => result.player)];
-      const averages = byPlayer.map(([, own]) => averagePoints(own));
-      const index = byPlayer.findIndex(([id]) => id === player);
-      if (index === -1) return [];
-      return [
-        {
-          game,
-          averagePoints: averages[index]!,
-          place: ranks(averages)[index]!,
-          of: byPlayer.length,
-        },
-      ];
+      const standings = leaderboard(all, players, gameScale(game).scale);
+      const mine = standings.find((standing) => standing.player.id === player);
+      if (!mine) return [];
+      const own = all.filter((result) => result.player === player);
+      return [{ game, averagePoints: averagePoints(own), place: mine.place, of: standings.length }];
     })
     .toSorted((a, b) => a.place - b.place || b.averagePoints - a.averagePoints);
 }

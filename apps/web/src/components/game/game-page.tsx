@@ -7,14 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
 import { useData } from "@/lib/data/use-data";
 import { formatDay, isToday, latestPuzzle } from "@/lib/games";
-import {
-  COLUMNS,
-  POINTS,
-  leaderboard,
-  sortStandings,
-  type Column,
-  type Scale,
-} from "@/lib/leaderboard";
+import { COLUMNS, gameScale, leaderboard, sortStandings, type Column } from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
@@ -33,26 +26,6 @@ import { PageHeader } from "../page-header";
 const TO_CARD = { href: "/card", label: "The Card" };
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
-
-/**
- * How a game's page ranks: on the game's own score (GeoSports out of 1,000, a Wordle's
- * guesses), in the game's own direction. A game this build does not know falls back to
- * points, 0 to 100.
- */
-function scaleOf(id: string): { scale: Scale; label: string; caption: string } {
-  const def = getGame(id);
-  if (!def)
-    return { scale: POINTS, label: "points", caption: "Average points out of 100, all time" };
-  const { label, max, failsLeftOut } = def.score;
-  return {
-    scale: { of: (result) => def.score.of(result), better: def.better },
-    label,
-    caption:
-      `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}, all time` +
-      (def.better === "lower" ? ". Lower is better" : "") +
-      (failsLeftOut ? ". Fails are left out" : ""),
-  };
-}
 
 /**
  * A game's page: where to play it, its stats, its latest puzzle, the leaderboard, rounds where
@@ -88,7 +61,7 @@ export function GamePage() {
 
   const results = state.data.results.filter((result) => result.game === game.id);
   const players = new Map(manifest.players.map((player) => [player.id, player]));
-  const { scale, label, caption } = scaleOf(game.id);
+  const { scale, label, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
   const standings = sortStandings(

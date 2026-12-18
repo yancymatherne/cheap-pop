@@ -27,10 +27,11 @@ export function Notice({ title, children }: { title: string; children: React.Rea
 }
 
 /**
- * What to show while data loads or after it failed, or `null` once it is ready.
- * Keeps the loading and error wording the same on every page.
+ * What to show while data loads, after it failed or when it holds no results yet, or `null`
+ * once there is something to show. Keeps that wording the same on every page, and spares
+ * each page from handling data with players but no results.
  */
-export function pendingView(state: Loaded<unknown>): React.ReactNode {
+export function pendingView(state: Loaded<SiteData>): React.ReactNode {
   if (state.status === "loading") {
     return <p className="text-sm text-muted-foreground">Loading scores…</p>;
   }
@@ -43,6 +44,9 @@ export function pendingView(state: Loaded<unknown>): React.ReactNode {
         <Notice title="The scores could not be shown">{state.error.message}</Notice>
       </div>
     );
+  }
+  if (state.data.results.length === 0) {
+    return <Notice title="No scores yet">Nobody has posted a result so far.</Notice>;
   }
   return null;
 }
