@@ -43,15 +43,8 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
         const moved = change(category, row, before?.rows.get(row.player));
         return (
           <li key={row.player} className="flex items-center gap-3 px-3 py-3">
-            <span className="w-9 shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-              {placed.get(row.player)}
-              {before && (
-                <Move
-                  now={placed.get(row.player) ?? 0}
-                  before={before.placed.get(row.player)}
-                  period={period}
-                />
-              )}
+            <span className="w-10 shrink-0 whitespace-nowrap">
+              <Place player={row.player} placed={placed} before={before} period={period} />
             </span>
             {player ? (
               <Link
@@ -117,15 +110,8 @@ function BoardTable({ rows, placed, before, category, sort, onSort, players, per
       <tbody>
         {rows.map((row) => (
           <tr key={row.player} className="border-b last:border-0">
-            <td className="py-2 pr-2 whitespace-nowrap text-muted-foreground tabular-nums">
-              {placed.get(row.player)}
-              {before && (
-                <Move
-                  now={placed.get(row.player) ?? 0}
-                  before={before.placed.get(row.player)}
-                  period={period}
-                />
-              )}
+            <td className="py-2 pr-2 whitespace-nowrap">
+              <Place player={row.player} placed={placed} before={before} period={period} />
             </td>
             <td className="w-full max-w-0 py-2 font-medium">
               <PlayerName player={players.get(row.player)} />
@@ -145,6 +131,29 @@ function BoardTable({ rows, placed, before, category, sort, onSort, players, per
         ))}
       </tbody>
     </table>
+  );
+}
+
+/** A player's place, first in gold, and their move beside it. */
+function Place({
+  player,
+  placed,
+  before,
+  period,
+}: Pick<Board, "placed" | "before" | "period"> & { player: string }) {
+  const place = placed.get(player) ?? 0;
+  return (
+    <>
+      <span
+        className={cn(
+          "font-heading text-base font-bold tabular-nums",
+          place === 1 ? "text-gold" : "text-muted-foreground",
+        )}
+      >
+        {place}
+      </span>
+      {before && <Move now={place} before={before.placed.get(player)} period={period} />}
+    </>
   );
 }
 
