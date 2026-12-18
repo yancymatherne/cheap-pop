@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { count, type Player, type Result } from "@cheap-pop/core";
 import { formatDay, isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
@@ -52,12 +53,21 @@ export function TodayCard({
         {[...posted, ...waiting].map((player) => {
           const played = byPlayer.get(player.id)?.length;
           return (
+            // Who has not posted is outlined and quieter, not faded: fading took the text and
+            // initials under 4.5:1.
             <li
               key={player.id}
-              className={`flex items-center gap-1.5 rounded-full bg-background/10 py-1 pr-2.5 pl-1 dark:bg-foreground/10 ${played ? "" : "opacity-50"}`}
+              className={cn(
+                "flex items-center gap-1.5 rounded-full border py-1 pr-2.5 pl-1",
+                played
+                  ? "border-transparent bg-background/10 dark:bg-foreground/10"
+                  : "border-background/25 dark:border-foreground/20",
+              )}
             >
               <Avatar player={player} />
-              {player.name} · {played ? count(played, "game") : absent}
+              <span className={cn(!played && "opacity-75")}>
+                {player.name} · {played ? count(played, "game") : absent}
+              </span>
             </li>
           );
         })}

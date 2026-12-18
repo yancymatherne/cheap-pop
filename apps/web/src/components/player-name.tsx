@@ -12,7 +12,7 @@ export function PlayerName({ player }: { player: Player | undefined }) {
   return (
     <Link
       href={playerHref(player)}
-      className="flex min-w-0 items-center gap-2 underline-offset-2 hover:underline"
+      className="flex min-h-6 min-w-0 items-center gap-2 underline-offset-2 hover:underline"
     >
       <Avatar player={player} />
       <span className="truncate">{player.name}</span>
