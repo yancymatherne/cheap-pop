@@ -84,9 +84,6 @@ export function GamePage() {
   const { scale, label, caption } = scaleOf(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
-  const roundPlayers = manifest.players
-    .filter((player) => withRounds.some((result) => result.player === player.id))
-    .toSorted((a, b) => a.name.localeCompare(b.name));
   const standings = sortStandings(
     leaderboard(results, manifest.players, scale),
     COLUMNS.find((column) => column.id === sort.column) ?? COLUMNS[2]!,
@@ -179,7 +176,7 @@ export function GamePage() {
           </Section>
 
           {roundsView && withRounds.length > 0 && (
-            <RoundChart results={withRounds} view={roundsView} players={roundPlayers} />
+            <RoundChart results={withRounds} view={roundsView} players={manifest.players} />
           )}
 
           <ScoreDistribution results={results} scale={scale} label={label} players={players} />
