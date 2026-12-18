@@ -72,7 +72,7 @@ export function HomePage() {
   const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
   const state = useData(loadSiteData);
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell wide>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
@@ -103,7 +103,7 @@ export function HomePage() {
       : places(boardRows(inPeriod(state.data.results, period, before), latest), category);
 
   return (
-    <Shell wide>
+    <Shell>
       <PageHeader
         title="Cheap Pop"
         titleClassName="md:sr-only"
