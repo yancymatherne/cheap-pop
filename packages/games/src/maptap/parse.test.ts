@@ -4,11 +4,11 @@ import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
 import { isBotch } from "../points";
 import game from ".";
+import { weightedScore } from "./parse";
 
 /** Whether a share is a botch once scored, as ingest and the rating see it. */
 const botch = (share: Parameters<typeof game.points.of>[0]) =>
   isBotch({ solved: share.solved, points: game.points.of(share) });
-import { weightedScore } from "./parse";
 
 const dir = join(import.meta.dirname, "fixtures");
 const fixtures = readdirSync(dir).filter((name) => name.endsWith(".txt"));

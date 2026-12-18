@@ -24,6 +24,7 @@
       }
     ],
     "unicorn/require-module-specifiers": "off",
+    "import/first": "error",
     "import/no-unassigned-import": [
       "error",
       {
