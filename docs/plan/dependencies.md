@@ -230,6 +230,9 @@ flowchart TD
   CH121["CH-121<br/>One way to count things in words"]
   CH122["CH-122<br/>Shared stat tile, section card and page shell"]
   CH123["CH-123<br/>Components in screen folders"]
+  CH124["CH-124<br/>Theme switch placement"]
+  CH125["CH-125<br/>Desktop layout"]
+  CH126["CH-126<br/>Home leaderboard as cards on phones"]
   CH100["CH-100<br/>Round breakdown on the game page"]
   CH056["CH-056<br/>The Card screen"]
   CH115["CH-115<br/>UX review of the core screens"]
@@ -265,6 +268,9 @@ flowchart TD
   CH120 --> CH122
   CH121 --> CH122
   CH122 --> CH123
+  CH115 --> CH124
+  CH115 --> CH125
+  CH115 --> CH126
   CH099 --> CH100
   CH050 --> CH056
   CH051 --> CH056
@@ -475,6 +481,6 @@ The longest chain (19 issues) sets the minimum sequence of work:
 14. CH-041 — Puzzler Rating
 15. CH-043 — Leaderboards
 16. CH-052 — Home / Boards screen
-17. CH-077 — Badges UI
-18. CH-086 — Player year in review
-19. CH-087 — Group year in review
+17. CH-111 — Group activity: calendar and day of week
+18. CH-115 — UX review of the core screens
+19. CH-124 — Theme switch placement
