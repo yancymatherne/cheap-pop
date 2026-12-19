@@ -1,4 +1,4 @@
-import { Temporal, defineAchievement, type Facts, type Result } from "@cheap-pop/core";
+import { Temporal, defineBadge, type Facts, type Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import { earnAwards } from "./engine";
 
@@ -22,9 +22,9 @@ const facts = (results: Result[]): Facts => ({
   context: { players: [], games: [] },
 });
 
-/** An achievement of `kind` that awards every result, at a rising tier, latest first. */
+/** A badge of `kind` that awards every result, at a rising tier, latest first. */
 const each = (kind: "once" | "tiered" | "perPeriod") =>
-  defineAchievement({
+  defineBadge({
     id: kind.toLowerCase(),
     name: kind,
     icon: "⭐",
@@ -40,7 +40,7 @@ describe("earnAwards", () => {
   const days = (kind: "once" | "tiered" | "perPeriod", results = mine) =>
     earnAwards(facts(results), [each(kind)]).map((award) => [award.earnedOn, award.tier]);
 
-  test("once keeps the earliest award, tiered each level, per period each period", () => {
+  test("once keeps the earliest award, tiered each tier, per period each period", () => {
     expect(days("once")).toEqual([[day(1), 1]]);
     expect(days("tiered")).toEqual([
       [day(1), 1],
@@ -54,13 +54,13 @@ describe("earnAwards", () => {
     ]);
   });
 
-  test("sorts by day, then achievement, then player", () => {
+  test("sorts by day, then badge, then player", () => {
     const awards = earnAwards(facts([result("p_b", 1), result("p_a", 1), result("p_a", 2)]), [
       each("once"),
       each("perPeriod"),
     ]);
 
-    expect(awards.map((a) => [a.earnedOn, a.achievement, a.player])).toEqual([
+    expect(awards.map((a) => [a.earnedOn, a.badge, a.player])).toEqual([
       [day(1), "once", "p_a"],
       [day(1), "once", "p_b"],
       [day(1), "perperiod", "p_a"],
@@ -69,7 +69,7 @@ describe("earnAwards", () => {
     ]);
   });
 
-  test("refuses two achievements with one id", () => {
+  test("refuses two badges with one id", () => {
     expect(() => earnAwards(facts(mine), [each("once"), each("once")])).toThrow('"once"');
   });
 });

@@ -321,7 +321,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  CH045["CH-045<br/>Achievements engine"]
+  CH045["CH-045<br/>Badges engine"]
   CH131["CH-131<br/>Years in short dates"]
   CH046["CH-046<br/>Records engine"]
   CH109["CH-109<br/>Head-to-head over everyone's total"]
@@ -337,7 +337,7 @@ flowchart TD
   CH080["CH-080<br/>Group fails page"]
   CH081["CH-081<br/>Game rise and fall page"]
   CH082["CH-082<br/>Streak at risk banner"]
-  CH083["CH-083<br/>Game-specific achievements"]
+  CH083["CH-083<br/>Game-specific badges"]
   CH044 --> CH045
   CH045 --> CH131
   CH044 --> CH046
@@ -447,7 +447,7 @@ flowchart TD
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH043["CH-043<br/>Leaderboards"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
-  CH045["CH-045<br/>Achievements engine"]:::ext
+  CH045["CH-045<br/>Badges engine"]:::ext
   CH046["CH-046<br/>Records engine"]:::ext
   CH048["CH-048<br/>Theme tokens, player colors and dark mode"]:::ext
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext

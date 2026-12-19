@@ -234,7 +234,7 @@ export function PlayerPage() {
           <ul className="divide-y rounded-2xl border bg-card">
             {awards.map((award) => (
               <li
-                key={`${award.achievement}|${award.tier ?? 0}|${award.earnedOn}`}
+                key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
                 className="flex items-baseline gap-3 px-4 py-3 text-sm"
               >
                 <span aria-hidden="true">{award.definition.icon}</span>

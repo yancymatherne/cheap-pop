@@ -37,7 +37,7 @@ const NUMERALS: readonly [number, string][] = [
   [1, "I"],
 ];
 
-/** A whole number from 1 up as a roman numeral: a badge tier's rank, 3 reads "III". */
+/** A whole number from 1 up as a roman numeral: a badge's tier, 3 reads "III". */
 export function roman(value: number): string {
   let rest = Math.trunc(value);
   let out = "";

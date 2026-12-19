@@ -1,10 +1,10 @@
-import { Temporal, defineAchievement, type IsoDate, type PlayerId } from "@cheap-pop/core";
+import { Temporal, defineBadge, type IsoDate, type PlayerId } from "@cheap-pop/core";
 
 /** Streak lengths, in days, for each tier. */
 export const ON_FIRE_TIERS: readonly number[] = [7, 30, 100];
 
 /** A streak badge: a result on 7, 30 and 100 days in a row. */
-export const onFire = defineAchievement({
+export const onFire = defineBadge({
   id: "on-fire",
   name: "On Fire",
   icon: "🔥",

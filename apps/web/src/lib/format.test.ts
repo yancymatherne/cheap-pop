@@ -33,7 +33,7 @@ test("percent reads 0% or 100% only for exactly none or all", () => {
   expect(percent(0)).toBe("0%");
 });
 
-test("roman numerals for badge ranks", () => {
+test("roman numerals for badge tiers", () => {
   expect([1, 2, 3, 4, 9, 14, 40, 1994].map(roman)).toEqual([
     "I",
     "II",

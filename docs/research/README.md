@@ -12,7 +12,7 @@ These notes capture the brainstorming and decisions made before any code was wri
 |---|-----|----------------|
 | 01 | [Overview and requirements](01-overview-and-requirements.md) | Goals, users, constraints, non-goals, v1 scope |
 | 02 | [Data pipeline and privacy](02-data-pipeline-and-privacy.md) | WhatsApp export ingestion, raw store, parsing, aliases, anonymous names, publish guardrails |
-| 03 | [Scoring, stats and achievements](03-scoring-stats-achievements.md) | Points tables, head-to-head, Puzzler Rating, leaderboards, title belt, badges, extensibility model |
+| 03 | [Scoring, stats and badges](03-scoring-stats-achievements.md) | Points tables, head-to-head, Puzzler Rating, leaderboards, title belt, badges, extensibility model |
 | 04 | [Architecture and stack](04-architecture-and-stack.md) | Monorepo layout, game folders, plugin registries, Next.js static export, data loading, GitHub Pages + Actions |
 | 05 | [Features and UX](05-features-and-ux.md) | Screens, maps and time zones, year in review, recap image, rivalry, trends, hall of fame, dark mode, wrestling theme |
 | 06 | [Open questions](06-open-questions.md) | Decisions still to make |
@@ -30,7 +30,7 @@ Mockups live in [`../design`](../design/README.md).
 - **Data is separate from the app.** Same branch, separate folders. The app never imports data at build time; it fetches `data/*.json` at runtime through a small data client, so data commits and app commits never mix.
 - **Days never change after the fact.** A day's scores depend only on data up to that day plus fixed rules. Changing an algorithm (versioned) may recompute history; new data never does.
 - **Scoring:** per-game fixed points tables, same-day head-to-head wins, and a passer-rating-style **Puzzler Rating** (max 158.3): solve %, points per result, perfect %, botch % from totals over any span (day, week, season, career). Activity is tracked separately from skill.
-- **One folder per game** holds its parser, points table, metadata, play URL and any game-specific achievements.
+- **One folder per game** holds its parser, points table, metadata, play URL and any game-specific badges.
 - **Stack:** TypeScript everywhere, pnpm workspaces, Next.js static export, shadcn/ui, Recharts as the only chart library, d3-geo for the map, zod for contracts, vitest for tests.
 - **Mobile first**, desktop must also look good. Light/dark mode follows the OS by default.
 - **Colorblind-friendly** (one player is red-green colorblind): color is never the only signal, Okabe–Ito-based player colors, ▲/▼ with blue/orange, and game colors left exactly as the games show them.

@@ -82,7 +82,7 @@ apps/ingest     Local CLI: export → SQLite → data/
 packages/core   Shared types and helpers
 packages/schema zod contracts for facts and published files
 packages/games  One folder per game: parser, points, metadata
-packages/stats  Metrics, leaderboards, achievements, records
+packages/stats  Metrics, leaderboards, badges, records
 data/           Published JSON only, written by ingest
 ```
 

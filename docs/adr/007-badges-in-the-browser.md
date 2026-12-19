@@ -6,7 +6,7 @@
 
 ## Context
 
-Badges (achievements) are derived from the published facts, like every other stat ([ADR-001](001-foundational-decisions.md)). Research/03 asks that new data never revoke a badge or move the day it was earned, and that the same data always give the same days.
+Badges are derived from the published facts, like every other stat ([ADR-001](001-foundational-decisions.md)). Research/03 asks that new data never revoke a badge or move the day it was earned, and that the same data always give the same days.
 
 The first engine guaranteed that by replaying: on every day with data, each badge was evaluated on the facts up to that day, and an award was kept the first time it appeared. On the real data (1,456 results over 88 days) that took 26 ms for one badge and about 380 ms for fifteen, on a laptop, on every render of the player page. Its cost grows with days × results × badges, and the badge list is meant to keep growing.
 
@@ -33,7 +33,7 @@ On the same data this takes 0.75 ms for one badge and about 9 ms for fifteen.
 
 ## Consequences
 
-- A badge must be written chronologically: award on the day a rule is first met, never judge by the latest day or by totals over everything. The `Achievement` doc in core says so, and the shared test catches a badge that does not.
+- A badge must be written chronologically: award on the day a rule is first met, never judge by the latest day or by totals over everything. The `Badge` doc in core says so, and the shared test catches a badge that does not.
 - The guarantee rests on the test's made-up season reaching each badge's rule, so the test also fails for a badge the season never earns: adding a badge can mean extending the season.
 - Rule changes and parser fixes recompute badges, as research/03 intends: a badge can disappear when its rule or a result changes.
 - Moving to ingest later changes where `earnAwards` runs, not how badges are written.

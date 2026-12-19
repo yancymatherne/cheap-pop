@@ -66,7 +66,7 @@ To remove a game, delete its folder and its registry line.
 | `parse(text)`               | Returns every share of this game found in a message, each with its `start` and `end` in the text                                                                                                                |
 | `points`                    | `{ version, of(share) }`: the share's 0 to 100 points, the score out of the best possible (ADR-004), and a version to raise when the mapping changes                                                            |
 | `score`                     | `{ label, max?, of(result) }`: the game's own number (GeoSports' 0 to 1,000, a Wordle's guesses). The game's page ranks and averages on it, in the direction of `better`; points are for comparing across games |
-| `achievements`              | Optional badges that only make sense for this game                                                                                                                                                              |
+| `badges`                    | Optional badges that only make sense for this game                                                                                                                                                              |
 
 Points are the score out of the best possible (ADR-004), with `outOf(value, best)` from `src/points.ts`: GeoSports' score out of 1,000, a Wordle's guesses left out of 6. No curve: if the group is bad at a game, its points are low. A botch is the same for every game, a fail or under 40 points (`isBotch`), worked out from a result's points where it is needed, so a game does not declare one. Changing a game's rule means raising `version`, which is published as the game's `pointsVersion`.
 

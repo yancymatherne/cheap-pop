@@ -1,5 +1,5 @@
 /**
- * Definitions for the things computed from {@link Facts}: metrics, achievements,
+ * Definitions for the things computed from {@link Facts}: metrics, badges,
  * records and stories.
  *
  * They live here, not in `@cheap-pop/stats`, so a game can contribute its own (a
@@ -32,31 +32,31 @@ export interface Metric {
   compute(facts: Facts, scope: Scope): number | null;
 }
 
-/** One player earning an achievement. */
+/** One player earning a badge. */
 export interface Award {
   player: PlayerId;
   /** The puzzle date it was earned on. Awards replay in date order, so this never changes. */
   earnedOn: IsoDate;
-  /** The level reached, for tiered achievements. */
+  /** The tier reached, for a tiered badge. */
   tier?: number;
   /** A short generated note such as "12-day streak". Never chat text. */
   detail?: string;
 }
 
 /** A badge. */
-export interface Achievement {
+export interface Badge {
   id: string;
   name: string;
   /** An emoji shown with the badge. */
   icon: string;
-  /** `once` is earned a single time, `perPeriod` once per period, `tiered` at rising levels. */
+  /** `once` is earned a single time, `perPeriod` once per period, `tiered` once per tier, at rising thresholds. */
   kind: "once" | "perPeriod" | "tiered";
   /**
    * The awards earned in `facts`. Each is dated by the data up to that date only: run on
    * the facts up to any earlier day, it must give the same awards with the same days. So
    * walk the results in date order and award at the day a rule is first met; never judge
    * by the latest day or by totals over everything. Earlier awards may repeat; the engine
-   * keeps the first. Every registered achievement is tested for this (ADR-007).
+   * keeps the first. Every registered badge is tested for this (ADR-007).
    */
   evaluate(facts: Facts): Award[];
 }
@@ -134,12 +134,12 @@ export function defineMetric(def: Metric): Metric {
 }
 
 /**
- * Declares an achievement. Returns it unchanged, after checking its ID.
+ * Declares a badge. Returns it unchanged, after checking its ID.
  *
  * @throws If the ID is not valid (see {@link isValidId}).
  */
-export function defineAchievement(def: Achievement): Achievement {
-  return checked("achievement", def);
+export function defineBadge(def: Badge): Badge {
+  return checked("badge", def);
 }
 
 /**

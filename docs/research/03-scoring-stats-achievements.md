@@ -1,4 +1,4 @@
-# 03 — Scoring, stats and achievements
+# 03 — Scoring, stats and badges
 
 ## The stability rule
 
@@ -68,7 +68,7 @@ One championship passed around like real wrestling.
 - Tracks reigns, defenses, title changes, longest reign, most reigns, and who never held it.
 - A belt icon next to the champ's name everywhere.
 
-## Achievements (badges)
+## Badges
 
 Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** (7/30/100-day streak).
 
@@ -117,7 +117,7 @@ interface Metric {      // leaderboards, profile stats, records
   id: string; label: string; better: "higher" | "lower"; minGames?: number;
   compute(facts: Facts, scope: Scope): number | null; // scope = player/game/date range
 }
-interface Achievement { // badges
+interface Badge {       // badges, earned as awards
   id: string; name: string; icon: string; kind: "once" | "perPeriod" | "tiered";
   evaluate(facts: Facts): Award[];                     // { player, earnedOn, detail }
 }
@@ -133,13 +133,13 @@ interface Story {       // year-in-review cards
 
 - **Leaderboards** = every metric × every period, no extra code.
 - **Records** often fall out of metrics ("best value ever").
-- **Achievements** use shared helpers (`streaks()`, `firstPostOfDay()`, `countWhere()`); most definitions are a few lines.
+- **Badges** use shared helpers (`streaks()`, `firstPostOfDay()`, `countWhere()`); most definitions are a few lines.
 - **Stories** return an interest score (how rare is this compared to the group). Each player sees their top 5–6 cards, so new story ideas compete for a slot.
 - **Awards replay chronologically**, so `earnedOn` is deterministic and new data never revokes an old badge.
 
 ### Where definitions live
 
-- **Generic** metrics/achievements/records/stories: `packages/stats/src/<kind>/<id>.ts`.
+- **Generic** metrics/badges/records/stories: `packages/stats/src/<kind>/<id>.ts`.
 - **Game-specific** ones (Wordle in 1, Queen Bee, purple-first in Connections): inside the game's folder.
 - Types, `define*` helpers and shared helpers live in `packages/core` so `games` and `stats` don't depend on each other.
 

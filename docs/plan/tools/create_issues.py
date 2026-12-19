@@ -24,7 +24,7 @@ LABELS = {
     'area:core': ('5319e7', 'Shared types and contracts'),
     'area:ingest': ('5319e7', 'Export reading, local store, publish flow'),
     'area:games': ('5319e7', 'Game definitions and parsers'),
-    'area:stats': ('5319e7', 'Scoring, ratings, leaderboards, achievements'),
+    'area:stats': ('5319e7', 'Scoring, ratings, leaderboards, badges'),
     'area:web': ('5319e7', 'The static site'),
     'area:docs': ('5319e7', 'Documentation'),
     'type:epic': ('0e8a16', 'Parent issue for a milestone'),
