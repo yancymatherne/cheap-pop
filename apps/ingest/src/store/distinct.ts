@@ -9,7 +9,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { compareText } from "../compare";
+import { compareText } from "@cheap-pop/core";
 import type { StoredMessage } from "./store";
 
 /** What WhatsApp adds to the end of an edited message. */

@@ -7,10 +7,9 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { dayOf } from "@cheap-pop/core";
+import { compareText, dayOf } from "@cheap-pop/core";
 import { games as registered, normalizeText, type GameDef } from "@cheap-pop/games";
 import { PATTERN_RULES, nameRule } from "../leak/patterns";
-import { compareText } from "../compare";
 import { findShares } from "./shares";
 
 /** What the report needs from a message. */

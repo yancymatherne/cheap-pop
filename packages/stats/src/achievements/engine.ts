@@ -10,7 +10,7 @@
  * @see docs/adr/007-badges-in-the-browser.md
  * @see docs/research/03-scoring-stats-achievements.md
  */
-import type { Achievement, Award, Facts } from "@cheap-pop/core";
+import { compareText, type Achievement, type Award, type Facts } from "@cheap-pop/core";
 
 /** An award, with the achievement it is for. */
 export interface EarnedAward extends Award {
@@ -26,8 +26,6 @@ function awardKey(achievement: Achievement, award: Award): string {
   }[achievement.kind];
   return `${achievement.id}|${award.player}${per}`;
 }
-
-const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
  * Every award earned in `facts`, in the order earned.
@@ -51,9 +49,9 @@ export function earnAwards(facts: Facts, achievements: readonly Achievement[]): 
   }
   return [...earliest.values()].toSorted(
     (a, b) =>
-      compare(a.earnedOn, b.earnedOn) ||
-      compare(a.achievement, b.achievement) ||
-      compare(a.player, b.player) ||
+      compareText(a.earnedOn, b.earnedOn) ||
+      compareText(a.achievement, b.achievement) ||
+      compareText(a.player, b.player) ||
       (a.tier ?? 0) - (b.tier ?? 0),
   );
 }

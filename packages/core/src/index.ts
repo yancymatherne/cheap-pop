@@ -22,6 +22,7 @@ export type {
   Scope,
   Story,
 } from "./plugins";
+export { compareText } from "./compare";
 export { count } from "./count";
 export { Temporal, dayOf } from "./dates";
 export { PLAYER_PALETTE, playerShades, type PlayerShades } from "./palette";

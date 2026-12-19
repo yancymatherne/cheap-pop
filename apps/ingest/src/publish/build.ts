@@ -11,9 +11,10 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  compareText,
+  dayOf,
   PLAYER_PALETTE,
   Temporal,
-  dayOf,
   type ChatDay,
   type Player,
   type Result,
@@ -33,7 +34,6 @@ import {
   type GameResultsFile,
 } from "@cheap-pop/schema";
 import type { AliasPlayer, Aliases } from "../aliases/aliases";
-import { compareText } from "../compare";
 import { initialsOf } from "../aliases/names";
 import type { ParseRun } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
