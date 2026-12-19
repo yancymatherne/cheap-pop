@@ -26,3 +26,9 @@ test("percent is whole", () => {
   expect(percent(0.875)).toBe("88%");
   expect(percent(1)).toBe("100%");
 });
+
+test("percent reads 0% or 100% only for exactly none or all", () => {
+  expect(percent(0.996)).toBe("99%");
+  expect(percent(0.004)).toBe("1%");
+  expect(percent(0)).toBe("0%");
+});

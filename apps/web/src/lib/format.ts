@@ -11,9 +11,15 @@ export const oneDecimal = (value: number) =>
 export const atMostOneDecimal = (value: number) =>
   value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
-/** A share as a whole percent: 0.875 reads "88%". */
+/**
+ * A share as a whole percent: 0.875 reads "88%". Only exactly none or all reads "0%" or
+ * "100%": 0.996 reads "99%", so a solve rate with fails never shows as 100%.
+ */
 export const percent = (share: number) =>
-  share.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 0 });
+  (share > 0 && share < 1 ? Math.min(Math.max(share, 0.01), 0.99) : share).toLocaleString("en-US", {
+    style: "percent",
+    maximumFractionDigits: 0,
+  });
 
 /** A formatter that reads a missing value as "–". */
 export const orDash =

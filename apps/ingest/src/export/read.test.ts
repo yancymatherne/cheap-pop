@@ -153,6 +153,22 @@ describe("other layouts stop the import", () => {
     expect(() => readExport(fixture("android-mixed-layout.txt"), LA)).toThrow(/^Line 6 /);
   });
 
+  test.each([
+    ["an iPhone line", "[05/12/2026, 09:14:32] Mel: hi"],
+    ["a 24-hour clock", "12/5/26, 09:14 - Mel: hi"],
+    ["a dash between date and time", "12/5/26 - 9:15 AM - Mel: hi"],
+  ])("%s on a later line", (_what, line) => {
+    expect(() => readExport(`12/5/26, 9:14 AM - Dave: hi\n${line}`, UTC)).toThrow(/^Line 2 /);
+  });
+
+  test.each(["12/25/26 party?", "3-4-5 triangle", "1.2.3 is out", "2026-12-07 10:00 standup"])(
+    "not chat text that starts with numbers: %s",
+    (line) => {
+      const read = readExport(`12/5/26, 9:14 AM - Dave: hi\n${line}`, UTC);
+      expect(read.messages[0]?.text).toBe(`hi\n${line}`);
+    },
+  );
+
   test("a timestamp that is not a real date or time", () => {
     expect(() => readExport("13/5/26, 9:14 AM - Dave: hi", UTC)).toThrow(
       "not a real date and time",

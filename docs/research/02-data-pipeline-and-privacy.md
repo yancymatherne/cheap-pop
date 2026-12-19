@@ -35,10 +35,10 @@
 
 - Messages are **only ever added**. A message missing from a newer export is never deleted.
 - Full, partial and overlapping exports all merge the same way, so the broken-phone case needs no special handling.
-- **Dedupe key:** `ts_utc` (minute) + resolved player + normalized text. Using the resolved player, not the raw display name, survives contacts saved differently on a new phone. The store itself keys on the raw sender, since aliases change after an import; the build dedupes on the resolved player (`store/distinct.ts`).
+- **Dedupe key:** `ts_utc` (minute) + resolved player + kind + text (as the reader cleaned it, with the edited marker removed). Using the resolved player, not the raw display name, survives contacts saved differently on a new phone. The store itself keys on the raw sender, since aliases change after an import; the build dedupes on the resolved player (`store/distinct.ts`).
 - **Repeats within a minute:** identical messages from the same player in the same minute are counted, and a re-import keeps `max(stored, seen)`. No double counting, no lost real repeats.
-- **Edits:** the edited marker is stripped before comparing; the newest text wins: an unedited message is dropped when a later import has an edited one from the same player in the same minute, since that export would still hold the original otherwise.
-- **Date format is detected per export file**, since a new phone's language/region settings may differ.
+- **Edits:** the edited marker is stripped before comparing; the newest text wins: an unedited message is dropped when a later import has an edited one from the same player in the same minute, since that export would still hold the original otherwise. This assumes exports are imported oldest first.
+- **One layout is read:** US-English Android, `12/7/26, 6:05 PM - Sender: text`. Ingest stops at a line in any other layout (a new phone's language or region, an iPhone) rather than misread it; supporting one means another line pattern in the reader.
 - Losing the store (laptop failure) is accepted risk: published `data/` still holds every parsed result, so only the ability to re-parse old raw text is lost.
 - Everything is **re-parsed from scratch on every run**. Cheap at this scale, and it means a new or fixed parser automatically backfills all history.
 - The phone's chat history is the ultimate backup; the store can always be rebuilt from a fresh export.
