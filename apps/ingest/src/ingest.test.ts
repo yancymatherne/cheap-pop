@@ -3,8 +3,9 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineGame, games, getGame } from "@cheap-pop/games";
-import { chatStatsFileSchema } from "@cheap-pop/schema";
+import { chatStatsFileSchema, gameResultsFileSchema } from "@cheap-pop/schema";
 import { describe, expect, test } from "vitest";
+import { loadAliases } from "./aliases/aliases";
 import { ingest, type IngestOptions } from "./ingest";
 
 const EXPORT = join(import.meta.dirname, "fixtures", "exports", "android-us.txt");
@@ -93,6 +94,24 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(after.filter((day) => day.date === "2026-12-15")).toMatchObject([
       { messages: 1, media: 0 },
     ]);
+  });
+
+  test("a repost and a correction keep the first post, and a forwarded result is nobody's", async () => {
+    const { root, home, options } = setup();
+    const reposts = join(import.meta.dirname, "fixtures", "exports", "android-reposts.txt");
+
+    await ingest(options({ dryRun: true, exportFile: reposts }));
+
+    const aliases = loadAliases(join(home, "aliases.yaml"));
+    const file = readFileSync(join(root, "data", "game-results-2026.json"), "utf8");
+    const { results } = gameResultsFileSchema.parse(JSON.parse(file));
+    const raw = new Map(results.map((result) => [result.player, result.raw]));
+    expect(raw).toEqual(
+      new Map([
+        [aliases.resolve("Dave"), "693 / 1,000"],
+        [aliases.resolve("Priya"), "512 / 1,000"],
+      ]),
+    );
   });
 
   test("counts results as new against what is committed, not an earlier dry run", async () => {

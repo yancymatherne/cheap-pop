@@ -11,6 +11,7 @@ Share formats for the games the group plays, with real samples (December 2026) t
 - **Accept high-contrast emoji sets** where a game offers them.
 - **Extra lines are common:** page titles (`Tightrope, a daily trivia game | Britannica`), URLs, taglines (`I couldn't solve it. Can you?`). Detect on a few strong anchors, not the whole layout.
 - **One message can contain several shares and commentary** (see [02](02-data-pipeline-and-privacy.md)). Each parser stops where its share format ends, so a line typed directly under a grid is not part of the share. Fixtures should include shares wrapped in commentary.
+- **One result per player per puzzle: the first post wins.** A repost of the same share and a correction (a second share of the puzzle with a different score) are both ignored. A forwarded result ("Mel got 3/6") has no share header, so no parser reads it, and it is never credited to the sender or to the player it names. An Android export does not mark forwarded messages, so a whole share copied from someone else would count as the sender's; the chat has never done this. As of December 2026 the export holds three reposts, all identical and within a minute, and no corrections or forwards. Revisit if that changes.
 
 ## Families
 
