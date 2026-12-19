@@ -21,6 +21,35 @@ export const percent = (share: number) =>
     maximumFractionDigits: 0,
   });
 
+const NUMERALS: readonly [number, string][] = [
+  [1000, "M"],
+  [900, "CM"],
+  [500, "D"],
+  [400, "CD"],
+  [100, "C"],
+  [90, "XC"],
+  [50, "L"],
+  [40, "XL"],
+  [10, "X"],
+  [9, "IX"],
+  [5, "V"],
+  [4, "IV"],
+  [1, "I"],
+];
+
+/** A whole number from 1 up as a roman numeral: a badge tier's rank, 3 reads "III". */
+export function roman(value: number): string {
+  let rest = Math.trunc(value);
+  let out = "";
+  for (const [size, numeral] of NUMERALS) {
+    while (rest >= size) {
+      out += numeral;
+      rest -= size;
+    }
+  }
+  return out;
+}
+
 /** A formatter that reads a missing value as "–". */
 export const orDash =
   (format: (value: number) => string) =>
