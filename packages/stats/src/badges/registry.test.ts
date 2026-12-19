@@ -3,9 +3,10 @@
  * The engine evaluates each badge once over everything (ADR-007), so this test, not
  * the engine, is what holds every registered badge to the rule.
  */
-import { Temporal, defineBadge, type Badge, type Facts, type Result } from "@cheap-pop/core";
+import { defineBadge, type Badge, type Facts, type Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import { earnAwards, type EarnedAward } from "../awards";
+import { season } from "../fixtures/season";
 import { badges } from "./index";
 
 /** An award as one comparable string. */
@@ -29,41 +30,6 @@ function revokedAwards(facts: Facts, badge: Badge): EarnedAward[] {
     };
     return earnAwards(known, [badge]).filter((award) => !full.has(key(award)));
   });
-}
-
-const GAMES = ["geosports", "maptap", "connections"];
-const PLAYERS = ["p_ann", "p_ben", "p_cat", "p_dan"];
-
-/**
- * A made-up season of 120 days: Ann plays every day, the others skip days in patterns, and
- * points, solves and perfects vary, so streaks, wins and tiers all come up.
- */
-function season(): Facts {
-  const results: Result[] = [];
-  for (let n = 0; n < 120; n++) {
-    const date = Temporal.PlainDate.from("2026-09-01").add({ days: n }).toString();
-    for (const [p, player] of PLAYERS.entries()) {
-      if (p > 0 && (n * 7 + p * 13) % (4 + p) === 0) continue;
-      for (const [g, game] of GAMES.entries()) {
-        if ((n + p + g) % 3 === 0 && g > 0) continue;
-        const points = (n * 37 + p * 53 + g * 11) % 101;
-        results.push({
-          date,
-          game,
-          puzzle: date,
-          player,
-          raw: `${points}`,
-          points,
-          solved: points > 10,
-          perfect: points === 100,
-        });
-      }
-    }
-  }
-  const chatDays = results
-    .filter((result) => result.game === "geosports")
-    .map((result) => ({ date: result.date, player: result.player, messages: 2, media: 1 }));
-  return { results, chatDays, context: { players: [], games: [] } };
 }
 
 describe("every registered badge", () => {

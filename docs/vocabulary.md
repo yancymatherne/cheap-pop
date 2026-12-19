@@ -19,7 +19,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
-- **Head-to-head:** won, lost and tied against one other player on the same puzzles.
+- **Head-to-head:** won, lost and tied against one other player on the same puzzles; one pair's tally is a **matchup**.
 - **Streak:** consecutive puzzle dates with a result.
 
 ## Badges
@@ -28,6 +28,14 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Award:** one player earning one badge, on the day it was earned (`earnedOn`).
 - **Kind:** how often a badge can be earned: `once`, `perPeriod` (once per period) or `tiered`.
 - **Tier:** a tiered badge's level, shown as a roman numeral ("On Fire II"). Not "rank" or "level".
+
+## Records
+
+- **Record:** the best value ever for one thing (Longest daily streak), defined once. A won–lost–tied tally is a head-to-head, not a record.
+- **Entry:** a value a player reached on a date that could set a record.
+- **Holder:** the player whose entry is the record now. Beating your own record raises it.
+- **Broken:** a record beaten by another player; the one it was taken from is the **previous holder**.
+- **Hall of fame:** the page of records.
 
 ## Screens and theme
 

@@ -7,8 +7,8 @@
  */
 import type { PlayerId, Result } from "@cheap-pop/core";
 
-/** One pair's record over every puzzle both played, from `player`'s side. */
-export interface PairRecord {
+/** A matchup: one pair's wins, losses and ties over every puzzle both played, from `player`'s side. */
+export interface Matchup {
   player: PlayerId;
   opponent: PlayerId;
   wins: number;
@@ -19,13 +19,13 @@ export interface PairRecord {
 type Scored = Pick<Result, "game" | "puzzle" | "player" | "points">;
 
 /**
- * Each pair's wins, losses and ties, from both sides: one record for each player against
- * each opponent, so a player's records are the ones where they are `player`. A puzzle only
+ * Each pair's wins, losses and ties, from both sides: one matchup for each player against
+ * each opponent, so a player's matchups are the ones where they are `player`. A puzzle only
  * one player played makes no matchup.
  */
-export function headToHead(results: readonly Scored[]): PairRecord[] {
+export function headToHead(results: readonly Scored[]): Matchup[] {
   const byPuzzle = Map.groupBy(results, (result) => `${result.game}|${result.puzzle}`);
-  const pairs = new Map<string, PairRecord>();
+  const pairs = new Map<string, Matchup>();
 
   for (const played of byPuzzle.values()) {
     const sorted = played.toSorted((a, b) => a.player.localeCompare(b.player));

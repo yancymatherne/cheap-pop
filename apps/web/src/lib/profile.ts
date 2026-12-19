@@ -14,7 +14,7 @@ import {
   periodKey,
   previousPeriod,
   puzzlerRating,
-  type PairRecord,
+  type Matchup,
   type PuzzlerRating,
 } from "@cheap-pop/stats";
 import { gameScale, leaderboard } from "./leaderboard";
@@ -79,8 +79,8 @@ export function ratingTrend(
   });
 }
 
-/** The player's head-to-head records, from their side, most played first. */
-export const rivals = (results: readonly Result[], player: PlayerId): PairRecord[] =>
+/** The player's matchups, from their side, most played first. */
+export const rivals = (results: readonly Result[], player: PlayerId): Matchup[] =>
   headToHead(results)
     .filter((pair) => pair.player === player)
     .toSorted(

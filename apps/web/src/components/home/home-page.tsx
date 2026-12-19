@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import { Temporal } from "@cheap-pop/core";
+import Link from "next/link";
 import {
   headToHead,
   inPeriod,
@@ -9,7 +10,7 @@ import {
   periodKey,
   periodLabel,
   previousPeriod,
-  type PairRecord,
+  type Matchup,
   type Period,
 } from "@cheap-pop/stats";
 import { Button } from "@/components/ui/button";
@@ -27,10 +28,10 @@ import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
 
-const played = (pair: PairRecord) => pair.wins + pair.losses + pair.ties;
+const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
 /** One side of each pair: whoever leads it, or on an even record the first by ID. */
-const leading = (pair: PairRecord) =>
+const leading = (pair: Matchup) =>
   pair.wins > pair.losses || (pair.wins === pair.losses && pair.player < pair.opponent);
 
 /** When ingest last published, in the visitor's own time: "Tue, Dec 8, 8:02 AM PST". */
@@ -243,6 +244,14 @@ export function HomePage() {
           </table>
         )}
       </Section>
+
+      <Link
+        href="/hall-of-fame"
+        className="flex items-center justify-between rounded-2xl border bg-card px-4 py-3 text-sm font-medium hover:bg-muted/50"
+      >
+        Hall of fame
+        <span className="text-muted-foreground">All-time records →</span>
+      </Link>
     </Shell>
   );
 }
