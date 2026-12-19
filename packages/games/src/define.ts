@@ -4,7 +4,7 @@
  * Each game lives in its own folder and default-exports one definition from its
  * `index.ts`. See the package README for the layout and how to add a game.
  */
-import { type Achievement, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
+import { type Badge, type GameId, type ResultMeta, type Round } from "@cheap-pop/core";
 import { isIsoDate, type PuzzleIdentity, type PuzzleRef } from "./puzzle";
 
 /**
@@ -108,8 +108,8 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   score: ScoreRule<Meta>;
   /** How its page breaks results down by round. Games without rounds leave it out. */
   rounds?: RoundsView;
-  /** Badges that only make sense for this game. None yet: the first arrive with CH-083. */
-  achievements?: Achievement[];
+  /** Badges that only make sense for this game. None yet: the first arrive with #224. */
+  badges?: Badge[];
 }
 
 /**

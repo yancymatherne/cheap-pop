@@ -78,5 +78,5 @@ When anyone posted is never shown on the site or in GitHub. These are a local sc
 
 - **Name:** Cheap Pop (`cheap-pop`). In wrestling, a cheap pop is an easy crowd reaction; posting your score is fishing for one.
 - Tagline candidates: "Daily puzzle scores, for the cheap pop." / "Every 3/6 deserves a crowd." / "Post your score. Get your pop."
-- In-app vocabulary: **the belt** (championship), **promos** (latest results feed), **the card** (today's games), **Falls Count Anywhere** (new-game badge and the unknown-score report).
+- In-app vocabulary: see [`docs/vocabulary.md`](../vocabulary.md).
 - Names considered: Brag Board (placeholder), Bragdle, Leaderbored, Streakhouse, Gridiron, Gloat, Dailies, Kayfabe, Heel Turn, Three Count, Main Event, Sore Winners, Petty Stats.

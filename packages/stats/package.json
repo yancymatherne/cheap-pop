@@ -2,7 +2,7 @@
   "name": "@cheap-pop/stats",
   "version": "0.0.0",
   "private": true,
-  "description": "Metrics, leaderboards, achievements, records and stories.",
+  "description": "Metrics, leaderboards, badges, records and stories.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"

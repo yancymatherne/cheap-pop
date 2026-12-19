@@ -8,9 +8,8 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { Temporal, dayOf, type GameId, type IsoDate } from "@cheap-pop/core";
+import { compareText, dayOf, Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
 import { games, resolvePuzzle, type GameDef, type Share } from "@cheap-pop/games";
-import { compareText } from "../compare";
 import type { StoredMessage } from "../store/store";
 import { findShares } from "./shares";
 

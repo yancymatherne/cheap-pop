@@ -9,4 +9,7 @@ export { BEST_RATING, MOST_PER_PART, puzzlerRating, RATING_VERSION } from "./rat
 export type { PuzzlerRating, RatingComponents, RatingInputs } from "./rating";
 export { WEEKDAYS, inPeriod, latestDate, periodKey, periodLabel, previousPeriod } from "./periods";
 export type { Period } from "./periods";
-export { ranks } from "./rank";
+export { placesOf } from "./places";
+export { earnAwards } from "./awards";
+export type { EarnedAward } from "./awards";
+export { badges, ON_FIRE_TIERS } from "./badges";

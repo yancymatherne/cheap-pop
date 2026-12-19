@@ -1,8 +1,8 @@
 /**
  * Running every registered game over a message.
  */
+import { compareText } from "@cheap-pop/core";
 import { games, isBotch, normalizeText, type GameDef, type Share } from "@cheap-pop/games";
-import { compareText } from "../compare";
 
 /** One share found in a message, with the game that read it and how it scores. */
 export interface FoundShare {

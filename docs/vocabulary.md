@@ -1,0 +1,37 @@
+# Vocabulary
+
+One word per idea, the same in code, docs, issues and on the site. Add a word here before using a new one, and rename when two words have crept in for one idea.
+
+## From the chat
+
+- **Sender:** a name or number exactly as an export shows it. Private; never published.
+- **Player:** a person, with a permanent random ID. One player can have several senders.
+- **Name** (nickname): what the site shows for a player, a random stand-in such as "Salty Jackal" until renamed in `aliases.yaml`.
+- **Share:** a game's result as pasted in the chat, read by the game's parser.
+- **Chat day:** a player's messages and media on one day, with shares left out.
+
+## Scoring
+
+- **Result:** one player's play of one puzzle, as published. One per player per puzzle; the first share wins.
+- **Puzzle** and **puzzle date:** a game's daily puzzle and the day it belongs to. A result counts on its puzzle date, whenever it was posted.
+- **Score:** a result in the game's own terms (`693 / 1,000`, `3/6`, a time). A game's page ranks by score.
+- **Points:** a result as 0–100, its score out of the best possible. Everything across games uses points.
+- **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
+- **Puzzler Rating** (the rating): one number per player for a period, from four parts.
+- **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
+- **Head-to-head:** won, lost and tied against one other player on the same puzzles.
+- **Streak:** consecutive puzzle dates with a result.
+
+## Badges
+
+- **Badge:** something a player can earn, defined once (On Fire, Battle Royal). Not "achievement".
+- **Award:** one player earning one badge, on the day it was earned (`earnedOn`).
+- **Kind:** how often a badge can be earned: `once`, `perPeriod` (once per period) or `tiered`.
+- **Tier:** a tiered badge's level, shown as a roman numeral ("On Fire II"). Not "rank" or "level".
+
+## Screens and theme
+
+- **The card:** today's games and who has played each.
+- **The belt:** the championship, won and defended head-to-head; its holder is the **champion**, a run holding it a **reign**.
+- **Latest results:** the newest results, on Home. Earlier notes called it "promos"; the site does not.
+- **Falls Count Anywhere:** the unknown-score report (`pnpm unknown-scores`), and a planned new-game badge.

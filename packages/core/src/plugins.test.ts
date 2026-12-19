@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
-  defineAchievement,
+  defineBadge,
   defineMetric,
   defineRecord,
   defineStory,
@@ -36,8 +36,8 @@ describe("define helpers", () => {
     expect(def.compute(facts, {})).toBe(0);
   });
 
-  test("defineAchievement returns the same definition", () => {
-    const def = defineAchievement({
+  test("defineBadge returns the same definition", () => {
+    const def = defineBadge({
       id: "false-finish",
       name: "False Finish",
       icon: "😅",
@@ -77,9 +77,9 @@ describe("define helpers", () => {
       () => defineMetric({ id: "Games Played", label: "", better: "higher", compute: () => null }),
     ],
     [
-      "achievement",
+      "badge",
       () =>
-        defineAchievement({
+        defineBadge({
           id: "false_finish",
           name: "",
           icon: "",

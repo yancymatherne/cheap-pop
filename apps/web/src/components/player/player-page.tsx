@@ -12,6 +12,7 @@ import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
+import { playerAwards } from "@/lib/awards";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
@@ -30,8 +31,8 @@ const TO_PLAYERS = { href: "/players", label: "Players" };
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
  * swapped in the address bar for the current one. The profile (research/05, the Player mockup):
- * this week's tiles and rating parts, the rating trend, average points per day, head-to-head and
- * best games.
+ * this week's tiles and rating parts, the rating trend, average points per day, head-to-head,
+ * best games and badges.
  */
 export function PlayerPage() {
   const slug = useSearchParams().get("p") ?? "";
@@ -73,6 +74,7 @@ export function PlayerPage() {
   const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const records = rivals(results, player.id);
+  const awards = playerAwards(results, manifest, player.id);
 
   return (
     <Shell back={TO_PLAYERS}>
@@ -217,6 +219,32 @@ export function PlayerPage() {
                     avg {Math.round(game.averagePoints)} points · #{game.place} of {game.of}
                   </span>
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {awards.length > 0 && (
+        <Section
+          id="badges-heading"
+          title="Badges"
+          about="Newest first, with the day each was earned."
+        >
+          <ul className="divide-y rounded-2xl border bg-card">
+            {awards.map((award) => (
+              <li
+                key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
+                className="flex items-baseline gap-3 px-4 py-3 text-sm"
+              >
+                <span aria-hidden="true">{award.definition.icon}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="font-medium">{award.title}</span>
+                  {award.detail && <span className="text-muted-foreground"> · {award.detail}</span>}
+                </span>
+                <span className="text-muted-foreground tabular-nums">
+                  {formatDay(award.earnedOn)}
+                </span>
               </li>
             ))}
           </ul>

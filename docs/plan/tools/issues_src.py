@@ -6,7 +6,7 @@ MILESTONES = [
     ("M3", "Scoring and stats engine", "Points that compare across games, head-to-head, core metrics, the Puzzler Rating and leaderboards, each shown on a growing Overall page."),
     ("M4", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
     ("M5", "Ingest done properly", "The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats."),
-    ("M6", "Fun features", "The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk."),
+    ("M6", "Fun features", "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk."),
     ("M7", "Year in review and later", "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."),
 ]
 
@@ -371,11 +371,15 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
-issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
-      "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
+      "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
       ["CH-044"], ["score", "arch"])
+issue("CH-131", "Years in short dates", "M6", ["area:web", "type:feature"],
+      "Every short date reads like `Oct 9`, with no year (`formatDay` in `lib/games.ts` and about 20 places in nine components: badges, \"since\", hardest days, the Card, chart axes, the heatmap). The data crosses into 2027 on Jan 1, and then `Sep 16` is ambiguous. Rule, agreed with the owner: a date shows its year once it is a year or more before the newest date in the data (the reference \"this week\" already uses), so recent dates stay short and a month and day within the last year can only mean one date. A chart axis that crosses Jan 1 marks the year at the boundary, whatever the rule. One formatter for the rule, used everywhere a short date is shown.",
+      ["Check: `pnpm dev` with the data's newest date moved past a year after the first result (a test fixture or a local data copy) shows the year on old dates and none on recent ones, and a chart crossing Jan 1 marks the year", "Every short date on the site goes through one formatter (test)"],
+      ["CH-045"], ["ux"])
 issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"],
@@ -400,9 +404,13 @@ issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web"
       ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
-      "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
+      "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
       ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
+issue("CH-132", "Compute awards at ingest", "M6", ["area:ingest", "area:stats", "type:feature"],
+      "ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's \"derived stats are computed in the browser\" for awards.",
+      ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the badges engine", "ADR written"],
+      ["CH-075"], ["score", "arch"])
 issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
       "Badge strip on Home, badges on profiles, badge detail with how it was earned.",
       ["Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned", "Matches mockups", "Icons never rely on color alone"],
@@ -418,7 +426,7 @@ issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
       "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards", "Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
       "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Check: `pnpm dev` with a player on a streak of 7+ days shows the banner counting down to that game's reset", "Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-052"], ["ux"])
-issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature"],
+issue("CH-083", "Game-specific badges", "M6", ["area:games", "type:feature"],
       "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.",
       ["Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data", "Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 

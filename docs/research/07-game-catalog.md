@@ -132,9 +132,9 @@ Puzzle #1275
 - **No score in the share.** Derived from the grid: each row is a guess; a single-colour row is a group found, a mixed row is a mistake, and the fourth mistake ends the game, so a share has 4 to 7 rows. The grid ends at the first line that is not a row (often another game's grid after a blank line).
   - `solved` = four groups found. `attempts` = rows. `meta.mistakes` = mixed rows, 4 for a fail. `rounds[].tier` = each row as shared.
   - `perfect` = solved with 0 mistakes.
-  - `meta.groupOrder` = colours of the groups found, in order, as words (`purple`, `yellow`, `blue`, `green` in the example: **purple first**, a classic flex and an achievement candidate).
+  - `meta.groupOrder` = colours of the groups found, in order, as words (`purple`, `yellow`, `blue`, `green` in the example: **purple first**, a classic flex and a badge candidate).
 - **Score:** mistakes, lower is better. A fail counts as its 4 mistakes, so it stays in the average.
-- **Points:** correct guesses out of guesses: 0 mistakes → 100, 1 → 80, 2 → 67, 3 → 57; a fail scores the groups it found, 2 of 6 guesses → 33. Average 83. **Perfect:** four groups with no mistake. **Botch:** a fail (11 of 159). No purple-first bonus yet: that belongs with achievements.
+- **Points:** correct guesses out of guesses: 0 mistakes → 100, 1 → 80, 2 → 67, 3 → 57; a fail scores the groups it found, 2 of 6 guesses → 33. Average 83. **Perfect:** four groups with no mistake. **Botch:** a fail (11 of 159). No purple-first bonus yet: that belongs with badges.
 - **In the chat (Sep–Dec 2026):** 159 shares, all in the standard colours (no high-contrast). 87 perfect, 24 with 1 mistake, 23 with 2, 14 with 3, 11 failed; 13 found purple first.
 
 ### Tightrope (Britannica)

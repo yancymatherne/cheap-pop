@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 16 |
+| M6 · Fun features | 18 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1304,26 +1304,26 @@ From the M1 and M2 reviews. `--dry-run` wrote to the store and `aliases.yaml`, s
 
 ## M6 · Fun features
 
-The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk.
+The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk.
 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
-The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
+The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
 
-### CH-045 — Achievements engine
+### CH-045 — Badges engine
 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-044 (Core metrics)
-**Blocks:** CH-073, CH-075, CH-083, CH-085
+**Blocks:** CH-131, CH-073, CH-075, CH-083, CH-085
 
-Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).
+Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).
 
 **Done when:**
 - [ ] Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days
@@ -1331,6 +1331,20 @@ Chronological replay producing deterministic `earnedOn`; once, per-period and ti
 - [ ] Tiered thresholds supported
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-131 — Years in short dates
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-045 (Badges engine)
+
+Every short date reads like `Oct 9`, with no year (`formatDay` in `lib/games.ts` and about 20 places in nine components: badges, "since", hardest days, the Card, chart axes, the heatmap). The data crosses into 2027 on Jan 1, and then `Sep 16` is ambiguous. Rule, agreed with the owner: a date shows its year once it is a year or more before the newest date in the data (the reference "this week" already uses), so recent dates stay short and a month and day within the last year can only mean one date. A chart axis that crosses Jan 1 marks the year at the boundary, whatever the rule. One formatter for the rule, used everywhere a short date is shown.
+
+**Done when:**
+- [ ] Check: `pnpm dev` with the data's newest date moved past a year after the first result (a test fixture or a local data copy) shows the year on old dates and none on recent ones, and a chart crossing Jan 1 marks the year
+- [ ] Every short date on the site goes through one formatter (test)
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-046 — Records engine
 
@@ -1379,7 +1393,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Achievements engine)
+**Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
 **Blocks:** CH-117, CH-074
 
 Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).
@@ -1427,10 +1441,10 @@ Belt page (champion, tonight's defense, title history, belt records) and the cha
 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-045 (Achievements engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
-**Blocks:** CH-077
+**Blocked by:** CH-045 (Badges engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
+**Blocks:** CH-132, CH-077
 
-Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
+Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned
@@ -1438,6 +1452,21 @@ Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal,
 - [ ] Thresholds documented
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-132 — Compute awards at ingest
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-075 (Badge set v1)
+
+ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's "derived stats are computed in the browser" for awards.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before
+- [ ] The site no longer runs the badges engine
+- [ ] ADR written
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-077 — Badges UI
 
@@ -1530,11 +1559,11 @@ Countdown to when each streak's game resets for streaks of 7+ days. Resets diffe
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
-### CH-083 — Game-specific achievements
+### CH-083 — Game-specific badges
 
 **Labels:** `area:games`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-045 (Achievements engine), CH-061 (NYT family helper and Connections), CH-063 (Britannica family helper and Tightrope), CH-064 (Revealed)
+**Blocked by:** CH-045 (Badges engine), CH-061 (NYT family helper and Connections), CH-063 (Britannica family helper and Tightrope), CH-064 (Revealed)
 
 Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.
 
@@ -1607,7 +1636,7 @@ The UX review's last step (someone from the group on their phone), slugs on rena
 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-084
-**Blocked by:** CH-045 (Achievements engine), CH-044 (Core metrics), CH-046 (Records engine)
+**Blocked by:** CH-045 (Badges engine), CH-044 (Core metrics), CH-046 (Records engine)
 **Blocks:** CH-086, CH-087
 
 Story plugins returning an interest score; top cards per player and for the group.

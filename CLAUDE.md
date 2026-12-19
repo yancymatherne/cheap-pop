@@ -10,6 +10,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before starting work: it is the proces
 - `docs/plan/`: milestones and issues. `tools/issues_src.py` is the source of truth; edit it and run `python3 docs/plan/tools/generate.py docs/plan`. `tools/create_issues.py` turns a milestone into GitHub issues and records their numbers in `issue-numbers.json`.
 - `docs/adr/`: decision records, with the threshold for writing one.
 - `docs/design/`: mockups with sample data.
+- **Vocabulary:** one word per idea, listed in [`docs/vocabulary.md`](docs/vocabulary.md). Use those words in code, docs and issues; add a word there before using a new one.
 
 ## Tools
 

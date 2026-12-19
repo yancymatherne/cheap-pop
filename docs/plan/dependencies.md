@@ -321,7 +321,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  CH045["CH-045<br/>Achievements engine"]
+  CH045["CH-045<br/>Badges engine"]
+  CH131["CH-131<br/>Years in short dates"]
   CH046["CH-046<br/>Records engine"]
   CH109["CH-109<br/>Head-to-head over everyone's total"]
   CH072["CH-072<br/>Decision: title belt rules"]
@@ -329,14 +330,16 @@ flowchart TD
   CH117["CH-117<br/>Champion calendar"]
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
   CH075["CH-075<br/>Badge set v1"]
+  CH132["CH-132<br/>Compute awards at ingest"]
   CH077["CH-077<br/>Badges UI"]
   CH078["CH-078<br/>Rivalry page"]
   CH079["CH-079<br/>Hall of fame page"]
   CH080["CH-080<br/>Group fails page"]
   CH081["CH-081<br/>Game rise and fall page"]
   CH082["CH-082<br/>Streak at risk banner"]
-  CH083["CH-083<br/>Game-specific achievements"]
+  CH083["CH-083<br/>Game-specific badges"]
   CH044 --> CH045
+  CH045 --> CH131
   CH044 --> CH046
   CH108 --> CH109
   CH008 --> CH072
@@ -351,6 +354,7 @@ flowchart TD
   CH045 --> CH075
   CH039 --> CH075
   CH031 --> CH075
+  CH075 --> CH132
   CH075 --> CH077
   CH052 --> CH077
   CH053 --> CH077
@@ -443,7 +447,7 @@ flowchart TD
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
   CH043["CH-043<br/>Leaderboards"]:::ext
   CH044["CH-044<br/>Core metrics"]:::ext
-  CH045["CH-045<br/>Achievements engine"]:::ext
+  CH045["CH-045<br/>Badges engine"]:::ext
   CH046["CH-046<br/>Records engine"]:::ext
   CH048["CH-048<br/>Theme tokens, player colors and dark mode"]:::ext
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext

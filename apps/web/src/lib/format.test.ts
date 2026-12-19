@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { atMostOneDecimal, oneDecimal, orDash, percent, whole } from "./format";
+import { atMostOneDecimal, oneDecimal, orDash, percent, roman, whole } from "./format";
 
 describe("number formatters", () => {
   test("whole rounds and separates thousands", () => {
@@ -31,4 +31,17 @@ test("percent reads 0% or 100% only for exactly none or all", () => {
   expect(percent(0.996)).toBe("99%");
   expect(percent(0.004)).toBe("1%");
   expect(percent(0)).toBe("0%");
+});
+
+test("roman numerals for badge tiers", () => {
+  expect([1, 2, 3, 4, 9, 14, 40, 1994].map(roman)).toEqual([
+    "I",
+    "II",
+    "III",
+    "IV",
+    "IX",
+    "XIV",
+    "XL",
+    "MCMXCIV",
+  ]);
 });

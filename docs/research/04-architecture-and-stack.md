@@ -19,13 +19,13 @@ cheap-pop/
 │  │     ├─ wordle/
 │  │     │  ├─ index.ts    defineGame({...})
 │  │     │  ├─ parse.ts
-│  │     │  ├─ achievements.ts   (optional, game-specific)
+│  │     │  ├─ badges.ts   (optional, game-specific)
 │  │     │  ├─ parse.test.ts
 │  │     │  └─ fixtures/   anonymized sample messages
 │  │     └─ connections/ …
 │  └─ stats/
 │     └─ src/
-│        ├─ metrics/  achievements/  records/  stories/   one file each
+│        ├─ metrics/  badges/  records/  stories/   one file each
 │        └─ registry.ts    generic definitions + each game's definitions
 ├─ data/                   Published JSON only, written by ingest
 └─ docs/
@@ -41,7 +41,7 @@ core  ←  schema  ←  games  ←  stats  ←  apps
 
 ## One folder per game
 
-A single place to add a game: parser, points table, metadata, play link and any game-specific achievements, records or stats.
+A single place to add a game: parser, points table, metadata, play link and any game-specific badges, records or stats.
 
 ```ts
 export default defineGame({
@@ -54,7 +54,7 @@ export default defineGame({
   parse,                           // from ./parse: finds every share in a message
   points: { version: 1, of: (share) => table[share.attempts ?? "X"] },
   botch: (share) => !share.solved || share.attempts === 6,
-  achievements,                    // optional, from ./achievements
+  badges,                          // optional, from ./badges
 });
 ```
 
