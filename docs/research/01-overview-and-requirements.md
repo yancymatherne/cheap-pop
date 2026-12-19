@@ -49,7 +49,7 @@ pnpm ingest ~/Downloads/"WhatsApp Chat with <group>.txt"
 3. Re-parse all stored messages with all game parsers.
 4. Print the unknown-score report ("Falls Count Anywhere") and any alias conflicts.
 5. Write `data/*.json`; validate the schema; run the leak check.
-6. Show a summary and commit/push only `data/` after confirmation (`--dry-run` stops before committing, `--yes` skips the prompt).
+6. Show a summary and commit/push only `data/` after confirmation (`--dry-run` changes only `data/`, not the store or aliases, `--yes` skips the prompt).
 
 The site (Next.js static export on GitHub Pages) reads `data/` at runtime and renders leaderboards, player pages, game pages and the features in [05](05-features-and-ux.md).
 

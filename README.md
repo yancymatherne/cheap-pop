@@ -57,16 +57,17 @@ The repo and the site are public, so only scores and nicknames leave the laptop.
    pnpm ingest ~/.cheap-pop/exports/<chat>.txt --dry-run
    ```
 
-   This imports new messages into the store and gives each new sender a random nickname in `~/.cheap-pop/aliases.yaml`. It then rebuilds `data/`, runs the leak check, and prints a summary: messages imported, players, results per game, and which `data/` files changed. Run `pnpm dev` to see the result.
+   This rebuilds `data/` as if the export were imported, runs the leak check, and prints a summary: messages imported, players (each new sender gets a random nickname), results per game, and which `data/` files changed. Run `pnpm dev` to see the result. It changes only `data/`: the store and `~/.cheap-pop/aliases.yaml` stay as they were, and the summary says how to undo `data/`.
 
-3. Edit `aliases.yaml` if needed. You can rename a player, or merge two by moving one's senders and slugs onto the other and deleting its entry.
-4. Publish:
+3. Publish:
 
    ```
    pnpm ingest ~/.cheap-pop/exports/<chat>.txt
    ```
 
-   This needs `main`, up to date with `origin`, and nothing else staged. It asks before committing and pushing `data/`; `--yes` answers for you. The push deploys the site.
+   This needs `main`, up to date with `origin`, and nothing else staged. It imports new messages into the store, adds new senders to `aliases.yaml`, and asks before committing and pushing `data/`; `--yes` answers for you. The push deploys the site.
+
+4. To rename a new player first, answer no, edit `aliases.yaml` and run it again. You can rename a player, or merge two by moving one's senders and slugs onto the other and deleting its entry.
 
 Export times are in the exporting phone's time zone, which ingest takes to be this computer's. Pass `--tz <IANA zone>` (for example `--tz America/Chicago`) if they differ. Ingesting the same export twice changes nothing.
 
@@ -98,21 +99,21 @@ Without mise, install Node 26 and any recent pnpm yourself; pnpm switches to the
 
 Run these from the repo root.
 
-| Command                            | What it does                                                                                                                              |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                         | Starts the web app with live reload                                                                                                       |
-| `pnpm build`                       | Builds the static site into `apps/web/out`                                                                                                |
-| `pnpm lint`                        | Lints, including the package boundary rules                                                                                               |
-| `pnpm test`                        | Runs the tests once                                                                                                                       |
-| `pnpm typecheck`                   | Type-checks every package                                                                                                                 |
-| `pnpm format`                      | Formats the code with Prettier                                                                                                            |
-| `pnpm check`                       | Everything CI runs: typecheck, lint, format check, tests, leak check, build                                                               |
-| `pnpm ingest <file> [--dry-run]`   | Imports a WhatsApp export, rebuilds `data/`, checks it, and commits and pushes `data/` after asking (`--dry-run` stops before committing) |
-| `pnpm inspect-export <file>`       | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                        |
-| `pbpaste \| pnpm parse-share`      | Shows what the game parsers read from a pasted message                                                                                    |
-| `pnpm unknown-scores <export.txt>` | Prints the games in an export that no parser reads yet, most posted first, with counts and first/last seen. Local only                    |
-| `pnpm new:game <id>`               | Scaffolds a new game's folder and adds it to the registry                                                                                 |
-| `pnpm leak-check`                  | Scans the repo's text files for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit       |
+| Command                            | What it does                                                                                                                                                     |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                         | Starts the web app with live reload                                                                                                                              |
+| `pnpm build`                       | Builds the static site into `apps/web/out`                                                                                                                       |
+| `pnpm lint`                        | Lints, including the package boundary rules                                                                                                                      |
+| `pnpm test`                        | Runs the tests once                                                                                                                                              |
+| `pnpm typecheck`                   | Type-checks every package                                                                                                                                        |
+| `pnpm format`                      | Formats the code with Prettier                                                                                                                                   |
+| `pnpm check`                       | Everything CI runs: typecheck, lint, format check, tests, leak check, build                                                                                      |
+| `pnpm ingest <file> [--dry-run]`   | Imports a WhatsApp export, rebuilds `data/`, checks it, and commits and pushes `data/` after asking (`--dry-run` changes only `data/`, not the store or aliases) |
+| `pnpm inspect-export <file>`       | Summarizes a WhatsApp export without showing names or message text, including what each game reads                                                               |
+| `pbpaste \| pnpm parse-share`      | Shows what the game parsers read from a pasted message                                                                                                           |
+| `pnpm unknown-scores <export.txt>` | Prints the games in an export that no parser reads yet, most posted first, with counts and first/last seen. Local only                                           |
+| `pnpm new:game <id>`               | Scaffolds a new game's folder and adds it to the registry                                                                                                        |
+| `pnpm leak-check`                  | Scans the repo's text files for phone numbers, mentions, hashes and the real names in `~/.cheap-pop`; also runs before every commit                              |
 
 ## Layout
 

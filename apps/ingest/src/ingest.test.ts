@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineGame, games, getGame } from "@cheap-pop/games";
@@ -49,7 +49,7 @@ function setup() {
 
 // These tests run real git commands and pushes; a slow CI runner once took 26s for the file.
 describe("ingest", { timeout: 30_000 }, () => {
-  test("--dry-run writes data/ and the aliases, prints a summary, and commits nothing", async () => {
+  test("--dry-run writes only data/, prints a summary, and commits nothing", async () => {
     const { root, home, options, output } = setup();
 
     expect(await ingest(options({ dryRun: true }))).toEqual({ status: "dry-run" });
@@ -57,22 +57,39 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(git(root, "status", "--porcelain")).toBe(
       "?? data/chat-stats-2026.json\n?? data/game-results-2026.json\n?? data/manifest.json",
     );
-    expect(readFileSync(join(home, "aliases.yaml"), "utf8")).toContain("senders:");
+    expect(existsSync(join(home, "aliases.yaml"))).toBe(false);
+    expect(existsSync(join(home, "raw.sqlite"))).toBe(false);
     expect(output()).toMatch(/Imported {7}\d+ messages, \d+ new/);
     expect(output()).toMatch(/Players {8}4, new: /);
+    expect(output()).toContain(`A real run adds them to ${join(home, "aliases.yaml")}`);
     expect(output()).toContain("Results        geosports: 3, 3 new");
     expect(output()).toContain("Results        connections: 1, 1 new");
     expect(output()).toContain("Leak check     passed");
     expect(output()).toContain("Dry run");
+    expect(output()).toContain("git restore data && git clean -fdq data");
     expect(output()).toContain(
       "data/ changes  data/chat-stats-2026.json, data/game-results-2026.json, data/manifest.json",
     );
   });
 
+  test("--dry-run leaves the store and aliases.yaml byte for byte as they were", async () => {
+    const { home, options } = setup();
+    await ingest(options({ yes: true }));
+    const files = () =>
+      ["raw.sqlite", "aliases.yaml"].map((name) => readFileSync(join(home, name)));
+    const before = files();
+
+    // A later export with new messages and a wrong zone: a real run would store both.
+    const later = join(import.meta.dirname, "fixtures", "exports", "android-later.txt");
+    await ingest(options({ dryRun: true, exportFile: later, timeZone: "Asia/Tokyo" }));
+
+    expect(files()).toEqual(before);
+  });
+
   test("an overlapping export from a phone with renamed contacts and an edit adds only what is new", async () => {
     const { root, home, options, output, lines } = setup();
     const chat = () => readFileSync(join(root, "data", "chat-stats-2026.json"), "utf8");
-    await ingest(options({ dryRun: true }));
+    await ingest(options({ yes: true }));
     const before = chatStatsFileSchema.parse(JSON.parse(chat())).days;
     // The owner says the new phone's "Mel Jones" is Mel, as the summary asks.
     const aliases = join(home, "aliases.yaml");
@@ -100,7 +117,7 @@ describe("ingest", { timeout: 30_000 }, () => {
     const { root, home, options } = setup();
     const reposts = join(import.meta.dirname, "fixtures", "exports", "android-reposts.txt");
 
-    await ingest(options({ dryRun: true, exportFile: reposts }));
+    await ingest(options({ yes: true, exportFile: reposts }));
 
     const aliases = loadAliases(join(home, "aliases.yaml"));
     const file = readFileSync(join(root, "data", "game-results-2026.json"), "utf8");
