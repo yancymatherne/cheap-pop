@@ -136,8 +136,11 @@ export function buildData(input: BuildInput): DataFiles {
     });
   }
 
-  // Chat: what is left of each message once its shares are taken out.
-  const sharesByMessage = Map.groupBy(input.run.shares, (parsed) => parsed.messageId);
+  // Chat: what is left of each message once its shares are taken out, placed or not.
+  const sharesByMessage = Map.groupBy(
+    [...input.run.shares, ...input.run.unplaced],
+    (parsed) => parsed.messageId,
+  );
   const days = new Map<string, ChatDay>();
   for (const message of input.messages) {
     const player = playerOf(message.sender);

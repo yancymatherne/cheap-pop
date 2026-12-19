@@ -93,7 +93,7 @@ describe("parseMessages", () => {
       {
         messageId: expect.any(Number),
         game: "geosports",
-        raw: "800 / 1,000",
+        share: expect.objectContaining({ raw: "800 / 1,000" }),
         reason: "no such puzzle",
       },
     ]);

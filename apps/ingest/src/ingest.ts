@@ -68,6 +68,13 @@ function isReplacedDataFile(root: string, path: string): boolean {
   );
 }
 
+/** Chat days, and the chat messages and media in them. */
+function chatSummary(days: readonly { messages: number; media: number }[]): string {
+  const messages = days.reduce((n, d) => n + d.messages, 0);
+  const media = days.reduce((n, d) => n + d.media, 0);
+  return `Chat days      ${days.length}, ${messages} messages, ${media} media`;
+}
+
 /** Messages sent, repeats included. */
 const sent = (list: readonly StoredMessage[]) => list.reduce((n, m) => n + m.occurrences, 0);
 
@@ -272,8 +279,8 @@ async function ingestWith(
       ),
       ...removedSummary(before, all),
       ...(perGame.size === 0 ? ["Results        none"] : []),
-      `Chat days      ${[...files.chatStats.values()].reduce((n, f) => n + f.days.length, 0)}`,
-      `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.raw}: ${u.reason})`).join(", ")}`,
+      chatSummary([...files.chatStats.values()].flatMap((f) => f.days)),
+      `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.share.raw}: ${u.reason})`).join(", ")}`,
       ...summary,
     ];
   } finally {
