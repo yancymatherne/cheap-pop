@@ -16,6 +16,32 @@ export const awardTitle = (definition: Achievement, tier: number | undefined): s
     ? `${definition.name} ${roman(tier)}`
     : definition.name;
 
+/** Every award, newest first, per results list: the data client keeps one list per data load. */
+const computed = new WeakMap<readonly Result[], ShownAward[]>();
+
+/** Every player's awards, newest first, computed once per data load (ADR-007). */
+function allAwards(
+  results: readonly Result[],
+  manifest: Pick<Manifest, "players" | "games">,
+): ShownAward[] {
+  const cached = computed.get(results);
+  if (cached) return cached;
+  const byId = new Map(achievements.map((achievement) => [achievement.id, achievement]));
+  const facts = {
+    results: [...results],
+    chatDays: [],
+    context: { players: manifest.players, games: manifest.games },
+  };
+  const shown = earnAwards(facts, achievements)
+    .map((award) => {
+      const definition = byId.get(award.achievement)!;
+      return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
+    })
+    .toReversed();
+  computed.set(results, shown);
+  return shown;
+}
+
 /**
  * A player's awards, newest first. Chat stats are not loaded yet, so no achievement that
  * counts chat can be earned here; the badge set (#222) loads them when one needs them.
@@ -25,17 +51,5 @@ export function playerAwards(
   manifest: Pick<Manifest, "players" | "games">,
   player: PlayerId,
 ): ShownAward[] {
-  const byId = new Map(achievements.map((achievement) => [achievement.id, achievement]));
-  const facts = {
-    results: [...results],
-    chatDays: [],
-    context: { players: manifest.players, games: manifest.games },
-  };
-  return earnAwards(facts, achievements)
-    .filter((award) => award.player === player)
-    .map((award) => {
-      const definition = byId.get(award.achievement)!;
-      return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
-    })
-    .toReversed();
+  return allAwards(results, manifest).filter((award) => award.player === player);
 }

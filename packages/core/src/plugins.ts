@@ -51,6 +51,13 @@ export interface Achievement {
   icon: string;
   /** `once` is earned a single time, `perPeriod` once per period, `tiered` at rising levels. */
   kind: "once" | "perPeriod" | "tiered";
+  /**
+   * The awards earned in `facts`. Each is dated by the data up to that date only: run on
+   * the facts up to any earlier day, it must give the same awards with the same days. So
+   * walk the results in date order and award at the day a rule is first met; never judge
+   * by the latest day or by totals over everything. Earlier awards may repeat; the engine
+   * keeps the first. Every registered achievement is tested for this (ADR-007).
+   */
   evaluate(facts: Facts): Award[];
 }
 
