@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -407,6 +407,10 @@ issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
       "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
       ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
+issue("CH-132", "Compute awards at ingest", "M6", ["area:ingest", "area:stats", "type:feature"],
+      "ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's \"derived stats are computed in the browser\" for awards.",
+      ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the achievements engine", "ADR written"],
+      ["CH-075"], ["score", "arch"])
 issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
       "Badge strip on Home, badges on profiles, badge detail with how it was earned.",
       ["Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned", "Matches mockups", "Icons never rely on color alone"],

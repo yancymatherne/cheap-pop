@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 17 |
+| M6 · Fun features | 18 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The achievements and records engines, then title belt, badges, rivalry, hall of 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1442,7 +1442,7 @@ Belt page (champion, tonight's defense, title history, belt records) and the cha
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-045 (Achievements engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
-**Blocks:** CH-077
+**Blocks:** CH-132, CH-077
 
 Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
@@ -1452,6 +1452,21 @@ Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal,
 - [ ] Thresholds documented
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-132 — Compute awards at ingest
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-075 (Badge set v1)
+
+ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's "derived stats are computed in the browser" for awards.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before
+- [ ] The site no longer runs the achievements engine
+- [ ] ADR written
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-077 — Badges UI
 
