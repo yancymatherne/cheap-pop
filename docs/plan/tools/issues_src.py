@@ -371,11 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-130", "CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
-issue("CH-130", "Leftovers from the M5 review", "M6", ["area:ingest", "type:chore"],
-      "The M5 review found nothing blocking; these edge cases of the build-time dedupe (`store/distinct.ts`) were left for later. All need unusual timing, and none has happened in the real export. An edit can change which of two same-minute shares of one puzzle wins \"first post wins\": the edited row gets a newer id, so the correction posted after it can sort first; keep the dropped original's position (the lowest id in the edit group). A message sent twice in a minute and then edited once counts three times, not twice. Importing an older export after a newer one keeps both an edited message and its original (the README says to ingest oldest first); decide whether to handle it or leave the note. Decline in the pull request any item that no longer applies.",
-      ["Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals", "Each item fixed with a test, or declined in the pull request"],
-      [], ["pipe"])
+epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -427,7 +423,7 @@ issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature
       ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091"])
+epic("CH-084", "M7", ["CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091", "CH-130"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
@@ -467,3 +463,7 @@ issue("CH-091", "Post-time stats, local only", "M7", ["area:ingest", "area:stats
       "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo.",
       ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"],
       ["CH-044", "CH-082"], ["score", "pipe"])
+issue("CH-130", "Leftovers from the M5 review", "M7", ["area:ingest", "type:chore"],
+      "The M5 review found nothing blocking; these edge cases of the build-time dedupe (`store/distinct.ts`) were left for the end of the project. All need unusual timing, and none has happened in the real export. An edit can change which of two same-minute shares of one puzzle wins \"first post wins\": the edited row gets a newer id, so the correction posted after it can sort first; keep the dropped original's position (the lowest id in the edit group). A message sent twice in a minute and then edited once counts three times, not twice. Importing an older export after a newer one keeps both an edited message and its original (the README says to ingest oldest first); decide whether to handle it or leave the note. Decline in the pull request any item that no longer applies.",
+      ["Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals", "Each item fixed with a test, or declined in the pull request"],
+      [], ["pipe"])

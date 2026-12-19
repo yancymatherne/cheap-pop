@@ -321,7 +321,6 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  CH130["CH-130<br/>Leftovers from the M5 review"]
   CH045["CH-045<br/>Achievements engine"]
   CH046["CH-046<br/>Records engine"]
   CH109["CH-109<br/>Head-to-head over everyone's total"]
@@ -403,6 +402,7 @@ flowchart TD
   CH103["CH-103<br/>Stat Sharks"]
   CH113["CH-113<br/>Player colors by name, pinned per player"]
   CH091["CH-091<br/>Post-time stats, local only"]
+  CH130["CH-130<br/>Leftovers from the M5 review"]
   CH052 --> CH115
   CH053 --> CH115
   CH055 --> CH115
