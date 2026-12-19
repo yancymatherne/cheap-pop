@@ -36,7 +36,17 @@ function msg(
   text: string,
   extra: Partial<StoredMessage> = {},
 ): StoredMessage {
-  return { id: nextId++, sender, tsUtc, kind: "text", text, occurrences: 1, ...extra };
+  return {
+    id: nextId++,
+    sender,
+    tsUtc,
+    kind: "text",
+    text,
+    occurrences: 1,
+    firstImportId: 1,
+    lastImportId: 1,
+    ...extra,
+  };
 }
 
 const MESSAGES: StoredMessage[] = [
