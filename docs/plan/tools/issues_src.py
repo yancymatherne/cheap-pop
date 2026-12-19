@@ -371,7 +371,11 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-130", "CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+issue("CH-130", "Leftovers from the M5 review", "M6", ["area:ingest", "type:chore"],
+      "The M5 review found nothing blocking; these edge cases of the build-time dedupe (`store/distinct.ts`) were left for later. All need unusual timing, and none has happened in the real export. An edit can change which of two same-minute shares of one puzzle wins \"first post wins\": the edited row gets a newer id, so the correction posted after it can sort first; keep the dropped original's position (the lowest id in the edit group). A message sent twice in a minute and then edited once counts three times, not twice. Importing an older export after a newer one keeps both an edited message and its original (the README says to ingest oldest first); decide whether to handle it or leave the note. Decline in the pull request any item that no longer applies.",
+      ["Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals", "Each item fixed with a test, or declined in the pull request"],
+      [], ["pipe"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],

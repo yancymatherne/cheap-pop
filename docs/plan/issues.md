@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 16 |
+| M6 · Fun features | 17 |
 | M7 · Year in review and later | 14 |
 
 ## M0 · Foundations
@@ -1309,12 +1309,25 @@ The achievements and records engines, then title belt, badges, rivalry, hall of 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-130, CH-045, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed
+
+### CH-130 — Leftovers from the M5 review
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-071
+
+The M5 review found nothing blocking; these edge cases of the build-time dedupe (`store/distinct.ts`) were left for later. All need unusual timing, and none has happened in the real export. An edit can change which of two same-minute shares of one puzzle wins "first post wins": the edited row gets a newer id, so the correction posted after it can sort first; keep the dropped original's position (the lowest id in the edit group). A message sent twice in a minute and then edited once counts three times, not twice. Importing an older export after a newer one keeps both an edited message and its original (the README says to ingest oldest first); decide whether to handle it or leave the note. Decline in the pull request any item that no longer applies.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals
+- [ ] Each item fixed with a test, or declined in the pull request
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ### CH-045 — Achievements engine
 
