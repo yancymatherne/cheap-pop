@@ -9,10 +9,12 @@
  * 5. Print a summary. Unless `dryRun`, commit `data/` (and nothing else) and push it to
  *    `main` after confirmation.
  *
+ * A dry run works on copies of the store and `aliases.yaml`, so it changes only `data/`.
+ *
  * @see docs/research/01-overview-and-requirements.md
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { dayOf } from "@cheap-pop/core";
@@ -105,8 +107,45 @@ function removedSummary(
   );
 }
 
-/** Runs the ingest. Expected failures are reported and returned, not thrown. */
+/**
+ * Runs the ingest. Expected failures are reported and returned, not thrown.
+ *
+ * A dry run imports into a copy of the store and adds senders to a copy of `aliases.yaml`,
+ * so a mistaken dry run (a wrong `--tz`, say) leaves nothing behind for the next run.
+ */
 export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
+  const storePath = options.storePath ?? resolveStorePath();
+  const aliasesPath = options.aliasesPath ?? resolveAliasesPath();
+  if (options.dryRun !== true) {
+    return ingestWith({ ...options, storePath, aliasesPath }, aliasesPath);
+  }
+
+  const scratch = mkdtempSync(join(tmpdir(), "cheap-pop-dry-run-"));
+  try {
+    const copy = (path: string, name: string) => {
+      const target = join(scratch, name);
+      if (existsSync(path)) copyFileSync(path, target);
+      return target;
+    };
+    return await ingestWith(
+      {
+        ...options,
+        storePath: copy(storePath, "raw.sqlite"),
+        aliasesPath: copy(aliasesPath, "aliases.yaml"),
+      },
+      aliasesPath,
+    );
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+/** The ingest itself, on the store and aliases `options` names. */
+async function ingestWith(
+  options: IngestOptions & { storePath: string; aliasesPath: string },
+  /** The owner's `aliases.yaml`, which a dry run's copy stands in for. */
+  ownAliasesPath: string,
+): Promise<IngestOutcome> {
   const log = options.log ?? console.log;
   const fail = (reason: string): IngestOutcome => {
     log(`\n✗ ${reason}`);
@@ -149,7 +188,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
   const read = readExport(readFileSync(options.exportFile, "utf8"), {
     timeZone: options.timeZone,
   });
-  const store = openStore(options.storePath ?? resolveStorePath());
+  const store = openStore(options.storePath);
   let files: DataFiles;
   let newPlayers: string[];
   let summary: string[];
@@ -159,7 +198,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     const rows = store.messages();
 
     // 2. Players for new senders, then each message once (see distinctMessages).
-    const aliasesPath = options.aliasesPath ?? resolveAliasesPath();
+    const { aliasesPath } = options;
     const aliases = loadAliases(aliasesPath);
     newPlayers = aliases
       .addUnknownSenders(rows.map((m) => m.sender))
@@ -186,7 +225,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
       writeData(join(staging, "data"), files);
       const names = privateNames({
         aliasesPath,
-        storePath: options.storePath ?? resolveStorePath(),
+        storePath: options.storePath,
         exportsDir: options.exportsDir ?? join(localDataDir(), "exports"),
         exportFiles: [options.exportFile],
       });
@@ -220,7 +259,13 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
       `Imported       ${imported.read} messages, ${added} new (${sent(messages)} in all)`,
       `Players        ${files.manifest.players.length}` +
         (newPlayers.length > 0 ? `, new: ${newPlayers.join(", ")}` : ", none new"),
-      ...(newPlayers.length > 0 ? [`               Rename them in ${aliasesPath}`] : []),
+      ...(newPlayers.length > 0
+        ? [
+            options.dryRun === true
+              ? `               A real run adds them to ${ownAliasesPath}`
+              : `               Rename them in ${ownAliasesPath}`,
+          ]
+        : []),
       ...[...perGame].map(
         ([game, results]) =>
           `Results        ${game}: ${results.length}, ${results.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`)).length} new`,
@@ -252,7 +297,10 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
   );
 
   if (options.dryRun) {
-    log("\nDry run: data/ is written but not committed. `pnpm dev` shows it locally.");
+    log(
+      "\nDry run: data/ is written but not committed; the store and aliases are unchanged.\n" +
+        "`pnpm dev` shows it locally. `git restore data && git clean -fdq data` undoes it.",
+    );
     return { status: "dry-run" };
   }
   if (changed === "") {
