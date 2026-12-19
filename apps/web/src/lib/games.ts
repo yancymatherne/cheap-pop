@@ -13,11 +13,6 @@ export const gameHref = (game: GameId) => `/game?id=${encodeURIComponent(game)}`
 /** Whether a puzzle date is the visitor's today, so a result for it may still be posted. */
 export const isToday = (date: string): boolean => Temporal.Now.plainDateISO().toString() === date;
 
-/** A puzzle date (`2026-12-08`) as a short day (`Dec 8`). Dates have no zone, so none is applied. */
-export function formatDay(date: string): string {
-  return Temporal.PlainDate.from(date).toLocaleString("en-US", { month: "short", day: "numeric" });
-}
-
 /** One puzzle of a game: who posted it and who has not. */
 export interface PuzzleResults {
   puzzle: string;

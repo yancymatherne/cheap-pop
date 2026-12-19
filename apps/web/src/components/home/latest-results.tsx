@@ -1,6 +1,6 @@
-import type { Game, Player, Result } from "@cheap-pop/core";
+import { formatDay, type Game, type Player, type Result } from "@cheap-pop/core";
 import Link from "next/link";
-import { formatDay, gameHref, puzzleNumber } from "@/lib/games";
+import { gameHref, puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
 import { Section } from "../section";
 
@@ -16,11 +16,12 @@ export function LatestResults({
   players: ReadonlyMap<string, Player>;
   games: ReadonlyMap<string, Game>;
 }) {
-  const latest = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
+  const shown = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
+  const latest = shown[0]?.date ?? "";
   return (
     <Section id="latest-heading" title="Latest results">
       <ul className="flex flex-col gap-2">
-        {latest.map((result) => {
+        {shown.map((result) => {
           const player = players.get(result.player);
           const game = games.get(result.game);
           const number = puzzleNumber(result.puzzle);
@@ -41,7 +42,7 @@ export function LatestResults({
                     {number && ` ${number}`}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {result.raw} · {formatDay(result.date)}
+                    {result.raw} · {formatDay(result.date, latest)}
                   </span>
                 </span>
                 <span className="font-heading text-base font-bold tabular-nums">

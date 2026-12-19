@@ -15,7 +15,7 @@ export type {
 export type { Badge, Award, CardData, Entry, Metric, RecordDef, Scope, Story } from "./plugins";
 export { compareText } from "./compare";
 export { count } from "./count";
-export { Temporal, dayOf } from "./dates";
+export { Temporal, dayOf, formatDay, formatMonth, formatWeekday, showsYear } from "./dates";
 export { PLAYER_PALETTE, playerShades, type PlayerShades } from "./palette";
 export { LEADERBOARD_TIME_ZONE } from "./facts";
 export { defineBadge, defineMetric, defineRecord, defineStory, isValidId } from "./plugins";

@@ -1,6 +1,6 @@
 import { cn } from "cn";
-import { count, type Player, type Result } from "@cheap-pop/core";
-import { formatDay, isToday } from "@/lib/games";
+import { count, formatDay, type Player, type Result } from "@cheap-pop/core";
+import { isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { averagePoints } from "@cheap-pop/stats";
 
@@ -36,7 +36,7 @@ export function TodayCard({
       className="rounded-2xl bg-foreground p-4 text-background dark:bg-secondary dark:text-foreground"
     >
       <h2 id="today-heading" className="text-xs opacity-70">
-        {today ? "Today" : "Latest day"} · puzzles for {formatDay(date)}
+        {today ? "Today" : "Latest day"} · puzzles for {formatDay(date, date)}
       </h2>
       {leader && leading && (
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">

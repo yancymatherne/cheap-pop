@@ -84,7 +84,7 @@ export function HomePage() {
   const latest = latestDate(state.data.results);
   const results = inPeriod(state.data.results, period, latest);
   const key = periodKey(period, latest);
-  const label = periodLabel(period, key);
+  const label = periodLabel(period, key, latest);
   const players = new Map(manifest.players.map((player) => [player.id, player]));
   const pairs = headToHead(results)
     .filter(leading)

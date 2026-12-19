@@ -3,13 +3,11 @@
  * Sunday and is keyed by its Monday, never by ISO week number, so a week spanning New Year is
  * one week. Puzzle dates are plain dates, so no time zone is involved.
  */
-import { Temporal } from "@cheap-pop/core";
+import { Temporal, formatDay, formatMonth, formatWeekday, showsYear } from "@cheap-pop/core";
 
 export type Period = "day" | "week" | "month" | "all";
 
 const day = (date: string) => Temporal.PlainDate.from(date);
-const short = (date: Temporal.PlainDate, withMonth: boolean) =>
-  date.toLocaleString("en-US", { ...(withMonth && { month: "short" }), day: "numeric" });
 
 /** The days of the week in the order weeks run, Monday first: "M" and "Monday". */
 export const WEEKDAYS: readonly { letter: string; name: string }[] = Array.from(
@@ -41,15 +39,19 @@ export function periodKey(period: Period, date: string): string {
   return plain.subtract({ days: plain.dayOfWeek - 1 }).toString();
 }
 
-/** A period's label from its key: "Sun, Dec 6", "Dec 28 – Jan 3", "December 2026", "All time". */
-export function periodLabel(period: Period, key: string): string {
+/**
+ * A period's label from its key: "Sun, Dec 6", "Dec 7 – 13", "Dec 28 – Jan 3", "December 2026",
+ * "All time". A day or week a year or more before `latest` shows its year (see `formatDay`).
+ */
+export function periodLabel(period: Period, key: string, latest: string): string {
   if (period === "all") return "All time";
+  if (period === "day") return `${formatWeekday(key)}, ${formatDay(key, latest)}`;
+  if (period === "month") return formatMonth(key, { long: true, year: true });
   const start = day(key);
-  if (period === "day")
-    return start.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  if (period === "month") return start.toLocaleString("en-US", { month: "long", year: "numeric" });
-  const end = start.add({ days: 6 });
-  return `${short(start, true)} – ${short(end, end.month !== start.month)}`;
+  const end = start.add({ days: 6 }).toString();
+  if (showsYear(end, latest)) return `${formatDay(key, latest)} – ${formatDay(end, latest)}`;
+  const sameMonth = day(end).month === start.month;
+  return `${formatDay(key, latest)} – ${sameMonth ? day(end).day : formatDay(end, latest)}`;
 }
 
 /**

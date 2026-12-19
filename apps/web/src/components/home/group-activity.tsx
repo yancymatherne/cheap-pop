@@ -61,7 +61,7 @@ export function GroupActivity({
       />
       <div>
         <h3 className="text-sm font-medium">
-          By weekday · {periodLabel(period, periodKey(period, latest))}
+          By weekday · {periodLabel(period, periodKey(period, latest), latest)}
         </h3>
         <ul className="mt-2 grid grid-cols-7 gap-1 text-center">
           {WEEKDAYS.map(({ letter, name }, weekday) => {

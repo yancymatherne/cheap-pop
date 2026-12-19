@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Temporal, type Player, count } from "@cheap-pop/core";
+import { count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { useData } from "@/lib/data/use-data";
-import { formatDay, gameHref } from "@/lib/games";
+import { gameHref } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { loadSiteData, pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
@@ -16,8 +16,7 @@ import { PageHeader } from "../page-header";
 type Game = Manifest["games"][number];
 
 /** A month as "Aug 2025", for when a retired game was last played. */
-const formatMonth = (date: string) =>
-  Temporal.PlainDate.from(date).toLocaleString("en-US", { month: "short", year: "numeric" });
+const lastPlayedMonth = (date: string) => formatMonth(date, { year: true });
 
 /**
  * The Card: a play link for every game the group plays now, the busiest first, with who has
@@ -37,7 +36,7 @@ export function CardPage() {
     <Shell>
       <PageHeader
         title="The Card"
-        subtitle={`${formatDay(latest)} · ${count(active.length, "game")} on the card`}
+        subtitle={`${formatDay(latest, latest)} · ${count(active.length, "game")} on the card`}
       />
 
       {active.length > 0 && (
@@ -64,7 +63,9 @@ export function CardPage() {
               <li key={game} className="relative flex items-center gap-3 p-3 hover:bg-muted/50">
                 <div className="min-w-0 flex-1">
                   <GameLink game={games.get(game)!} />
-                  <p className="text-xs text-muted-foreground">Last played {formatMonth(last)}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Last played {lastPlayedMonth(last)}
+                  </p>
                 </div>
                 <PlayLink game={games.get(game)!} className="relative" />
               </li>

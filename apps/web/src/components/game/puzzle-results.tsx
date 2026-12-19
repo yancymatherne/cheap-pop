@@ -1,5 +1,5 @@
-import type { Player } from "@cheap-pop/core";
-import { formatDay, isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
+import { formatDay, type IsoDate, type Player } from "@cheap-pop/core";
+import { isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "../player-name";
 import { RoundDetail } from "./round-detail";
 import { Section } from "../section";
@@ -11,26 +11,29 @@ export const puzzleName = (puzzle: PuzzleResults, daily: string) => {
 };
 
 /** "Dec 8 · 2 of 4 posted". */
-export function postedLine(puzzle: PuzzleResults): string {
+export function postedLine(puzzle: PuzzleResults, latest: IsoDate): string {
   const posted = puzzle.rows.filter((row) => row.result).length;
-  return `${formatDay(puzzle.date)} · ${posted} of ${puzzle.rows.length} posted`;
+  return `${formatDay(puzzle.date, latest)} · ${posted} of ${puzzle.rows.length} posted`;
 }
 
 /** A game's latest puzzle (the Game mockup), headed with its number and who has posted. */
 export function LatestPuzzleCard({
-  latest,
+  puzzle,
   players,
+  latest,
 }: {
-  latest: PuzzleResults;
+  puzzle: PuzzleResults;
   players: ReadonlyMap<string, Player>;
+  /** The newest date in all the data, for how dates read. */
+  latest: IsoDate;
 }) {
   return (
     <Section
       id="latest-heading"
-      title={puzzleName(latest, "Latest puzzle")}
-      aside={postedLine(latest)}
+      title={puzzleName(puzzle, "Latest puzzle")}
+      aside={postedLine(puzzle, latest)}
     >
-      <PuzzleRows puzzle={latest} players={players} />
+      <PuzzleRows puzzle={puzzle} players={players} />
     </Section>
   );
 }

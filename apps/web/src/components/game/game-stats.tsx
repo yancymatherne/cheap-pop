@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
-import { count, type Player, type Result } from "@cheap-pop/core";
+import { count, formatDay, type IsoDate, type Player, type Result } from "@cheap-pop/core";
 import { hardestDay } from "@/lib/game-stats";
-import { formatDay, puzzleNumber, puzzleResults } from "@/lib/games";
+import { puzzleNumber, puzzleResults } from "@/lib/games";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
 import { PuzzleRows, postedLine, puzzleName } from "./puzzle-results";
 import {
@@ -23,10 +23,13 @@ export function GameStats({
   results,
   scale,
   players,
+  latest,
 }: {
   results: readonly Result[];
   scale: Scale;
   players: ReadonlyMap<string, Player>;
+  /** The newest date in all the data, for how dates read. */
+  latest: IsoDate;
 }) {
   const hardest = hardestDay(results, scale);
   const puzzle = hardest && puzzleResults(results, hardest.puzzle);
@@ -43,7 +46,7 @@ export function GameStats({
             />
             <StatTileText
               label="Hardest day"
-              value={puzzleNumber(hardest.puzzle) ?? formatDay(hardest.date)}
+              value={puzzleNumber(hardest.puzzle) ?? formatDay(hardest.date, latest)}
               detail={
                 `group avg ${formatAverage(hardest.average)}` +
                 (hardest.fails > 0 ? ` · ${count(hardest.fails, "fail")}` : "")
@@ -53,9 +56,9 @@ export function GameStats({
           <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="font-heading text-lg font-bold">
-                {puzzleName(puzzle, `${formatDay(puzzle.date)} puzzle`)}
+                {puzzleName(puzzle, `${formatDay(puzzle.date, latest)} puzzle`)}
               </DialogTitle>
-              <DialogDescription>Hardest day · {postedLine(puzzle)}</DialogDescription>
+              <DialogDescription>Hardest day · {postedLine(puzzle, latest)}</DialogDescription>
             </DialogHeader>
             <PuzzleRows puzzle={puzzle} players={players} />
           </DialogContent>
