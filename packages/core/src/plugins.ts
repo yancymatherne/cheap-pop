@@ -67,8 +67,9 @@ export interface Entry {
   value: number;
   /** The puzzle date it was set on. */
   date: IsoDate;
+  /** The game it was set in, for a record within one game; shown by name. */
   game?: GameId;
-  /** A short generated note. Never chat text. */
+  /** When it was set, said better than a date: "week of Oct 12". Shown in place of the date. Never chat text. */
   detail?: string;
 }
 

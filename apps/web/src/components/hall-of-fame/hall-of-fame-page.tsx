@@ -1,9 +1,9 @@
 "use client";
 
 import { Temporal, count, formatDay, type Player } from "@cheap-pop/core";
-import { latestDate, type BrokenRecord, type Holder } from "@cheap-pop/stats";
+import { latestDate, type Holder } from "@cheap-pop/stats";
 import { useData } from "@/lib/data/use-data";
-import { heldRecords, recentlyBroken, recordValue } from "@/lib/records";
+import { heldRecords, recordValue } from "@/lib/records";
 import { usePageTitle } from "@/lib/use-page-title";
 import { loadSiteData, pendingView } from "../data-view";
 import { PageHeader } from "../page-header";
@@ -13,14 +13,14 @@ import { Shell } from "../shell";
 
 const TO_BOARDS = { href: "/", label: "Boards" };
 
-/** How long the previous holder's record stood before it was beaten. */
-const stood = ({ holder, previous }: BrokenRecord) =>
+/** How long a record stood: from when `previous` took it to when `holder` beat it. */
+const stood = (previous: Holder, holder: Holder) =>
   count(Temporal.PlainDate.from(previous.since).until(holder.since).days, "day");
 
 /**
- * The hall of fame: every record with its holder, value and date, and the records most
- * recently taken from someone else. The Hall of fame page (#223) finishes it to the Records
- * mockup, with the rarest feat.
+ * The hall of fame: every record with its holder, value and date, and for a broken one,
+ * whose record it beat and how long that stood. The Hall of fame page (#223) finishes it to
+ * the Records mockup.
  */
 export function HallOfFamePage() {
   usePageTitle("Hall of fame");
@@ -31,11 +31,16 @@ export function HallOfFamePage() {
   const { manifest, results } = state.data;
   const players = new Map<string, Player>(manifest.players.map((player) => [player.id, player]));
   const latest = latestDate(results);
-  const held = heldRecords(results, manifest);
-  const broken = recentlyBroken(results, manifest);
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
+  const games = new Map(manifest.games.map((game) => [game.id, game.name]));
+  // The game, for a record within one, then when: "Connections · Sep 26", "week of Sep 14".
   const when = (holder: Holder) =>
-    [formatDay(holder.date, latest), holder.detail].filter(Boolean).join(" · ");
+    [
+      holder.game && (games.get(holder.game) ?? holder.game),
+      holder.detail ?? formatDay(holder.date, latest),
+    ]
+      .filter(Boolean)
+      .join(" · ");
 
   return (
     <Shell back={TO_BOARDS}>
@@ -43,8 +48,9 @@ export function HallOfFamePage() {
 
       <Section id="records-heading" title="Records">
         <ul className="divide-y rounded-2xl border bg-card">
-          {held.map(({ record, holders }) => {
+          {heldRecords(results, manifest).map(({ record, holders }) => {
             const holder = holders.at(-1)!;
+            const previous = holders.at(-2);
             return (
               <li key={record.id} className="flex items-center gap-3 px-4 py-3 text-sm">
                 <div className="min-w-0 flex-1">
@@ -53,6 +59,11 @@ export function HallOfFamePage() {
                     <PlayerName player={players.get(holder.player)} />
                     <span>· {when(holder)}</span>
                   </div>
+                  {previous && (
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {`Beat ${name(previous)}'s ${recordValue(record, previous.value)}, which stood ${stood(previous, holder)}`}
+                    </p>
+                  )}
                 </div>
                 <span className="font-heading text-lg font-bold tabular-nums">
                   {recordValue(record, holder.value)}
@@ -62,29 +73,6 @@ export function HallOfFamePage() {
           })}
         </ul>
       </Section>
-
-      {broken.length > 0 && (
-        <Section
-          id="broken-heading"
-          title="Recently broken"
-          about="Who beat whom, and how long the old record stood."
-        >
-          <ul className="divide-y rounded-2xl border bg-card">
-            {broken.map((item) => {
-              const { record, holder, previous } = item;
-              return (
-                <li key={record.id} className="px-4 py-3 text-sm">
-                  <p className="font-medium">{record.label}</p>
-                  <p className="text-muted-foreground">
-                    {`${name(holder)} beat ${name(previous)}'s ${recordValue(record, previous.value)}`}
-                    {` · it stood ${stood(item)} · ${formatDay(holder.since, latest)}`}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
-      )}
     </Shell>
   );
 }

@@ -22,14 +22,7 @@ export const perfectRun = defineRecord({
       const same = before?.player === result.player && before.game === result.game;
       run = result.perfect ? (same ? run : 0) + 1 : 0;
       if (run > 0) {
-        const game = facts.context.games.find((known) => known.id === result.game);
-        entries.push({
-          player: result.player,
-          value: run,
-          date: result.date,
-          game: result.game,
-          detail: game?.name ?? result.game,
-        });
+        entries.push({ player: result.player, value: run, date: result.date, game: result.game });
       }
     }
     return entries;

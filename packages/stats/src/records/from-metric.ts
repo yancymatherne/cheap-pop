@@ -13,7 +13,7 @@ import { inScope } from "../scope";
  * A record built from a metric: its best value for one player in one week, Monday to
  * Sunday. A week is entered on its Sunday, once the data reaches it, so a week still being
  * played never holds the record. A player needs the metric's `minGames` results that week.
- * The detail names the week by its Monday: "week of Oct 12".
+ * The detail names the week by its Monday, in place of the date: "week of Oct 12".
  */
 export function bestWeek(metric: Metric, format?: RecordDef["format"]): RecordDef {
   return defineRecord({
@@ -35,7 +35,7 @@ export function bestWeek(metric: Metric, format?: RecordDef["format"]): RecordDe
           const scope = { player, from, to };
           if (inScope(facts.results, scope).length < (metric.minGames ?? 1)) return [];
           const value = metric.compute(facts, scope);
-          const detail = `week of ${formatDay(from, to)}`;
+          const detail = `week of ${formatDay(from, latest)}`;
           return value === null ? [] : [{ player, value, date: to, detail }];
         });
       });
