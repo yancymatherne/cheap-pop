@@ -69,7 +69,7 @@ The repo and the site are public, so only scores and nicknames leave the laptop.
 
 4. To rename a new player first, answer no, edit `aliases.yaml` and run it again. You can rename a player, or merge two by moving one's senders and slugs onto the other and deleting its entry.
 
-Export times are in the exporting phone's time zone, which ingest takes to be this computer's. Pass `--tz <IANA zone>` (for example `--tz America/Chicago`) if they differ. Ingesting the same export twice changes nothing.
+Export times are in the exporting phone's time zone, which ingest takes to be this computer's. Pass `--tz <IANA zone>` (for example `--tz America/Chicago`) if they differ. Ingesting the same export twice changes nothing. A newer export that overlaps an older one, even a partial one from a new phone, adds only what is new; ingest exports oldest first. If the new phone saves a contact under another name, ingest lists that name as a new player: add it to the existing player's `senders` in `aliases.yaml` and run again.
 
 ## Adding a game
 

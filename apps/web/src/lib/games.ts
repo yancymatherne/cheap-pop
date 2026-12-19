@@ -7,10 +7,10 @@ export function resultCounts(results: readonly Result[]): Map<GameId, number> {
   return counts;
 }
 
-/** Whether a puzzle date is the visitor's today, so a result for it may still be posted. */
 /** A game's page. */
 export const gameHref = (game: GameId) => `/game?id=${encodeURIComponent(game)}`;
 
+/** Whether a puzzle date is the visitor's today, so a result for it may still be posted. */
 export const isToday = (date: string): boolean => Temporal.Now.plainDateISO().toString() === date;
 
 /** A puzzle date (`2026-12-08`) as a short day (`Dec 8`). Dates have no zone, so none is applied. */

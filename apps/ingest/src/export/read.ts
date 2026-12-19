@@ -67,10 +67,13 @@ const LINE =
   /^(?<month>\d{1,2})\/(?<day>\d{1,2})\/(?<year>\d{2}), (?<hour>\d{1,2}):(?<minute>\d{2})[ \u202F](?<half>[AP]M) - (?<body>.*)$/s;
 
 /**
- * A line that starts like a date (`12/7/26`, `[05/12/2026`, `7.12.26`), in any layout. One
- * that {@link LINE} does not read is a layout this reader does not know, not a message line.
+ * A line that starts like a message line in some layout: a date, a time, then the ` - ` or
+ * `] ` before a sender (`12/7/26, 18:05 - `, `[05/12/2026, 09:14:32] `). One that
+ * {@link LINE} does not read is a layout this reader does not know. Chat text that merely
+ * starts with a date or numbers (`12/25/26 party?`, `3-4-5`) does not match.
  */
-export const TIMESTAMP_LIKE = /^[^\p{L}\p{N}]{0,3}\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\D/u;
+export const TIMESTAMP_LIKE =
+  /^[^\p{L}\p{N}]{0,3}\d{1,4}[./-]\d{1,2}[./-]\d{1,4}[^\d\n]{1,4}\d{1,2}[:.]\d{2}(?:[:.]\d{2})?[^\S\n]?[\p{L}.]{0,5}(?: - |\] )/u;
 
 /** Attachment placeholders, as whole messages. Add one here when an export shows it. */
 const MEDIA = new Set(["<Media omitted>"]);
