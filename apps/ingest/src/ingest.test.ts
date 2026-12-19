@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineGame, games, getGame } from "@cheap-pop/games";
+import { chatStatsFileSchema } from "@cheap-pop/schema";
 import { describe, expect, test } from "vitest";
 import { ingest, type IngestOptions } from "./ingest";
 
@@ -65,6 +66,33 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(output()).toContain(
       "data/ changes  data/chat-stats-2026.json, data/game-results-2026.json, data/manifest.json",
     );
+  });
+
+  test("an overlapping export from a phone with renamed contacts and an edit adds only what is new", async () => {
+    const { root, home, options, output, lines } = setup();
+    const chat = () => readFileSync(join(root, "data", "chat-stats-2026.json"), "utf8");
+    await ingest(options({ dryRun: true }));
+    const before = chatStatsFileSchema.parse(JSON.parse(chat())).days;
+    // The owner says the new phone's "Mel Jones" is Mel, as the summary asks.
+    const aliases = join(home, "aliases.yaml");
+    writeFileSync(
+      aliases,
+      readFileSync(aliases, "utf8").replace("- Mel\n", "- Mel\n      - Mel Jones\n"),
+    );
+    lines.length = 0;
+
+    const renamed = join(import.meta.dirname, "fixtures", "exports", "android-renamed.txt");
+    expect(await ingest(options({ dryRun: true, exportFile: renamed }))).toEqual({
+      status: "dry-run",
+    });
+
+    expect(output()).toContain("Imported       12 messages, 1 new");
+    expect(output()).toContain("none new");
+    const after = chatStatsFileSchema.parse(JSON.parse(chat())).days;
+    expect(after.filter((day) => day.date !== "2026-12-15")).toEqual(before);
+    expect(after.filter((day) => day.date === "2026-12-15")).toMatchObject([
+      { messages: 1, media: 0 },
+    ]);
   });
 
   test("counts results as new against what is committed, not an earlier dry run", async () => {

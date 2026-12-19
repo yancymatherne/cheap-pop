@@ -16,6 +16,8 @@ function message(text: string, overrides: Partial<StoredMessage> = {}): StoredMe
     kind: "text",
     text,
     occurrences: 1,
+    firstImportId: 1,
+    lastImportId: 1,
     ...overrides,
   };
 }

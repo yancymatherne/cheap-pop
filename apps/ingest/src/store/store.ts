@@ -19,6 +19,10 @@ export interface StoredMessage extends ExportMessage {
   id: number;
   /** How many times this exact message appears in the same minute. Usually 1. */
   occurrences: number;
+  /** The first import that had it. */
+  firstImportId: number;
+  /** The latest import that had it. */
+  lastImportId: number;
 }
 
 /** What one import did. */
@@ -172,7 +176,8 @@ export class Store {
   messages(): StoredMessage[] {
     const rows = this.#db
       .prepare(
-        "SELECT id, ts_utc, sender_raw, kind, text, occurrences FROM messages ORDER BY ts_utc, id",
+        `SELECT id, ts_utc, sender_raw, kind, text, occurrences, first_import_id, last_import_id
+         FROM messages ORDER BY ts_utc, id`,
       )
       .all();
     return rows.map((row) => ({
@@ -182,6 +187,8 @@ export class Store {
       kind: row["kind"] === "media" ? "media" : "text",
       text: String(row["text"]),
       occurrences: Number(row["occurrences"]),
+      firstImportId: Number(row["first_import_id"]),
+      lastImportId: Number(row["last_import_id"]),
     }));
   }
 

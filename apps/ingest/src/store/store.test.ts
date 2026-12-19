@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { Temporal } from "@cheap-pop/core";
 import { readExport, type ExportRead } from "../export/read";
 import { StoreLocationError, enclosingRepo, localDataDir, resolveStorePath } from "./path";
-import { openMemoryStore, openStore } from "./store";
+import { openMemoryStore, openStore, type Store } from "./store";
 
 const fixture = (name: string) =>
   readFileSync(join(import.meta.dirname, "../fixtures/exports", name), "utf8");
@@ -26,6 +26,12 @@ afterEach(() => {
   for (const dir of temp.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
+/** The stored messages without the ids, which say only which import saw them first and last. */
+const content = (store: Store) =>
+  store
+    .messages()
+    .map(({ id: _id, firstImportId: _first, lastImportId: _last, ...message }) => message);
+
 describe("importing", () => {
   test("stores every message of an export", () => {
     const store = openMemoryStore();
@@ -40,12 +46,12 @@ describe("importing", () => {
   test("importing the same export again adds nothing", () => {
     const store = openMemoryStore();
     store.importExport("android-us.txt", android());
-    const before = store.messages();
+    const before = content(store);
 
     const again = store.importExport("android-us.txt", android());
 
     expect(again).toMatchObject({ read: 11, added: 0, alreadyStored: 11 });
-    expect(store.messages()).toEqual(before);
+    expect(content(store)).toEqual(before);
   });
 
   test("an overlapping export from another phone adds only what is new", () => {
@@ -66,9 +72,6 @@ describe("importing", () => {
     const second = openMemoryStore();
     second.importExport("b", later());
     second.importExport("a", android());
-    const content = (store: typeof first) =>
-      store.messages().map(({ id: _id, ...message }) => message);
-
     expect(content(second)).toEqual(content(first));
   });
 

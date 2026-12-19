@@ -24,7 +24,8 @@ import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from 
 import { parseMessages } from "./parse/pipeline";
 import { buildData, writeData, type DataFiles } from "./publish/build";
 import { localDataDir, resolveAliasesPath, resolveStorePath } from "./store/path";
-import { openStore } from "./store/store";
+import { distinctMessages } from "./store/distinct";
+import { openStore, type StoredMessage } from "./store/store";
 
 export interface IngestOptions {
   /** The repo root; `data/` is written inside it. */
@@ -64,6 +65,9 @@ function isReplacedDataFile(root: string, path: string): boolean {
     dir === "data" && rest.length === 0 && name !== undefined && parseDataFileName(name) !== null
   );
 }
+
+/** Messages sent, repeats included. */
+const sent = (list: readonly StoredMessage[]) => list.reduce((n, m) => n + m.occurrences, 0);
 
 /**
  * Result keys in the game-results files committed at HEAD: what is already published (a
@@ -150,16 +154,20 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
   let newPlayers: string[];
   let summary: string[];
   try {
+    const stored = store.messages();
     const imported = store.importExport(options.exportFile, read);
-    const messages = store.messages();
+    const rows = store.messages();
 
-    // 2. Players for new senders.
+    // 2. Players for new senders, then each message once (see distinctMessages).
     const aliasesPath = options.aliasesPath ?? resolveAliasesPath();
     const aliases = loadAliases(aliasesPath);
     newPlayers = aliases
-      .addUnknownSenders(messages.map((m) => m.sender))
+      .addUnknownSenders(rows.map((m) => m.sender))
       .map((p) => `${p.name} (${p.id})`);
     aliases.save();
+    const playerOf = (sender: string) => aliases.resolve(sender);
+    const messages = distinctMessages(rows, playerOf);
+    const added = sent(messages) - sent(distinctMessages(stored, playerOf));
 
     // 3. Parse.
     const gameList = options.games ?? registered;
@@ -209,7 +217,7 @@ export async function ingest(options: IngestOptions): Promise<IngestOutcome> {
     const perGame = Map.groupBy(all, (r) => r.game);
     summary = [
       "",
-      `Imported       ${imported.read} messages, ${imported.added} new (store: ${messages.reduce((n, m) => n + m.occurrences, 0)})`,
+      `Imported       ${imported.read} messages, ${added} new (${sent(messages)} in all)`,
       `Players        ${files.manifest.players.length}` +
         (newPlayers.length > 0 ? `, new: ${newPlayers.join(", ")}` : ", none new"),
       ...(newPlayers.length > 0 ? [`               Rename them in ${aliasesPath}`] : []),
