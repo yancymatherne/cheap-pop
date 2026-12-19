@@ -9,7 +9,13 @@
 import { games, isBotch } from "@cheap-pop/games";
 import { MENTION_DIGITS, MENTION_OTHER, MENTION_WRAPPED } from "../leak/patterns";
 import { findShares } from "../parse/shares";
-import { ExportFormatError, readExport, type ExportMessage, type ReadOptions } from "./read";
+import {
+  ExportFormatError,
+  readExport,
+  TIMESTAMP_LIKE,
+  type ExportMessage,
+  type ReadOptions,
+} from "./read";
 
 /** Replaces letters with `a`, digits with `9` and emoji with `□`; keeps punctuation and spaces. */
 export function mask(text: string): string {
@@ -86,7 +92,6 @@ function summarizeGames(messages: ExportMessage[]): GameSummary[] {
   });
 }
 
-const TIMESTAMP_LIKE = /^[^\p{L}\p{N}]{0,3}\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\D/u;
 const SHARE_MARKERS: Record<string, RegExp> = {
   "/ 1,000": /\/ 1,000/,
   "Puzzle #": /Puzzle #\d/,
@@ -106,7 +111,7 @@ const bullets = (items: string[]) =>
  * @throws {ExportFormatError} If the export cannot be read at all.
  */
 export function summarizeExport(content: string, options: ReadOptions): ExportSummary {
-  const read = readExport(content, options);
+  const read = readExport(content, { ...options, keepUnknownTimestamps: true });
   const rawLines = content.split(/\r\n|\n|\r/);
 
   const senders = new Map<string, SenderSummary>();

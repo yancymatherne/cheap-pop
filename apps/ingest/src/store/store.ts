@@ -61,7 +61,6 @@ const SCHEMA = `
     id              INTEGER PRIMARY KEY,
     ts_utc          TEXT NOT NULL,
     sender_raw      TEXT NOT NULL,
-    player          TEXT,
     kind            TEXT NOT NULL CHECK (kind IN ('text', 'media')),
     text            TEXT NOT NULL,
     occurrences     INTEGER NOT NULL DEFAULT 1,
@@ -80,6 +79,11 @@ export class Store {
     this.#db = db;
     db.exec("PRAGMA foreign_keys = ON;");
     db.exec(SCHEMA);
+    // Stores made before December 2026 have a `player` column that was never filled.
+    const columns = db.prepare("SELECT name FROM pragma_table_info('messages')").all();
+    if (columns.some((column) => column["name"] === "player")) {
+      db.exec("ALTER TABLE messages DROP COLUMN player;");
+    }
   }
 
   /**
