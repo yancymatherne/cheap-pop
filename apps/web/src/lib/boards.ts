@@ -3,7 +3,7 @@ import {
   BEST_RATING,
   coreMetrics,
   puzzlerRating,
-  ranks,
+  placesOf,
   type PlayerMetrics,
 } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
@@ -118,7 +118,7 @@ export function boardRows(results: readonly Result[], latest: string): BoardRow[
 
 /** Each player's place on a category, best first, ties sharing a place. */
 export function places(rows: readonly BoardRow[], category: Category): Map<string, number> {
-  const placed = ranks(rows.map(category.of));
+  const placed = placesOf(rows.map(category.of));
   return new Map(rows.map((row, index) => [row.player, placed[index] ?? 0]));
 }
 

@@ -1,6 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { getGame } from "@cheap-pop/games";
-import { ranks } from "@cheap-pop/stats";
+import { placesOf } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
 import { atMostOneDecimal, orDash, whole } from "./format";
 
@@ -72,7 +72,6 @@ export function leaderboard(
   scale: Scale = POINTS,
 ): Standing[] {
   const byId = new Map(players.map((player) => [player.id, player]));
-  const rank = (value: number | undefined) => better(scale, value);
 
   const grouped = new Map<string, { player: Player; results: Result[] }>();
   for (const result of results) {
@@ -88,18 +87,19 @@ export function leaderboard(
       const [first, ...rest] = own;
       if (!first) return [];
       const best = rest.reduce(
-        (top, result) => (rank(scale.of(result)) > rank(scale.of(top)) ? result : top),
+        (top, result) =>
+          better(scale, scale.of(result)) > better(scale, scale.of(top)) ? result : top,
         first,
       );
       return [{ player, played: own.length, average: scaleAverage(own, scale), best, place: 0 }];
     })
     .toSorted(
       (a, b) =>
-        rank(b.average) - rank(a.average) ||
+        better(scale, b.average) - better(scale, a.average) ||
         b.played - a.played ||
         a.player.name.localeCompare(b.player.name),
     );
-  const places = ranks(sorted.map((standing) => rank(standing.average)));
+  const places = placesOf(sorted.map((standing) => better(scale, standing.average)));
   // The standings were made above, so setting their place in turn changes nothing else.
   for (const [index, standing] of sorted.entries()) standing.place = places[index] ?? index + 1;
   return sorted;
@@ -114,7 +114,7 @@ export interface Column {
   id: "played" | "best" | "average";
   name: string;
   /** The standing's value, higher is better whichever way the game's scale runs. */
-  rank: (standing: Standing, scale: Scale) => number;
+  value: (standing: Standing, scale: Scale) => number;
   text: (standing: Standing) => string;
 }
 
@@ -122,19 +122,19 @@ export const COLUMNS: readonly Column[] = [
   {
     id: "played",
     name: "Played",
-    rank: (standing) => standing.played,
+    value: (standing) => standing.played,
     text: (standing) => standing.played.toString(),
   },
   {
     id: "best",
     name: "Best",
-    rank: (standing, scale) => better(scale, scale.of(standing.best)),
+    value: (standing, scale) => better(scale, scale.of(standing.best)),
     text: (standing) => standing.best.raw,
   },
   {
     id: "average",
     name: "Average",
-    rank: (standing, scale) => better(scale, standing.average),
+    value: (standing, scale) => better(scale, standing.average),
     text: (standing) => formatAverage(standing.average),
   },
 ];
@@ -150,7 +150,7 @@ export function sortStandings(
   direction: Direction,
   scale: Scale,
 ): Standing[] {
-  const places = ranks(standings.map((standing) => column.rank(standing, scale)));
+  const places = placesOf(standings.map((standing) => column.value(standing, scale)));
   const placed = standings.map((standing, index) =>
     Object.assign({}, standing, { place: places[index]! }),
   );

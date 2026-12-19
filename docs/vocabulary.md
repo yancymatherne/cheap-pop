@@ -18,7 +18,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Points:** a result as 0–100, its score out of the best possible. Everything across games uses points.
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
-- **Place:** a position on a leaderboard ("#1 of 4"). `ranks()` in stats computes places; "rank" is not used on the site.
+- **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
 - **Head-to-head:** won, lost and tied against one other player on the same puzzles.
 - **Streak:** consecutive puzzle dates with a result.
 
