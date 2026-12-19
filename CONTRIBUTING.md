@@ -102,6 +102,10 @@ Open a **New game** issue with anonymized samples. Each game lives in its own fo
 
 Start with `pnpm new:game <id>`. It creates the folder with a `defineGame` stub, a parser stub, a test file and a fixtures folder, and adds the game to the registry. The result passes `pnpm check` as it is; every field in the stub is a placeholder to replace. Then add fixtures, write the parser and check the game's page with `pnpm dev` (see [`packages/games/README.md`](packages/games/README.md)). To undo, delete the folder and its two lines in `registry.ts`.
 
+## Vocabulary
+
+One word per idea, the same in code, docs, issues and on the site: a badge, not an achievement; a place, not a rank. The words are in [`docs/vocabulary.md`](docs/vocabulary.md). Add a word there before using a new one.
+
 ## Decisions
 
 Decisions that are cross-cutting, had a real alternative and cannot be explained by the code are recorded as ADRs. See [`docs/adr`](docs/adr/README.md) for the threshold, the template and the list so far.

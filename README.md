@@ -139,6 +139,7 @@ Dependencies flow one way, `core ← schema ← games ← stats ← apps`, and l
 | [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Open `docs/design/static/index.html` in a browser  |
 | [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                       |
 | [`docs/adr`](docs/adr/README.md)           | Decision records, and when to write one                                                                    |
+| [`docs/vocabulary.md`](docs/vocabulary.md) | One word per idea: the terms used in code, docs, issues and on the site                                    |
 
 ## License
 
