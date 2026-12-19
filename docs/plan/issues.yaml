@@ -924,7 +924,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks)."
-    done: ["Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
+    done: ["Check: `pnpm dev` names the current champion and their reign on a player's page, and a re-run on the same results gives the same title history", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
   - id: CH-117
     title: "Champion calendar"
     milestone: M6
@@ -944,7 +944,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar."
-    done: ["Matches the Belt mockup", "Champion shown on all screens"]
+    done: ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"]
   - id: CH-075
     title: "Badge set v1"
     milestone: M6
@@ -954,7 +954,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers."
-    done: ["One file and test per badge", "Thresholds documented"]
+    done: ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"]
   - id: CH-077
     title: "Badges UI"
     milestone: M6
@@ -964,7 +964,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Badge strip on Home, badges on profiles, badge detail with how it was earned."
-    done: ["Matches mockups", "Icons never rely on color alone"]
+    done: ["Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned", "Matches mockups", "Icons never rely on color alone"]
   - id: CH-078
     title: "Rivalry page"
     milestone: M6
@@ -974,7 +974,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Any two players: record, last 14 days, who owns which game, best runs, closest races."
-    done: ["Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"]
+    done: ["Check: `pnpm dev`, open the Rivalry page for two players and see their record, the last 14 days and who owns which game", "Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"]
   - id: CH-079
     title: "Hall of fame page"
     milestone: M6
@@ -984,7 +984,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Rarest feat, all-time records, recently broken."
-    done: ["Matches the Records mockup"]
+    done: ["Check: `pnpm dev`, open the Hall of fame and see the rarest feat, all-time records with holder and date, and recently broken records", "Matches the Records mockup"]
   - id: CH-080
     title: "Group fails page"
     milestone: M6
@@ -994,7 +994,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Puzzles that beat everyone who tried, with each person's result."
-    done: ["Matches the Fails mockup"]
+    done: ["Check: `pnpm dev`, open the Fails page and see each puzzle that beat everyone who tried, with each person's result", "Matches the Fails mockup"]
   - id: CH-081
     title: "Game rise and fall page"
     milestone: M6
@@ -1004,7 +1004,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans."
-    done: ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"]
+    done: ["Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards", "Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"]
   - id: CH-082
     title: "Streak at risk banner"
     milestone: M6
@@ -1014,7 +1014,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game."
-    done: ["Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"]
+    done: ["Check: `pnpm dev` with a player on a streak of 7+ days shows the banner counting down to that game's reset", "Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"]
   - id: CH-083
     title: "Game-specific achievements"
     milestone: M6
@@ -1024,7 +1024,7 @@ issues:
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
     body: "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder."
-    done: ["Each defined in its game folder with tests"]
+    done: ["Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data", "Each defined in its game folder with tests"]
   - id: CH-084
     title: "Epic: Year in review and later"
     milestone: M7

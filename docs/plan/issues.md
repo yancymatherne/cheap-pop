@@ -1385,6 +1385,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).
 
 **Done when:**
+- [ ] Check: `pnpm dev` names the current champion and their reign on a player's page, and a re-run on the same results gives the same title history
 - [ ] Deterministic history from results
 - [ ] Champion available to the avatar component
 - [ ] Belt badges tested against fixture belt histories
@@ -1416,6 +1417,7 @@ Who held the belt each day: the calendar heatmap (CH-111) with each day in that 
 Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games
 - [ ] Matches the Belt mockup
 - [ ] Champion shown on all screens
 
@@ -1431,6 +1433,7 @@ Belt page (champion, tonight's defense, title history, belt records) and the cha
 Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned
 - [ ] One file and test per badge
 - [ ] Thresholds documented
 
@@ -1446,6 +1449,7 @@ Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal,
 Badge strip on Home, badges on profiles, badge detail with how it was earned.
 
 **Done when:**
+- [ ] Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned
 - [ ] Matches mockups
 - [ ] Icons never rely on color alone
 
@@ -1460,6 +1464,7 @@ Badge strip on Home, badges on profiles, badge detail with how it was earned.
 Any two players: record, last 14 days, who owns which game, best runs, closest races.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Rivalry page for two players and see their record, the last 14 days and who owns which game
 - [ ] Matches the Rivalry mockup
 - [ ] Each player is drawn in their color from the manifest
 
@@ -1474,6 +1479,7 @@ Any two players: record, last 14 days, who owns which game, best runs, closest r
 Rarest feat, all-time records, recently broken.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Hall of fame and see the rarest feat, all-time records with holder and date, and recently broken records
 - [ ] Matches the Records mockup
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
@@ -1487,6 +1493,7 @@ Rarest feat, all-time records, recently broken.
 Puzzles that beat everyone who tried, with each person's result.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Fails page and see each puzzle that beat everyone who tried, with each person's result
 - [ ] Matches the Fails mockup
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
@@ -1500,6 +1507,7 @@ Puzzles that beat everyone who tried, with each person's result.
 Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards
 - [ ] Matches the Trends mockup
 - [ ] Game series use the theme's game colors, not a default chart palette
 
@@ -1515,6 +1523,7 @@ Stacked area of results per month by game (Recharts), rising/fading cards, lifes
 Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.
 
 **Done when:**
+- [ ] Check: `pnpm dev` with a player on a streak of 7+ days shows the banner counting down to that game's reset
 - [ ] Matches the mockup
 - [ ] Uses each game's reset, in the player's time zone for local-midnight games
 - [ ] Every registered game has a `reset`
@@ -1530,6 +1539,7 @@ Countdown to when each streak's game resets for streaks of 7+ days. Resets diffe
 Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.
 
 **Done when:**
+- [ ] Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data
 - [ ] Each defined in its game folder with tests
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [07-game-catalog.md](../research/07-game-catalog.md)

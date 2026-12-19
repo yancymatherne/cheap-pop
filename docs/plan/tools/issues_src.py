@@ -389,7 +389,7 @@ issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision
       ["ADR merged"], ["CH-008"], ["score", "open"])
 issue("CH-073", "Title belt engine and belt badges", "M6", ["area:stats", "type:feature"],
       "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).",
-      ["Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
+      ["Check: `pnpm dev` names the current champion and their reign on a player's page, and a re-run on the same results gives the same title history", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
       ["CH-039", "CH-072", "CH-045"], ["score"])
 issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
       "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.",
@@ -397,30 +397,30 @@ issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
       ["CH-073", "CH-111"], ["ux"])
 issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web", "type:feature"],
       "Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar.",
-      ["Matches the Belt mockup", "Champion shown on all screens"],
+      ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
       "Generic and wrestling badges as achievement plugins: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
-      ["One file and test per badge", "Thresholds documented"],
+      ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
 issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
       "Badge strip on Home, badges on profiles, badge detail with how it was earned.",
-      ["Matches mockups", "Icons never rely on color alone"],
+      ["Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned", "Matches mockups", "Icons never rely on color alone"],
       ["CH-075", "CH-052", "CH-053"], ["ux"])
 issue("CH-078", "Rivalry page", "M6", ["area:web", "type:feature"],
       "Any two players: record, last 14 days, who owns which game, best runs, closest races.",
-      ["Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"], ["CH-039", "CH-050", "CH-051"], ["ux", "design"])
+      ["Check: `pnpm dev`, open the Rivalry page for two players and see their record, the last 14 days and who owns which game", "Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"], ["CH-039", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-079", "Hall of fame page", "M6", ["area:web", "type:feature"],
-      "Rarest feat, all-time records, recently broken.", ["Matches the Records mockup"], ["CH-046", "CH-051"], ["ux", "design"])
+      "Rarest feat, all-time records, recently broken.", ["Check: `pnpm dev`, open the Hall of fame and see the rarest feat, all-time records with holder and date, and recently broken records", "Matches the Records mockup"], ["CH-046", "CH-051"], ["ux", "design"])
 issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],
-      "Puzzles that beat everyone who tried, with each person's result.", ["Matches the Fails mockup"], ["CH-044", "CH-051"], ["ux", "design"])
+      "Puzzles that beat everyone who tried, with each person's result.", ["Check: `pnpm dev`, open the Fails page and see each puzzle that beat everyone who tried, with each person's result", "Matches the Fails mockup"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
-      "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
+      "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards", "Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
-      "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-052"], ["ux"])
+      "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Check: `pnpm dev` with a player on a streak of 7+ days shows the banner counting down to that game's reset", "Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-052"], ["ux"])
 issue("CH-083", "Game-specific achievements", "M6", ["area:games", "type:feature"],
       "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.",
-      ["Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
+      ["Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data", "Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
 # ---------------- M7 Year in review and later
 epic("CH-084", "M7", ["CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091", "CH-130"])
