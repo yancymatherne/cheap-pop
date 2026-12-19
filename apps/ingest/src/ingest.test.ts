@@ -64,6 +64,10 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(output()).toContain(`A real run adds them to ${join(home, "aliases.yaml")}`);
     expect(output()).toContain("Results        geosports: 3, 3 new");
     expect(output()).toContain("Results        connections: 1, 1 new");
+    // Counted by hand from the fixture, on Pacific days: Dec 5 Dave 1, Mel 1 + 1 media,
+    // Priya 1, Sam 3 (two "lol" and the shares with commentary); Dec 13 Dave 1, Priya 1 media.
+    // Dave's and Mel's plain shares are not chat.
+    expect(output()).toContain("Chat days      6, 7 messages, 2 media");
     expect(output()).toContain("Leak check     passed");
     expect(output()).toContain("Dry run");
     expect(output()).toContain("git restore data && git clean -fdq data");

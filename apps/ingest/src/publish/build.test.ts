@@ -162,6 +162,32 @@ describe("buildData", () => {
     ]);
   });
 
+  test("share text that could not be placed is not chat either", () => {
+    // June 10th is six months before the post: dropped as unplaced, but still a share.
+    const unplaced = msg("Dave Work", "2026-12-10T16:00Z", "GeoSports · Jun 10th\n800 / 1,000");
+    const commented = msg(
+      "Dave Work",
+      "2026-12-10T16:05Z",
+      "GeoSports · Jun 10th\n800 / 1,000\noops",
+    );
+    const messages = [unplaced, commented];
+
+    expect(parseMessages(messages).unplaced).toHaveLength(2);
+    expect(build(messages).chatStats.get(2026)?.days).toEqual([
+      { date: "2026-12-10", player: "p_dave01", messages: 1, media: 0 },
+    ]);
+  });
+
+  test("never writes message text, only the shares' raw scores", () => {
+    const dir = mkdtempSync(join(tmpdir(), "build-out-"));
+    writeData(dir, build());
+    const all = readdirSync(dir)
+      .map((name) => readFileSync(join(dir, name), "utf8"))
+      .join("\n");
+
+    expect(all).not.toMatch(/nice one|Off day|IMG-0001/);
+  });
+
   test("refuses a sender with no player", () => {
     expect(() => build([msg("Stranger", "2026-12-08T14:00Z", "hi")])).toThrow(UnknownSenderError);
   });

@@ -37,12 +37,12 @@ export interface Overlap {
 /**
  * A share that is dropped rather than published: its puzzle names no real day ("Feb 30th"),
  * a day far from when it was posted (a mistyped number), or its points fall outside 0–100.
- * One bad share must not stop the rest from publishing.
+ * One bad share must not stop the rest from publishing, and its text is still not chat.
  */
 export interface Unplaced {
   messageId: number;
   game: GameId;
-  raw: string;
+  share: Share;
   reason: "no such puzzle" | "far from the post date" | "points out of range";
 }
 
@@ -106,7 +106,7 @@ export function parseMessages(
         run.unplaced.push({
           messageId: message.id,
           game: game.id,
-          raw: share.raw,
+          share,
           reason: reason ?? "no such puzzle",
         });
         continue;
