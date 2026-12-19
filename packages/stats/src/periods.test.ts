@@ -24,18 +24,26 @@ describe("periodKey", () => {
 });
 
 describe("periodLabel", () => {
+  const LATEST = "2027-01-03";
+
   test("a week is labelled by its dates, with the month again only when it changes", () => {
-    expect(periodLabel("week", "2026-12-07")).toBe("Dec 7 – 13");
-    expect(periodLabel("week", "2026-12-28")).toBe("Dec 28 – Jan 3");
+    expect(periodLabel("week", "2026-12-07", LATEST)).toBe("Dec 7 – 13");
+    expect(periodLabel("week", "2026-12-28", LATEST)).toBe("Dec 28 – Jan 3");
   });
 
   test("a day by weekday and date", () => {
-    expect(periodLabel("day", "2026-12-06")).toBe("Sun, Dec 6");
+    expect(periodLabel("day", "2026-12-06", LATEST)).toBe("Sun, Dec 6");
+  });
+
+  test("a day or week a year or more before the latest date shows its year", () => {
+    expect(periodLabel("day", "2026-01-03", LATEST)).toBe("Sat, Jan 3, 2026");
+    expect(periodLabel("day", "2026-01-04", LATEST)).toBe("Sun, Jan 4");
+    expect(periodLabel("week", "2025-12-22", LATEST)).toBe("Dec 22, 2025 – Dec 28, 2025");
   });
 
   test("a month by name and year; all time as such", () => {
-    expect(periodLabel("month", "2026-12-01")).toBe("December 2026");
-    expect(periodLabel("all", "all")).toBe("All time");
+    expect(periodLabel("month", "2026-12-01", LATEST)).toBe("December 2026");
+    expect(periodLabel("all", "all", LATEST)).toBe("All time");
   });
 });
 

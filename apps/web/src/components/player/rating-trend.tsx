@@ -3,13 +3,15 @@
 import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
-import { playerShades, type Player } from "@cheap-pop/core";
-import { formatDay } from "@/lib/games";
+import { formatDay, playerShades, type Player } from "@cheap-pop/core";
 import type { TrendWeek } from "@/lib/profile";
 import { formatRating } from "@/lib/boards";
 import { orDash } from "@/lib/format";
 
 const ratingOrDash = orDash(formatRating);
+
+/** The axis names one week in this many. */
+const TICK_EVERY = 4;
 
 /**
  * A player's weekly Puzzler Rating beside the group's, each line named at its end, the group's
@@ -23,7 +25,22 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
     { key: "player", name: player.name, color, dashed: false },
     { key: "group", name: "Group", color: "var(--muted-foreground)", dashed: true },
   ] as const;
-  const data = trend.map((week) => ({ ...week, label: formatDay(week.week) }));
+  const latestWeek = trend.at(-1)?.week ?? "";
+  // Each week's label for the tooltip and the table, with the year where the weeks cross into
+  // a new one.
+  const data = trend.map((week, index) => ({
+    ...week,
+    label: formatDay(week.week, latestWeek, trend[index - 1]?.week),
+  }));
+  const labels = new Map(data.map((week) => [week.week, week.label]));
+  // The axis names every fourth week back from the latest, picked here and not by Recharts, so
+  // the first one shown in a new year is sure to carry the year.
+  const ticks = trend
+    .filter((_, index) => (trend.length - 1 - index) % TICK_EVERY === 0)
+    .map((week) => week.week);
+  const tickLabels = new Map(
+    ticks.map((week, index) => [week, formatDay(week, latestWeek, ticks[index - 1])]),
+  );
 
   return (
     <>
@@ -38,10 +55,12 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
         >
           <CartesianGrid vertical={false} stroke="var(--border)" />
           <XAxis
-            dataKey="label"
+            dataKey="week"
+            ticks={ticks}
+            interval={0}
+            tickFormatter={(week: string) => tickLabels.get(week) ?? ""}
             tickLine={false}
             stroke="var(--border)"
-            minTickGap={24}
             tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
           />
           <YAxis
@@ -52,7 +71,9 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
             tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
           />
           <Tooltip
-            labelFormatter={(label) => `Week of ${typeof label === "string" ? label : ""}`}
+            labelFormatter={(week) =>
+              `Week of ${typeof week === "string" ? (labels.get(week) ?? "") : ""}`
+            }
             formatter={(value) => ratingOrDash(Number(value))}
             contentStyle={TOOLTIP_STYLE}
           />

@@ -1,12 +1,13 @@
 "use client";
 
-import { count } from "@cheap-pop/core";
+import { count, formatDay } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
+import { latestDate } from "@cheap-pop/stats";
 import { useData } from "@/lib/data/use-data";
-import { formatDay, isToday, latestPuzzle } from "@/lib/games";
+import { isToday, latestPuzzle } from "@/lib/games";
 import { COLUMNS, gameScale, leaderboard, sortStandings, type Column } from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
@@ -74,7 +75,9 @@ export function GamePage() {
   // Best, the widest, gives way to names on a narrow screen unless it is the sort.
   const narrow = (column: Column) =>
     column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
-  const latest = latestPuzzle(results);
+  const lastPuzzle = latestPuzzle(results);
+  // The newest date in all the data: a game not played in a year shows the year.
+  const latest = latestDate(state.data.results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
 
   return (
@@ -86,13 +89,15 @@ export function GamePage() {
           <>
             {getGame(game.id)?.better === "lower" && "Lower is better · "}
             {count(results.length, "result")}
-            {results.length > 0 && ` since ${formatDay(first)}`}
+            {results.length > 0 && ` since ${formatDay(first, latest)}`}
           </>
         }
       >
-        {latest && (
+        {lastPuzzle && (
           <p className="mt-2 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs">
-            {isToday(latest.date) ? "Played today" : `Last played ${formatDay(latest.date)}`}
+            {isToday(lastPuzzle.date)
+              ? "Played today"
+              : `Last played ${formatDay(lastPuzzle.date, latest)}`}
           </p>
         )}
       </PageHeader>
@@ -101,8 +106,8 @@ export function GamePage() {
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} players={players} />
-          {latest && <LatestPuzzleCard latest={latest} players={players} />}
+          <GameStats results={results} scale={scale} players={players} latest={latest} />
+          {lastPuzzle && <LatestPuzzleCard puzzle={lastPuzzle} players={players} latest={latest} />}
 
           <Section
             id="leaderboard-heading"

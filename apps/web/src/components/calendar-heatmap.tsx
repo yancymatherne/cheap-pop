@@ -1,10 +1,9 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Temporal, type IsoDate } from "@cheap-pop/core";
+import { Temporal, formatDay, formatMonth, type IsoDate } from "@cheap-pop/core";
 import { DefaultTooltipContent } from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
-import { formatDay } from "@/lib/games";
 import { GROUP_STYLE, playerStyle } from "@/lib/player-color";
 import { WEEKDAYS } from "@cheap-pop/stats";
 import {
@@ -121,7 +120,11 @@ export function CalendarHeatmap({
                   (week === 0 && (weeks === 1 || sunday.add({ weeks: 1 }).day > WEEKDAYS.length));
                 return (
                   <td key={week} className="overflow-visible p-0 whitespace-nowrap">
-                    {named && sunday.toLocaleString("en-US", { month: "short" })}
+                    {named &&
+                      formatMonth(sunday.toString(), {
+                        // The year marks where the weeks cross into a new one.
+                        year: week > 0 && sunday.subtract({ weeks: 1 }).year !== sunday.year,
+                      })}
                   </td>
                 );
               })}
@@ -146,7 +149,7 @@ export function CalendarHeatmap({
                   const inSelection =
                     selected !== undefined && date >= selected[0] && date <= selected[1];
                   const tip = {
-                    day: formatDay(date),
+                    day: formatDay(date, end),
                     value: value === undefined ? "no results" : describe(value),
                   };
                   const text = `${tip.day}: ${tip.value}`;

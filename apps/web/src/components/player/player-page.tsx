@@ -1,11 +1,11 @@
 "use client";
 
-import { count } from "@cheap-pop/core";
+import { count, formatDay } from "@cheap-pop/core";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/lib/data/use-data";
-import { formatDay, gameHref } from "@/lib/games";
+import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { MOST_PER_PART, latestDate } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
@@ -83,7 +83,7 @@ export function PlayerPage() {
         avatar={<Avatar player={player} size={64} />}
         subtitle={
           count(theirs.length, "result") +
-          (first ? ` since ${formatDay(first)}` : "") +
+          (first ? ` since ${formatDay(first, latest)}` : "") +
           ` · ${count(games, "game")}`
         }
       />
@@ -243,7 +243,7 @@ export function PlayerPage() {
                   {award.detail && <span className="text-muted-foreground"> · {award.detail}</span>}
                 </span>
                 <span className="text-muted-foreground tabular-nums">
-                  {formatDay(award.earnedOn)}
+                  {formatDay(award.earnedOn, latest)}
                 </span>
               </li>
             ))}
