@@ -1,6 +1,6 @@
 import { Temporal, defineBadge, type Facts, type Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { earnAwards } from "./engine";
+import { earnAwards } from "./awards";
 
 const day = (n: number) =>
   Temporal.PlainDate.from("2026-12-01")

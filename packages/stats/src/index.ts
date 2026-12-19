@@ -10,5 +10,6 @@ export type { PuzzlerRating, RatingComponents, RatingInputs } from "./rating";
 export { WEEKDAYS, inPeriod, latestDate, periodKey, periodLabel, previousPeriod } from "./periods";
 export type { Period } from "./periods";
 export { ranks } from "./rank";
-export { badges, earnAwards, ON_FIRE_TIERS } from "./badges";
-export type { EarnedAward } from "./badges";
+export { earnAwards } from "./awards";
+export type { EarnedAward } from "./awards";
+export { badges, ON_FIRE_TIERS } from "./badges";

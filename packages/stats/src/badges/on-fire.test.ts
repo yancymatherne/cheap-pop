@@ -1,6 +1,6 @@
 import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { earnAwards } from "./engine";
+import { earnAwards } from "../awards";
 import { onFire } from "./on-fire";
 
 const day = (n: number) =>

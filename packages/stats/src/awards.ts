@@ -1,5 +1,6 @@
 /**
- * Awards: every badge evaluated once over all the facts.
+ * The awards engine: every badge evaluated once over all the facts. The badges
+ * themselves are in `badges/`, one file each.
  *
  * Each badge walks the results in date order and dates its own awards, using only
  * data up to that date (see `Badge` in core). That is what keeps a new day from

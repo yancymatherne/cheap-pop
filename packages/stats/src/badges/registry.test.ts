@@ -5,7 +5,7 @@
  */
 import { Temporal, defineBadge, type Badge, type Facts, type Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { earnAwards, type EarnedAward } from "./engine";
+import { earnAwards, type EarnedAward } from "../awards";
 import { badges } from "./index";
 
 /** An award as one comparable string. */
