@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 16 |
+| M6 · Fun features | 17 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The achievements and records engines, then title belt, badges, rivalry, hall of 
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The achievements and records engines, then title belt, badges, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1321,7 +1321,7 @@ The achievements and records engines, then title belt, badges, rivalry, hall of 
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-044 (Core metrics)
-**Blocks:** CH-073, CH-075, CH-083, CH-085
+**Blocks:** CH-131, CH-073, CH-075, CH-083, CH-085
 
 Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).
 
@@ -1331,6 +1331,20 @@ Chronological replay producing deterministic `earnedOn`; once, per-period and ti
 - [ ] Tiered thresholds supported
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-131 — Years in short dates
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-045 (Achievements engine)
+
+Every short date reads like `Oct 9`, with no year (`formatDay` in `lib/games.ts` and about 20 places in nine components: badges, "since", hardest days, the Card, chart axes, the heatmap). The data crosses into 2027 on Jan 1, and then `Sep 16` is ambiguous. Rule, agreed with the owner: a date shows its year once it is a year or more before the newest date in the data (the reference "this week" already uses), so recent dates stay short and a month and day within the last year can only mean one date. A chart axis that crosses Jan 1 marks the year at the boundary, whatever the rule. One formatter for the rule, used everywhere a short date is shown.
+
+**Done when:**
+- [ ] Check: `pnpm dev` with the data's newest date moved past a year after the first result (a test fixture or a local data copy) shows the year on old dates and none on recent ones, and a chart crossing Jan 1 marks the year
+- [ ] Every short date on the site goes through one formatter (test)
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-046 — Records engine
 

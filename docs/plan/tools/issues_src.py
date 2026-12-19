@@ -371,11 +371,15 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Achievements engine", "M6", ["area:stats", "type:feature"],
       "Chronological replay producing deterministic `earnedOn`; once, per-period and tiered kinds; a registry of generic and per-game achievements (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
       ["CH-044"], ["score", "arch"])
+issue("CH-131", "Years in short dates", "M6", ["area:web", "type:feature"],
+      "Every short date reads like `Oct 9`, with no year (`formatDay` in `lib/games.ts` and about 20 places in nine components: badges, \"since\", hardest days, the Card, chart axes, the heatmap). The data crosses into 2027 on Jan 1, and then `Sep 16` is ambiguous. Rule, agreed with the owner: a date shows its year once it is a year or more before the newest date in the data (the reference \"this week\" already uses), so recent dates stay short and a month and day within the last year can only mean one date. A chart axis that crosses Jan 1 marks the year at the boundary, whatever the rule. One formatter for the rule, used everywhere a short date is shown.",
+      ["Check: `pnpm dev` with the data's newest date moved past a year after the first result (a test fixture or a local data copy) shows the year on old dates and none on recent ones, and a chart crossing Jan 1 marks the year", "Every short date on the site goes through one formatter (test)"],
+      ["CH-045"], ["ux"])
 issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"],

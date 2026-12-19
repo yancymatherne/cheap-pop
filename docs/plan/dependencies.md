@@ -322,6 +322,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   CH045["CH-045<br/>Achievements engine"]
+  CH131["CH-131<br/>Years in short dates"]
   CH046["CH-046<br/>Records engine"]
   CH109["CH-109<br/>Head-to-head over everyone's total"]
   CH072["CH-072<br/>Decision: title belt rules"]
@@ -337,6 +338,7 @@ flowchart TD
   CH082["CH-082<br/>Streak at risk banner"]
   CH083["CH-083<br/>Game-specific achievements"]
   CH044 --> CH045
+  CH045 --> CH131
   CH044 --> CH046
   CH108 --> CH109
   CH008 --> CH072
