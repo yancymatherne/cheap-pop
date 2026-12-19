@@ -37,6 +37,11 @@ export interface ReadOptions {
    * local time, not the sender's.
    */
   timeZone: string;
+  /**
+   * Join a line that starts like a timestamp in an unknown layout to the message above,
+   * instead of stopping. Only for `inspect-export`, which reports such lines.
+   */
+  keepUnknownTimestamps?: boolean;
 }
 
 /** Thrown when an export cannot be read. The message says what to do about it. */
@@ -61,8 +66,14 @@ const DIRECTION_MARKS = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
 const LINE =
   /^(?<month>\d{1,2})\/(?<day>\d{1,2})\/(?<year>\d{2}), (?<hour>\d{1,2}):(?<minute>\d{2})[ \u202F](?<half>[AP]M) - (?<body>.*)$/s;
 
-// "<Media omitted>" is a whole message in angle brackets.
-const MEDIA = /^<[^<>\n]{3,60}>$/;
+/**
+ * A line that starts like a date (`12/7/26`, `[05/12/2026`, `7.12.26`), in any layout. One
+ * that {@link LINE} does not read is a layout this reader does not know, not a message line.
+ */
+export const TIMESTAMP_LIKE = /^[^\p{L}\p{N}]{0,3}\d{1,4}[./-]\d{1,2}[./-]\d{1,4}\D/u;
+
+/** Attachment placeholders, as whole messages. Add one here when an export shows it. */
+const MEDIA = new Set(["<Media omitted>"]);
 
 /**
  * Cleans message text without changing what it says: removes invisible direction
@@ -114,15 +125,25 @@ function matchLine(line: string): Entry | null {
  * multi-line messages (most puzzle shares) come back whole. Lines from WhatsApp itself
  * are counted and left out.
  *
- * @throws {ExportFormatError} If the file has no message lines, or its dates cannot be read.
+ * @throws {ExportFormatError} If the file has no message lines, its dates cannot be read,
+ *   or a line starts like a timestamp in another layout.
  * @throws {RangeError} If `timeZone` is not a zone the runtime knows.
  */
 export function readExport(content: string, options: ReadOptions): ExportRead {
   const entries: Entry[] = [];
-  for (const line of content.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/)) {
+  for (const [index, line] of content
+    .replace(/^\uFEFF/, "")
+    .split(/\r\n|\n|\r/)
+    .entries()) {
     const entry = matchLine(line);
     if (entry) {
       entries.push(entry);
+    } else if (entries.length > 0 && TIMESTAMP_LIKE.test(line) && !options.keepUnknownTimestamps) {
+      throw new ExportFormatError(
+        `Line ${index + 1} starts like a timestamp, but not in the \`12/7/26, 6:05 PM - \` ` +
+          "layout, so it would be joined to the message above. `pnpm inspect-export` " +
+          "describes the export without its content.",
+      );
     } else if (entries.length > 0) {
       const last = entries[entries.length - 1];
       if (last) last.body += `\n${line}`;
@@ -152,7 +173,7 @@ export function readExport(content: string, options: ReadOptions): ExportRead {
       continue;
     }
     const text = cleanText(split[2] ?? "");
-    const media = MEDIA.test(text);
+    const media = MEDIA.has(text);
     // "compatible" is what clocks do for a local time that happens twice or never (DST).
     const tsUtc = entry.at
       .toZonedDateTime(options.timeZone, { disambiguation: "compatible" })

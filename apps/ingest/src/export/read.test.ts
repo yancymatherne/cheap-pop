@@ -8,6 +8,10 @@ const fixture = (name: string) =>
 const LA = { timeZone: "America/Los_Angeles" };
 const UTC = { timeZone: "UTC" };
 
+/** The one message of a one-line export. */
+const oneMessage = (body: string) =>
+  readExport(`12/13/26, 9:14 AM - Dave: ${body}`, UTC).messages[0];
+
 const GEOSPORTS = "GeoSports · Dec 5th\n693 / 1,000\n🟢🟡🟢🔴🟡\nwww.geosports.app";
 
 describe("Android export, US English", () => {
@@ -40,6 +44,11 @@ describe("Android export, US English", () => {
       text: "",
     });
     expect(read.messages.filter((message) => message.kind === "media")).toHaveLength(2);
+  });
+
+  test("counts only known placeholders as media, not any text in angle brackets", () => {
+    expect(oneMessage("<Media omitted>")?.kind).toBe("media");
+    expect(oneMessage("<shrugs>")).toMatchObject({ kind: "text", text: "<shrugs>" });
   });
 
   test("keeps commentary lines with their message", () => {
@@ -134,6 +143,14 @@ describe("other layouts stop the import", () => {
     ["a four-digit year", "12/5/2026, 9:14 AM - Dave: hi"],
   ])("%s", (_what, line) => {
     expect(() => readExport(line, UTC)).toThrow(ExportFormatError);
+  });
+
+  test("a later line in another layout, naming the line, instead of joining it on", () => {
+    const content = "12/5/26, 9:14 AM - Dave: hi\nstill Dave\n[05/12/2026, 09:15:32] Mel: hi";
+
+    expect(() => readExport(content, UTC)).toThrow(/^Line 3 starts like a timestamp/);
+    expect(readExport(content, { ...UTC, keepUnknownTimestamps: true }).messages).toHaveLength(1);
+    expect(() => readExport(fixture("android-mixed-layout.txt"), LA)).toThrow(/^Line 6 /);
   });
 
   test("a timestamp that is not a real date or time", () => {

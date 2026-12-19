@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, test } from "vitest";
 import { Temporal } from "@cheap-pop/core";
 import { readExport, type ExportRead } from "../export/read";
@@ -144,6 +145,24 @@ describe("the store file", () => {
     expect(second.messages()).toHaveLength(10);
     expect(second.importExport("android-us.txt", android()).added).toBe(0);
     second.close();
+  });
+
+  test("drops the unused player column from an older store and keeps its messages", () => {
+    const path = join(tempDir(), "raw.sqlite");
+    const store = openStore(path);
+    store.importExport("android-us.txt", android());
+    store.close();
+    const old = new DatabaseSync(path);
+    old.exec("ALTER TABLE messages ADD COLUMN player TEXT;");
+    old.close();
+
+    const reopened = openStore(path);
+    expect(reopened.messages()).toHaveLength(10);
+    reopened.close();
+    const db = new DatabaseSync(path);
+    const columns = db.prepare("SELECT name FROM pragma_table_info('messages')").all();
+    db.close();
+    expect(columns.map((column) => column["name"])).not.toContain("player");
   });
 });
 
