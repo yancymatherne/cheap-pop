@@ -239,6 +239,14 @@ export function HomePage() {
       <LatestResults results={state.data.results} />
 
       <Link
+        href="/belt"
+        className="flex items-center justify-between rounded-2xl border bg-card px-4 py-3 text-sm font-medium hover:bg-muted/50"
+      >
+        Title belt
+        <span className="text-muted-foreground">Champion and title history →</span>
+      </Link>
+
+      <Link
         href="/hall-of-fame"
         className="flex items-center justify-between rounded-2xl border bg-card px-4 py-3 text-sm font-medium hover:bg-muted/50"
       >
