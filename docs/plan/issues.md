@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-117, CH-074, CH-075, CH-136, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1453,9 +1453,9 @@ ADR-008 rule 8: each puzzle two or more played is ranked by points and each play
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
-**Blocked by:** CH-073 (Title belt engine and belt badges), CH-111 (Group activity: calendar and day of week)
+**Blocked by:** CH-073 (Title belt engine and belt badges), CH-111 (Group activity: calendar and day of week), CH-074 (Belt screen and champion overlay everywhere)
 
-Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.
+Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip, on the Belt page. The heatmap takes one hue today, so it learns a color per day.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns
@@ -1469,7 +1469,7 @@ Who held the belt each day: the calendar heatmap (CH-111) with each day in that 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-073 (Title belt engine and belt badges), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-086
+**Blocks:** CH-117, CH-086
 
 Belt page (champion, tonight's defense, the title history with every reign, each player's reigns and total days as champion, belt records) and the champion flag wired into every avatar.
 

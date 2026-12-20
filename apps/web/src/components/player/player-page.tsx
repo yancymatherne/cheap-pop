@@ -64,7 +64,7 @@ export function PlayerPage() {
     );
   }
 
-  const { results, manifest, latest, players, games, champion } = state.data;
+  const { results, manifest, latest, players, games } = state.data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
@@ -78,7 +78,7 @@ export function PlayerPage() {
     <Shell back={TO_PLAYERS}>
       <PageHeader
         title={player.name}
-        avatar={<Avatar player={player} size={64} champion={champion === player.id} />}
+        avatar={<Avatar player={player} size={64} />}
         subtitle={
           count(theirs.length, "result") +
           (first ? ` since ${formatDay(first, latest)}` : "") +
