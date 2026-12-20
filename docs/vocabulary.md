@@ -25,7 +25,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 ## Badges
 
-- **Badge:** something a player can earn, defined once (On Fire, Battle Royal). Not "achievement".
+- **Badge:** something a player can earn, defined once (On Fire, Last One Standing). Not "achievement".
 - **Award:** one player earning one badge, on the day it was earned (`earnedOn`).
 - **Kind:** how often a badge can be earned: `once`, `perPeriod` (once per period) or `tiered`.
 - **Tier:** a tiered badge's level, shown as a roman numeral ("On Fire II"). Not "rank" or "level".
@@ -44,6 +44,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
 - **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The latest day's matches, shown live, are **tonight's title defense**. Defenses are not counted.
 - **Title history:** every reign in order, on the Belt page.
+- **Main event** and **undercard:** the latest day on Home as a show's lineup: the title matches, or a **battle royal** for a vacant belt (everyone against everyone; the day's best takes it), then everyone else with how many results they have posted.
 - **Vacated:** the belt with no champion, after a champ goes 7 days without a result. Not "forfeited" or "stripped" on the site.
 - **Number one contender** (the contender): each day, the player other than the champion with the highest sum of place shares; a label with no say over the belt. Counted in days as number one contender (ADR-008).
 - **Day's best:** the player with the most puzzles won minus lost against everyone that day; takes a vacant belt.

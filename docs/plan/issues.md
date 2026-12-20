@@ -1487,7 +1487,7 @@ Belt page (champion, tonight's defense, the title history with every reign, each
 **Blocked by:** CH-045 (Badges engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
 **Blocks:** CH-136, CH-132, CH-077
 
-Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
+Generic and wrestling badges, one `defineBadge` each: Squash Match, Last One Standing, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned

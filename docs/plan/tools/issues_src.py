@@ -416,7 +416,7 @@ issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web"
       ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense, every reign in the title history and each player's reigns and days as champion, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
-      "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
+      "Generic and wrestling badges, one `defineBadge` each: Squash Match, Last One Standing, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
       ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
 issue("CH-136", "Badge set v2", "M6", ["area:stats", "type:feature"],

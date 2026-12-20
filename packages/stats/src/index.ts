@@ -19,9 +19,18 @@ export {
   championTime,
   currentReign,
   reignDays,
+  mainEvent,
   titleHistory,
 } from "./belt";
-export type { ChampionTime, Reign } from "./belt";
+export type {
+  BattleRoyal,
+  ChampionTime,
+  MainEvent,
+  Reign,
+  Standing,
+  TitleDefense,
+  TitleMatch,
+} from "./belt";
 export { contenderHistory } from "./contender";
 export type { ContenderDay } from "./contender";
 export { brokenRecords, recordHolders } from "./holders";

@@ -18,10 +18,12 @@ import {
   contenderHistory,
   currentReign,
   latestDate,
+  mainEvent,
   titleHistory,
   type ContenderDay,
   type RecordHolders,
   type Reign,
+  type MainEvent,
 } from "@cheap-pop/stats";
 import { createContext, use } from "react";
 import { shownAwards, type ShownAward } from "./awards";
@@ -48,6 +50,8 @@ export interface SiteData {
   reigns: Reign[];
   /** The champion now, if the belt is held. */
   champion?: PlayerId;
+  /** The newest day's main event: tonight's title defense, or a battle royal for a vacant belt. */
+  main?: MainEvent;
   /** Each full day's number one contender, oldest first (ADR-008 rule 8). */
   contenders: ContenderDay[];
   /** The number one contender of the last full day, the day before the newest date, if any. */
@@ -60,6 +64,7 @@ async function loadSiteData(): Promise<SiteData> {
   const facts = siteFacts(results, manifest);
   const reigns = titleHistory(results);
   const champion = currentReign(reigns)?.player;
+  const main = mainEvent(results, reigns);
   const latest = latestDate(results);
   const contenders = contenderHistory(results);
   const last = contenders.at(-1);
@@ -77,6 +82,7 @@ async function loadSiteData(): Promise<SiteData> {
     records: heldRecords(facts),
     reigns,
     ...(champion && { champion }),
+    ...(main && { main }),
     contenders,
     ...(contender && { contender }),
   };
