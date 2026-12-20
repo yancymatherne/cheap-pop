@@ -328,6 +328,7 @@ flowchart TD
   CH133["CH-133<br/>Latest results on game and player pages"]
   CH072["CH-072<br/>Decision: title belt rules"]
   CH073["CH-073<br/>Title belt engine and belt badges"]
+  CH134["CH-134<br/>Number one contender"]
   CH117["CH-117<br/>Champion calendar"]
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
   CH075["CH-075<br/>Badge set v1"]
@@ -347,6 +348,7 @@ flowchart TD
   CH039 --> CH073
   CH072 --> CH073
   CH045 --> CH073
+  CH073 --> CH134
   CH073 --> CH117
   CH111 --> CH117
   CH073 --> CH074

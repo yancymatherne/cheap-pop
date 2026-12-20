@@ -871,7 +871,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-134", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
     body: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -945,6 +945,16 @@ issues:
     refs: ["docs/research/03-scoring-stats-achievements.md"]
     body: "The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008)."
     done: ["Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
+  - id: CH-134
+    title: "Number one contender"
+    milestone: M6
+    labels: ["area:stats", "area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-073"]
+    sub_issues: []
+    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    body: "ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players \u2212 place + 1) \u00f7 players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender."
+    done: ["Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date", "The contender mark reads without color and is announced to screen readers", "Place shares and the contender per day tested, including ties"]
   - id: CH-117
     title: "Champion calendar"
     milestone: M6
