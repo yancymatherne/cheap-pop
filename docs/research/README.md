@@ -12,7 +12,7 @@ These notes capture the brainstorming and decisions made before any code was wri
 |---|-----|----------------|
 | 01 | [Overview and requirements](01-overview-and-requirements.md) | Goals, users, constraints, non-goals, v1 scope |
 | 02 | [Data pipeline and privacy](02-data-pipeline-and-privacy.md) | WhatsApp export ingestion, raw store, parsing, aliases, anonymous names, publish guardrails |
-| 03 | [Scoring, stats and badges](03-scoring-stats-achievements.md) | Points tables, head-to-head, Puzzler Rating, leaderboards, title belt, badges, extensibility model |
+| 03 | [Scoring, stats and badges](03-scoring-stats-badges.md) | Points tables, head-to-head, Puzzler Rating, leaderboards, title belt, badges, extensibility model |
 | 04 | [Architecture and stack](04-architecture-and-stack.md) | Monorepo layout, game folders, plugin registries, Next.js static export, data loading, GitHub Pages + Actions |
 | 05 | [Features and UX](05-features-and-ux.md) | Screens, maps and time zones, year in review, recap image, rivalry, trends, hall of fame, dark mode, wrestling theme |
 | 06 | [Open questions](06-open-questions.md) | Decisions still to make |

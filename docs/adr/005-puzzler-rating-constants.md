@@ -6,7 +6,7 @@
 
 ## Context
 
-The Puzzler Rating is passer rating for puzzles ([research/03](../research/03-scoring-stats-achievements.md)): it says you are a good puzzler, not that you have the most points. Solves, points per result and perfects push it up; botches pull it down, as interceptions do. It is computed from totals over any span, so a few great results can rate highly.
+The Puzzler Rating is passer rating for puzzles ([research/03](../research/03-scoring-stats-badges.md)): it says you are a good puzzler, not that you have the most points. Solves, points per result and perfects push it up; botches pull it down, as interceptions do. It is computed from totals over any span, so a few great results can rate highly.
 
 Points are out of the best possible ([ADR-004](004-points-out-of-the-best-possible.md)). On the history to Dec 8, 2026 (1,456 results), the group's typical result is solved 97.7% of the time, worth 79.8 points, perfect 13.7% of the time and a botch 4.8% of the time.
 
@@ -23,7 +23,7 @@ Each component is scaled, then clamped to 0–2.375, as in the NFL formula. **Ra
 
 Points, perfect and botch set 1.0 near the group's typical result, as the NFL formula was built to. Solve % sets it lower, at 91.9%: the group solves 97.7%, so its solve component is about 2.0, as the NFL's average completion rate today (about 65%) scores about 1.75. A gentler scale lets a missed puzzle or two move it without wiping it out. The group's typical player rates about 84. The constants are **rating version 1**; changing any of them raises it.
 
-- **Perfect stays each game's own rule.** It is the touchdown: a separate achievement from points.
+- **Perfect stays each game's own rule.** It is the touchdown: a separate feat from points.
 - **No schedule adjustment.** Points per result is the plain average. ADR-004 chose no curve, and a hard day or a hard game counts as it is.
 - **Botch** is a fail or under 40 points (ADR-004). Its scale is as steep as the NFL's interceptions: 0 at 1.7 times the typical rate.
 

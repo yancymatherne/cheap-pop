@@ -9,7 +9,7 @@
  * earliest. Why one pass and not a replay or a stored ledger: ADR-007.
  *
  * @see docs/adr/007-badges-in-the-browser.md
- * @see docs/research/03-scoring-stats-achievements.md
+ * @see docs/research/03-scoring-stats-badges.md
  */
 import { compareText, type Badge, type Award, type Facts } from "@cheap-pop/core";
 

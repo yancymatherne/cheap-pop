@@ -153,7 +153,7 @@ One game all the way from export to a live page, with privacy guardrails in plac
 - [ ] Schema version constant
 - [ ] Unit tests for helpers
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [07-game-catalog.md](../research/07-game-catalog.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-013 — games: defineGame, registry and puzzle identity
 
@@ -413,7 +413,7 @@ From the M1 review, before adding games. `resolvePuzzle` returns null instead of
 - [ ] Check: `pnpm test` fails when a game is given an invalid tag or a points mapping above 100, and passes again when it is fixed
 - [ ] Each case above has a test
 
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md), [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-095 — Leak check hardening
 
@@ -658,7 +658,7 @@ Every game has a provisional points rule from M2, mostly score ÷ max, and they 
 - [ ] ADR merged, with each game's rule and its average points on the real history before and after
 - [ ] Perfect and botch rules confirmed per game in the catalog
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md), [07-game-catalog.md](../research/07-game-catalog.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [06-open-questions.md](../research/06-open-questions.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-038 — Apply the points rules
 
@@ -673,7 +673,7 @@ Each game's `points` rule as CH-040 decided, with its version raised, so ingest 
 - [ ] Check: after `pnpm ingest <export> --dry-run`, the games' average points on `pnpm dev` match the ADR's table
 - [ ] Each game's points version is in `data/manifest.json`
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [07-game-catalog.md](../research/07-game-catalog.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-039 — Same-day head-to-head
 
@@ -682,13 +682,13 @@ Each game's `points` rule as CH-040 decided, with its version raised, so ingest 
 **Blocked by:** CH-019 (ingest: parse pipeline), CH-099 (Basic page for any game)
 **Blocks:** CH-044, CH-053, CH-073, CH-075, CH-078, CH-090
 
-The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (achievements, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72–85% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time.
+The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (badges, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72–85% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle
 - [ ] Single-player game-days produce no matchups
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-044 — Core metrics
 
@@ -703,7 +703,7 @@ Per player, overall and per game: games played, active days, solve %, average po
 - [ ] Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data
 - [ ] Each metric has tests
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-107 — Points out of the best possible
 
@@ -718,7 +718,7 @@ Each game's points as ADR-004 decided: the score ÷ the best possible (Connectio
 - [ ] Check: after `pnpm ingest <export> --dry-run`, each game's average points and botches match ADR-004's table
 - [ ] Every game is on points version 3 in `data/manifest.json`
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [07-game-catalog.md](../research/07-game-catalog.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ### CH-108 — Total points on the Overall page
 
@@ -732,7 +732,7 @@ A day is the game and each puzzle a scoring play (ADR-004): the Players table sh
 **Done when:**
 - [ ] Check: `pnpm dev`, open the Overall page, and see each player's total points, matching ADR-004's totals after CH-107
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-042 — Decision: Puzzler Rating constants
 
@@ -746,7 +746,7 @@ In the spirit of passer rating (ADR-004): the rating says you are a good puzzler
 **Done when:**
 - [ ] ADR merged with worked examples from the real data: each player's rating and its components over all time and one week
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [06-open-questions.md](../research/06-open-questions.md)
 
 ### CH-041 — Puzzler Rating
 
@@ -763,7 +763,7 @@ Passer-rating style from totals over any span, as CH-042 decided: each component
 - [ ] Perfect inputs yield 158.3
 - [ ] Constants versioned
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-043 — Leaderboards
 
@@ -780,7 +780,7 @@ Any metric by calendar period (day, week, month, all time), bucketed by puzzle d
 - [ ] Tied players share a rank
 - [ ] A week spanning New Year (Dec 28 – Jan 3) is one week with one winner
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [06-open-questions.md](../research/06-open-questions.md)
 
 ## M4 · Core screens
 
@@ -954,7 +954,7 @@ Which days are hot for puzzles, on Home beside the boards: the group's results p
 - [ ] Each day's count is readable as text, not only as color
 - [ ] Works at 320 px and in light and dark
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-053 — Player profile screen
 
@@ -1330,7 +1330,7 @@ Awards with a deterministic `earnedOn` that new data never revokes; once, per-pe
 - [ ] New data never revokes an old award (test)
 - [ ] Tiered thresholds supported
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-131 — Years in short dates
 
@@ -1360,7 +1360,7 @@ Hall of fame entries (best ever per metric plus custom records) with holder, val
 - [ ] Records derived from metrics automatically where possible
 - [ ] Recently broken records available
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-109 — Head-to-head higher on Home
 
@@ -1373,7 +1373,7 @@ Head-to-head is bragging rights, like a fantasy football matchup without the sea
 **Done when:**
 - [ ] Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-133 — Latest results on game and player pages
 
@@ -1400,7 +1400,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Done when:**
 - [ ] ADR merged
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [06-open-questions.md](../research/06-open-questions.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [06-open-questions.md](../research/06-open-questions.md)
 
 ### CH-073 — Title belt engine and belt badges
 
@@ -1417,7 +1417,7 @@ The rules of ADR-008: daily title matches and title changes, vacated belts; ever
 - [ ] Champion available to the avatar component
 - [ ] Belt badges tested against fixture belt histories
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-135 — Site data in a React context
 
@@ -1447,7 +1447,7 @@ ADR-008 rule 8: each puzzle two or more played is ranked by points and each play
 - [ ] The contender mark reads without color and is announced to screen readers
 - [ ] Place shares and the contender per day tested, including ties
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-117 — Champion calendar
 
@@ -1494,7 +1494,7 @@ Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal
 - [ ] One file and test per badge
 - [ ] Thresholds documented
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-132 — Compute awards at ingest
 
@@ -1509,7 +1509,7 @@ ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: 
 - [ ] The site no longer runs the badges engine
 - [ ] ADR written
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-077 — Badges UI
 
@@ -1614,7 +1614,7 @@ Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope),
 - [ ] Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data
 - [ ] Each defined in its game folder with tests
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [07-game-catalog.md](../research/07-game-catalog.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
 ## M7 · Year in review and later
 
@@ -1688,7 +1688,7 @@ Story plugins returning an interest score; top cards per player and for the grou
 - [ ] Deterministic selection
 - [ ] New stories compete without code changes elsewhere
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-086 — Player year in review
 
@@ -1825,7 +1825,7 @@ A local script that reads the SQLite store in `~/.cheap-pop` and prints post-tim
 - [ ] Check: the script prints the stats for the real store in the terminal
 - [ ] `git status` is clean after running it
 
-**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
 
 ### CH-130 — Leftovers from the M5 review
 

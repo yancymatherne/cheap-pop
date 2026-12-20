@@ -12,7 +12,7 @@ Decisions still to make before or during implementation.
 - [x] Puzzler Rating offsets/multipliers per component (#94). **Decided in [ADR-005](../adr/005-puzzler-rating-constants.md)**: every component can reach 2.375, so the best is 158.3; perfect stays each game's own rule, no schedule adjustment. Botch is decided: **a fail or under 40 points, in every game** (ADR-004). The rating follows passer rating's spirit: it says you are a good puzzler, and botches pull it down.
 - [ ] Fourth component: Botch % (current choice) vs head-to-head win rate.
 - [ ] Minimum games for skill boards per period.
-- [x] Which group time zone defines "week" boundaries, or purely puzzle dates? **Puzzle dates; calendar weeks, Monday to Sunday** (see [03](03-scoring-stats-achievements.md#leaderboards)).
+- [x] Which group time zone defines "week" boundaries, or purely puzzle dates? **Puzzle dates; calendar weeks, Monday to Sunday** (see [03](03-scoring-stats-badges.md#leaderboards)).
 
 ## Title belt
 
