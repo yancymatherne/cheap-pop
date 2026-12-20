@@ -38,8 +38,8 @@ describe("define helpers", () => {
 
   test("defineBadge returns the same definition", () => {
     const def = defineBadge({
-      id: "false-finish",
-      name: "False Finish",
+      id: "kick-out",
+      name: "Kick Out",
       icon: "😅",
       kind: "once",
       evaluate: () => [{ player: "p_abc123", earnedOn: "2026-12-07" }],

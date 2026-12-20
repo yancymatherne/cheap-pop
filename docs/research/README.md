@@ -38,4 +38,4 @@ Mockups live in [`../design`](../design/README.md).
 - **Exports can be partial** (e.g. after a phone replacement). The local store is an append-only union of every export.
 - **Avatars** start as initials; the current champion's avatar wears the belt.
 - **The Card** is a page of play links for every game, replacing the Games tab.
-- **Name:** Cheap Pop (`cheap-pop`), with a light pro-wrestling theme (title belt, badges like Squash Match and False Finish).
+- **Name:** Cheap Pop (`cheap-pop`), with a light pro-wrestling theme (title belt, badges like Squash Match and Kick Out).

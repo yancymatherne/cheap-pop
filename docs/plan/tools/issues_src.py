@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-117", "CH-074", "CH-075", "CH-136", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -416,9 +416,13 @@ issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web"
       ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense, every reign in the title history and each player's reigns and days as champion, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
-      "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
+      "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
       ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
+issue("CH-136", "Badge set v2", "M6", ["area:stats", "type:feature"],
+      "More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Steel Cage, Surprise Return, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.",
+      ["Check: `pnpm dev`, open a player's page and see each new badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
+      ["CH-075"], ["score"])
 issue("CH-132", "Compute awards at ingest", "M6", ["area:ingest", "area:stats", "type:feature"],
       "ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's \"derived stats are computed in the browser\" for awards.",
       ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the badges engine", "ADR written"],

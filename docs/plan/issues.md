@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 21 |
+| M6 · Fun features | 22 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-117, CH-074, CH-075, CH-136, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1485,12 +1485,27 @@ Belt page (champion, tonight's defense, the title history with every reign, each
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-045 (Badges engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
-**Blocks:** CH-132, CH-077
+**Blocks:** CH-136, CH-132, CH-077
 
-Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
+Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned
+- [ ] One file and test per badge
+- [ ] Thresholds documented
+
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
+
+### CH-136 — Badge set v2
+
+**Labels:** `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-075 (Badge set v1)
+
+More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Steel Cage, Surprise Return, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open a player's page and see each new badge they earned in the data, with the day it was earned
 - [ ] One file and test per badge
 - [ ] Thresholds documented
 
