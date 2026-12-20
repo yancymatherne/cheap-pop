@@ -1,28 +1,8 @@
-import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 import { expect, test } from "vitest";
+import { dates, day, facts } from "../fixtures/days";
 import { mainEventer } from "./main-eventer";
 import { midCarder } from "./mid-carder";
 import { undisputed } from "./undisputed";
-
-const GAMES = ["a", "b", "c"];
-const day = (date: string, player: string, points: number): Result[] =>
-  GAMES.map((game) => ({
-    date,
-    game,
-    puzzle: date,
-    player,
-    raw: `${points}`,
-    points,
-    solved: true,
-    perfect: false,
-  }));
-const facts = (results: Result[]): Facts => ({
-  results,
-  chatDays: [],
-  context: { players: [], games: [] },
-});
-const dates = (from: string, days: number) =>
-  Array.from({ length: days }, (_, i) => Temporal.PlainDate.from(from).add({ days: i }).toString());
 
 test("Main Eventer: tiers at the first, third and fifth reign, on the day each starts", () => {
   // Ann and Ben trade the belt every day for six days: Ann starts reigns 1, 2 and 3.

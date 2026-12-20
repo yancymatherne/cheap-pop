@@ -2,20 +2,25 @@
 import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 
 const GAMES = ["geosports", "maptap", "connections", "wordle", "mini"];
-const PLAYERS = ["p_ann", "p_ben", "p_cat", "p_dan"];
+const PLAYERS = ["p_ann", "p_ben", "p_cat", "p_dan", "p_eve"];
 
 /** Whether a player sits out day `n`. */
 function skips(p: number, n: number): boolean {
+  // Eve is a guest: she plays one day, when everyone else does too.
+  if (p === 4) return n !== 75;
   // Ann plays every day but one, so her streak ends and Ben's, unbroken from day 20, passes it.
   if (p === 0) return n === 50;
   if (p === 1 && n >= 20) return false;
+  // Dan is away from day 25 to day 59, then back every day for a while.
+  if (p === 3 && n >= 25 && n < 70) return n < 60;
   return (n * 7 + p * 13) % (4 + p) === 0;
 }
 
 /**
  * A made-up season of 120 days. Players skip days and games in patterns, points vary, and
  * a result of 70 or more counts as perfect, so streaks, runs, tiers and weekly ratings all
- * come up, each record changes hands at least once, and one reign lasts weeks.
+ * come up, each record changes hands at least once, one reign lasts weeks, and one player
+ * returns after a long time away.
  */
 export function season(): Facts {
   const results: Result[] = [];
@@ -29,7 +34,9 @@ export function season(): Facts {
         if (!binge && (n + p + g) % 3 === 0 && g > 0) continue;
         // Ben is unbeatable from day 60 to 94, so he holds the belt for weeks.
         const hot = p === 1 && n >= 60 && n < 95;
-        const points = hot ? 100 : (n * 37 + p * 53 + g * 11) % 101;
+        // Dan comes back cold and loses every puzzle for ten days.
+        const cold = p === 3 && n >= 60 && n < 70;
+        const points = hot ? 100 : cold ? 0 : (n * 37 + p * 53 + g * 11) % 101;
         results.push({
           date,
           game,

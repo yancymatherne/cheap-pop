@@ -1487,7 +1487,7 @@ Belt page (champion, tonight's defense, the title history with every reign, each
 **Blocked by:** CH-045 (Badges engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
 **Blocks:** CH-136, CH-132, CH-077
 
-Generic and wrestling badges, one `defineBadge` each: Squash Match, Last One Standing, Kick Out, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
+Generic and wrestling badges, one `defineBadge` each: rules in the badge table of the scoring research. Day badges: Last One Standing, Squash Match, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Jobber, Ladder Match, Surprise Return, Comeback Tour. Puzzle badges: Kick Out, Botch, Iron Man, Run-In, Falls Count Anywhere. Then Catering (7 days in a row without a result after you started playing, earned once) and Heel Turn; then Cutting a Promo, which needs the chat counts loaded, and the Finisher profile label. Streak tiers are On Fire, already done. One pull request per group.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned
@@ -1502,7 +1502,7 @@ Generic and wrestling badges, one `defineBadge` each: Squash Match, Last One Sta
 **Epic:** CH-071
 **Blocked by:** CH-075 (Badge set v1)
 
-More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Steel Cage, Surprise Return, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.
+More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Steel Cage, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each new badge they earned in the data, with the day it was earned
@@ -1533,10 +1533,10 @@ ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: 
 **Blocked by:** CH-075 (Badge set v1), CH-052 (Home / Boards screen), CH-053 (Player profile screen)
 **Blocks:** CH-086
 
-Badge strip on Home, badges on profiles, badge detail with how it was earned.
+Badge strip on Home, badges on profiles, badge detail with how it was earned. On the player page, a row of badge icons under the player's name: a tiered badge shows one icon per tier reached, grouped together (three trophies for Main Eventer III), and each icon has a tooltip on hover, focus or a tap with the badge's name, tier, detail and the day it was earned.
 
 **Done when:**
-- [ ] Check: `pnpm dev` shows the badge strip on Home, badges on a profile, and a badge's detail saying how it was earned
+- [ ] Check: `pnpm dev` shows the badge strip on Home, the row of badge icons under a player's name with a tier's icons together, and a badge's tooltip saying how it was earned
 - [ ] Matches mockups
 - [ ] Icons never rely on color alone
 

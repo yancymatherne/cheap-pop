@@ -1,0 +1,41 @@
+import { count, defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
+import { puzzleDays, type PuzzleDay } from "../belt";
+
+/** Puzzles shared with others that a day needs. */
+export const ENHANCEMENT_TALENT_PUZZLES = 3;
+
+/** The puzzles `player` shared with others on the day, or 0 unless they were last on each. */
+function lastOnAll(day: PuzzleDay, player: PlayerId): number {
+  let shared = 0;
+  for (const [puzzle, points] of day.get(player)!) {
+    let others = 0;
+    for (const [other, theirs] of day) {
+      const against = other === player ? undefined : theirs.get(puzzle);
+      if (against === undefined) continue;
+      if (against <= points) return 0;
+      others += 1;
+    }
+    if (others > 0) shared += 1;
+  }
+  return shared;
+}
+
+/** Last on every puzzle you shared with others in a day, at least 3: you made everyone look good. */
+export const enhancementTalent = defineBadge({
+  id: "enhancement-talent",
+  name: "Enhancement Talent",
+  icon: "🎁",
+  kind: "once",
+  evaluate(facts) {
+    const awards: Award[] = [];
+    for (const [date, day] of puzzleDays(facts.results)) {
+      for (const player of day.keys()) {
+        const shared = lastOnAll(day, player);
+        if (shared >= ENHANCEMENT_TALENT_PUZZLES) {
+          awards.push({ player, earnedOn: date, detail: `last on ${count(shared, "puzzle")}` });
+        }
+      }
+    }
+    return awards;
+  },
+});
