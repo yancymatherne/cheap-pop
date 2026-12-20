@@ -41,7 +41,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 - **The card:** today's games and who has played each.
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
-- **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The champ keeping the belt through a day's matches is a **defense**.
+- **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The latest day's matches, shown live, are **tonight's title defense**. Defenses are not counted.
 - **Vacated:** the belt with no champion, after a champ goes 7 days without a result. Not "forfeited" or "stripped" on the site.
 - **Day's best:** the player with the most puzzles won minus lost against everyone that day; takes a vacant belt.
 - **Latest results:** the newest results, on Home. Earlier notes called it "promos"; the site does not.

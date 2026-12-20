@@ -7,7 +7,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/lib/data/use-data";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { MOST_PER_PART, latestDate } from "@cheap-pop/stats";
+import { MOST_PER_PART, championTime, currentReign, latestDate, reignDays } from "@cheap-pop/stats";
+import { reigns } from "@/lib/belt";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
@@ -24,7 +25,7 @@ import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
-import { StatTile } from "../stat-tile";
+import { StatTile, StatTileText, statTile } from "../stat-tile";
 import { PageHeader } from "../page-header";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
@@ -76,12 +77,16 @@ export function PlayerPage() {
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
   const awards = playerAwards(results, manifest, player.id);
+  const history = reigns(results);
+  const time = championTime(history, player.id, latest);
+  const champion = currentReign(history);
+  const reign = champion?.player === player.id ? champion : undefined;
 
   return (
     <Shell back={TO_PLAYERS}>
       <PageHeader
         title={player.name}
-        avatar={<Avatar player={player} size={64} />}
+        avatar={<Avatar player={player} size={64} champion={reign !== undefined} />}
         subtitle={
           count(theirs.length, "result") +
           (first ? ` since ${formatDay(first, latest)}` : "") +
@@ -118,6 +123,21 @@ export function PlayerPage() {
           label="Results this week"
           value={`${week.played} · ${count(week.games, "game")}`}
         />
+        <div className={statTile(false, "col-span-2")}>
+          <StatTileText
+            label="Title belt"
+            value={
+              reign ? "Champion" : time.reigns > 0 ? count(time.reigns, "reign") : "Never held it"
+            }
+            detail={
+              reign
+                ? `Day ${reignDays(reign, latest)} of reign ${time.reigns} · ${count(time.days, "day")} as champion in all`
+                : time.reigns > 0
+                  ? `${count(time.days, "day")} as champion`
+                  : undefined
+            }
+          />
+        </div>
       </div>
 
       {week.rating && (
