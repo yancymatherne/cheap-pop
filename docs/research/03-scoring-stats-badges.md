@@ -93,7 +93,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |
 | Surprise Return | Your first result after 30 or more days without one |
 | Comeback Tour | After a Surprise Return, at least 3 results a day on 5 of your first 7 days back |
-| Cutting a Promo | Most chat messages in a week |
+| Cutting a Promo | Most chat messages in a week, Monday to Sunday: tiers at 1, 5 and 20 weeks |
 | Cream of the Crop | First on a week's leaderboard: tiers at 1, 5 and 20 weeks |
 | Oh Yeah! | Perfect in every game you played on a day, at least 3 |
 | Ten Count | 10 results in one day |

@@ -10,6 +10,7 @@ import { games } from "@cheap-pop/games";
 import { botch } from "./botch";
 import { catering } from "./catering";
 import { comebackTour } from "./comeback-tour";
+import { cuttingAPromo } from "./cutting-a-promo";
 import { enhancementTalent } from "./enhancement-talent";
 import { fallsCountAnywhere } from "./falls-count-anywhere";
 import { heelTurn } from "./heel-turn";
@@ -45,6 +46,7 @@ export const badges: readonly Badge[] = [
   fallsCountAnywhere,
   catering,
   heelTurn,
+  cuttingAPromo,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

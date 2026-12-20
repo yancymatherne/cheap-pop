@@ -73,6 +73,7 @@ export function season(): Facts {
   }
   const chatDays = results
     .filter((result) => result.game === "geosports")
-    .map((result) => ({ date: result.date, player: result.player, messages: 2, media: 1 }));
+    // Ann talks the most, so a week's chat has a clear leader.
+    .map(({ date, player }) => ({ date, player, messages: player === "p_ann" ? 3 : 2, media: 1 }));
   return { results, chatDays, context: { players: [], games: [] } };
 }
