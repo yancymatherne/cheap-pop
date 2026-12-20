@@ -95,23 +95,42 @@ function daysBest(day: PuzzleDay, standings = dayStandings(day)): PlayerId | und
   return clearFirst(standings, byPlayer);
 }
 
-/** Each player with at least one match on the day, their totals against everyone, best first. */
-function dayStandings(day: PuzzleDay): Standing[] {
+/** One match on a day, from `player`'s side. */
+export interface DayMatch extends Match {
+  player: PlayerId;
+  opponent: PlayerId;
+}
+
+/** Every match on a day, from both sides: each player against each opponent they shared 3 with. */
+function dayMatches(day: PuzzleDay): DayMatch[] {
   const players = [...day.keys()];
-  const standings: Standing[] = [];
-  for (const player of players) {
-    const standing: Standing = { player, won: 0, lost: 0, margin: 0, opponents: 0 };
-    for (const other of players) {
-      const one = other === player ? undefined : match(day, player, other);
-      if (!one) continue;
-      standing.opponents += 1;
-      standing.won += one.won;
-      standing.lost += one.lost;
-      standing.margin += one.margin;
-    }
-    if (standing.opponents > 0) standings.push(standing);
+  return players.flatMap((player) =>
+    players.flatMap((opponent) => {
+      const one = opponent === player ? undefined : match(day, player, opponent);
+      return one ? [{ player, opponent, ...one }] : [];
+    }),
+  );
+}
+
+/** Each player with at least one match on the day, their totals against everyone, best first. */
+function dayStandings(day: PuzzleDay, matches = dayMatches(day)): Standing[] {
+  const standings = new Map<PlayerId, Standing>();
+  for (const one of matches) {
+    const standing = standings.get(one.player) ?? {
+      player: one.player,
+      won: 0,
+      lost: 0,
+      margin: 0,
+      opponents: 0,
+      puzzles: day.get(one.player)!.size,
+    };
+    standing.opponents += 1;
+    standing.won += one.won;
+    standing.lost += one.lost;
+    standing.margin += one.margin;
+    standings.set(one.player, standing);
   }
-  return standings.toSorted(better);
+  return [...standings.values()].toSorted(better);
 }
 
 /** One day's standings: who posted, how each player with a match did, and the day's best. */
@@ -119,9 +138,13 @@ export interface DayStandings {
   date: IsoDate;
   /** Everyone with a result that day. */
   players: PlayerId[];
+  /** Every match, from both sides. */
+  matches: DayMatch[];
   /** Each player with a match, best first. */
   standings: Standing[];
   best?: PlayerId;
+  /** The one player clearly second, behind a day's best who had a match. */
+  runnerUp?: PlayerId;
   /** The one player clearly last of the standings, when at least two have one. */
   last?: PlayerId;
 }
@@ -130,10 +153,14 @@ export interface DayStandings {
 export function standingsByDay(results: readonly Played[]): DayStandings[] {
   const days: DayStandings[] = [];
   for (const [date, day] of puzzleDays(results)) {
-    const standings = dayStandings(day);
-    const one: DayStandings = { date, players: [...day.keys()], standings };
+    const matches = dayMatches(day);
+    const standings = dayStandings(day, matches);
+    const one: DayStandings = { date, players: [...day.keys()], matches, standings };
     const best = daysBest(day, standings);
     if (best) one.best = best;
+    const runnerUp =
+      best === standings[0]?.player ? clearFirst(standings.slice(1), byPlayer) : undefined;
+    if (runnerUp) one.runnerUp = runnerUp;
     const last = standings.length > 1 ? clearFirst(standings.toReversed(), byPlayer) : undefined;
     if (last) one.last = last;
     days.push(one);
@@ -280,6 +307,8 @@ export interface Standing {
   margin: number;
   /** Players they had a match with. */
   opponents: number;
+  /** Puzzles they played that day. */
+  puzzles: number;
 }
 
 /**

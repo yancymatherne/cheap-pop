@@ -1,5 +1,5 @@
-import { compareText, defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
-import { match, puzzleDays } from "../belt";
+import { defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
+import { standingsByDay } from "../belt";
 import { clearLeader } from "../leader";
 import { periodKey, previousPeriod } from "../periods";
 
@@ -17,27 +17,22 @@ export const heelTurn = defineBadge({
     // For each month and player, how many matches each opponent won against them.
     const beatenBy = new Map<string, Map<PlayerId, number>>();
     const awards: Award[] = [];
-    for (const [date, day] of [...puzzleDays(facts.results)].toSorted(([a], [b]) =>
-      compareText(a, b),
-    )) {
+    for (const { date, matches } of standingsByDay(facts.results)) {
       const month = periodKey("month", date);
       const lastMonth = previousPeriod("month", month);
-      for (const winner of day.keys()) {
-        for (const loser of day.keys()) {
-          const one = winner === loser ? undefined : match(day, winner, loser);
-          if (!one || one.won <= one.lost) continue;
-          const key = `${month}|${loser}`;
-          const theirs = beatenBy.get(key) ?? new Map<PlayerId, number>();
-          theirs.set(winner, (theirs.get(winner) ?? 0) + 1);
-          beatenBy.set(key, theirs);
-          const rival = clearLeader(beatenBy.get(`${lastMonth}|${winner}`) ?? [], HEEL_TURN_WINS);
-          if (rival === loser) {
-            awards.push({
-              player: winner,
-              earnedOn: date,
-              detail: `beat ${names.get(loser) ?? loser}`,
-            });
-          }
+      for (const { player: winner, opponent: loser, won, lost } of matches) {
+        if (won <= lost) continue;
+        const key = `${month}|${loser}`;
+        const theirs = beatenBy.get(key) ?? new Map<PlayerId, number>();
+        theirs.set(winner, (theirs.get(winner) ?? 0) + 1);
+        beatenBy.set(key, theirs);
+        const rival = clearLeader(beatenBy.get(`${lastMonth}|${winner}`) ?? [], HEEL_TURN_WINS);
+        if (rival === loser) {
+          awards.push({
+            player: winner,
+            earnedOn: date,
+            detail: `beat ${names.get(loser) ?? loser}`,
+          });
         }
       }
     }

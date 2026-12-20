@@ -1,14 +1,10 @@
-import type { Award, Result } from "@cheap-pop/core";
+import type { Award } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { dates, day, facts, result } from "../fixtures/days";
+import { dates, day, facts, scores } from "../fixtures/days";
 import { cageMatch } from "./cage-match";
 import { championAdvantage } from "./champion-advantage";
 import { monsterHeel } from "./monster-heel";
 import { oneFall } from "./one-fall";
-
-/** One player's results on one day, a points score for each game in turn. */
-const scores = (date: string, player: string, points: number[]): Result[] =>
-  points.map((one, index) => result(date, player, `g${index}`, one));
 
 /** Awards as "player on date: detail". */
 const said = (awards: Award[]) => awards.map((a) => `${a.player} on ${a.earnedOn}: ${a.detail}`);
