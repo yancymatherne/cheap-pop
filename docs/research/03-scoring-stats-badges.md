@@ -79,7 +79,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Squash Match | The day's best without losing a single shared puzzle, against at least 2 opponents |
 | Last One Standing | The day's best on a day every player so far posted a result, at least 5 |
 | Kick Out | Solve on the last possible try (Connections with 3 mistakes, The Loop on the 5th) |
-| Botch | Botch a puzzle at least 2 others played without a botch |
+| Botch | Botch a puzzle others didn't, at least 2 of them |
 | Jobber | Lose more puzzles than you win, 7 days in a row that you played (affectionate) |
 | Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
 | Catering | 7 days in a row without a result, after you started playing: around for the food |

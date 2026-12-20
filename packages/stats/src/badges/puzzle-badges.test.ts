@@ -38,7 +38,9 @@ test("Botch: the only botch on a puzzle at least 2 others played", () => {
     result("2026-01-03", "ann", "a", 50, { solved: false }),
     result("2026-01-03", "ben", "a", 80),
   ];
-  expect(said(botch.evaluate(facts(results)))).toEqual(["ann on 2026-01-01: the only botch in a"]);
+  expect(said(botch.evaluate(facts(results)))).toEqual([
+    "ann on 2026-01-01: botched a puzzle others didn't",
+  ]);
 });
 
 test("Iron Man: every game posted in the last 30 days, all on one day, at least 5", () => {

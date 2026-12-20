@@ -1,6 +1,6 @@
 import { defineBadge } from "@cheap-pop/core";
 import { isBotch } from "@cheap-pop/games";
-import { byPuzzle, gameName } from "../puzzles";
+import { byPuzzle } from "../puzzles";
 
 /** Others on a puzzle, none of whom botched it. */
 export const BOTCH_OTHERS = 2;
@@ -19,7 +19,7 @@ export const botch = defineBadge({
             {
               player: only.player,
               earnedOn: only.date,
-              detail: `the only botch in ${gameName(only.game)}`,
+              detail: "botched a puzzle others didn't",
             },
           ]
         : [];
