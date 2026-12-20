@@ -20,7 +20,7 @@ describe("headToHead", () => {
     ]);
   });
 
-  test("equal points are a tie, and records add up over puzzles", () => {
+  test("equal points are a tie, and matchups add up over puzzles", () => {
     expect(
       headToHead([
         result("p_a", 75, "2026-12-07"),

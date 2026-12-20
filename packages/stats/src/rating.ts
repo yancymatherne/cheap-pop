@@ -3,9 +3,10 @@
  * puzzler, not that you have the most points. Solves, points per result and perfects push it
  * up; botches pull it down, as interceptions do.
  */
-import type { Result } from "@cheap-pop/core";
+import { defineMetric, type Result } from "@cheap-pop/core";
 import { isBotch } from "@cheap-pop/games";
 import { averagePoints } from "./metrics";
+import { inScope } from "./scope";
 
 /** Raised whenever a constant below changes, so old ratings are not compared with new. */
 export const RATING_VERSION = 1;
@@ -73,3 +74,15 @@ export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefi
   const sum = components.solve + components.points + components.perfect + components.botch;
   return { rating: (sum / 6) * 100, components, inputs };
 }
+
+/**
+ * The rating as a metric, for records built from metrics. A span needs 20 results to count,
+ * so a week of two perfect results is not the best week ever.
+ */
+export const ratingMetric = defineMetric({
+  id: "puzzler-rating",
+  label: "Puzzler Rating",
+  better: "higher",
+  minGames: 20,
+  compute: (facts, scope) => puzzlerRating(inScope(facts.results, scope))?.rating ?? null,
+});

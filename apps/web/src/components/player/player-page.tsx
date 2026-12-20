@@ -73,7 +73,7 @@ export function PlayerPage() {
   const gameNames = new Map(manifest.games.map((game) => [game.id, game.name]));
   const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
-  const records = rivals(results, player.id);
+  const matchups = rivals(results, player.id);
   const awards = playerAwards(results, manifest, player.id);
 
   return (
@@ -155,10 +155,10 @@ export function PlayerPage() {
         />
       </Section>
 
-      {records.length > 0 && (
+      {matchups.length > 0 && (
         <Section id="rivals-heading" title="Head-to-head" about="Won–lost–tied on the same puzzle.">
           <ul className="divide-y rounded-2xl border bg-card">
-            {records.map((pair) => {
+            {matchups.map((pair) => {
               const opponent = players.get(pair.opponent);
               const played = pair.wins + pair.losses + pair.ties;
               return (

@@ -1,6 +1,6 @@
 // What the apps use.
 export { headToHead } from "./head-to-head";
-export type { PairRecord } from "./head-to-head";
+export type { Matchup } from "./head-to-head";
 export { averagePoints, coreMetrics } from "./metrics";
 export type { PlayerMetrics } from "./metrics";
 export { streaks } from "./streaks";
@@ -13,3 +13,7 @@ export { placesOf } from "./places";
 export { earnAwards } from "./awards";
 export type { EarnedAward } from "./awards";
 export { badges, ON_FIRE_TIERS } from "./badges";
+export { brokenRecords, recordHolders } from "./holders";
+export type { BrokenRecord, Holder, RecordHolders } from "./holders";
+export { records } from "./records";
+export { ratingMetric } from "./rating";

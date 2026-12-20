@@ -67,8 +67,9 @@ export interface Entry {
   value: number;
   /** The puzzle date it was set on. */
   date: IsoDate;
+  /** The game it was set in, for a record within one game; shown by name. */
   game?: GameId;
-  /** A short generated note. Never chat text. */
+  /** When it was set, said better than a date: "week of Oct 12". Shown in place of the date. Never chat text. */
   detail?: string;
 }
 
@@ -77,6 +78,15 @@ export interface RecordDef {
   id: string;
   label: string;
   better: "higher" | "lower";
+  /** A value as the site shows it: "63 days", "131.2". Plain digits when absent. */
+  format?(value: number): string;
+  /**
+   * The entries in `facts`, in any order. Each is dated by the data up to that date only:
+   * run on the facts up to any earlier day, it must give the same entries up to that day.
+   * So a value that grows, like a streak, is an entry for each day it grows, and a value
+   * over a span, like a week's rating, is entered once the span is over. Every registered
+   * record is tested for this.
+   */
   candidates(facts: Facts): Entry[];
 }
 
