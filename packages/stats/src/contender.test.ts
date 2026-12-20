@@ -1,7 +1,7 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import type { PuzzleDay } from "./belt";
-import { contenderHistory, placeShares } from "./contender";
+import { contenderHistory, placeShareTotals } from "./contender";
 
 /** One day from rows of [player, puzzle, points]. */
 const puzzleDay = (rows: [string, string, number][]): PuzzleDay => {
@@ -12,9 +12,9 @@ const puzzleDay = (rows: [string, string, number][]): PuzzleDay => {
   return day;
 };
 const shares = (rows: [string, string, number][]) =>
-  Object.fromEntries([...placeShares(puzzleDay(rows))].map(([p, s]) => [p, +s.toFixed(3)]));
+  Object.fromEntries([...placeShareTotals(puzzleDay(rows))].map(([p, s]) => [p, +s.toFixed(3)]));
 
-describe("place shares", () => {
+describe("place share totals", () => {
   test("four players on a puzzle: 1, 0.75, 0.5 and 0.25; last place still scores", () => {
     expect(
       shares([

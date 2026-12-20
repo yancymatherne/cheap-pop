@@ -12,7 +12,7 @@ import { latestDate } from "./periods";
 type Played = Pick<Result, "player" | "date" | "game" | "puzzle" | "points">;
 
 /** Each player's sum of place shares on one day. A puzzle nobody else did is left out. */
-export function placeShares(day: PuzzleDay): Map<PlayerId, number> {
+export function placeShareTotals(day: PuzzleDay): Map<PlayerId, number> {
   const byPuzzle = new Map<string, [PlayerId, number][]>();
   for (const [player, puzzles] of day) {
     for (const [puzzle, points] of puzzles) {
@@ -59,7 +59,7 @@ export function contenderHistory(results: readonly Played[]): ContenderDay[] {
     .toSorted(([a], [b]) => compareText(a, b))
     .flatMap(([date, day]) => {
       const champion = championOn(reigns, date);
-      const [first, second] = [...placeShares(day)]
+      const [first, second] = [...placeShareTotals(day)]
         .filter(([player]) => player !== champion)
         .toSorted((a, b) => b[1] - a[1]);
       return first && (!second || second[1] < first[1]) ? [{ date, player: first[0] }] : [];
