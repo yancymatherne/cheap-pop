@@ -74,10 +74,15 @@ export function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
   return result.shared >= TITLE_MATCH_MINIMUM ? result : undefined;
 }
 
-/** The one player clearly first of `ranked`, or nothing on a tie at the top. */
-function clearFirst(ranked: readonly (Tally & { player: PlayerId })[]): PlayerId | undefined {
+const byPlayer = (one: Standing) => one.player;
+
+/** The one player clearly first of `ranked`, named by `who`, or nothing on a tie at the top. */
+function clearFirst<T extends Tally>(
+  ranked: readonly T[],
+  who: (one: T) => PlayerId,
+): PlayerId | undefined {
   const [first, second] = ranked;
-  return first && (!second || !same(first, second)) ? first.player : undefined;
+  return first && (!second || !same(first, second)) ? who(first) : undefined;
 }
 
 /**
@@ -87,7 +92,7 @@ function clearFirst(ranked: readonly (Tally & { player: PlayerId })[]): PlayerId
  */
 function daysBest(day: PuzzleDay, standings = dayStandings(day)): PlayerId | undefined {
   if (day.size === 1) return [...day.keys()][0];
-  return clearFirst(standings);
+  return clearFirst(standings, byPlayer);
 }
 
 /** Each player with at least one match on the day, their totals against everyone, best first. */
@@ -129,7 +134,7 @@ export function standingsByDay(results: readonly Played[]): DayStandings[] {
     const one: DayStandings = { date, players: [...day.keys()], standings };
     const best = daysBest(day, standings);
     if (best) one.best = best;
-    const last = standings.length > 1 ? clearFirst(standings.toReversed()) : undefined;
+    const last = standings.length > 1 ? clearFirst(standings.toReversed(), byPlayer) : undefined;
     if (last) one.last = last;
     days.push(one);
   }
@@ -140,10 +145,18 @@ export function standingsByDay(results: readonly Played[]): DayStandings[] {
  * Every reign, oldest first. The last one goes on unless it has a `to`; then the belt is
  * vacant. Before the first day with a clear day's best there is no champion.
  */
-export function titleHistory(results: readonly Played[]): Reign[] {
+export const titleHistory = (results: readonly Played[]): Reign[] => walkBelt(results).reigns;
+
+/** Every day the champion going into it posted a result, with their title matches, oldest first. */
+export const titleDefenses = (results: readonly Played[]): TitleDefense[] =>
+  walkBelt(results).defenses;
+
+/** The belt day by day: every reign, and every day the champion defended it. */
+function walkBelt(results: readonly Played[]): { reigns: Reign[]; defenses: TitleDefense[] } {
   const days = puzzleDays(results);
 
   const reigns: Reign[] = [];
+  const defenses: TitleDefense[] = [];
   let lastPlayed: IsoDate | undefined;
   for (const date of [...days.keys()].toSorted(compareText)) {
     const day = days.get(date)!;
@@ -171,21 +184,36 @@ export function titleHistory(results: readonly Played[]): Reign[] {
     }
 
     lastPlayed = date;
-    const matches = [...day.keys()]
-      .filter((player) => player !== champion.player)
-      .flatMap((player) => {
-        const one = match(day, player, champion.player);
-        return one ? [{ player, ...one }] : [];
-      });
+    const matches = titleMatches(day, champion.player);
+    defenses.push({
+      kind: "title defense",
+      date,
+      champion: champion.player,
+      posted: true,
+      matches,
+    });
     const winners = matches.filter((one) => one.won > one.lost).toSorted(better);
-    const challenger = clearFirst(winners);
+    const challenger = clearFirst(winners, (one) => one.challenger);
     if (challenger) {
       champion.to = dayBefore(date);
       champion.lostTo = challenger;
       reigns.push({ player: challenger, from: date });
     }
   }
-  return reigns;
+  return { reigns, defenses };
+}
+
+/** The champ against each challenger who shared at least 3 puzzles with them, most won first. */
+function titleMatches(day: PuzzleDay, champion: PlayerId): TitleMatch[] {
+  return [...day.keys()]
+    .filter((player) => player !== champion)
+    .flatMap((challenger) => {
+      const one = match(day, challenger, champion);
+      return one
+        ? [{ challenger, won: one.won, lost: one.lost, margin: one.margin, shared: one.shared }]
+        : [];
+    })
+    .toSorted((a, b) => b.won - b.lost - (a.won - a.lost));
 }
 
 /** Each day of a reign, from its first day to its last, or to `latest` while it goes on. */
@@ -238,6 +266,8 @@ export interface TitleMatch {
   won: number;
   /** Puzzles the champion won. */
   lost: number;
+  /** The challenger's points minus the champion's, over the shared puzzles. */
+  margin: number;
   shared: number;
 }
 
@@ -308,14 +338,6 @@ export function mainEvent(
     };
   }
   const posted = day.has(reign.player);
-  const matches = posted
-    ? [...day.keys()]
-        .filter((player) => player !== reign.player)
-        .flatMap((challenger) => {
-          const one = match(day, challenger, reign.player);
-          return one ? [{ challenger, won: one.won, lost: one.lost, shared: one.shared }] : [];
-        })
-        .toSorted((a, b) => b.won - b.lost - (a.won - a.lost))
-    : [];
+  const matches = posted ? titleMatches(day, reign.player) : [];
   return { kind: "title defense", date, champion: reign.player, posted, matches };
 }

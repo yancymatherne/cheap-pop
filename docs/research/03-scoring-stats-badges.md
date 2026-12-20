@@ -98,19 +98,19 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Oh Yeah! | Perfect in every game you played on a day, at least 3 |
 | Ten Count | 10 results in one day |
 | Street Fight | Beat every opponent head to head on a day, at least 3 opponents |
-| Triple Threat | Best score in 3 different games on one day |
+| Triple Threat | The best score in 5 different games on one day |
 | Tag Team | Two players finish first and second on the same day 5 times; both earn it |
 | Handicap Match | The day's best while playing fewer puzzles than everyone you beat |
 | Off the Top Rope | Perfect on the week's hardest puzzle (lowest average points) |
 | Shooting Star Press | The only perfect on a puzzle at least 3 players did |
 | Tap Out | Your first failed puzzle |
 | One Fall | Take the belt by a single puzzle |
-| Ring the Bell | The first result ever posted for a game |
-| Cage Match | A title match with only the two of you on the day, decided by one puzzle |
-| Steel Cage | A title match tied on puzzles won, decided by the margin |
+| Ring the Bell | Play a new game on its first day, after the warm-up |
+| Cage Match | A title match won by one puzzle, on a day only the champion and the challenger played |
+| Champion Advantage | Keep the belt in a title match tied on puzzles won, at any score: a tie goes to the champion |
 | Grudge Match | Beat someone the day after they beat you |
-| Monster Heel | Win the day 7 days in a row |
-| Fan Favorite | Beat the most different players in a month |
+| Monster Heel | The day's best 7 days in a row |
+| Fan Favorite | Win matches against 3 different players in a month |
 | Finisher | Profile label: your best game by win rate, the largest share of head-to-heads won, at least 10 |
 
 ### Other candidates from the mockups
