@@ -111,7 +111,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Grudge Match | Beat someone the day after they beat you |
 | Monster Heel | Win the day 7 days in a row |
 | Fan Favorite | Beat the most different players in a month |
-| Finisher | Profile label: your best game by win rate |
+| Finisher | Profile label: your best game by win rate, the largest share of head-to-heads won, at least 10 |
 
 ### Other candidates from the mockups
 

@@ -24,6 +24,7 @@ import { Shell } from "../shell";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
 
@@ -116,6 +117,7 @@ export function PlayerPage() {
           value={`${week.played} · ${count(week.games, "game")}`}
         />
         <TitleBeltTile player={player.id} />
+        <FinisherTile player={player.id} />
       </div>
 
       {week.rating && (

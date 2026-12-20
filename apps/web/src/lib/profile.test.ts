@@ -1,6 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { bestGames, profileWeek, ratingTrend, rivals } from "./profile";
+import { bestGames, finisher, profileWeek, ratingTrend, rivals } from "./profile";
 
 const result = (player: string, date: string, points: number, game = "wordle"): Result => ({
   date,
@@ -95,4 +95,27 @@ test("bestGames places a player as the game's page does, on the game's own score
 
   expect(bestGames(games, "p_dave001", players)[0]).toMatchObject({ place: 1, of: 2 });
   expect(bestGames(games, "p_mel0001", players)[0]).toMatchObject({ place: 2, of: 2 });
+});
+
+test("finisher: the game with the largest share of head-to-heads won, at least 10", () => {
+  // Over 12 days Dave wins 9 Wordles and 10 Strands against Mel, and all 3 Minis: too few.
+  const games: Result[] = [];
+  for (let i = 0; i < 12; i++) {
+    const date = `2026-11-${String(i + 1).padStart(2, "0")}`;
+    games.push(result("p_dave001", date, i < 9 ? 90 : 10), result("p_mel0001", date, 50));
+    games.push(
+      result("p_dave001", date, i < 10 ? 90 : 10, "strands"),
+      result("p_mel0001", date, 50, "strands"),
+    );
+    if (i < 3)
+      games.push(result("p_dave001", date, 90, "mini"), result("p_mel0001", date, 50, "mini"));
+  }
+  expect(finisher(games, "p_dave001")).toEqual({ game: "strands", won: 10, of: 12 });
+  // Nine days in, no game has 10 head-to-heads.
+  expect(
+    finisher(
+      games.filter((one) => one.date < "2026-11-10"),
+      "p_dave001",
+    ),
+  ).toBeUndefined();
 });
