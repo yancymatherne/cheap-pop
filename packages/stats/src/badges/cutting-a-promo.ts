@@ -1,13 +1,6 @@
-import {
-  Temporal,
-  compareText,
-  count,
-  defineBadge,
-  type Award,
-  type PlayerId,
-} from "@cheap-pop/core";
+import { compareText, count, defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
 import { clearLeader } from "../leader";
-import { latestDate, periodKey } from "../periods";
+import { latestDate, periodKey, weekEnded } from "../periods";
 
 /** Weeks with the most messages for each tier, the same steps as Cream of the Crop. */
 export const CUTTING_A_PROMO_TIERS: readonly number[] = [1, 5, 20];
@@ -27,8 +20,8 @@ export const cuttingAPromo = defineBadge({
     const won = new Map<PlayerId, number>();
     const awards: Award[] = [];
     for (const [monday, days] of [...weeks].toSorted(([a], [b]) => compareText(a, b))) {
-      const sunday = Temporal.PlainDate.from(monday).add({ days: 6 }).toString();
-      if (sunday >= latest) continue;
+      const sunday = weekEnded(monday, latest);
+      if (!sunday) continue;
       const messages = new Map<PlayerId, number>();
       for (const day of days) {
         messages.set(day.player, (messages.get(day.player) ?? 0) + day.messages);

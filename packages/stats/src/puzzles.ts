@@ -1,4 +1,4 @@
-/** Results puzzle by puzzle, and when games and players are new. */
+/** Results puzzle by puzzle or player by day, and when games and players are new. */
 import { Temporal, compareText, type GameId, type IsoDate, type Result } from "@cheap-pop/core";
 import { getGame } from "@cheap-pop/games";
 
@@ -10,6 +10,10 @@ export const gameName = (id: GameId): string => getGame(id)?.name ?? id;
 /** Results grouped by puzzle: game and puzzle together. */
 export const byPuzzle = <T extends Pick<Result, "game" | "puzzle">>(results: readonly T[]) =>
   Map.groupBy(results, (result) => `${result.game}|${result.puzzle}`);
+
+/** Each player's results on each day, a group per player and day. */
+export const byPlayerDay = <T extends Pick<Result, "date" | "player">>(results: readonly T[]) =>
+  Map.groupBy(results, (result) => `${result.date}|${result.player}`).values();
 
 /** The one result with the most points on a puzzle at least two played, or nothing on a tie. */
 export function soleBest<T extends Played>(puzzle: readonly T[]): T | undefined {

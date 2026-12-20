@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 23 |
+| M6 · Fun features | 24 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-137, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1501,9 +1501,9 @@ Generic and wrestling badges, one `defineBadge` each: rules in the badge table o
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-075 (Badge set v1)
-**Blocks:** CH-137
+**Blocks:** CH-138, CH-137
 
-More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Champion Advantage, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.
+More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Cage Match, Champion Advantage, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each new badge they earned in the data, with the day it was earned
@@ -1511,6 +1511,21 @@ More wrestling badges, one `defineBadge` each, rules in the badge table of the s
 - [ ] Thresholds documented
 
 **Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
+
+### CH-138 — Each game's first poster, and Ring the Bell
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-136 (Badge set v2)
+
+Ring the Bell goes to the first result ever posted for a game, after the warm-up. The published results are sorted by date, game, puzzle and player, so who posted first is lost. Post times stay private, but posting order is fine to publish; publish only what the badge needs: ingest works out each game's first share in posting order and publishes its player and puzzle date with the game (for example `firstPost` on the manifest's game), the same for every run of the same export. Record in the privacy research that a game's first poster is published and times never are. Then Ring the Bell, one `defineBadge`, reads it.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` shows each game's first poster, and `pnpm dev` shows Ring the Bell on that player's page for a game that arrived after the warm-up
+- [ ] No post times published
+- [ ] Privacy research updated
+
+**Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md), [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
 
 ### CH-137 — Badge balance review
 
