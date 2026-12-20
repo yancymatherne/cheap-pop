@@ -78,7 +78,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 |-------|------|
 | Squash Match | Beat everyone by a huge margin on the same day |
 | Battle Royal | Win a day when all players played |
-| False Finish | Solve on the last possible attempt (6/6) |
+| Kick Out | Solve on the last possible attempt (6/6) |
 | Botch | Fail a puzzle everyone else solved in ≤3 |
 | Jobber | Lose 7 days in a row (affectionate) |
 | Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
@@ -93,6 +93,24 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |
 | Comeback Tour | Return after 30+ days away and win a day |
 | Cutting a Promo | Most chat messages in a week |
+| Cream of the Crop | First on a week's leaderboard: tiers at 1, 5 and 20 weeks |
+| Oh Yeah! | Perfect in every game you played on a day, at least 3 |
+| Ten Count | 10 results in one day |
+| Street Fight | Beat every opponent head to head on a day, at least 3 opponents |
+| Triple Threat | Best score in 3 different games on one day |
+| Tag Team | Two players finish first and second on the same day 5 times; both earn it |
+| Handicap Match | The day's best while playing fewer puzzles than everyone you beat |
+| Off the Top Rope | Perfect on the week's hardest puzzle (lowest average points) |
+| Shooting Star Press | The only perfect on a puzzle at least 3 players did |
+| Tap Out | Your first failed puzzle |
+| One Fall | Take the belt by a single puzzle |
+| Ring the Bell | The first result ever posted for a game |
+| Cage Match | A title match with only the two of you on the day, decided by one puzzle |
+| Steel Cage | A title match tied on puzzles won, decided by the margin |
+| Surprise Return | First result after 30+ days away |
+| Grudge Match | Beat someone the day after they beat you |
+| Monster Heel | Win the day 7 days in a row |
+| Fan Favorite | Beat the most different players in a month |
 | Finisher | Profile label: your best game by win rate |
 
 ### Other candidates from the mockups
