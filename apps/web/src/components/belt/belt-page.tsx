@@ -8,7 +8,7 @@ import { usePageTitle } from "@/lib/use-page-title";
 import { useSiteData } from "@/lib/site-data";
 import { playerStyle } from "@/lib/player-color";
 import { Avatar } from "../avatar";
-import { CalendarHeatmap, type NamedDay } from "../calendar-heatmap";
+import { CalendarHeatmap } from "../calendar-heatmap";
 import { pendingView } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
@@ -27,22 +27,21 @@ function howWon(reign: Reign, before: Reign | undefined, name: (id: string) => s
   return before.lostTo === reign.player ? `beat ${name(before.player)}` : "won the vacant belt";
 }
 
-/** Each day someone held the belt, in that champion's color and with their name. */
+/** Who held the belt each day. */
 function championDays(
   reigns: readonly Reign[],
   latest: IsoDate,
   players: ReadonlyMap<string, Player>,
-): Map<IsoDate, NamedDay> {
-  return new Map(
-    reigns.flatMap((reign) => {
-      const player = players.get(reign.player);
-      return player
-        ? daysHeld(reign, latest).map(
-            (date) => [date, { color: player.color, name: player.name }] as const,
-          )
-        : [];
-    }),
-  );
+): Map<IsoDate, Player> {
+  const days = new Map<IsoDate, Player>();
+  for (const reign of reigns) {
+    const player = players.get(reign.player);
+    if (!player) continue;
+    for (const date of daysHeld(reign, latest)) {
+      days.set(date, player);
+    }
+  }
+  return days;
 }
 
 /**

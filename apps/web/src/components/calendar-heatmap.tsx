@@ -111,17 +111,13 @@ export function CalendarHeatmap({
       text: value === undefined ? "no results" : shading.describe(value),
     };
   };
-  // The legend: each name once, newest first, or the ramp from less to more.
-  const names = shading.named
-    ? [
-        ...new Map(
-          [...shading.named]
-            .filter(([date]) => date >= start && date <= end)
-            .toReversed()
-            .map(([, day]) => [day.name, day]),
-        ).values(),
-      ]
-    : [];
+  // The legend: each name shown, once, in the order the days come.
+  const legend = new Map<string, NamedDay>();
+  for (const [date, day] of shading.named ?? []) {
+    if (date >= start && date <= end) {
+      legend.set(day.name, day);
+    }
+  }
   const [focused, setFocused] = useState(end);
   // One tooltip for the grid, so a tap on another day moves it there.
   const [tooltip] = useState(() =>
@@ -256,7 +252,7 @@ export function CalendarHeatmap({
       {shading.named ? (
         // Each name as text beside its color, so a day's player reads without color too.
         <ul className="mt-2 flex flex-wrap justify-end gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-          {names.map((day) => (
+          {[...legend.values()].map((day) => (
             <li key={day.name} className="flex items-center gap-1">
               <span
                 aria-hidden="true"
