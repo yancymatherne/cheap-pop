@@ -1,6 +1,6 @@
 "use client";
 
-import { count, formatDay } from "@cheap-pop/core";
+import { byId, count, formatDay } from "@cheap-pop/core";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,6 +22,7 @@ import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
+import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
 import { PageHeader } from "../page-header";
@@ -66,11 +67,11 @@ export function PlayerPage() {
   const { results, manifest } = state.data;
   const latest = latestDate(results);
   const theirs = results.filter((result) => result.player === player.id);
-  const games = new Set(theirs.map((result) => result.game)).size;
+  const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
   const week = profileWeek(results, player.id, latest);
-  const players = new Map(manifest.players.map((one) => [one.id, one]));
-  const gameNames = new Map(manifest.games.map((game) => [game.id, game.name]));
+  const players = byId(manifest.players);
+  const games = byId(manifest.games);
   const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
@@ -84,7 +85,7 @@ export function PlayerPage() {
         subtitle={
           count(theirs.length, "result") +
           (first ? ` since ${formatDay(first, latest)}` : "") +
-          ` · ${count(games, "game")}`
+          ` · ${count(gamesPlayed, "game")}`
         }
       />
 
@@ -214,7 +215,7 @@ export function PlayerPage() {
                   href={gameHref(game.game)}
                   className="flex items-baseline justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-sm hover:bg-muted"
                 >
-                  <span className="font-medium">{gameNames.get(game.game) ?? game.game}</span>
+                  <span className="font-medium">{games.get(game.game)?.name ?? game.game}</span>
                   <span className="text-muted-foreground tabular-nums">
                     avg {Math.round(game.averagePoints)} points · #{game.place} of {game.of}
                   </span>
@@ -250,6 +251,8 @@ export function PlayerPage() {
           </ul>
         </Section>
       )}
+
+      <LatestResults results={theirs} players={players} games={games} latest={latest} />
     </Shell>
   );
 }

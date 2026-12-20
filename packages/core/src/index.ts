@@ -13,6 +13,7 @@ export type {
   Round,
 } from "./facts";
 export type { Badge, Award, CardData, Entry, Metric, RecordDef, Scope, Story } from "./plugins";
+export { byId } from "./by-id";
 export { compareText } from "./compare";
 export { count } from "./count";
 export { Temporal, dayOf, formatDay, formatMonth, formatWeekday, showsYear } from "./dates";

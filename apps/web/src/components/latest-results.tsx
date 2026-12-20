@@ -1,25 +1,36 @@
-import { formatDay, type Game, type Player, type Result } from "@cheap-pop/core";
+import { formatDay, type Game, type IsoDate, type Player, type Result } from "@cheap-pop/core";
 import Link from "next/link";
 import { gameHref, puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
-import { Section } from "../section";
+import { playerHref } from "@/lib/players";
+import { Section } from "./section";
 
 const LATEST = 6;
 
-/** The newest results across every game, each opening its game's page. */
+/**
+ * The newest of `results`, as shared: an audit trail of what the numbers above were built
+ * from, at the bottom of Home, a player's page (their results) and a game's page (its
+ * results). Each opens its game's page, or on a game's page its player's.
+ */
 export function LatestResults({
   results,
   players,
   games,
+  latest,
+  opens = "game",
 }: {
+  /** The results to pick from, already filtered to the page. */
   results: readonly Result[];
   players: ReadonlyMap<string, Player>;
   games: ReadonlyMap<string, Game>;
+  /** The newest date in all the data, for how dates read. */
+  latest: IsoDate;
+  opens?: "game" | "player";
 }) {
   const shown = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
-  const latest = shown[0]?.date ?? "";
+  if (shown.length === 0) return null;
   return (
-    <Section id="latest-heading" title="Latest results">
+    <Section id="latest-results-heading" title="Latest results">
       <ul className="flex flex-col gap-2">
         {shown.map((result) => {
           const player = players.get(result.player);
@@ -28,7 +39,7 @@ export function LatestResults({
           return (
             <li key={`${result.game}|${result.puzzle}|${result.player}`}>
               <Link
-                href={gameHref(result.game)}
+                href={opens === "player" && player ? playerHref(player) : gameHref(result.game)}
                 className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 hover:bg-muted/50"
               >
                 <span

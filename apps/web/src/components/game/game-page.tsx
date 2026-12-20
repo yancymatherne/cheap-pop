@@ -1,6 +1,6 @@
 "use client";
 
-import { count, formatDay } from "@cheap-pop/core";
+import { byId, count, formatDay } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -15,6 +15,7 @@ import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
+import { LatestResults } from "../latest-results";
 import { PlayLink } from "../play-link";
 import { PlayerName } from "../player-name";
 import { RoundChart } from "./round-chart";
@@ -61,7 +62,7 @@ export function GamePage() {
   }
 
   const results = state.data.results.filter((result) => result.game === game.id);
-  const players = new Map(manifest.players.map((player) => [player.id, player]));
+  const players = byId(manifest.players);
   const { scale, label, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
@@ -166,6 +167,14 @@ export function GamePage() {
 
           <ScoreDistribution results={results} scale={scale} label={label} players={players} />
           <PointsTable results={results} scale={scale} />
+
+          <LatestResults
+            results={results}
+            players={players}
+            games={byId(manifest.games)}
+            latest={latest}
+            opens="player"
+          />
         </>
       )}
     </Shell>

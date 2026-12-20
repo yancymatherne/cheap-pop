@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { Temporal } from "@cheap-pop/core";
+import { byId, Temporal } from "@cheap-pop/core";
 import Link from "next/link";
 import {
   headToHead,
@@ -21,7 +21,7 @@ import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
 import { Notice, loadSiteData, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
-import { LatestResults } from "./latest-results";
+import { LatestResults } from "../latest-results";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
@@ -86,7 +86,7 @@ export function HomePage() {
   const results = inPeriod(state.data.results, period, latest);
   const key = periodKey(period, latest);
   const label = periodLabel(period, key, latest);
-  const players = new Map(manifest.players.map((player) => [player.id, player]));
+  const players = byId(manifest.players);
   const pairs = headToHead(results)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
@@ -242,7 +242,8 @@ export function HomePage() {
       <LatestResults
         results={state.data.results}
         players={players}
-        games={new Map(manifest.games.map((game) => [game.id, game]))}
+        games={byId(manifest.games)}
+        latest={latest}
       />
 
       <Link

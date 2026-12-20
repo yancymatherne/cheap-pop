@@ -1,4 +1,4 @@
-import type { Player, Result } from "@cheap-pop/core";
+import { byId, type Player, type Result } from "@cheap-pop/core";
 import { getGame } from "@cheap-pop/games";
 import { placesOf } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
@@ -71,11 +71,11 @@ export function leaderboard(
   players: readonly Player[],
   scale: Scale = POINTS,
 ): Standing[] {
-  const byId = new Map(players.map((player) => [player.id, player]));
+  const known = byId(players);
 
   const grouped = new Map<string, { player: Player; results: Result[] }>();
   for (const result of results) {
-    const player = byId.get(result.player);
+    const player = known.get(result.player);
     if (!player) continue;
     const entry = grouped.get(player.id) ?? { player, results: [] };
     entry.results.push(result);
