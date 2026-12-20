@@ -27,6 +27,8 @@ test("every player's awards, newest first, each titled", () => {
 
   expect(shownAwards(facts).map((award) => `${award.title} ${award.earnedOn}`)).toEqual([
     "On Fire II 2026-11-30",
+    "Undisputed 2026-11-28",
     "On Fire I 2026-11-07",
+    "Main Eventer I 2026-11-01",
   ]);
 });

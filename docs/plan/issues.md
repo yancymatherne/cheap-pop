@@ -1409,7 +1409,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
 **Blocks:** CH-135, CH-134, CH-117, CH-074
 
-The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
+The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: Main Eventer, tiered by reigns (1, 3 and 5), and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
 
 **Done when:**
 - [ ] Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame
@@ -1440,7 +1440,7 @@ Every page loads the same data and builds the same lookups, then passes `players
 **Epic:** CH-071
 **Blocked by:** CH-073 (Title belt engine and belt badges)
 
-ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players − place + 1) ÷ players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender.
+ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players − place + 1) ÷ players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender. Mid-Carder, a tiered badge for days as number one contender (7, 30 and 100), one step below the main event.
 
 **Done when:**
 - [ ] Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date
@@ -1487,7 +1487,7 @@ Belt page (champion, tonight's defense, the title history with every reign, each
 **Blocked by:** CH-045 (Badges engine), CH-039 (Same-day head-to-head), CH-031 (Chat stats)
 **Blocks:** CH-132, CH-077
 
-Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
+Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned

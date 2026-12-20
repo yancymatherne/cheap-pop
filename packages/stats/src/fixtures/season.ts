@@ -15,7 +15,7 @@ function skips(p: number, n: number): boolean {
 /**
  * A made-up season of 120 days. Players skip days and games in patterns, points vary, and
  * a result of 70 or more counts as perfect, so streaks, runs, tiers and weekly ratings all
- * come up, and each record changes hands at least once.
+ * come up, each record changes hands at least once, and one reign lasts weeks.
  */
 export function season(): Facts {
   const results: Result[] = [];
@@ -27,7 +27,9 @@ export function season(): Facts {
       const binge = p === 2 && n === 90;
       for (const [g, game] of (binge ? [...GAMES, "bonus"] : GAMES).entries()) {
         if (!binge && (n + p + g) % 3 === 0 && g > 0) continue;
-        const points = (n * 37 + p * 53 + g * 11) % 101;
+        // Ben is unbeatable from day 60 to 94, so he holds the belt for weeks.
+        const hot = p === 1 && n >= 60 && n < 95;
+        const points = hot ? 100 : (n * 37 + p * 53 + g * 11) % 101;
         results.push({
           date,
           game,
