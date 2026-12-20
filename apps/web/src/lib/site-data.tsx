@@ -5,12 +5,21 @@
  * reads it with `useSiteData()` instead of loading it and passing lookups down. It is
  * read-only, so a context is enough; there is nothing to dispatch.
  */
-import { byId, type IsoDate, type Player, type PlayerId, type Result } from "@cheap-pop/core";
+import {
+  Temporal,
+  byId,
+  type IsoDate,
+  type Player,
+  type PlayerId,
+  type Result,
+} from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import {
+  contenderHistory,
   currentReign,
   latestDate,
   titleHistory,
+  type ContenderDay,
   type RecordHolders,
   type Reign,
 } from "@cheap-pop/stats";
@@ -39,6 +48,10 @@ export interface SiteData {
   reigns: Reign[];
   /** The champion now, if the belt is held. */
   champion?: PlayerId;
+  /** Each full day's number one contender, oldest first (ADR-008 rule 8). */
+  contenders: ContenderDay[];
+  /** The number one contender of the last full day, the day before the newest date, if any. */
+  contender?: PlayerId;
 }
 
 /** Loads the manifest and every result, and works out what every page shares. */
@@ -47,16 +60,25 @@ async function loadSiteData(): Promise<SiteData> {
   const facts = siteFacts(results, manifest);
   const reigns = titleHistory(results);
   const champion = currentReign(reigns)?.player;
+  const latest = latestDate(results);
+  const contenders = contenderHistory(results);
+  const last = contenders.at(-1);
+  const contender =
+    last && last.date === Temporal.PlainDate.from(latest).subtract({ days: 1 }).toString()
+      ? last.player
+      : undefined;
   return {
     manifest,
     results,
     players: byId(manifest.players),
     games: byId(manifest.games),
-    latest: latestDate(results),
+    latest,
     awards: shownAwards(facts),
     records: heldRecords(facts),
     reigns,
     ...(champion && { champion }),
+    contenders,
+    ...(contender && { contender }),
   };
 }
 
@@ -78,6 +100,12 @@ export function useSiteData(): Loaded<SiteData> {
   const state = use(SiteContext);
   if (!state) throw new Error("useSiteData needs a SiteDataProvider above it.");
   return state;
+}
+
+/** The site's data once loaded, or nothing: for a component that may render before or without it. */
+export function useLoadedSiteData(): SiteData | undefined {
+  const state = use(SiteContext);
+  return state?.status === "ready" ? state.data : undefined;
 }
 
 /** The site's data, for a component that only renders once a page has it. */

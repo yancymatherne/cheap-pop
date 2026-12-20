@@ -1,10 +1,12 @@
 import type { Player } from "@cheap-pop/core";
 import { playerStyle } from "@/lib/player-color";
+import { useLoadedSiteData } from "@/lib/site-data";
 
 /**
  * A player's initials on their color, for beside their name (research/05). The initials are
- * hidden from screen readers, since the name is right there; the champion's belt is not, so
- * "current champion" is read out.
+ * hidden from screen readers, since the name is right there; the champion's belt and the
+ * number one contender's mark are not, so "current champion" or "number one contender" is
+ * read out. The contender's mark comes from the site data, so it shows wherever they do.
  */
 export function Avatar({
   player,
@@ -17,6 +19,7 @@ export function Avatar({
   /** Wears the title belt. Set by the belt engine (CH-073) once there is one. */
   champion?: boolean;
 }) {
+  const contender = useLoadedSiteData()?.contender === player.id;
   return (
     <span
       className="player relative inline-flex shrink-0 items-center justify-center rounded-full bg-(--player) font-semibold text-(--player-ink)"
@@ -24,6 +27,7 @@ export function Avatar({
     >
       <span aria-hidden="true">{player.initials}</span>
       {champion && <Belt />}
+      {contender && <ContenderMark size={size} />}
     </span>
   );
 }
@@ -57,6 +61,32 @@ function Belt() {
         />
       </svg>
       <span className="sr-only">current champion</span>
+    </>
+  );
+}
+
+/**
+ * "#1" in a dark pill at the top right, ringed in the page color so it stands off the
+ * avatar: text, not a color, so it reads in any theme and without color vision.
+ */
+function ContenderMark({ size }: { size: number }) {
+  const mark = Math.max(11, Math.round(size * 0.42));
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute flex items-center justify-center rounded-full bg-foreground font-bold leading-none text-background ring-2 ring-background"
+        style={{
+          height: mark,
+          paddingInline: mark * 0.18,
+          fontSize: mark * 0.64,
+          top: -mark * 0.25,
+          right: -mark * 0.45,
+        }}
+      >
+        #1
+      </span>
+      <span className="sr-only">number one contender</span>
     </>
   );
 }
