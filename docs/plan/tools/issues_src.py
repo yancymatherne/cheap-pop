@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-117", "CH-074", "CH-075", "CH-136", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -408,9 +408,9 @@ issue("CH-134", "Number one contender", "M6", ["area:stats", "area:web", "type:f
       ["Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date", "The contender mark reads without color and is announced to screen readers", "Place shares and the contender per day tested, including ties"],
       ["CH-073"], ["score", "ux"])
 issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
-      "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.",
+      "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip, on the Belt page. The heatmap takes one hue today, so it learns a color per day.",
       ["Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns", "A day's champion is readable as text, not only as color", "Works at 320 px and in light and dark"],
-      ["CH-073", "CH-111"], ["ux"])
+      ["CH-073", "CH-111", "CH-074"], ["ux"])
 issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web", "type:feature"],
       "Belt page (champion, tonight's defense, the title history with every reign, each player's reigns and total days as champion, belt records) and the champion flag wired into every avatar.",
       ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense, every reign in the title history and each player's reigns and days as champion, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
