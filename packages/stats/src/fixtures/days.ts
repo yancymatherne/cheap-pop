@@ -26,6 +26,10 @@ export const result = (
 export const day = (date: string, player: string, points: number, games = GAMES): Result[] =>
   games.map((game) => result(date, player, game, points));
 
+/** One player's results on one day, a points score for each game in turn: g0, g1 and so on. */
+export const scores = (date: string, player: string, points: number[]): Result[] =>
+  points.map((one, index) => result(date, player, `g${index}`, one));
+
 /** Facts with only these results. */
 export const facts = (results: Result[]): Facts => ({
   results,

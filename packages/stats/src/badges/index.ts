@@ -7,6 +7,12 @@
  */
 import type { Badge } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
+import { fanFavorite } from "./fan-favorite";
+import { grudgeMatch } from "./grudge-match";
+import { handicapMatch } from "./handicap-match";
+import { streetFight } from "./street-fight";
+import { tagTeam } from "./tag-team";
+import { tripleThreat } from "./triple-threat";
 import { botch } from "./botch";
 import { cageMatch } from "./cage-match";
 import { championAdvantage } from "./champion-advantage";
@@ -55,6 +61,12 @@ export const badges: readonly Badge[] = [
   cageMatch,
   championAdvantage,
   monsterHeel,
+  streetFight,
+  tagTeam,
+  handicapMatch,
+  grudgeMatch,
+  fanFavorite,
+  tripleThreat,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

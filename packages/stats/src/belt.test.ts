@@ -212,9 +212,9 @@ describe("mainEvent", () => {
       kind: "battle royal",
       date: "2026-01-01",
       standings: [
-        { player: "ann", won: 6, lost: 0, margin: 360, opponents: 2 },
-        { player: "ben", won: 3, lost: 3, margin: 0, opponents: 2 },
-        { player: "cat", won: 0, lost: 6, margin: -360, opponents: 2 },
+        { player: "ann", won: 6, lost: 0, margin: 360, opponents: 2, puzzles: 3 },
+        { player: "ben", won: 3, lost: 3, margin: 0, opponents: 2, puzzles: 3 },
+        { player: "cat", won: 0, lost: 6, margin: -360, opponents: 2, puzzles: 3 },
       ],
       leader: "ann",
     });
