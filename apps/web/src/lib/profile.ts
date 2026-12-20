@@ -115,3 +115,38 @@ export function bestGames(
     })
     .toSorted((a, b) => a.place - b.place || b.averagePoints - a.averagePoints);
 }
+
+/** Head-to-heads a game needs before it can be a player's Finisher. */
+export const FINISHER_HEAD_TO_HEADS = 10;
+
+/** A player's Finisher: their best game by win rate, and the head-to-heads behind it. */
+export interface Finisher {
+  game: GameId;
+  won: number;
+  /** Head-to-heads in the game: won, lost and tied. */
+  of: number;
+}
+
+/** Whether `one` won a larger share of its head-to-heads than `other`, or as large from more. */
+const beats = (one: Finisher, other: Finisher) =>
+  one.won * other.of - other.won * one.of > 0 ||
+  (one.won * other.of === other.won * one.of && one.of > other.of);
+
+/**
+ * The player's Finisher: the game where they won the largest share of their head-to-heads, at
+ * least 10, the one with more head-to-heads on a tie. Undefined until a game has enough.
+ */
+export function finisher(results: readonly Result[], player: PlayerId): Finisher | undefined {
+  let best: Finisher | undefined;
+  for (const [game, all] of Map.groupBy(results, (result) => result.game)) {
+    const one: Finisher = { game, won: 0, of: 0 };
+    for (const matchup of headToHead(all)) {
+      if (matchup.player !== player) continue;
+      one.won += matchup.wins;
+      one.of += matchup.wins + matchup.losses + matchup.ties;
+    }
+    if (one.of < FINISHER_HEAD_TO_HEADS) continue;
+    if (!best || beats(one, best)) best = one;
+  }
+  return best;
+}

@@ -21,6 +21,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
 - **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.
 - **Head-to-head:** won, lost and tied against one other player on the same puzzles; one pair's tally is a **matchup**.
+- **Finisher:** a player's best game by win rate: the largest share of their head-to-heads won in one game, with at least 10 there.
 - **Streak:** consecutive puzzle dates with a result.
 
 ## Badges
