@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 18 |
+| M6 · Fun features | 19 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-072, CH-073, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1362,18 +1362,31 @@ Hall of fame entries (best ever per metric plus custom records) with holder, val
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
 
-### CH-109 — Head-to-head over everyone's total
+### CH-109 — Head-to-head higher on Home
 
-**Labels:** `area:stats`, `area:web`, `type:feature`
+**Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-108 (Total points on the Overall page)
 
-A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004).
+Head-to-head is bragging rights, like a fantasy football matchup without the seasons: how two players compare. It stays a count of puzzles won, so one game's points cannot skew it; the toggle to everyone's total points that ADR-004 once planned is dropped for that reason. Move it up on Home, between the leaderboard and group activity. Any two players side by side is the Rivalry page (CH-078).
 
 **Done when:**
-- [ ] Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points
+- [ ] Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-133 — Latest results on game and player pages
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+
+Home's latest results, filtered: a player's page shows their newest results across games, and a game's page that game's newest results across players. One component for all three, given the results to show. On a game's page, decide how it sits beside the latest puzzle card, which already shows everyone's result on the newest puzzle.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, and a player's page lists only their newest results, and a game's page only that game's
+- [ ] Home, player and game pages share one latest-results component
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-072 — Decision: title belt rules
 

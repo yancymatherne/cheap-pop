@@ -35,7 +35,7 @@ Revealed allows 7 reveals (the game shows them as seven dots) and earns a hint f
 - **Perfect:** each game's own rule, as before.
 - **Points version 3** for every game. History is recomputed on the next ingest.
 - **The Overall page** shows each player's total points. Average points stays a rating component, not a leaderboard of its own.
-- **Head-to-head** gets a toggle later: same puzzle only, as now, or everyone's total for the period, which is who won the day or the week.
+- **Head-to-head** stays a count of puzzles won on the same puzzle, so one game's points cannot skew it. A toggle to everyone's total points was planned here and dropped for that reason (#220).
 
 On the history to Dec 8, 2026, total points are 58,661, 39,687, 11,852, 5,431 and 606 for the five players, in the order of results played.
 
