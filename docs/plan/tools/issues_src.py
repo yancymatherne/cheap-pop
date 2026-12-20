@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -384,10 +384,14 @@ issue("CH-046", "Records engine", "M6", ["area:stats", "type:feature"],
       "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder.",
       ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"],
       ["CH-044"], ["score"])
-issue("CH-109", "Head-to-head over everyone's total", "M6", ["area:stats", "area:web", "type:feature"],
-      "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004).",
-      ["Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"],
+issue("CH-109", "Head-to-head higher on Home", "M6", ["area:web", "type:feature"],
+      "Head-to-head is bragging rights, like a fantasy football matchup without the seasons: how two players compare. It stays a count of puzzles won, so one game's points cannot skew it; the toggle to everyone's total points that ADR-004 once planned is dropped for that reason. Move it up on Home, between the leaderboard and group activity. Any two players side by side is the Rivalry page (CH-078).",
+      ["Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity"],
       ["CH-108"], ["score", "ux"])
+issue("CH-133", "Latest results on game and player pages", "M6", ["area:web", "type:feature"],
+      "Latest results is an audit trail: the newest results as shared, so anyone can check what the numbers above were built from. Home has it; add it, filtered, at the bottom of a player's page (their newest results across games) and of a game's page (that game's newest results across players). One component for all three, given the results to show.",
+      ["Check: `pnpm dev`, and at the bottom of a player's page latest results lists only their results, and of a game's page only that game's", "Home, player and game pages share one latest-results component"],
+      [], ["ux"])
 issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision"],
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",
       ["ADR merged"], ["CH-008"], ["score", "open"])

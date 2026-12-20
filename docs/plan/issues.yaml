@@ -871,7 +871,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
     body: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -906,15 +906,25 @@ issues:
     body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
     done: ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"]
   - id: CH-109
-    title: "Head-to-head over everyone's total"
+    title: "Head-to-head higher on Home"
     milestone: M6
-    labels: ["area:stats", "area:web", "type:feature"]
+    labels: ["area:web", "type:feature"]
     epic: "CH-071"
     blocked_by: ["CH-108"]
     sub_issues: []
     refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
-    body: "A toggle on head-to-head: same puzzle only, as now, or everyone's total points for the period, which is who won the day or the week (ADR-004)."
-    done: ["Check: on Home, switch head-to-head between same puzzle and total points, and a day's winner matches a hand count of that day's points"]
+    body: "Head-to-head is bragging rights, like a fantasy football matchup without the seasons: how two players compare. It stays a count of puzzles won, so one game's points cannot skew it; the toggle to everyone's total points that ADR-004 once planned is dropped for that reason. Move it up on Home, between the leaderboard and group activity. Any two players side by side is the Rivalry page (CH-078)."
+    done: ["Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity"]
+  - id: CH-133
+    title: "Latest results on game and player pages"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Latest results is an audit trail: the newest results as shared, so anyone can check what the numbers above were built from. Home has it; add it, filtered, at the bottom of a player's page (their newest results across games) and of a game's page (that game's newest results across players). One component for all three, given the results to show."
+    done: ["Check: `pnpm dev`, and at the bottom of a player's page latest results lists only their results, and of a game's page only that game's", "Home, player and game pages share one latest-results component"]
   - id: CH-072
     title: "Decision: title belt rules"
     milestone: M6

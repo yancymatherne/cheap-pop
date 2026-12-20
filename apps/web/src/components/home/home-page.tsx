@@ -189,14 +189,6 @@ export function HomePage() {
         )}
       </Section>
 
-      <GroupActivity results={state.data.results} period={period} latest={latest} />
-
-      <LatestResults
-        results={state.data.results}
-        players={players}
-        games={new Map(manifest.games.map((game) => [game.id, game]))}
-      />
-
       <Section
         id="head-to-head-heading"
         title="Head-to-head"
@@ -244,6 +236,14 @@ export function HomePage() {
           </table>
         )}
       </Section>
+
+      <GroupActivity results={state.data.results} period={period} latest={latest} />
+
+      <LatestResults
+        results={state.data.results}
+        players={players}
+        games={new Map(manifest.games.map((game) => [game.id, game]))}
+      />
 
       <Link
         href="/hall-of-fame"
