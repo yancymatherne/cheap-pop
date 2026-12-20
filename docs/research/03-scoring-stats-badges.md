@@ -84,10 +84,10 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
 | Catering | 7 days in a row without a result, after you started playing: around for the food |
 | Heel Turn | Win a match against the player who beat you in the most matches last month |
-| Iron Man | A result in every game anyone posted in the last 30 days, all on one day |
+| Iron Man | A result in every game anyone posted in the last 30 days, all on one day, at least 5 games |
 | Ladder Match | Last in a day's puzzles won minus lost, then the day's best the next day |
-| Run-In | The best score on a puzzle with your first result in a game others have already played |
-| Falls Count Anywhere | The best score on a puzzle the day a new game first appears in the chat |
+| Run-In | The best score on a puzzle with your first result in a game others have already played, after the warm-up (the data's first 7 days) |
+| Falls Count Anywhere | The best score on a puzzle the day a new game first appears in the chat, after the warm-up |
 | Main Eventer | Hold the belt: tiers at 1, 3 and 5 reigns |
 | Undisputed | Hold the belt 4 straight weeks |
 | Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |

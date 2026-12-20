@@ -3,18 +3,28 @@ import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 
 const GAMES = ["a", "b", "c"];
 
+/** One result on one puzzle, the day's own; solved unless `extra` says otherwise. */
+export const result = (
+  date: string,
+  player: string,
+  game: string,
+  points: number,
+  extra: Partial<Result> = {},
+): Result => ({
+  date,
+  game,
+  puzzle: date,
+  player,
+  raw: `${points}`,
+  points,
+  solved: true,
+  perfect: false,
+  ...extra,
+});
+
 /** One player's results on one day: the same points on each game, three by default. */
 export const day = (date: string, player: string, points: number, games = GAMES): Result[] =>
-  games.map((game) => ({
-    date,
-    game,
-    puzzle: date,
-    player,
-    raw: `${points}`,
-    points,
-    solved: true,
-    perfect: false,
-  }));
+  games.map((game) => result(date, player, game, points));
 
 /** Facts with only these results. */
 export const facts = (results: Result[]): Facts => ({

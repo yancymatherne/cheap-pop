@@ -7,14 +7,19 @@
  */
 import type { Badge } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
+import { botch } from "./botch";
 import { comebackTour } from "./comeback-tour";
 import { enhancementTalent } from "./enhancement-talent";
+import { fallsCountAnywhere } from "./falls-count-anywhere";
+import { ironMan } from "./iron-man";
 import { jobber } from "./jobber";
+import { kickOut } from "./kick-out";
 import { ladderMatch } from "./ladder-match";
 import { lastOneStanding } from "./last-one-standing";
 import { mainEventer } from "./main-eventer";
 import { midCarder } from "./mid-carder";
 import { onFire } from "./on-fire";
+import { runIn } from "./run-in";
 import { squashMatch } from "./squash-match";
 import { surpriseReturn } from "./surprise-return";
 import { undisputed } from "./undisputed";
@@ -31,6 +36,11 @@ export const badges: readonly Badge[] = [
   ladderMatch,
   surpriseReturn,
   comebackTour,
+  kickOut,
+  botch,
+  ironMan,
+  runIn,
+  fallsCountAnywhere,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

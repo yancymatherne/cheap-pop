@@ -20,7 +20,7 @@ function skips(p: number, n: number): boolean {
  * A made-up season of 120 days. Players skip days and games in patterns, points vary, and
  * a result of 70 or more counts as perfect, so streaks, runs, tiers and weekly ratings all
  * come up, each record changes hands at least once, one reign lasts weeks, and one player
- * returns after a long time away.
+ * returns after a long time away, and a new game arrives late.
  */
 export function season(): Facts {
   const results: Result[] = [];
@@ -46,9 +46,30 @@ export function season(): Facts {
           points,
           solved: points > 10,
           perfect: points >= 70,
+          // Connections counts rows: four groups and up to three mistakes.
+          ...(game === "connections" && { attempts: 4 + (n % 4) }),
         });
       }
     }
+  }
+  // A new game on day 100: Ann has the best score that day, and Cat the next, her first try.
+  for (const [n, player, points] of [
+    [100, "p_ann", 90],
+    [100, "p_ben", 40],
+    [101, "p_ann", 50],
+    [101, "p_cat", 95],
+  ] as const) {
+    const date = Temporal.PlainDate.from("2026-09-01").add({ days: n }).toString();
+    results.push({
+      date,
+      game: "late",
+      puzzle: date,
+      player,
+      raw: `${points}`,
+      points,
+      solved: true,
+      perfect: false,
+    });
   }
   const chatDays = results
     .filter((result) => result.game === "geosports")

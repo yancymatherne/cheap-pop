@@ -49,4 +49,5 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Number one contender** (the contender): each day, the player other than the champion with the highest sum of place shares; a label with no say over the belt. Counted in days as number one contender (ADR-008).
 - **Day's best:** the player with the most puzzles won minus lost against everyone that day; takes a vacant belt.
 - **Latest results:** the newest results, on Home. Earlier notes called it "promos"; the site does not.
-- **Falls Count Anywhere:** the unknown-score report (`pnpm unknown-scores`), and a planned new-game badge.
+- **Falls Count Anywhere:** the unknown-score report (`pnpm unknown-scores`), and the badge for the best score on a game's first day.
+- **Warm-up:** the first 7 days of the data, when no game or player counts as new: the chat export begins in the middle of things.

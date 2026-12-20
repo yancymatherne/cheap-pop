@@ -112,6 +112,11 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   points: PointsRule<Meta>;
   /** The game's own score, which its page ranks on, in the direction of `better`. */
   score: ScoreRule<Meta>;
+  /**
+   * The most attempts a solve can take, for games that count attempts: a solve with this many
+   * came on the last try (Kick Out). Games without a limit leave it out.
+   */
+  lastTry?: number;
   /** How its page breaks results down by round. Games without rounds leave it out. */
   rounds?: RoundsView;
   /** Badges that only make sense for this game. None yet: the first arrive with #224. */
