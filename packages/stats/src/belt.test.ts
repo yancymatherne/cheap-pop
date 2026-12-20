@@ -117,6 +117,18 @@ describe("titleHistory", () => {
     ]);
   });
 
+  test("the day's best needs a match: one game does not outrank a regular who lost one", () => {
+    const results = [
+      ...day("2026-01-01", "ann", 90, 90, 90),
+      ...day("2026-01-01", "ben", 80, 80, 80, 80),
+      ...day("2026-01-01", "cat", 100),
+    ];
+    // Cat has no match (one game), scoring nothing; Ben, at −3, must not lose to that.
+    expect(reigns(titleHistory(results))).toEqual(["ann 2026-01-01..now"]);
+    const vacant = [...day("2026-01-01", "ben", 80, 80, 80), ...day("2026-01-01", "cat", 100)];
+    expect(titleHistory(vacant)).toEqual([]);
+  });
+
   test("a day without a clear best leaves the belt vacant", () => {
     const results = [
       ...day("2026-01-01", "ann", 90, 50, 70),

@@ -63,19 +63,26 @@ function clearBest(ranked: readonly (readonly [PlayerId, Match])[]): PlayerId | 
   return first && (!second || !same(first[1], second[1])) ? first[0] : undefined;
 }
 
-/** The day's best: most puzzles won minus lost against everyone, then the margin. */
+/**
+ * The day's best: most puzzles won minus lost against everyone, then the margin. Only a
+ * player with at least one match can be it, so one game never outranks a lost match; a
+ * player alone on the day is it.
+ */
 function daysBest(day: Map<PlayerId, Map<string, number>>): PlayerId | undefined {
   const players = [...day.keys()];
-  const totals = players.map((player) => {
+  if (players.length === 1) return players[0];
+  const totals = players.flatMap((player) => {
     const total: Match = { won: 0, lost: 0, margin: 0 };
+    let matches = 0;
     for (const other of players) {
       const one = other === player ? undefined : match(day, player, other);
       if (!one) continue;
+      matches += 1;
       total.won += one.won;
       total.lost += one.lost;
       total.margin += one.margin;
     }
-    return [player, total] as const;
+    return matches > 0 ? [[player, total] as const] : [];
   });
   return clearBest(totals.toSorted((a, b) => better(a[1], b[1])));
 }
