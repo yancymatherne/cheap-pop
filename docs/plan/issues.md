@@ -1380,10 +1380,10 @@ Head-to-head is bragging rights, like a fantasy football matchup without the sea
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-071
 
-Home's latest results, filtered: a player's page shows their newest results across games, and a game's page that game's newest results across players. One component for all three, given the results to show. On a game's page, decide how it sits beside the latest puzzle card, which already shows everyone's result on the newest puzzle.
+Latest results is an audit trail: the newest results as shared, so anyone can check what the numbers above were built from. Home has it; add it, filtered, at the bottom of a player's page (their newest results across games) and of a game's page (that game's newest results across players). One component for all three, given the results to show.
 
 **Done when:**
-- [ ] Check: `pnpm dev`, and a player's page lists only their newest results, and a game's page only that game's
+- [ ] Check: `pnpm dev`, and at the bottom of a player's page latest results lists only their results, and of a game's page only that game's
 - [ ] Home, player and game pages share one latest-results component
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)

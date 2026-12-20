@@ -389,8 +389,8 @@ issue("CH-109", "Head-to-head higher on Home", "M6", ["area:web", "type:feature"
       ["Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity"],
       ["CH-108"], ["score", "ux"])
 issue("CH-133", "Latest results on game and player pages", "M6", ["area:web", "type:feature"],
-      "Home's latest results, filtered: a player's page shows their newest results across games, and a game's page that game's newest results across players. One component for all three, given the results to show. On a game's page, decide how it sits beside the latest puzzle card, which already shows everyone's result on the newest puzzle.",
-      ["Check: `pnpm dev`, and a player's page lists only their newest results, and a game's page only that game's", "Home, player and game pages share one latest-results component"],
+      "Latest results is an audit trail: the newest results as shared, so anyone can check what the numbers above were built from. Home has it; add it, filtered, at the bottom of a player's page (their newest results across games) and of a game's page (that game's newest results across players). One component for all three, given the results to show.",
+      ["Check: `pnpm dev`, and at the bottom of a player's page latest results lists only their results, and of a game's page only that game's", "Home, player and game pages share one latest-results component"],
       [], ["ux"])
 issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision"],
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",
