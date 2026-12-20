@@ -162,6 +162,20 @@ export function titleHistory(results: readonly Played[]): Reign[] {
   return reigns;
 }
 
+/** Each day of a reign, from its first day to its last, or to `latest` while it goes on. */
+export function daysHeld(reign: Reign, latest: IsoDate): IsoDate[] {
+  const days: IsoDate[] = [];
+  const last = Temporal.PlainDate.from(reign.to ?? latest);
+  for (
+    let day = Temporal.PlainDate.from(reign.from);
+    Temporal.PlainDate.compare(day, last) <= 0;
+    day = day.add({ days: 1 })
+  ) {
+    days.push(day.toString());
+  }
+  return days;
+}
+
 /** A reign's length in days, counting a reign that goes on up to `latest`. */
 export const reignDays = (reign: Reign, latest: IsoDate): number =>
   daysBetween(reign.from, reign.to ?? latest) + 1;

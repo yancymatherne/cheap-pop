@@ -1,12 +1,14 @@
 "use client";
 
 import { count, formatDay, type IsoDate, type Player } from "@cheap-pop/core";
-import { championTime, currentReign, reignDays, type Reign } from "@cheap-pop/stats";
+import { championTime, currentReign, daysHeld, reignDays, type Reign } from "@cheap-pop/stats";
+import { RECENT_WEEKS } from "@/lib/activity";
 import { recordValue } from "@/lib/records";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useSiteData } from "@/lib/site-data";
 import { playerStyle } from "@/lib/player-color";
 import { Avatar } from "../avatar";
+import { CalendarHeatmap } from "../calendar-heatmap";
 import { pendingView } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
@@ -23,6 +25,23 @@ const BELT_RECORDS = ["longest-reign", "most-reigns", "most-days-as-champion"];
 function howWon(reign: Reign, before: Reign | undefined, name: (id: string) => string) {
   if (!before) return "first champion";
   return before.lostTo === reign.player ? `beat ${name(before.player)}` : "won the vacant belt";
+}
+
+/** Who held the belt each day. */
+function championDays(
+  reigns: readonly Reign[],
+  latest: IsoDate,
+  players: ReadonlyMap<string, Player>,
+): Map<IsoDate, Player> {
+  const days = new Map<IsoDate, Player>();
+  for (const reign of reigns) {
+    const player = players.get(reign.player);
+    if (!player) continue;
+    for (const date of daysHeld(reign, latest)) {
+      days.set(date, player);
+    }
+  }
+  return days;
 }
 
 /**
@@ -89,6 +108,16 @@ export function BeltPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="calendar-heading" title="Champion calendar" about="Who held the belt each day.">
+        <CalendarHeatmap
+          named={championDays(reigns, latest, players)}
+          unnamed="no champion"
+          end={latest}
+          weeks={RECENT_WEEKS}
+          label="The champion each day"
+        />
       </Section>
 
       <Section id="history-heading" title="Title history" aside={count(reigns.length, "reign")}>

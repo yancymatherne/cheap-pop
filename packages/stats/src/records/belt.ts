@@ -3,23 +3,9 @@
  * so each step is an entry on its own day, and the history up to a day never depends on
  * later days.
  */
-import { Temporal, count, defineRecord, type Entry, type Facts } from "@cheap-pop/core";
-import { titleHistory, type Reign } from "../belt";
+import { count, defineRecord, type Entry, type Facts } from "@cheap-pop/core";
+import { daysHeld, titleHistory } from "../belt";
 import { latestDate } from "../periods";
-
-/** Each day of each reign, from its first day to its last, or to `latest` while it goes on. */
-function daysHeld(reign: Reign, latest: string): string[] {
-  const days: string[] = [];
-  const last = Temporal.PlainDate.from(reign.to ?? latest);
-  for (
-    let day = Temporal.PlainDate.from(reign.from);
-    Temporal.PlainDate.compare(day, last) <= 0;
-    day = day.add({ days: 1 })
-  ) {
-    days.push(day.toString());
-  }
-  return days;
-}
 
 const history = (facts: Facts) => ({
   reigns: titleHistory(facts.results),

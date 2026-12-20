@@ -18,6 +18,7 @@ export {
   TITLE_MATCH_MINIMUM,
   championTime,
   currentReign,
+  daysHeld,
   reignDays,
   mainEvent,
   titleHistory,
