@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-134", "CH-117", "CH-074", "CH-075", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -399,6 +399,10 @@ issue("CH-073", "Title belt engine and belt badges", "M6", ["area:stats", "type:
       "The rules of ADR-008: daily title matches, defenses and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).",
       ["Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
       ["CH-039", "CH-072", "CH-045"], ["score"])
+issue("CH-134", "Number one contender", "M6", ["area:stats", "area:web", "type:feature"],
+      "ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players − place + 1) ÷ players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender.",
+      ["Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date", "The contender mark reads without color and is announced to screen readers", "Place shares and the contender per day tested, including ties"],
+      ["CH-073"], ["score", "ux"])
 issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
       "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.",
       ["Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns", "A day's champion is readable as text, not only as color", "Works at 320 px and in light and dark"],

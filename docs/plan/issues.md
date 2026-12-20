@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 19 |
+| M6 · Fun features | 20 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-134, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1407,7 +1407,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
-**Blocks:** CH-117, CH-074
+**Blocks:** CH-134, CH-117, CH-074
 
 The rules of ADR-008: daily title matches, defenses and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
 
@@ -1418,6 +1418,21 @@ The rules of ADR-008: daily title matches, defenses and title changes, vacated b
 - [ ] Belt badges tested against fixture belt histories
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-134 — Number one contender
+
+**Labels:** `area:stats`, `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-073 (Title belt engine and belt badges)
+
+ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players − place + 1) ÷ players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender.
+
+**Done when:**
+- [ ] Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date
+- [ ] The contender mark reads without color and is announced to screen readers
+- [ ] Place shares and the contender per day tested, including ties
+
+**Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-117 — Champion calendar
 

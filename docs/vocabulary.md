@@ -19,6 +19,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
+- **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.
 - **Head-to-head:** won, lost and tied against one other player on the same puzzles; one pair's tally is a **matchup**.
 - **Streak:** consecutive puzzle dates with a result.
 
@@ -43,6 +44,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
 - **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The champ keeping the belt through a day's matches is a **defense**.
 - **Vacated:** the belt with no champion, after a champ goes 7 days without a result. Not "forfeited" or "stripped" on the site.
+- **Number one contender** (the contender): each day, the player other than the champion with the highest sum of place shares; a label with no say over the belt. Counted in days as number one contender (ADR-008).
 - **Day's best:** the player with the most puzzles won minus lost against everyone that day; takes a vacant belt.
 - **Latest results:** the newest results, on Home. Earlier notes called it "promos"; the site does not.
 - **Falls Count Anywhere:** the unknown-score report (`pnpm unknown-scores`), and a planned new-game badge.
