@@ -181,8 +181,8 @@ describe("mainEvent", () => {
       champion: "ann",
       posted: true,
       matches: [
-        { challenger: "ben", won: 2, lost: 1, shared: 3 },
-        { challenger: "dan", won: 0, lost: 3, shared: 3 },
+        { challenger: "ben", won: 2, lost: 1, margin: -60, shared: 3 },
+        { challenger: "dan", won: 0, lost: 3, margin: -160, shared: 3 },
       ],
     });
   });

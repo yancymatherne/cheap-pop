@@ -31,9 +31,10 @@ export function season(): Facts {
       // On day 90 Cat plays every game and one more, the most results anyone has in a day.
       const binge = p === 2 && n === 90;
       for (const [g, game] of (binge ? [...GAMES, "bonus"] : GAMES).entries()) {
-        if (!binge && (n + p + g) % 3 === 0 && g > 0) continue;
-        // Ben is unbeatable from day 60 to 94, so he holds the belt for weeks.
+        // Ben is unbeatable from day 60 to 94 and plays every game, so he holds the belt for
+        // weeks and is the day's best day after day.
         const hot = p === 1 && n >= 60 && n < 95;
+        if (!binge && !hot && (n + p + g) % 3 === 0 && g > 0) continue;
         // Dan comes back cold and loses every puzzle for ten days.
         const cold = p === 3 && n >= 60 && n < 70;
         const points = hot ? 100 : cold ? 0 : (n * 37 + p * 53 + g * 11) % 101;
