@@ -1409,7 +1409,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
 **Blocks:** CH-117, CH-074
 
-The rules of ADR-008: daily title matches, defenses and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
+The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
 
 **Done when:**
 - [ ] Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame

@@ -13,6 +13,15 @@ export { placesOf } from "./places";
 export { earnAwards } from "./awards";
 export type { EarnedAward } from "./awards";
 export { badges, ON_FIRE_TIERS } from "./badges";
+export {
+  DAYS_AWAY_TO_VACATE,
+  TITLE_MATCH_MINIMUM,
+  championTime,
+  currentReign,
+  reignDays,
+  titleHistory,
+} from "./belt";
+export type { ChampionTime, Reign } from "./belt";
 export { brokenRecords, recordHolders } from "./holders";
 export type { BrokenRecord, Holder, RecordHolders } from "./holders";
 export { records } from "./records";

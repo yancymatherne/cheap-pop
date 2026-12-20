@@ -7,7 +7,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useData } from "@/lib/data/use-data";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { MOST_PER_PART, latestDate } from "@cheap-pop/stats";
+import { MOST_PER_PART, currentReign, latestDate } from "@cheap-pop/stats";
+import { reigns } from "@/lib/belt";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
@@ -25,6 +26,7 @@ import { Shell } from "../shell";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
@@ -76,12 +78,14 @@ export function PlayerPage() {
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
   const awards = playerAwards(results, manifest, player.id);
+  const history = reigns(results);
+  const champion = currentReign(history)?.player === player.id;
 
   return (
     <Shell back={TO_PLAYERS}>
       <PageHeader
         title={player.name}
-        avatar={<Avatar player={player} size={64} />}
+        avatar={<Avatar player={player} size={64} champion={champion} />}
         subtitle={
           count(theirs.length, "result") +
           (first ? ` since ${formatDay(first, latest)}` : "") +
@@ -118,6 +122,7 @@ export function PlayerPage() {
           label="Results this week"
           value={`${week.played} · ${count(week.games, "game")}`}
         />
+        <TitleBeltTile reigns={history} player={player.id} latest={latest} />
       </div>
 
       {week.rating && (
