@@ -40,6 +40,15 @@ export function periodKey(period: Period, date: string): string {
 }
 
 /**
+ * The Sunday a week ends on, from its key (its Monday), once the data goes past it: a weekly
+ * badge counts a week only when it is over. Undefined for a week still going.
+ */
+export function weekEnded(week: string, latest: string): string | undefined {
+  const sunday = day(week).add({ days: 6 }).toString();
+  return sunday < latest ? sunday : undefined;
+}
+
+/**
  * A period's label from its key: "Sun, Dec 6", "Dec 7 – 13", "Dec 28 – Jan 3", "December 2026",
  * "All time". A day or week a year or more before `latest` shows its year (see `formatDay`).
  */

@@ -105,7 +105,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Shooting Star Press | The only perfect on a puzzle at least 3 players did |
 | Tap Out | Your first failed puzzle |
 | One Fall | Take the belt by a single puzzle |
-| Ring the Bell | Play a new game on its first day, after the warm-up |
+| Ring the Bell | The first result ever posted for a game, after the warm-up: needs each game's first poster published (posting order, never times) |
 | Cage Match | A title match won by one puzzle, on a day only the champion and the challenger played |
 | Champion Advantage | Keep the belt in a title match tied on puzzles won, at any score: a tie goes to the champion |
 | Grudge Match | Beat someone the day after they beat you |

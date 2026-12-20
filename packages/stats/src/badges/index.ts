@@ -13,6 +13,11 @@ import { handicapMatch } from "./handicap-match";
 import { streetFight } from "./street-fight";
 import { tagTeam } from "./tag-team";
 import { tripleThreat } from "./triple-threat";
+import { ohYeah } from "./oh-yeah";
+import { tenCount } from "./ten-count";
+import { shootingStarPress } from "./shooting-star-press";
+import { offTheTopRope } from "./off-the-top-rope";
+import { tapOut } from "./tap-out";
 import { botch } from "./botch";
 import { cageMatch } from "./cage-match";
 import { championAdvantage } from "./champion-advantage";
@@ -67,6 +72,11 @@ export const badges: readonly Badge[] = [
   grudgeMatch,
   fanFavorite,
   tripleThreat,
+  ohYeah,
+  tenCount,
+  shootingStarPress,
+  offTheTopRope,
+  tapOut,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

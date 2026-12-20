@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-137", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -420,9 +420,13 @@ issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
       ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-045", "CH-039", "CH-031"], ["score"])
 issue("CH-136", "Badge set v2", "M6", ["area:stats", "type:feature"],
-      "More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Ring the Bell, Cage Match, Champion Advantage, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.",
+      "More wrestling badges, one `defineBadge` each, rules in the badge table of the scoring research: Cream of the Crop, Oh Yeah!, Ten Count, Street Fight, Triple Threat, Tag Team, Handicap Match, Off the Top Rope, Shooting Star Press, Tap Out, One Fall, Cage Match, Champion Advantage, Grudge Match, Monster Heel, Fan Favorite. Names are generic wrestling terms, never a real wrestler's catchphrase or a promotion's event name. Split into more than one pull request if it grows.",
       ["Check: `pnpm dev`, open a player's page and see each new badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"],
       ["CH-075"], ["score"])
+issue("CH-138", "Each game's first poster, and Ring the Bell", "M6", ["area:ingest", "area:stats", "type:feature"],
+      "Ring the Bell goes to the first result ever posted for a game, after the warm-up. The published results are sorted by date, game, puzzle and player, so who posted first is lost. Post times stay private, but posting order is fine to publish; publish only what the badge needs: ingest works out each game's first share in posting order and publishes its player and puzzle date with the game (for example `firstPost` on the manifest's game), the same for every run of the same export. Record in the privacy research that a game's first poster is published and times never are. Then Ring the Bell, one `defineBadge`, reads it.",
+      ["Check: `pnpm ingest <export> --dry-run` shows each game's first poster, and `pnpm dev` shows Ring the Bell on that player's page for a game that arrived after the warm-up", "No post times published", "Privacy research updated"],
+      ["CH-136"], ["pipe", "score"])
 issue("CH-137", "Badge balance review", "M6", ["area:stats", "type:chore"],
       "With both badge sets in, review every badge against the data together: how many players hold each, how often it is earned, which overlap, and which are still unclaimed. The aim is a spread: some badges most players have, some only one, and some nobody yet, so there is always something left to earn. Adjust thresholds, kinds (once, tiered, per period) and wording in the badge table of the scoring research and in code, and drop or merge badges that duplicate each other.",
       ["Check: `pnpm dev`, open each player's page and see a spread of badges, with some still unclaimed by anyone", "A table of every badge with its holders and earnings in the data, in the pull request", "The badge table matches the code"],

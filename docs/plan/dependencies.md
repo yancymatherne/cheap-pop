@@ -334,6 +334,7 @@ flowchart TD
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]
   CH075["CH-075<br/>Badge set v1"]
   CH136["CH-136<br/>Badge set v2"]
+  CH138["CH-138<br/>Each game's first poster, and Ring the Bell"]
   CH137["CH-137<br/>Badge balance review"]
   CH132["CH-132<br/>Compute awards at ingest"]
   CH077["CH-077<br/>Badges UI"]
@@ -363,6 +364,7 @@ flowchart TD
   CH039 --> CH075
   CH031 --> CH075
   CH075 --> CH136
+  CH136 --> CH138
   CH136 --> CH137
   CH075 --> CH132
   CH075 --> CH077

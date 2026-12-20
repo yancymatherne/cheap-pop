@@ -2,6 +2,7 @@
 import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 
 const GAMES = ["geosports", "maptap", "connections", "wordle", "mini"];
+const BONUS = ["bonus", "extra", "spare", "side", "more"];
 const PLAYERS = ["p_ann", "p_ben", "p_cat", "p_dan", "p_eve"];
 
 /** Whether a player sits out day `n`. */
@@ -28,9 +29,9 @@ export function season(): Facts {
     const date = Temporal.PlainDate.from("2026-09-01").add({ days: n }).toString();
     for (const [p, player] of PLAYERS.entries()) {
       if (skips(p, n)) continue;
-      // On day 90 Cat plays every game and one more, the most results anyone has in a day.
+      // On day 90 Cat plays every game and five more: ten results, the most anyone has in a day.
       const binge = p === 2 && n === 90;
-      for (const [g, game] of (binge ? [...GAMES, "bonus"] : GAMES).entries()) {
+      for (const [g, game] of (binge ? [...GAMES, ...BONUS] : GAMES).entries()) {
         // Ben is unbeatable from day 60 to 94 and plays every game, so he holds the belt for
         // weeks and is the day's best day after day.
         const hot = p === 1 && n >= 60 && n < 95;
