@@ -40,42 +40,93 @@ const levelOf = (value: number | undefined, least: number, most: number) =>
       ? 4
       : 1 + Math.round((3 * (value - least)) / (most - least));
 
+/** A day drawn in one player's color, named: the champion calendar's days. */
+export interface NamedDay {
+  color: string;
+  name: string;
+}
+
+/** A value per day on one hue's ramp, or each day in its own player's color with a name. */
+type Shading =
+  | {
+      values: ReadonlyMap<IsoDate, number>;
+      /** What one day's value means, as "10 results". */
+      describe: (value: number) => string;
+      /** The hue of the ramp: a player's color, or grey for the group. */
+      color?: string;
+      named?: never;
+    }
+  | {
+      named: ReadonlyMap<IsoDate, NamedDay>;
+      /** What a day with no name says, as "no champion". */
+      unnamed: string;
+      values?: never;
+    };
+
 /**
  * A value per day as a grid: a row per weekday from Monday, a column per week, the last `weeks`
  * weeks up to `end`. Days in `selected`, such as the leaderboard's period, are outlined. Each
  * day says its value to screen readers, and in a tooltip on hover, focus or a tap; the grid is
- * one tab stop, and arrow keys move between days.
+ * one tab stop, and arrow keys move between days. With `named`, each day is drawn in its own
+ * player's color instead of on a ramp, says that player's name, and the legend lists the names.
  */
 export function CalendarHeatmap({
-  values,
   end,
   weeks,
   selected,
-  color,
   label,
-  describe,
+  ...shading
 }: {
-  values: ReadonlyMap<IsoDate, number>;
   end: IsoDate;
   weeks: number;
   /** First and last day to outline. */
   selected?: readonly [IsoDate, IsoDate];
-  /** The hue of the ramp: a player's color, or grey for the group. */
-  color?: string;
   /** The grid's name for screen readers. */
   label: string;
-  /** What one day's value means, as "10 results". */
-  describe: (value: number) => string;
-}) {
+} & Shading) {
   const last = Temporal.PlainDate.from(end);
   const first = last.subtract({ days: last.dayOfWeek - 1, weeks: weeks - 1 });
   const start = first.toString();
+  const values = shading.values ?? new Map<IsoDate, number>();
+  const color = shading.values ? shading.color : undefined;
   const shown = [...values].filter(([date]) => date >= start && date <= end).map(([, v]) => v);
   const least = Math.min(...shown);
   const most = Math.max(...shown);
+  // One day's look and words: its own player's color and name, or its step on the ramp.
+  const dayOf = (date: IsoDate) => {
+    if (shading.named) {
+      const day = shading.named.get(date);
+      return day
+        ? {
+            className: "player bg-(--player)",
+            style: playerStyle(day.color),
+            text: day.name,
+            hue: day.color,
+          }
+        : { className: LEVELS[0], text: shading.unnamed };
+    }
+    const value = values.get(date);
+    return {
+      className: LEVELS[levelOf(value, least, most)],
+      text: value === undefined ? "no results" : shading.describe(value),
+    };
+  };
+  // The legend: each name once, newest first, or the ramp from less to more.
+  const names = shading.named
+    ? [
+        ...new Map(
+          [...shading.named]
+            .filter(([date]) => date >= start && date <= end)
+            .toReversed()
+            .map(([, day]) => [day.name, day]),
+        ).values(),
+      ]
+    : [];
   const [focused, setFocused] = useState(end);
   // One tooltip for the grid, so a tap on another day moves it there.
-  const [tooltip] = useState(() => createTooltipHandle<{ day: string; value: string }>());
+  const [tooltip] = useState(() =>
+    createTooltipHandle<{ day: string; value: string; hue?: string }>(),
+  );
   const ids = useId();
 
   // Base UI's tooltip ignores touch, so a tap opens it. A drag that scrolls ends in
@@ -145,12 +196,13 @@ export function CalendarHeatmap({
                   const date = first.add({ weeks: week, days: weekday }).toString();
                   // Days after the last are left blank.
                   if (date > end) return <td key={date} aria-hidden="true" />;
-                  const value = values.get(date);
+                  const look = dayOf(date);
                   const inSelection =
                     selected !== undefined && date >= selected[0] && date <= selected[1];
                   const tip = {
                     day: formatDay(date, end),
-                    value: value === undefined ? "no results" : describe(value),
+                    value: look.text,
+                    ...(look.hue && { hue: look.hue }),
                   };
                   const text = `${tip.day}: ${tip.value}`;
                   return (
@@ -167,7 +219,8 @@ export function CalendarHeatmap({
                         onPointerUp={tap}
                         // Or the tap's own click would close what the tap opened.
                         closeOnClick={false}
-                        className={`block h-4 w-full rounded-[3px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring ${inSelection ? "ring-2 ring-foreground" : ""} ${LEVELS[levelOf(value, least, most)]}`}
+                        style={look.style}
+                        className={`block h-4 w-full rounded-[3px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring ${inSelection ? "ring-2 ring-foreground" : ""} ${look.className}`}
                       />
                     </td>
                   );
@@ -178,8 +231,13 @@ export function CalendarHeatmap({
         </table>
         <Tooltip handle={tooltip}>
           {({ payload }) => (
-            // Outside the grid, so it carries the hue itself.
-            <TooltipContent className="player" style={color ? playerStyle(color) : GROUP_STYLE}>
+            // Outside the grid, so it carries the hue itself: the day's own, or the grid's.
+            <TooltipContent
+              className="player"
+              style={
+                payload?.hue ? playerStyle(payload.hue) : color ? playerStyle(color) : GROUP_STYLE
+              }
+            >
               <DefaultTooltipContent
                 label={payload?.day}
                 payload={[
@@ -195,16 +253,32 @@ export function CalendarHeatmap({
           )}
         </Tooltip>
       </TooltipProvider>
-      <div
-        aria-hidden="true"
-        className="mt-2 flex items-center justify-end gap-[3px] text-[11px] text-muted-foreground"
-      >
-        Less
-        {LEVELS.map((level) => (
-          <span key={level} className={`size-2.5 rounded-[2px] ${level}`} />
-        ))}
-        More
-      </div>
+      {shading.named ? (
+        // Each name as text beside its color, so a day's player reads without color too.
+        <ul className="mt-2 flex flex-wrap justify-end gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+          {names.map((day) => (
+            <li key={day.name} className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="player size-2.5 rounded-[2px] bg-(--player)"
+                style={playerStyle(day.color)}
+              />
+              {day.name}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="mt-2 flex items-center justify-end gap-[3px] text-[11px] text-muted-foreground"
+        >
+          Less
+          {LEVELS.map((level) => (
+            <span key={level} className={`size-2.5 rounded-[2px] ${level}`} />
+          ))}
+          More
+        </div>
+      )}
     </div>
   );
 }
