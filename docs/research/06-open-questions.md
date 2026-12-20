@@ -16,9 +16,9 @@ Decisions still to make before or during implementation.
 
 ## Title belt
 
-- [ ] Shared-games minimum (proposed 3) and tie rule (proposed: champ retains).
-- [ ] Do brand-new games count toward title defenses immediately, or after a week?
-- [ ] What happens when the champ doesn't post: auto-retain, or forfeit after N days?
+- [x] Shared-games minimum (proposed 3) and tie rule (proposed: champ retains). **3 shared puzzles; the challenger must win more of them than the champ; ties go to the champ** ([ADR-008](../adr/008-title-belt-rules.md)).
+- [x] Do brand-new games count toward title defenses immediately, or after a week? **Immediately.**
+- [x] What happens when the champ doesn't post: auto-retain, or forfeit after N days? **Keeps it; after 7 days in a row without a result the belt is vacated, and the next day's best takes it.**
 
 ## Parsing
 
