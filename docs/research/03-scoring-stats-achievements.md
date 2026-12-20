@@ -81,12 +81,16 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | False Finish | Solve on the last possible attempt (6/6) |
 | Botch | Fail a puzzle everyone else solved in ≤3 |
 | Jobber | Lose 7 days in a row (affectionate) |
+| Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
+| Catering | 7 days in a row without a result, after you started playing: around for the food |
 | Heel Turn | Finally beat last month's most frequent conqueror |
 | Iron Man | Play every active game in one day |
 | Ladder Match | Last to first within one week |
 | Run-In | Win a game the first time you play it |
 | Falls Count Anywhere | Win the first day a new game appears in the chat |
+| Main Eventer | Hold the belt: tiers at 1, 3 and 5 reigns |
 | Undisputed | Hold the belt 4 straight weeks |
+| Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |
 | Comeback Tour | Return after 30+ days away and win a day |
 | Cutting a Promo | Most chat messages in a week |
 | Finisher | Profile label: your best game by win rate |
