@@ -25,6 +25,21 @@ export interface Reign {
   lostTo?: PlayerId;
 }
 
+/** One day's points: each player's points on each puzzle they did, keyed by game and puzzle. */
+export type PuzzleDay = Map<PlayerId, Map<string, number>>;
+
+/** Results grouped by day, then player, then puzzle. */
+export function puzzleDays(results: readonly Played[]): Map<IsoDate, PuzzleDay> {
+  const days = new Map<IsoDate, PuzzleDay>();
+  for (const result of results) {
+    const day = days.get(result.date) ?? new Map<PlayerId, Map<string, number>>();
+    const theirs = day.get(result.player) ?? new Map<string, number>();
+    theirs.set(`${result.game}|${result.puzzle}`, result.points);
+    days.set(result.date, day.set(result.player, theirs));
+  }
+  return days;
+}
+
 /** Puzzles won and lost by one player against another on one day, and the points margin. */
 interface Match {
   won: number;
@@ -41,7 +56,7 @@ const daysBetween = (from: IsoDate, to: IsoDate) =>
 const dayBefore = (date: IsoDate) => Temporal.PlainDate.from(date).subtract({ days: 1 }).toString();
 
 /** `one` against `other` on one day's puzzles, or nothing when they shared too few. */
-function match(day: Map<PlayerId, Map<string, number>>, one: PlayerId, other: PlayerId) {
+function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
   const mine = day.get(one)!;
   const theirs = day.get(other)!;
   const result: Match = { won: 0, lost: 0, margin: 0 };
@@ -68,7 +83,7 @@ function clearBest(ranked: readonly (readonly [PlayerId, Match])[]): PlayerId | 
  * player with at least one match can be it, so one game never outranks a lost match; a
  * player alone on the day is it.
  */
-function daysBest(day: Map<PlayerId, Map<string, number>>): PlayerId | undefined {
+function daysBest(day: PuzzleDay): PlayerId | undefined {
   const players = [...day.keys()];
   if (players.length === 1) return players[0];
   const totals = players.flatMap((player) => {
@@ -92,13 +107,7 @@ function daysBest(day: Map<PlayerId, Map<string, number>>): PlayerId | undefined
  * vacant. Before the first day with a clear day's best there is no champion.
  */
 export function titleHistory(results: readonly Played[]): Reign[] {
-  const days = new Map<IsoDate, Map<PlayerId, Map<string, number>>>();
-  for (const result of results) {
-    const day = days.get(result.date) ?? new Map<PlayerId, Map<string, number>>();
-    const theirs = day.get(result.player) ?? new Map<string, number>();
-    theirs.set(`${result.game}|${result.puzzle}`, result.points);
-    days.set(result.date, day.set(result.player, theirs));
-  }
+  const days = puzzleDays(results);
 
   const reigns: Reign[] = [];
   let lastPlayed: IsoDate | undefined;

@@ -8,6 +8,7 @@
 import type { Badge } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
 import { mainEventer } from "./main-eventer";
+import { midCarder } from "./mid-carder";
 import { onFire } from "./on-fire";
 import { undisputed } from "./undisputed";
 
@@ -15,6 +16,7 @@ export const badges: readonly Badge[] = [
   onFire,
   mainEventer,
   undisputed,
+  midCarder,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 
