@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { championTime, currentReign, reignDays, titleHistory, type Reign } from "./belt";
+import { championTime, currentReign, reignDays, mainEvent, titleHistory, type Reign } from "./belt";
 
 const GAMES = ["a", "b", "c", "d", "e"];
 
@@ -160,4 +160,74 @@ test("reign length, the current champion and each player's time with the belt", 
   expect(currentReign(history.slice(0, 2))).toBeUndefined();
   expect(championTime(history, "ann", "2026-01-12")).toEqual({ reigns: 2, days: 5 });
   expect(championTime(history, "cat", "2026-01-12")).toEqual({ reigns: 0, days: 0 });
+});
+
+const event = (results: Result[]) => mainEvent(results, titleHistory(results));
+
+describe("mainEvent", () => {
+  test("the champion going into the newest day, and each match so far, most won first", () => {
+    const results = [
+      ...day("2026-01-01", "ann", 90, 90, 90),
+      ...day("2026-01-01", "ben", 10, 10, 10),
+      // Ben takes two of three from Ann tonight; Cat shares only two puzzles, so no match.
+      ...day("2026-01-02", "ann", 50, 50, 90),
+      ...day("2026-01-02", "ben", 60, 60, 10),
+      ...day("2026-01-02", "cat", 99, 99),
+      ...day("2026-01-02", "dan", 10, 10, 10, 10),
+    ];
+    expect(event(results)).toEqual({
+      kind: "title defense",
+      date: "2026-01-02",
+      champion: "ann",
+      posted: true,
+      matches: [
+        { challenger: "ben", won: 2, lost: 1, shared: 3 },
+        { challenger: "dan", won: 0, lost: 3, shared: 3 },
+      ],
+    });
+  });
+
+  test("no matches until the champion posts", () => {
+    const champion = [
+      ...day("2026-01-01", "ann", 90, 90, 90),
+      ...day("2026-01-01", "ben", 10, 10, 10),
+    ];
+    expect(event([...champion, ...day("2026-01-02", "ben", 50, 50, 50)])).toEqual({
+      kind: "title defense",
+      date: "2026-01-02",
+      champion: "ann",
+      posted: false,
+      matches: [],
+    });
+  });
+
+  test("a battle royal for a vacant belt: everyone's standings, and who leads", () => {
+    // Nobody held the belt going into the first day.
+    const results = [
+      ...day("2026-01-01", "ann", 90, 90, 90),
+      ...day("2026-01-01", "ben", 50, 50, 50),
+      ...day("2026-01-01", "cat", 10, 10, 10),
+    ];
+    expect(event(results)).toEqual({
+      kind: "battle royal",
+      date: "2026-01-01",
+      standings: [
+        { player: "ann", won: 6, lost: 0 },
+        { player: "ben", won: 3, lost: 3 },
+        { player: "cat", won: 0, lost: 6 },
+      ],
+      leader: "ann",
+    });
+  });
+
+  test("a champ away a seventh day vacates the belt that day: a battle royal, not a defense", () => {
+    const results = [
+      ...day("2026-01-01", "ann", 90, 90, 90),
+      ...day("2026-01-01", "ben", 10, 10, 10),
+      ...day("2026-01-08", "ben", 50, 50, 50),
+      ...day("2026-01-08", "cat", 50, 50, 50),
+    ];
+    expect(event(results)).toMatchObject({ kind: "battle royal", date: "2026-01-08" });
+    expect(event(results)).not.toHaveProperty("leader");
+  });
 });

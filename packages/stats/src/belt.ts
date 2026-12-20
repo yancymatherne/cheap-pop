@@ -6,6 +6,7 @@
  * was posted, so a late result can change the history.
  */
 import { Temporal, compareText, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
+import { latestDate } from "./periods";
 
 type Played = Pick<Result, "player" | "date" | "game" | "puzzle" | "points">;
 
@@ -45,6 +46,7 @@ interface Match {
   won: number;
   lost: number;
   margin: number;
+  shared: number;
 }
 
 /** Sorts better first: more won minus lost, then the bigger margin. */
@@ -59,17 +61,16 @@ const dayBefore = (date: IsoDate) => Temporal.PlainDate.from(date).subtract({ da
 function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
   const mine = day.get(one)!;
   const theirs = day.get(other)!;
-  const result: Match = { won: 0, lost: 0, margin: 0 };
-  let shared = 0;
+  const result: Match = { won: 0, lost: 0, margin: 0, shared: 0 };
   for (const [puzzle, points] of mine) {
     const against = theirs.get(puzzle);
     if (against === undefined) continue;
-    shared += 1;
+    result.shared += 1;
     if (points > against) result.won += 1;
     else if (points < against) result.lost += 1;
     result.margin += points - against;
   }
-  return shared >= TITLE_MATCH_MINIMUM ? result : undefined;
+  return result.shared >= TITLE_MATCH_MINIMUM ? result : undefined;
 }
 
 /** The one player clearly best of `ranked`, best first, or nothing on a tie at the top. */
@@ -84,10 +85,15 @@ function clearBest(ranked: readonly (readonly [PlayerId, Match])[]): PlayerId | 
  * player alone on the day is it.
  */
 function daysBest(day: PuzzleDay): PlayerId | undefined {
+  if (day.size === 1) return [...day.keys()][0];
+  return clearBest(dayStandings(day));
+}
+
+/** Each player with at least one match on the day, their totals against everyone, best first. */
+function dayStandings(day: PuzzleDay): (readonly [PlayerId, Match])[] {
   const players = [...day.keys()];
-  if (players.length === 1) return players[0];
   const totals = players.flatMap((player) => {
-    const total: Match = { won: 0, lost: 0, margin: 0 };
+    const total: Match = { won: 0, lost: 0, margin: 0, shared: 0 };
     let matches = 0;
     for (const other of players) {
       const one = other === player ? undefined : match(day, player, other);
@@ -99,7 +105,7 @@ function daysBest(day: PuzzleDay): PlayerId | undefined {
     }
     return matches > 0 ? [[player, total] as const] : [];
   });
-  return clearBest(totals.toSorted((a, b) => better(a[1], b[1])));
+  return totals.toSorted((a, b) => better(a[1], b[1]));
 }
 
 /**
@@ -183,4 +189,89 @@ export function championTime(
     reigns: theirs.length,
     days: theirs.reduce((total, reign) => total + reignDays(reign, latest), 0),
   };
+}
+
+/** One title match on a day: puzzles each side won of those they shared. */
+export interface TitleMatch {
+  challenger: PlayerId;
+  /** Puzzles the challenger won. */
+  won: number;
+  /** Puzzles the champion won. */
+  lost: number;
+  shared: number;
+}
+
+/** One player's puzzles won and lost against everyone they had a match with on a day. */
+export interface Standing {
+  player: PlayerId;
+  won: number;
+  lost: number;
+}
+
+/**
+ * The newest day's main event: tonight's title defense, or with the belt vacant going into
+ * the day, a battle royal that the day's best wins.
+ */
+export type MainEvent = TitleDefense | BattleRoyal;
+
+/** The champ against each challenger on the newest day. */
+export interface TitleDefense {
+  kind: "title defense";
+  date: IsoDate;
+  /** The champion going into the day. */
+  champion: PlayerId;
+  /** Has the champion a result that day? Without one there are no matches yet. */
+  posted: boolean;
+  /** Every challenger who shared at least 3 puzzles with the champion, most won first. */
+  matches: TitleMatch[];
+}
+
+/** Everyone against everyone for a vacant belt on the newest day. */
+export interface BattleRoyal {
+  kind: "battle royal";
+  date: IsoDate;
+  /** Each player with a match, best first: most won minus lost, then the margin. */
+  standings: Standing[];
+  /** Who takes the belt if the day ends now; nobody on a tie at the top. */
+  leader?: PlayerId;
+}
+
+/**
+ * The newest day's main event: the champion going into the day and their matches so far, or a
+ * battle royal when the belt was vacant going into it or is vacated that day.
+ */
+export function mainEvent(
+  results: readonly Played[],
+  reigns: readonly Reign[],
+): MainEvent | undefined {
+  if (results.length === 0) return undefined;
+  const date = latestDate(results);
+  const before = dayBefore(date);
+  const day = puzzleDays(results.filter((result) => result.date === date)).get(date)!;
+  // Held through the day before and not vacated on the day: still going, or lost that day.
+  const reign = reigns.find(
+    (one) =>
+      one.from <= before &&
+      (one.to === undefined || (one.to === before && one.lostTo !== undefined)),
+  );
+  if (!reign) {
+    const leader = daysBest(day);
+    return {
+      kind: "battle royal",
+      date,
+      standings: dayStandings(day).map(([player, { won, lost }]) => ({ player, won, lost })),
+      ...(leader && { leader }),
+    };
+  }
+  const posted = day.has(reign.player);
+  const matches = posted
+    ? [...day.keys()]
+        .filter((player) => player !== reign.player)
+        .flatMap((challenger) => {
+          const one = match(day, challenger, reign.player);
+          return one ? [{ challenger, won: one.won, lost: one.lost, shared: one.shared }] : [];
+        })
+        .toSorted((a, b) => b.won - b.lost - (a.won - a.lost))
+    : [];
+  return { kind: "title defense", date, champion: reign.player, posted, matches };
 }

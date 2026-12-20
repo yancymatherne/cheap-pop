@@ -77,7 +77,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Badge | Rule |
 |-------|------|
 | Squash Match | Beat everyone by a huge margin on the same day |
-| Battle Royal | Win a day when all players played |
+| Last One Standing | Win a day when all players played |
 | Kick Out | Solve on the last possible attempt (6/6) |
 | Botch | Fail a puzzle everyone else solved in ≤3 |
 | Jobber | Lose 7 days in a row (affectionate) |
