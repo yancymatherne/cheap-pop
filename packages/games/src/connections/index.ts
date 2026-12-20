@@ -15,6 +15,8 @@ export default defineGame<ConnectionsMeta>({
   tags: ["words", "groups", "mistakes"],
   puzzle: { kind: "numbered", epoch: "2023-06-12", epochNumber: 1 },
   better: "lower",
+  // Four groups and three mistakes: one more mistake ends the game.
+  lastTry: 7,
   parse,
   points: {
     version: 3,

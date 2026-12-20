@@ -6,6 +6,7 @@
  * (ADR-004) credit the groups found, so finding two beats finding one.
  */
 import type { PlayerId, Result } from "@cheap-pop/core";
+import { byPuzzle } from "./puzzles";
 
 /** A matchup: one pair's wins, losses and ties over every puzzle both played, from `player`'s side. */
 export interface Matchup {
@@ -24,10 +25,9 @@ type Scored = Pick<Result, "game" | "puzzle" | "player" | "points">;
  * one player played makes no matchup.
  */
 export function headToHead(results: readonly Scored[]): Matchup[] {
-  const byPuzzle = Map.groupBy(results, (result) => `${result.game}|${result.puzzle}`);
   const pairs = new Map<string, Matchup>();
 
-  for (const played of byPuzzle.values()) {
+  for (const played of byPuzzle(results).values()) {
     const sorted = played.toSorted((a, b) => a.player.localeCompare(b.player));
     sorted.forEach((one, index) => {
       for (const other of sorted.slice(index + 1)) {

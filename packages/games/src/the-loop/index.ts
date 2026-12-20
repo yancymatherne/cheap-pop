@@ -14,6 +14,7 @@ export default defineGame<TheLoopMeta>({
   tags: ["trivia", "attempts"],
   puzzle: { kind: "dated" },
   better: "lower",
+  lastTry: ATTEMPTS,
   parse,
   points: {
     version: 3,
