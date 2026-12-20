@@ -23,6 +23,7 @@ import { cageMatch } from "./cage-match";
 import { championAdvantage } from "./champion-advantage";
 import { catering } from "./catering";
 import { comebackTour } from "./comeback-tour";
+import { creamOfTheCrop } from "./cream-of-the-crop";
 import { cuttingAPromo } from "./cutting-a-promo";
 import { enhancementTalent } from "./enhancement-talent";
 import { fallsCountAnywhere } from "./falls-count-anywhere";
@@ -77,6 +78,7 @@ export const badges: readonly Badge[] = [
   shootingStarPress,
   offTheTopRope,
   tapOut,
+  creamOfTheCrop,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 
