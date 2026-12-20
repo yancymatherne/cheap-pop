@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 20 |
+| M6 · Fun features | 21 |
 | M7 · Year in review and later | 15 |
 
 ## M0 · Foundations
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-134, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-117, CH-074, CH-075, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1407,7 +1407,7 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Labels:** `area:stats`, `type:feature`
 **Epic:** CH-071
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
-**Blocks:** CH-134, CH-117, CH-074
+**Blocks:** CH-135, CH-134, CH-117, CH-074
 
 The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
 
@@ -1418,6 +1418,21 @@ The rules of ADR-008: daily title matches and title changes, vacated belts; ever
 - [ ] Belt badges tested against fixture belt histories
 
 **Refs:** [03-scoring-stats-achievements.md](../research/03-scoring-stats-achievements.md)
+
+### CH-135 — Site data in a React context
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-071
+**Blocked by:** CH-073 (Title belt engine and belt badges)
+
+Every page loads the same data and builds the same lookups, then passes `players`, `games` and `latest` down through its components, and badges, records and the belt history are each cached by hand (`oncePerLoad`). A `SiteDataProvider` loads the data once for the whole app and works out the shared lookups once: players and games by ID, the newest date, awards, record holders, reigns and the current champion. Components read them with `useSiteData()`. Components that compute or show stats from a list still take that list as a prop, so a filtered list works. Not Redux: the data is read-only, with nothing to dispatch. Makes the champion's belt on every avatar (CH-074) a change to `Avatar` alone.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, and Home, the Card, Players, a player, a game and the Hall of fame look as before, loading the data once between pages
+- [ ] No `players`, `games` or `latest` props passed only to be looked up
+- [ ] `oncePerLoad` removed
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
 
 ### CH-134 — Number one contender
 

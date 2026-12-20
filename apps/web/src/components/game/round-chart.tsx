@@ -10,6 +10,7 @@ import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { orDash, whole } from "@/lib/format";
+import { useReadySiteData } from "@/lib/site-data";
 
 const GROUP = "group";
 const wholeOrDash = orDash(whole);
@@ -107,16 +108,8 @@ function MarkerKey({ shape, color, dashed }: { shape: Shape; color: string; dash
  * dashed. The table under it has every number as text, so the chart itself is hidden from
  * screen readers.
  */
-export function RoundChart({
-  results,
-  view,
-  players,
-}: {
-  results: readonly Result[];
-  view: RoundsView;
-  /** Every published player, in their published order. */
-  players: readonly Player[];
-}) {
+export function RoundChart({ results, view }: { results: readonly Result[]; view: RoundsView }) {
+  const players = useReadySiteData().manifest.players;
   // Recharts draws with SVG attributes, so the player's shade is picked here, not in CSS.
   const dark = useTheme().resolvedTheme === "dark";
   const seriesOf = (

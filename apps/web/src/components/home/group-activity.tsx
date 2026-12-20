@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { IsoDate, Result } from "@cheap-pop/core";
+import type { Result } from "@cheap-pop/core";
 import { WEEKDAYS, inPeriod, periodKey, periodLabel, type Period } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, coveredWeekdays, perDay, perWeekday } from "@/lib/activity";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Section } from "../section";
 import { atMostOneDecimal, orDash } from "@/lib/format";
+import { useReadySiteData } from "@/lib/site-data";
 
 const valueOrDash = orDash(atMostOneDecimal);
 
@@ -15,15 +16,8 @@ const valueOrDash = orDash(atMostOneDecimal);
  * over the last 15 weeks, with the leaderboard's day, week or month outlined, and the same per
  * weekday over that period under it.
  */
-export function GroupActivity({
-  results,
-  period,
-  latest,
-}: {
-  results: readonly Result[];
-  period: Period;
-  latest: IsoDate;
-}) {
+export function GroupActivity({ results, period }: { results: readonly Result[]; period: Period }) {
+  const { latest } = useReadySiteData();
   const [measureId, setMeasureId] = useState("results");
   const measure = MEASURES.find((option) => option.id === measureId) ?? MEASURES[0]!;
 

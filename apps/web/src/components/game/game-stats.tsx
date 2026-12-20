@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { count, formatDay, type IsoDate, type Player, type Result } from "@cheap-pop/core";
+import { count, formatDay, type Result } from "@cheap-pop/core";
 import { hardestDay } from "@/lib/game-stats";
 import { puzzleNumber, puzzleResults } from "@/lib/games";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
@@ -14,23 +14,14 @@ import {
 } from "../ui/dialog";
 import { StatTile, StatTileText, statTile } from "../stat-tile";
 import { percent } from "@/lib/format";
+import { useReadySiteData } from "@/lib/site-data";
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
  * often the group solves the game.
  */
-export function GameStats({
-  results,
-  scale,
-  players,
-  latest,
-}: {
-  results: readonly Result[];
-  scale: Scale;
-  players: ReadonlyMap<string, Player>;
-  /** The newest date in all the data, for how dates read. */
-  latest: IsoDate;
-}) {
+export function GameStats({ results, scale }: { results: readonly Result[]; scale: Scale }) {
+  const { latest } = useReadySiteData();
   const hardest = hardestDay(results, scale);
   const puzzle = hardest && puzzleResults(results, hardest.puzzle);
   const failed = results.filter((result) => !result.solved).length;
@@ -60,7 +51,7 @@ export function GameStats({
               </DialogTitle>
               <DialogDescription>Hardest day · {postedLine(puzzle, latest)}</DialogDescription>
             </DialogHeader>
-            <PuzzleRows puzzle={puzzle} players={players} />
+            <PuzzleRows puzzle={puzzle} />
           </DialogContent>
         </Dialog>
       )}

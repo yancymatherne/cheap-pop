@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { byId, count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
+import { count, formatDay, formatMonth } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
-import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
-import { useData } from "@/lib/data/use-data";
 import { gameHref } from "@/lib/games";
 import { Avatar } from "../avatar";
-import { loadSiteData, pendingView } from "../data-view";
+import { useReadySiteData, useSiteData } from "@/lib/site-data";
+import { pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
@@ -23,13 +22,11 @@ const lastPlayedMonth = (date: string) => formatMonth(date, { year: true });
  * played on the latest day. Games nobody has played in a while fold away at the bottom.
  */
 export function CardPage() {
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
-  const { manifest, results } = state.data;
-  const latest = latestDate(results);
-  const games = byId(manifest.games);
+  const { results, latest, games } = state.data;
   const { active, retired } = theCard([...games.keys()], results, latest);
 
   return (
@@ -42,12 +39,7 @@ export function CardPage() {
       {active.length > 0 && (
         <ul className="flex flex-col gap-2">
           {active.map((entry) => (
-            <CardRow
-              key={entry.game}
-              entry={entry}
-              game={games.get(entry.game)!}
-              players={manifest.players}
-            />
+            <CardRow key={entry.game} entry={entry} game={games.get(entry.game)!} />
           ))}
         </ul>
       )}
@@ -78,15 +70,8 @@ export function CardPage() {
 }
 
 /** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({
-  entry,
-  game,
-  players,
-}: {
-  entry: CardGame;
-  game: Game;
-  players: readonly Player[];
-}) {
+function CardRow({ entry, game }: { entry: CardGame; game: Game }) {
+  const players = useReadySiteData().manifest.players;
   const played = players.filter((player) => entry.played.has(player.id));
   return (
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">

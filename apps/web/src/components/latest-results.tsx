@@ -1,9 +1,10 @@
-import { formatDay, type Game, type IsoDate, type Player, type Result } from "@cheap-pop/core";
+import { formatDay, type Result } from "@cheap-pop/core";
 import Link from "next/link";
 import { gameHref, puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
 import { playerHref } from "@/lib/players";
 import { Section } from "./section";
+import { useReadySiteData } from "@/lib/site-data";
 
 const LATEST = 6;
 
@@ -14,19 +15,13 @@ const LATEST = 6;
  */
 export function LatestResults({
   results,
-  players,
-  games,
-  latest,
   opens = "game",
 }: {
   /** The results to pick from, already filtered to the page. */
   results: readonly Result[];
-  players: ReadonlyMap<string, Player>;
-  games: ReadonlyMap<string, Game>;
-  /** The newest date in all the data, for how dates read. */
-  latest: IsoDate;
   opens?: "game" | "player";
 }) {
+  const { players, games, latest } = useReadySiteData();
   const shown = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
   if (shown.length === 0) return null;
   return (

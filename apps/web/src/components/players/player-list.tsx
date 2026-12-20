@@ -2,14 +2,14 @@
 
 import { count } from "@cheap-pop/core";
 import Link from "next/link";
-import { useData } from "@/lib/data/use-data";
 import { playerHref } from "@/lib/players";
 import { Avatar } from "../avatar";
-import { loadSiteData, pendingView } from "../data-view";
+import { useSiteData } from "@/lib/site-data";
+import { pendingView } from "../data-view";
 
 /** Everyone in the published data, by name, each linking to their page. */
 export function PlayerList() {
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return pending;
 

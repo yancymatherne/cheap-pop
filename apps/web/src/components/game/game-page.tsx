@@ -1,18 +1,17 @@
 "use client";
 
-import { byId, count, formatDay } from "@cheap-pop/core";
+import { count, formatDay } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
-import { latestDate } from "@cheap-pop/stats";
-import { useData } from "@/lib/data/use-data";
 import { isToday, latestPuzzle } from "@/lib/games";
 import { COLUMNS, gameScale, leaderboard, sortStandings, type Column } from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
-import { Notice, loadSiteData, pendingView } from "../data-view";
+import { useSiteData } from "@/lib/site-data";
+import { Notice, pendingView } from "../data-view";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
 import { LatestResults } from "../latest-results";
@@ -35,7 +34,7 @@ const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" 
  */
 export function GamePage() {
   const id = useSearchParams().get("id") ?? "";
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
   const game =
     state.status === "ready"
@@ -46,7 +45,7 @@ export function GamePage() {
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_CARD}>{pending}</Shell>;
 
-  const { manifest } = state.data;
+  const { manifest, latest } = state.data;
   if (!game) {
     return (
       <Shell back={TO_CARD}>
@@ -62,7 +61,6 @@ export function GamePage() {
   }
 
   const results = state.data.results.filter((result) => result.game === game.id);
-  const players = byId(manifest.players);
   const { scale, label, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
@@ -77,8 +75,6 @@ export function GamePage() {
   const narrow = (column: Column) =>
     column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
   const lastPuzzle = latestPuzzle(results);
-  // The newest date in all the data: a game not played in a year shows the year.
-  const latest = latestDate(state.data.results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
 
   return (
@@ -107,8 +103,8 @@ export function GamePage() {
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} players={players} latest={latest} />
-          {lastPuzzle && <LatestPuzzleCard puzzle={lastPuzzle} players={players} latest={latest} />}
+          <GameStats results={results} scale={scale} />
+          {lastPuzzle && <LatestPuzzleCard puzzle={lastPuzzle} />}
 
           <Section
             id="leaderboard-heading"
@@ -162,19 +158,13 @@ export function GamePage() {
           </Section>
 
           {roundsView && withRounds.length > 0 && (
-            <RoundChart results={withRounds} view={roundsView} players={manifest.players} />
+            <RoundChart results={withRounds} view={roundsView} />
           )}
 
-          <ScoreDistribution results={results} scale={scale} label={label} players={players} />
+          <ScoreDistribution results={results} scale={scale} label={label} />
           <PointsTable results={results} scale={scale} />
 
-          <LatestResults
-            results={results}
-            players={players}
-            games={byId(manifest.games)}
-            latest={latest}
-            opens="player"
-          />
+          <LatestResults results={results} opens="player" />
         </>
       )}
     </Shell>

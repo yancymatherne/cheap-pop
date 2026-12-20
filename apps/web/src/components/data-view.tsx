@@ -1,21 +1,8 @@
 "use client";
 
 import type { Result } from "@cheap-pop/core";
-import { MANIFEST_FILE, type Manifest } from "@cheap-pop/schema";
-import { api } from "@/lib/data/client";
+import { MANIFEST_FILE } from "@cheap-pop/schema";
 import type { Loaded } from "@/lib/data/use-data";
-
-/** Everything the basic pages show: the manifest and every result. */
-export interface SiteData {
-  manifest: Manifest;
-  results: Result[];
-}
-
-/** Loads the manifest and all results. The data client caches both for the page's lifetime. */
-export async function loadSiteData(): Promise<SiteData> {
-  const [manifest, results] = await Promise.all([api.getManifest(), api.getResults()]);
-  return { manifest, results };
-}
 
 export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -31,7 +18,9 @@ export function Notice({ title, children }: { title: string; children: React.Rea
  * once there is something to show. Keeps that wording the same on every page, and spares
  * each page from handling data with players but no results.
  */
-export function pendingView(state: Loaded<SiteData>): React.ReactNode {
+export function pendingView<T extends { results: readonly Result[] }>(
+  state: Loaded<T>,
+): React.ReactNode {
   if (state.status === "loading") {
     return <p className="text-sm text-muted-foreground">Loading scores…</p>;
   }

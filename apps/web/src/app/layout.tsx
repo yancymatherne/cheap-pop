@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppNav } from "@/components/app-nav";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SiteDataProvider } from "@/lib/site-data";
 import "./globals.css";
 
 // docs/design/README: Space Grotesk for headings and numbers, Inter for body text.
@@ -41,8 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <noscript>
             <p className="p-4 text-sm">Cheap Pop needs JavaScript to show the scores.</p>
           </noscript>
-          <AppNav />
-          {children}
+          <SiteDataProvider>
+            <AppNav />
+            {children}
+          </SiteDataProvider>
         </ThemeProvider>
       </body>
     </html>
