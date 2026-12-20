@@ -1,6 +1,6 @@
 "use client";
 
-import { Temporal, count, formatDay, type Player } from "@cheap-pop/core";
+import { byId, Temporal, count, formatDay } from "@cheap-pop/core";
 import { latestDate, type Holder } from "@cheap-pop/stats";
 import { useData } from "@/lib/data/use-data";
 import { heldRecords, recordValue } from "@/lib/records";
@@ -29,14 +29,14 @@ export function HallOfFamePage() {
   if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
 
   const { manifest, results } = state.data;
-  const players = new Map<string, Player>(manifest.players.map((player) => [player.id, player]));
+  const players = byId(manifest.players);
   const latest = latestDate(results);
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
-  const games = new Map(manifest.games.map((game) => [game.id, game.name]));
+  const games = byId(manifest.games);
   // The game, for a record within one, then when: "Connections · Sep 26", "week of Sep 14".
   const when = (holder: Holder) =>
     [
-      holder.game && (games.get(holder.game) ?? holder.game),
+      holder.game && (games.get(holder.game)?.name ?? holder.game),
       holder.detail ?? formatDay(holder.date, latest),
     ]
       .filter(Boolean)

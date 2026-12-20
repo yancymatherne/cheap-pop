@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
+import { byId, count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { latestDate } from "@cheap-pop/stats";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
@@ -29,7 +29,7 @@ export function CardPage() {
 
   const { manifest, results } = state.data;
   const latest = latestDate(results);
-  const games = new Map(manifest.games.map((game) => [game.id, game]));
+  const games = byId(manifest.games);
   const { active, retired } = theCard([...games.keys()], results, latest);
 
   return (

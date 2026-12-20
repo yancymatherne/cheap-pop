@@ -1,4 +1,4 @@
-import type { Badge, PlayerId, Result } from "@cheap-pop/core";
+import { byId, type Badge, type PlayerId, type Result } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { badges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
 import { oncePerLoad, siteFacts } from "./facts";
@@ -20,10 +20,10 @@ export const awardTitle = (definition: Badge, tier: number | undefined): string 
 /** Every player's awards, newest first. */
 const allAwards = oncePerLoad(
   (results: readonly Result[], manifest: Pick<Manifest, "players" | "games">): ShownAward[] => {
-    const byId = new Map(badges.map((badge) => [badge.id, badge]));
+    const definitions = byId(badges);
     return earnAwards(siteFacts(results, manifest), badges)
       .map((award) => {
-        const definition = byId.get(award.badge)!;
+        const definition = definitions.get(award.badge)!;
         return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
       })
       .toReversed();
