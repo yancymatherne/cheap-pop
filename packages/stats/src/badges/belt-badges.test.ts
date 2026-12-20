@@ -1,6 +1,7 @@
 import { Temporal, type Facts, type Result } from "@cheap-pop/core";
 import { expect, test } from "vitest";
 import { mainEventer } from "./main-eventer";
+import { midCarder } from "./mid-carder";
 import { undisputed } from "./undisputed";
 
 const GAMES = ["a", "b", "c"];
@@ -48,4 +49,14 @@ test("Undisputed: a reign that lasts 28 days, earned on the 28th", () => {
     "ann 2026-01-28",
   ]);
   expect(undisputed.evaluate(facts(held.filter((r) => r.date < "2026-01-28")))).toEqual([]);
+});
+
+test("Mid-Carder: tiers at 7, 30 and 100 days as number one contender", () => {
+  // Ann holds the belt and Ben is the contender every full day: 30 full days, then one more.
+  const results = dates("2026-01-01", 31).flatMap((date) =>
+    day(date, "ann", 90).concat(day(date, "ben", 50), day(date, "cat", 10)),
+  );
+  expect(
+    midCarder.evaluate(facts(results)).map((a) => `${a.player} tier ${a.tier} on ${a.earnedOn}`),
+  ).toEqual(["ben tier 1 on 2026-01-07", "ben tier 2 on 2026-01-30"]);
 });

@@ -22,6 +22,8 @@ export {
   titleHistory,
 } from "./belt";
 export type { ChampionTime, Reign } from "./belt";
+export { contenderHistory } from "./contender";
+export type { ContenderDay } from "./contender";
 export { brokenRecords, recordHolders } from "./holders";
 export type { BrokenRecord, Holder, RecordHolders } from "./holders";
 export { records } from "./records";
