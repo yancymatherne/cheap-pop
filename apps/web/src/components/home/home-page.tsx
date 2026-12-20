@@ -1,12 +1,11 @@
 "use client";
 
 import { cn } from "cn";
-import { byId, Temporal } from "@cheap-pop/core";
+import { Temporal } from "@cheap-pop/core";
 import Link from "next/link";
 import {
   headToHead,
   inPeriod,
-  latestDate,
   periodKey,
   periodLabel,
   previousPeriod,
@@ -16,10 +15,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { Leaderboard } from "./leaderboard";
-import { useData } from "@/lib/data/use-data";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
-import { Notice, loadSiteData, pendingView } from "../data-view";
+import { useSiteData } from "@/lib/site-data";
+import { Notice, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
 import { PlayerName } from "../player-name";
@@ -71,7 +70,7 @@ const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "b
  */
 export function HomePage() {
   const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
@@ -81,12 +80,11 @@ export function HomePage() {
   const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0]!;
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
-  const { manifest } = state.data;
-  const latest = latestDate(state.data.results);
+  const { manifest, latest } = state.data;
   const results = inPeriod(state.data.results, period, latest);
   const key = periodKey(period, latest);
   const label = periodLabel(period, key, latest);
-  const players = byId(manifest.players);
+  const { players } = state.data;
   const pairs = headToHead(results)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
@@ -113,7 +111,7 @@ export function HomePage() {
         subtitle={`Updated ${updated(manifest.lastUpdated)}`}
       />
 
-      <TodayCard results={state.data.results} date={latest} players={manifest.players} />
+      <TodayCard results={state.data.results} date={latest} />
 
       <Section
         id="leaderboard-heading"
@@ -183,7 +181,6 @@ export function HomePage() {
             category={category}
             sort={sort}
             onSort={sortBy}
-            players={players}
             period={period}
           />
         )}
@@ -237,14 +234,9 @@ export function HomePage() {
         )}
       </Section>
 
-      <GroupActivity results={state.data.results} period={period} latest={latest} />
+      <GroupActivity results={state.data.results} period={period} />
 
-      <LatestResults
-        results={state.data.results}
-        players={players}
-        games={byId(manifest.games)}
-        latest={latest}
-      />
+      <LatestResults results={state.data.results} />
 
       <Link
         href="/hall-of-fame"

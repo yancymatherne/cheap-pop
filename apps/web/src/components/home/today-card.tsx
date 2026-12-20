@@ -1,22 +1,16 @@
 import { cn } from "cn";
-import { count, formatDay, type Player, type Result } from "@cheap-pop/core";
+import { count, formatDay, type Result } from "@cheap-pop/core";
 import { isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { averagePoints } from "@cheap-pop/stats";
+import { useReadySiteData } from "@/lib/site-data";
 
 /**
  * The latest puzzle day at a glance: who leads on average points, and who has posted. Called
  * "Today" when that day is the visitor's today.
  */
-export function TodayCard({
-  results,
-  date,
-  players,
-}: {
-  results: readonly Result[];
-  date: string;
-  players: readonly Player[];
-}) {
+export function TodayCard({ results, date }: { results: readonly Result[]; date: string }) {
+  const players = useReadySiteData().manifest.players;
   const day = results.filter((result) => result.date === date);
   const byPlayer = Map.groupBy(day, (result) => result.player);
   const [leader] = [...byPlayer].toSorted(([, a], [, b]) => averagePoints(b) - averagePoints(a));

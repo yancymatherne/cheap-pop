@@ -1,24 +1,22 @@
 "use client";
 
-import { byId, count, formatDay } from "@cheap-pop/core";
+import { count, formatDay } from "@cheap-pop/core";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useData } from "@/lib/data/use-data";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { MOST_PER_PART, currentReign, latestDate } from "@cheap-pop/stats";
-import { reigns } from "@/lib/belt";
+import { MOST_PER_PART } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
-import { playerAwards } from "@/lib/awards";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
-import { Notice, loadSiteData, pendingView } from "../data-view";
+import { useSiteData } from "@/lib/site-data";
+import { Notice, pendingView } from "../data-view";
 import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
@@ -40,7 +38,7 @@ const TO_PLAYERS = { href: "/players", label: "Players" };
 export function PlayerPage() {
   const slug = useSearchParams().get("p") ?? "";
   const router = useRouter();
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const player =
     state.status === "ready" ? findPlayer(state.data.manifest.players, slug) : undefined;
   const current = player?.slugs[0];
@@ -66,26 +64,21 @@ export function PlayerPage() {
     );
   }
 
-  const { results, manifest } = state.data;
-  const latest = latestDate(results);
+  const { results, manifest, latest, players, games, champion } = state.data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
   const week = profileWeek(results, player.id, latest);
-  const players = byId(manifest.players);
-  const games = byId(manifest.games);
   const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
-  const awards = playerAwards(results, manifest, player.id);
-  const history = reigns(results);
-  const champion = currentReign(history)?.player === player.id;
+  const awards = state.data.awards.filter((award) => award.player === player.id);
 
   return (
     <Shell back={TO_PLAYERS}>
       <PageHeader
         title={player.name}
-        avatar={<Avatar player={player} size={64} champion={champion} />}
+        avatar={<Avatar player={player} size={64} champion={champion === player.id} />}
         subtitle={
           count(theirs.length, "result") +
           (first ? ` since ${formatDay(first, latest)}` : "") +
@@ -122,7 +115,7 @@ export function PlayerPage() {
           label="Results this week"
           value={`${week.played} · ${count(week.games, "game")}`}
         />
-        <TitleBeltTile reigns={history} player={player.id} latest={latest} />
+        <TitleBeltTile player={player.id} />
       </div>
 
       {week.rating && (
@@ -257,7 +250,7 @@ export function PlayerPage() {
         </Section>
       )}
 
-      <LatestResults results={theirs} players={players} games={games} latest={latest} />
+      <LatestResults results={theirs} />
     </Shell>
   );
 }

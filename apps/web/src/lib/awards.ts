@@ -1,7 +1,5 @@
-import { byId, type Badge, type PlayerId, type Result } from "@cheap-pop/core";
-import type { Manifest } from "@cheap-pop/schema";
+import { byId, type Badge, type Facts } from "@cheap-pop/core";
 import { badges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
-import { oncePerLoad, siteFacts } from "./facts";
 import { roman } from "./format";
 
 /** An award with the badge it is for, ready to show. */
@@ -18,23 +16,12 @@ export const awardTitle = (definition: Badge, tier: number | undefined): string 
     : definition.name;
 
 /** Every player's awards, newest first. */
-const allAwards = oncePerLoad(
-  (results: readonly Result[], manifest: Pick<Manifest, "players" | "games">): ShownAward[] => {
-    const definitions = byId(badges);
-    return earnAwards(siteFacts(results, manifest), badges)
-      .map((award) => {
-        const definition = definitions.get(award.badge)!;
-        return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
-      })
-      .toReversed();
-  },
-);
-
-/** A player's awards, newest first. */
-export function playerAwards(
-  results: readonly Result[],
-  manifest: Pick<Manifest, "players" | "games">,
-  player: PlayerId,
-): ShownAward[] {
-  return allAwards(results, manifest).filter((award) => award.player === player);
+export function shownAwards(facts: Facts): ShownAward[] {
+  const definitions = byId(badges);
+  return earnAwards(facts, badges)
+    .map((award) => {
+      const definition = definitions.get(award.badge)!;
+      return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
+    })
+    .toReversed();
 }

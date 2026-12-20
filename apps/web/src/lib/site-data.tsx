@@ -1,0 +1,88 @@
+"use client";
+
+/**
+ * The site's data, loaded once for the whole app and shared through context: every page
+ * reads it with `useSiteData()` instead of loading it and passing lookups down. It is
+ * read-only, so a context is enough; there is nothing to dispatch.
+ */
+import { byId, type IsoDate, type Player, type PlayerId, type Result } from "@cheap-pop/core";
+import type { Manifest } from "@cheap-pop/schema";
+import {
+  currentReign,
+  latestDate,
+  titleHistory,
+  type RecordHolders,
+  type Reign,
+} from "@cheap-pop/stats";
+import { createContext, use } from "react";
+import { shownAwards, type ShownAward } from "./awards";
+import { api } from "./data/client";
+import { useData, type Loaded } from "./data/use-data";
+import { siteFacts } from "./facts";
+import { heldRecords } from "./records";
+
+type Game = Manifest["games"][number];
+
+/** The published data and everything worked out from it once per load. */
+export interface SiteData {
+  manifest: Manifest;
+  results: Result[];
+  players: ReadonlyMap<PlayerId, Player>;
+  games: ReadonlyMap<string, Game>;
+  /** The newest puzzle date in the data, which "this week" and how dates read go by. */
+  latest: IsoDate;
+  /** Every player's awards, newest first (ADR-007). */
+  awards: ShownAward[];
+  /** Every record with a holder. */
+  records: RecordHolders[];
+  /** Every reign, oldest first (ADR-008). */
+  reigns: Reign[];
+  /** The champion now, if the belt is held. */
+  champion?: PlayerId;
+}
+
+/** Loads the manifest and every result, and works out what every page shares. */
+async function loadSiteData(): Promise<SiteData> {
+  const [manifest, results] = await Promise.all([api.getManifest(), api.getResults()]);
+  const facts = siteFacts(results, manifest);
+  const reigns = titleHistory(results);
+  const champion = currentReign(reigns)?.player;
+  return {
+    manifest,
+    results,
+    players: byId(manifest.players),
+    games: byId(manifest.games),
+    latest: latestDate(results),
+    awards: shownAwards(facts),
+    records: heldRecords(facts),
+    reigns,
+    ...(champion && { champion }),
+  };
+}
+
+const SiteContext = createContext<Loaded<SiteData> | undefined>(undefined);
+
+/** Loads the site's data once, for every page under it. */
+export function SiteDataProvider({ children }: { children: React.ReactNode }) {
+  // useData keeps one state object until the load settles, so consumers rerender only then.
+  const state = useData(loadSiteData);
+  return <SiteContext value={state}>{children}</SiteContext>;
+}
+
+/**
+ * Where the site's data stands: loading, failed, or ready with everything worked out.
+ *
+ * @throws Outside a {@link SiteDataProvider}.
+ */
+export function useSiteData(): Loaded<SiteData> {
+  const state = use(SiteContext);
+  if (!state) throw new Error("useSiteData needs a SiteDataProvider above it.");
+  return state;
+}
+
+/** The site's data, for a component that only renders once a page has it. */
+export function useReadySiteData(): SiteData {
+  const state = useSiteData();
+  if (state.status !== "ready") throw new Error("The site's data is not loaded yet.");
+  return state.data;
+}

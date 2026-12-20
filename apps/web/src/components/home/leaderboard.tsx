@@ -1,4 +1,4 @@
-import { count, type Player } from "@cheap-pop/core";
+import { count } from "@cheap-pop/core";
 import type { Period } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { Avatar } from "../avatar";
 import { PlayerName } from "../player-name";
 import { Delta } from "../delta";
 import { SortHeader } from "../sort-header";
+import { useReadySiteData } from "@/lib/site-data";
 
 interface Board {
   /** In the order shown. */
@@ -19,7 +20,6 @@ interface Board {
   category: Category;
   sort: Sort;
   onSort: (column: string) => void;
-  players: ReadonlyMap<string, Player>;
   period: Period;
 }
 
@@ -34,7 +34,8 @@ export function Leaderboard(board: Board) {
 }
 
 /** Place and move, avatar, name and results, and the category's value with its change. */
-function BoardCards({ rows, placed, before, category, players, period }: Board) {
+function BoardCards({ rows, placed, before, category, period }: Board) {
+  const { players } = useReadySiteData();
   return (
     <ol className="divide-y rounded-2xl border bg-card sm:hidden">
       {rows.map((row) => {
@@ -80,7 +81,8 @@ function BoardCards({ rows, placed, before, category, players, period }: Board) 
 }
 
 /** Every category in a column, each sorting on click. */
-function BoardTable({ rows, placed, before, category, sort, onSort, players, period }: Board) {
+function BoardTable({ rows, placed, before, category, sort, onSort, period }: Board) {
+  const { players } = useReadySiteData();
   return (
     <table className="hidden w-full text-sm sm:table">
       <thead className="text-left text-muted-foreground">

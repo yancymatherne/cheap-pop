@@ -1,8 +1,9 @@
-import { formatDay, type IsoDate, type Player } from "@cheap-pop/core";
+import { formatDay, type IsoDate } from "@cheap-pop/core";
 import { isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "../player-name";
 import { RoundDetail } from "./round-detail";
 import { Section } from "../section";
+import { useReadySiteData } from "@/lib/site-data";
 
 /** A puzzle's name: "Puzzle #1,276" for a numbered one, else `daily` ("Latest puzzle"). */
 export const puzzleName = (puzzle: PuzzleResults, daily: string) => {
@@ -17,23 +18,15 @@ export function postedLine(puzzle: PuzzleResults, latest: IsoDate): string {
 }
 
 /** A game's latest puzzle (the Game mockup), headed with its number and who has posted. */
-export function LatestPuzzleCard({
-  puzzle,
-  players,
-  latest,
-}: {
-  puzzle: PuzzleResults;
-  players: ReadonlyMap<string, Player>;
-  /** The newest date in all the data, for how dates read. */
-  latest: IsoDate;
-}) {
+export function LatestPuzzleCard({ puzzle }: { puzzle: PuzzleResults }) {
+  const { latest } = useReadySiteData();
   return (
     <Section
       id="latest-heading"
       title={puzzleName(puzzle, "Latest puzzle")}
       aside={postedLine(puzzle, latest)}
     >
-      <PuzzleRows puzzle={puzzle} players={players} />
+      <PuzzleRows puzzle={puzzle} />
     </Section>
   );
 }
@@ -42,13 +35,8 @@ export function LatestPuzzleCard({
  * Each player's tiles in the game's own emoji and their result as text, then everyone who has
  * not posted the puzzle.
  */
-export function PuzzleRows({
-  puzzle,
-  players,
-}: {
-  puzzle: PuzzleResults;
-  players: ReadonlyMap<string, Player>;
-}) {
+export function PuzzleRows({ puzzle }: { puzzle: PuzzleResults }) {
+  const { players } = useReadySiteData();
   return (
     <ul className="divide-y rounded-2xl border bg-card">
       {puzzle.rows.map(({ player, result }) => (

@@ -1,6 +1,6 @@
 import { defineBadge } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { awardTitle, playerAwards } from "./awards";
+import { awardTitle, shownAwards } from "./awards";
 
 const badge = (kind: "once" | "tiered" | "perPeriod") =>
   defineBadge({ id: "streak", name: "On Fire", icon: "🔥", kind, evaluate: () => [] });
@@ -12,21 +12,21 @@ test("a tiered badge carries its tier in roman numerals; others keep their name"
   expect(awardTitle(badge("perPeriod"), 3)).toBe("On Fire");
 });
 
-test("computes awards once per results list, for every player at once", () => {
-  const results = Array.from({ length: 7 }, (_, i) => ({
-    date: `2026-12-0${i + 1}`,
+test("every player's awards, newest first, each titled", () => {
+  const results = Array.from({ length: 30 }, (_, i) => ({
+    date: `2026-11-${String(i + 1).padStart(2, "0")}`,
     game: "geosports",
-    puzzle: `2026-12-0${i + 1}`,
+    puzzle: `2026-11-${String(i + 1).padStart(2, "0")}`,
     player: "p_a",
     raw: "1",
     points: 50,
     solved: true,
     perfect: false,
   }));
-  const manifest = { players: [], games: [] };
+  const facts = { results, chatDays: [], context: { players: [], games: [] } };
 
-  const first = playerAwards(results, manifest, "p_a");
-  expect(first.map((award) => award.title)).toEqual(["On Fire I"]);
-  expect(playerAwards(results, manifest, "p_a")[0]).toBe(first[0]);
-  expect(playerAwards([...results], manifest, "p_a")[0]).not.toBe(first[0]);
+  expect(shownAwards(facts).map((award) => `${award.title} ${award.earnedOn}`)).toEqual([
+    "On Fire II 2026-11-30",
+    "On Fire I 2026-11-07",
+  ]);
 });

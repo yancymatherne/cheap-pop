@@ -1,11 +1,11 @@
 "use client";
 
-import { byId, Temporal, count, formatDay } from "@cheap-pop/core";
-import { latestDate, type Holder } from "@cheap-pop/stats";
-import { useData } from "@/lib/data/use-data";
-import { heldRecords, recordValue } from "@/lib/records";
+import { Temporal, count, formatDay } from "@cheap-pop/core";
+import type { Holder } from "@cheap-pop/stats";
+import { recordValue } from "@/lib/records";
 import { usePageTitle } from "@/lib/use-page-title";
-import { loadSiteData, pendingView } from "../data-view";
+import { useSiteData } from "@/lib/site-data";
+import { pendingView } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
@@ -24,15 +24,12 @@ const stood = (previous: Holder, holder: Holder) =>
  */
 export function HallOfFamePage() {
   usePageTitle("Hall of fame");
-  const state = useData(loadSiteData);
+  const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
 
-  const { manifest, results } = state.data;
-  const players = byId(manifest.players);
-  const latest = latestDate(results);
+  const { players, games, latest, records } = state.data;
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
-  const games = byId(manifest.games);
   // The game, for a record within one, then when: "Connections · Sep 26", "week of Sep 14".
   const when = (holder: Holder) =>
     [
@@ -48,7 +45,7 @@ export function HallOfFamePage() {
 
       <Section id="records-heading" title="Records">
         <ul className="divide-y rounded-2xl border bg-card">
-          {heldRecords(results, manifest).map(({ record, holders }) => {
+          {records.map(({ record, holders }) => {
             const holder = holders.at(-1)!;
             const previous = holders.at(-2);
             return (

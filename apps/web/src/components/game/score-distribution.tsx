@@ -1,10 +1,11 @@
 import { Fragment } from "react";
-import type { Player, Result } from "@cheap-pop/core";
+import type { Result } from "@cheap-pop/core";
 import { buckets, byPlayer, counts, pointsTable } from "@/lib/game-stats";
 import { formatAverage, scaleAverage, type Scale } from "@/lib/leaderboard";
 import { playerStyle } from "@/lib/player-color";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
+import { useReadySiteData } from "@/lib/site-data";
 
 /**
  * How each player's results spread over the game's own score, the most played first: a bar
@@ -14,14 +15,13 @@ export function ScoreDistribution({
   results,
   scale,
   label,
-  players,
 }: {
   results: readonly Result[];
   scale: Scale;
   /** What the score counts: "mistakes", "score". */
   label: string;
-  players: ReadonlyMap<string, Player>;
 }) {
+  const { players } = useReadySiteData();
   const bars = buckets(results, scale);
   return (
     <Section
