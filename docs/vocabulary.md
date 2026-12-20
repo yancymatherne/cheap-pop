@@ -42,6 +42,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 - **The card:** today's games and who has played each.
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
+- **Match:** two players on a day they shared at least 3 puzzles; whoever won more of those puzzles wins it.
 - **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The latest day's matches, shown live, are **tonight's title defense**. Defenses are not counted.
 - **Title history:** every reign in order, on the Belt page.
 - **Main event** and **undercard:** the latest day on Home as a show's lineup: the title matches, or a **battle royal** for a vacant belt (everyone against everyone; the day's best takes it), then everyone else with how many results they have posted.
