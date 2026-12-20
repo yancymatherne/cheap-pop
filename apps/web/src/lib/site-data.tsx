@@ -58,10 +58,14 @@ export interface SiteData {
   contender?: PlayerId;
 }
 
-/** Loads the manifest and every result, and works out what every page shares. */
+/** Loads the manifest, every result and the chat counts, and works out what every page shares. */
 async function loadSiteData(): Promise<SiteData> {
-  const [manifest, results] = await Promise.all([api.getManifest(), api.getResults()]);
-  const facts = siteFacts(results, manifest);
+  const [manifest, results, chatDays] = await Promise.all([
+    api.getManifest(),
+    api.getResults(),
+    api.getChatDays(),
+  ]);
+  const facts = siteFacts(results, chatDays, manifest);
   const reigns = titleHistory(results);
   const champion = currentReign(reigns)?.player;
   const main = mainEvent(results, reigns);
