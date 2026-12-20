@@ -5,7 +5,7 @@
  * browser from exactly these records. `@cheap-pop/schema` holds the matching zod
  * schemas, and a type test there fails if the two drift apart.
  *
- * @see docs/research/03-scoring-stats-achievements.md
+ * @see docs/research/03-scoring-stats-badges.md
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
 

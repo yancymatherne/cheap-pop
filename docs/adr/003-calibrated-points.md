@@ -8,7 +8,7 @@
 
 Points turn every result into 0–100 so results from different games can be added up: overall averages, the Puzzler Rating, leaderboards. M2 gave each game a provisional rule, mostly score ÷ max. On the history to Dec 8, 2026 (1,456 results, 10 games, 5 players) they do not compare. Average points run from 88 (digit.party) to 42 (Krillion), because some games are easy to score well in and others are not (Krillion's 700 is out of reach). A player's overall average mostly showed which games they play.
 
-[03](../research/03-scoring-stats-achievements.md) planned hand-tuned tables per game, or "calibrated then frozen", and rejected scores against a game's whole history, because every new day would shift every old score.
+[03](../research/03-scoring-stats-badges.md) planned hand-tuned tables per game, or "calibrated then frozen", and rejected scores against a game's whole history, because every new day would shift every old score.
 
 ## Decision
 

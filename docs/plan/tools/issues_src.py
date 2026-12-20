@@ -13,7 +13,7 @@ MILESTONES = [
 R = {  # doc refs
     "req": "docs/research/01-overview-and-requirements.md",
     "pipe": "docs/research/02-data-pipeline-and-privacy.md",
-    "score": "docs/research/03-scoring-stats-achievements.md",
+    "score": "docs/research/03-scoring-stats-badges.md",
     "arch": "docs/research/04-architecture-and-stack.md",
     "ux": "docs/research/05-features-and-ux.md",
     "open": "docs/research/06-open-questions.md",
@@ -140,7 +140,7 @@ issue("CH-038", "Apply the points rules", "M3", ["area:games", "area:stats", "ty
       ["Check: after `pnpm ingest <export> --dry-run`, the games' average points on `pnpm dev` match the ADR's table", "Each game's points version is in `data/manifest.json`"],
       ["CH-040"], ["score", "cat"])
 issue("CH-039", "Same-day head-to-head", "M3", ["area:stats", "area:web", "type:feature"],
-      "The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (achievements, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72–85% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time.",
+      "The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (badges, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72–85% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time.",
       ["Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle", "Single-player game-days produce no matchups"],
       ["CH-019", "CH-099"], ["score", "ux"])
 issue("CH-044", "Core metrics", "M3", ["area:stats", "area:web", "type:feature"],

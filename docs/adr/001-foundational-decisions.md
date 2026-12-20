@@ -32,7 +32,7 @@ The site is a static export served by GitHub Pages from a public repo, built and
 
 ### 3. Data is separate from the app
 
-Code and data live in the same branch in separate folders. The app never imports data at build time: it fetches `data/*.json` at runtime through a small data client and validates it against the shared schema. Derived stats are computed in the browser from published facts. A day's scores depend only on data up to that day plus versioned rules, so new data never rewrites history. ([04](../research/04-architecture-and-stack.md), [03](../research/03-scoring-stats-achievements.md))
+Code and data live in the same branch in separate folders. The app never imports data at build time: it fetches `data/*.json` at runtime through a small data client and validates it against the shared schema. Derived stats are computed in the browser from published facts. A day's scores depend only on data up to that day plus versioned rules, so new data never rewrites history. ([04](../research/04-architecture-and-stack.md), [03](../research/03-scoring-stats-badges.md))
 
 ### 4. Stack
 

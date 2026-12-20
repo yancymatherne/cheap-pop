@@ -6,7 +6,7 @@
  * Wordle-in-one badge, say) without `games` depending on `stats`. The registries that
  * collect definitions, and the helpers they share, come with the stats engine.
  *
- * @see docs/research/03-scoring-stats-achievements.md
+ * @see docs/research/03-scoring-stats-badges.md
  */
 import type { Facts, GameId, IsoDate, PlayerId } from "./facts";
 

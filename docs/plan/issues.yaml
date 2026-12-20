@@ -112,7 +112,7 @@ issues:
     epic: "CH-010"
     blocked_by: ["CH-002"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/02-data-pipeline-and-privacy.md", "docs/research/07-game-catalog.md"]
     body: "`packages/core`: types for `Result` (incl. `rounds: {value?, max?, tier?}[]`, `meta`), `ChatDay`, `Context`, and `define*` helper signatures. `packages/schema`: strict zod schemas for `manifest.json`, `results/<year>.json`, `chat-stats.json` with `schemaVersion`; unknown fields rejected (the publish whitelist)."
     done: ["Types and schemas exported with TSDoc", "An extra field fails validation in a test", "Schema version constant", "Unit tests for helpers"]
   - id: CH-013
@@ -262,7 +262,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-008"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md", "docs/research/07-game-catalog.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/06-open-questions.md", "docs/research/07-game-catalog.md"]
     body: "Every game has a provisional points rule from M2, mostly score \u00f7 max, and they do not compare: average points run from 88 (digit.party) to 42 (Krillion), so a player's overall points mostly reflect which games they play. Decide how to make a typical result worth about the same in every game (03's calibrated-then-frozen option: tune each rule against the history, then freeze and version it), how fails count, and confirm each game's perfect and botch rules. Hard mode and hints: Revealed's cost is the only case so far."
     done: ["ADR merged, with each game's rule and its average points on the real history before and after", "Perfect and botch rules confirmed per game in the catalog"]
   - id: CH-038
@@ -272,7 +272,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-040"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/07-game-catalog.md"]
     body: "Each game's `points` rule as CH-040 decided, with its version raised, so ingest recomputes the history; each game's points version published in the manifest."
     done: ["Check: after `pnpm ingest <export> --dry-run`, the games' average points on `pnpm dev` match the ADR's table", "Each game's points version is in `data/manifest.json`"]
   - id: CH-039
@@ -282,8 +282,8 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-019", "CH-099"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
-    body: "The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (achievements, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72\u201385% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time."
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/05-features-and-ux.md"]
+    body: "The first code in `packages/stats`: plain functions over results, no plugin registries until something needs them (badges, M6). Matchups between players who played the same game and puzzle: a point for every friend you beat, ties shared. 72\u201385% of game-days have two or more players (The Loop: 19%). Starts the Overall page (`/overall`, linked from the home page): a head-to-head table, all time."
     done: ["Check: `pnpm dev`, open the Overall page, and see each pair's wins, losses and ties, which add up for a hand-checked puzzle", "Single-player game-days produce no matchups"]
   - id: CH-044
     title: "Core metrics"
@@ -292,7 +292,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-039"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "Per player, overall and per game: games played, active days, solve %, average points, head-to-head wins, current and longest streak. (When anyone posted is never published, so first to post and time after reset are left to the local script, CH-091.)"
     done: ["Check: the Overall page shows each player's metrics, and a streak matches a hand count on the data", "Each metric has tests"]
   - id: CH-107
@@ -302,7 +302,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-038"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/07-game-catalog.md"]
     body: "Each game's points as ADR-004 decided: the score \u00f7 the best possible (Connections' correct guesses \u00f7 guesses, The Loop's circles left of 5, Revealed's (16 \u2212 cost) \u00f7 16), points version 3, and a botch is a fail or under 40 points in every game. The catalog (07) records each game's rule."
     done: ["Check: after `pnpm ingest <export> --dry-run`, each game's average points and botches match ADR-004's table", "Every game is on points version 3 in `data/manifest.json`"]
   - id: CH-108
@@ -312,7 +312,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-107", "CH-044"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/05-features-and-ux.md"]
     body: "A day is the game and each puzzle a scoring play (ADR-004): the Players table shows each player's total points instead of their average."
     done: ["Check: `pnpm dev`, open the Overall page, and see each player's total points, matching ADR-004's totals after CH-107"]
   - id: CH-042
@@ -322,7 +322,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-107"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/06-open-questions.md"]
     body: "In the spirit of passer rating (ADR-004): the rating says you are a good puzzler, not that you have the most points. Solve %, points per result and perfect % push it up and botch % pulls it down, from totals over any span, so it can be high on few results. Work out each component's offset and multiplier on the real data, with points out of the best possible (CH-107), so a typical player scores about 1.0 per component. Decide whether the points component is schedule-adjusted: on a given day the puzzle explains 45\u201370% of the spread in scores, and a least-squares fit of player skill plus puzzle difficulty (Massey, as in the BCS computer rankings; golf's adjusted strokes gained) moves weekly averages by up to 4.5 points ([ADR-003](https://github.com/yancymatherne/cheap-pop/blob/main/docs/adr/003-calibrated-points.md) has the measurements)."
     done: ["ADR merged with worked examples from the real data: each player's rating and its components over all time and one week"]
   - id: CH-041
@@ -332,7 +332,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-107", "CH-042", "CH-044"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "Passer-rating style from totals over any span, as CH-042 decided: each component clamped 0\u20132.375; (sum \u00f7 6) \u00d7 100. Shown on the Overall page."
     done: ["Check: the Overall page shows each player's rating, matching the ADR's worked example", "Same function works for day, week, month, year, all time", "Perfect inputs yield 158.3", "Constants versioned"]
   - id: CH-043
@@ -342,7 +342,7 @@ issues:
     epic: "CH-036"
     blocked_by: ["CH-041", "CH-044"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/06-open-questions.md"]
     body: "Any metric by calendar period (day, week, month, all time), bucketed by puzzle date, with each player's number of results and the change from the previous period. A week runs Monday to Sunday, keyed by its Monday and labelled by date range (\"Dec 28 \u2013 Jan 3\"), never by ISO week number. No minimum to qualify (ADR-005): with five players, everyone is ranked, and a minimum can come later if small samples become a problem."
     done: ["Check: on the Overall page, switch between week, month and all time and see the boards change, each player with their number of results", "The basic game page (CH-099) ranks with it", "Tied players share a rank", "A week spanning New Year (Dec 28 \u2013 Jan 3) is one week with one winner"]
   - id: CH-047
@@ -452,7 +452,7 @@ issues:
     epic: "CH-047"
     blocked_by: ["CH-052", "CH-054"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/05-features-and-ux.md"]
     body: "Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday)."
     done: ["Check: on Home, switch between week, month and all time and see the calendar and the weekday strip change", "Each day's count is readable as text, not only as color", "Works at 320 px and in light and dark"]
   - id: CH-053
@@ -652,7 +652,7 @@ issues:
     epic: "CH-058"
     blocked_by: ["CH-025"]
     sub_issues: []
-    refs: ["docs/research/07-game-catalog.md", "docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/07-game-catalog.md", "docs/research/03-scoring-stats-badges.md"]
     body: "From the M1 review, before adding games. `resolvePuzzle` returns null instead of throwing for a puzzle number far in the future. The registry test runs each game through the published `gameSchema`, and `defineGame` stops duplicating those checks; points stay within 0-100. A date-shaped `puzzle` must equal the result's `date`. One GeoGames perfect rule, documented (today it depends on whether the rounds line was posted). The GeoGames score pattern accepts only what the game writes (`1,000` or up to three digits), and the domain line matches with or without `www.`. Accept the `UTC` zone. Reject a `mergedInto` target that is itself merged. Remove or deliberately keep the unused exports and `GameDef` fields (`better`, `achievements`, `points.v`)."
     done: ["Check: `pnpm test` fails when a game is given an invalid tag or a points mapping above 100, and passes again when it is fixed", "Each case above has a test"]
   - id: CH-095
@@ -882,7 +882,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-044"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/04-architecture-and-stack.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/04-architecture-and-stack.md"]
     body: "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats)."
     done: ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"]
   - id: CH-131
@@ -902,7 +902,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-044"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "Hall of fame entries (best ever per metric plus custom records) with holder, value, date, and previous holder."
     done: ["Check: `pnpm dev` shows each record's holder, value and date, and a record broken in the data shows its previous holder", "Records derived from metrics automatically where possible", "Recently broken records available"]
   - id: CH-109
@@ -912,7 +912,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-108"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/05-features-and-ux.md"]
     body: "Head-to-head is bragging rights, like a fantasy football matchup without the seasons: how two players compare. It stays a count of puzzles won, so one game's points cannot skew it; the toggle to everyone's total points that ADR-004 once planned is dropped for that reason. Move it up on Home, between the leaderboard and group activity. Any two players side by side is the Rivalry page (CH-078)."
     done: ["Check: `pnpm dev`, and on Home head-to-head sits between the leaderboard and group activity"]
   - id: CH-133
@@ -932,7 +932,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-008"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/06-open-questions.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/06-open-questions.md"]
     body: "Shared-games minimum, ties, champ not posting, whether new games count immediately."
     done: ["ADR merged"]
   - id: CH-073
@@ -942,7 +942,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-039", "CH-072", "CH-045"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "The rules of ADR-008: daily title matches and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: Main Eventer, tiered by reigns (1, 3 and 5), and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008)."
     done: ["Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"]
   - id: CH-135
@@ -962,7 +962,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-073"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/05-features-and-ux.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/05-features-and-ux.md"]
     body: "ADR-008 rule 8: each puzzle two or more played is ranked by points and each player gets a place share, (players \u2212 place + 1) \u00f7 players, ties averaged, puzzles nobody else did left out; each day's number one contender is the player, other than that day's champion, with the highest sum of place shares that day; a tie names nobody. A label with no say over the belt, and no reigns or defenses: count each player's days as number one contender. The contender of the last full day (the day before the newest date in the data) gets a mark on their avatar everywhere, distinct from the champion's belt and not color alone, and the player page shows their days as number one contender. Mid-Carder, a tiered badge for days as number one contender (7, 30 and 100), one step below the main event."
     done: ["Check: `pnpm dev` shows the contender's mark on their avatar on Home and their page, and a player's days as number one contender on their page, matching a hand count of the day before the newest date", "The contender mark reads without color and is announced to screen readers", "Place shares and the contender per day tested, including ties"]
   - id: CH-117
@@ -992,7 +992,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-045", "CH-039", "CH-031"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Enhancement Talent (last on every puzzle you shared with others in a day, at least 3), Catering (7 days in a row without a result after you started playing, earned once), Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers."
     done: ["Check: `pnpm dev`, open a player's page and see each badge they earned in the data, with the day it was earned", "One file and test per badge", "Thresholds documented"]
   - id: CH-132
@@ -1002,7 +1002,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-075"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/04-architecture-and-stack.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/04-architecture-and-stack.md"]
     body: "ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Do this when computing awards on the real data takes more than about 100 ms on a laptop (0.75 ms for one badge in December 2026); with the badge set in, measure first, and decline in the pull request if it is still well under. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's \"derived stats are computed in the browser\" for awards."
     done: ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the badges engine", "ADR written"]
   - id: CH-077
@@ -1072,7 +1072,7 @@ issues:
     epic: "CH-071"
     blocked_by: ["CH-045", "CH-061", "CH-063", "CH-064"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/07-game-catalog.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/07-game-catalog.md"]
     body: "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder."
     done: ["Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data", "Each defined in its game folder with tests"]
   - id: CH-084
@@ -1092,7 +1092,7 @@ issues:
     epic: "CH-084"
     blocked_by: ["CH-045", "CH-044", "CH-046"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md"]
     body: "Story plugins returning an interest score; top cards per player and for the group."
     done: ["Deterministic selection", "New stories compete without code changes elsewhere"]
   - id: CH-086
@@ -1182,7 +1182,7 @@ issues:
     epic: "CH-084"
     blocked_by: ["CH-044", "CH-082"]
     sub_issues: []
-    refs: ["docs/research/03-scoring-stats-achievements.md", "docs/research/02-data-pipeline-and-privacy.md"]
+    refs: ["docs/research/03-scoring-stats-badges.md", "docs/research/02-data-pipeline-and-privacy.md"]
     body: "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo."
     done: ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"]
   - id: CH-130
