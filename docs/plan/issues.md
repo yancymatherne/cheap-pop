@@ -1409,10 +1409,10 @@ Shared-games minimum, ties, champ not posting, whether new games count immediate
 **Blocked by:** CH-039 (Same-day head-to-head), CH-072 (Decision: title belt rules), CH-045 (Badges engine)
 **Blocks:** CH-117, CH-074
 
-Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).
+The rules of ADR-008: daily title matches, defenses and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).
 
 **Done when:**
-- [ ] Check: `pnpm dev` names the current champion and their reign on a player's page, and a re-run on the same results gives the same title history
+- [ ] Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame
 - [ ] Deterministic history from results
 - [ ] Champion available to the avatar component
 - [ ] Belt badges tested against fixture belt histories
@@ -1441,10 +1441,10 @@ Who held the belt each day: the calendar heatmap (CH-111) with each day in that 
 **Blocked by:** CH-073 (Title belt engine and belt badges), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
 **Blocks:** CH-086
 
-Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar.
+Belt page (champion, tonight's defense, the title history with every reign, each player's reigns and total days as champion, belt records) and the champion flag wired into every avatar.
 
 **Done when:**
-- [ ] Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games
+- [ ] Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense, every reign in the title history and each player's reigns and days as champion, and the champion's flag on their avatar on Home, the Card, players and games
 - [ ] Matches the Belt mockup
 - [ ] Champion shown on all screens
 

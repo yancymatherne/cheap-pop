@@ -64,7 +64,7 @@ A grid of **category × period**.
 
 One championship passed around like real wrestling.
 
-- The champ defends every day. A challenger takes the belt by **outscoring the champ on the games they both played that day**, with a minimum of 3 shared games. Ties go to the champ. (Rules to confirm.)
+- The champ defends every day. A challenger takes the belt by **winning more of the puzzles they both played that day** than the champ, with a minimum of 3 shared puzzles. Ties go to the champ. Seven days away vacates it. Full rules in [ADR-008](../adr/008-title-belt-rules.md).
 - Tracks reigns, defenses, title changes, longest reign, most reigns, and who never held it.
 - A belt icon next to the champ's name everywhere.
 

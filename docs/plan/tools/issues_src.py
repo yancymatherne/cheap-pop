@@ -396,16 +396,16 @@ issue("CH-072", "Decision: title belt rules", "M6", ["area:docs", "type:decision
       "Shared-games minimum, ties, champ not posting, whether new games count immediately.",
       ["ADR merged"], ["CH-008"], ["score", "open"])
 issue("CH-073", "Title belt engine and belt badges", "M6", ["area:stats", "type:feature"],
-      "Daily defenses and title changes from head-to-head; reigns, defenses, longest reign, most reigns; current champion exposed to the UI. Includes belt-based awards such as Undisputed (4 straight weeks).",
-      ["Check: `pnpm dev` names the current champion and their reign on a player's page, and a re-run on the same results gives the same title history", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
+      "The rules of ADR-008: daily title matches, defenses and title changes, vacated belts; every reign; each player's number of reigns and total days as champion; the current champion exposed to the UI. Belt records go through the records engine, so they change hands in the Hall of fame with their previous holder: most reigns, longest reign, most days as champion. Belt badges are awards that stay: a tiered badge for reigns (1, 3 and 5; name to pick) and Undisputed (4 straight weeks). A late result can rewrite the history, and the records and badges follow it (ADR-008).",
+      ["Check: `pnpm dev` names the current champion and their reign on a player's page with their number of reigns and days as champion, and the belt records appear in the Hall of fame", "Deterministic history from results", "Champion available to the avatar component", "Belt badges tested against fixture belt histories"],
       ["CH-039", "CH-072", "CH-045"], ["score"])
 issue("CH-117", "Champion calendar", "M6", ["area:web", "type:feature"],
       "Who held the belt each day: the calendar heatmap (CH-111) with each day in that day's champion's color, a legend of the champions, and the champion's name in each day's tooltip. The heatmap takes one hue today, so it learns a color per day.",
       ["Check: `pnpm dev`, see each day in its champion's color and read the champion's name from a day's tooltip, matching the belt engine's reigns", "A day's champion is readable as text, not only as color", "Works at 320 px and in light and dark"],
       ["CH-073", "CH-111"], ["ux"])
 issue("CH-074", "Belt screen and champion overlay everywhere", "M6", ["area:web", "type:feature"],
-      "Belt page (champion, tonight's defense, title history, belt records) and the champion flag wired into every avatar.",
-      ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense and the title history, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
+      "Belt page (champion, tonight's defense, the title history with every reign, each player's reigns and total days as champion, belt records) and the champion flag wired into every avatar.",
+      ["Check: `pnpm dev`, open the Belt page and see the champion, tonight's defense, every reign in the title history and each player's reigns and days as champion, and the champion's flag on their avatar on Home, the Card, players and games", "Matches the Belt mockup", "Champion shown on all screens"],
       ["CH-073", "CH-050", "CH-051"], ["ux", "design"])
 issue("CH-075", "Badge set v1", "M6", ["area:stats", "type:feature"],
       "Generic and wrestling badges, one `defineBadge` each: Squash Match, Battle Royal, False Finish, Botch, Jobber, Heel Turn, Iron Man, Ladder Match, Run-In, Falls Count Anywhere, Comeback Tour, Cutting a Promo, Finisher, streak tiers.",
