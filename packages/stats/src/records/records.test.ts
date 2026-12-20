@@ -1,6 +1,7 @@
 import type { Facts, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import { ratingMetric } from "../rating";
+import { longestReign, mostDaysAsChampion, mostReigns } from "./belt";
 import { bestWeek } from "./from-metric";
 import { longestStreak } from "./longest-streak";
 import { mostInADay } from "./most-in-a-day";
@@ -106,5 +107,47 @@ describe("best week, from a metric", () => {
   test("a week the data has not reached the end of is not entered", () => {
     const results = week("ann", "2026-01-05", 21).filter((r) => r.date < "2026-01-11");
     expect(record.candidates(facts(results))).toEqual([]);
+  });
+});
+
+describe("belt records", () => {
+  const games = ["a", "b", "c"];
+  /** Ann takes the belt on Jan 1; Ben beats her on Jan 3 and holds it to Jan 5; Ann wins it back. */
+  const day = (date: string, player: string, points: number) =>
+    games.map((game) => result(player, date, { game, points }));
+  const results = [
+    ...day("2026-01-01", "ann", 90),
+    ...day("2026-01-01", "ben", 80),
+    ...day("2026-01-02", "ann", 90),
+    ...day("2026-01-02", "ben", 80),
+    ...day("2026-01-03", "ann", 70),
+    ...day("2026-01-03", "ben", 80),
+    ...day("2026-01-05", "ben", 80),
+    ...day("2026-01-06", "ann", 90),
+    ...day("2026-01-06", "ben", 80),
+  ];
+
+  test("longest reign: an entry for each day of each reign", () => {
+    expect(values(longestReign.candidates(facts(results)))).toEqual([
+      "ann 2026-01-01 1",
+      "ann 2026-01-02 2",
+      "ben 2026-01-03 1",
+      "ben 2026-01-04 2",
+      "ben 2026-01-05 3",
+      "ann 2026-01-06 1",
+    ]);
+  });
+
+  test("most reigns: an entry as each reign starts, counting that player's", () => {
+    expect(values(mostReigns.candidates(facts(results)))).toEqual([
+      "ann 2026-01-01 1",
+      "ben 2026-01-03 1",
+      "ann 2026-01-06 2",
+    ]);
+  });
+
+  test("most days as champion: every day held, over every reign", () => {
+    expect(values(mostDaysAsChampion.candidates(facts(results))).at(-1)).toBe("ann 2026-01-06 3");
+    expect(mostDaysAsChampion.format?.(83)).toBe("83 days");
   });
 });
