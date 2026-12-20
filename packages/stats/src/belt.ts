@@ -42,7 +42,7 @@ export function puzzleDays(results: readonly Played[]): Map<IsoDate, PuzzleDay> 
 }
 
 /** Puzzles won and lost by one player against another on one day, and the points margin. */
-interface Match {
+export interface Match {
   won: number;
   lost: number;
   margin: number;
@@ -59,7 +59,7 @@ const daysBetween = (from: IsoDate, to: IsoDate) =>
 const dayBefore = (date: IsoDate) => Temporal.PlainDate.from(date).subtract({ days: 1 }).toString();
 
 /** `one` against `other` on one day's puzzles, or nothing when they shared too few. */
-function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
+export function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
   const mine = day.get(one)!;
   const theirs = day.get(other)!;
   const result: Match = { won: 0, lost: 0, margin: 0, shared: 0 };

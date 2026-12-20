@@ -8,9 +8,11 @@
 import type { Badge } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
 import { botch } from "./botch";
+import { catering } from "./catering";
 import { comebackTour } from "./comeback-tour";
 import { enhancementTalent } from "./enhancement-talent";
 import { fallsCountAnywhere } from "./falls-count-anywhere";
+import { heelTurn } from "./heel-turn";
 import { ironMan } from "./iron-man";
 import { jobber } from "./jobber";
 import { kickOut } from "./kick-out";
@@ -41,6 +43,8 @@ export const badges: readonly Badge[] = [
   ironMan,
   runIn,
   fallsCountAnywhere,
+  catering,
+  heelTurn,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 
