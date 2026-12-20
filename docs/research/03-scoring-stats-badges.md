@@ -76,22 +76,23 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 
 | Badge | Rule |
 |-------|------|
-| Squash Match | Beat everyone by a huge margin on the same day |
-| Last One Standing | Win a day when all players played |
-| Kick Out | Solve on the last possible attempt (6/6) |
-| Botch | Fail a puzzle everyone else solved in ≤3 |
-| Jobber | Lose 7 days in a row (affectionate) |
+| Squash Match | The day's best without losing a single shared puzzle, against at least 2 opponents |
+| Last One Standing | The day's best on a day every player so far posted a result, at least 5 |
+| Kick Out | Solve on the last possible try (Connections with 3 mistakes, The Loop on the 5th) |
+| Botch | Botch a puzzle at least 2 others played without a botch |
+| Jobber | Lose more puzzles than you win, 7 days in a row that you played (affectionate) |
 | Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
 | Catering | 7 days in a row without a result, after you started playing: around for the food |
-| Heel Turn | Finally beat last month's most frequent conqueror |
-| Iron Man | Play every active game in one day |
-| Ladder Match | Last to first within one week |
-| Run-In | Win a game the first time you play it |
-| Falls Count Anywhere | Win the first day a new game appears in the chat |
+| Heel Turn | Win a match against the player who beat you in the most matches last month |
+| Iron Man | A result in every game anyone posted in the last 30 days, all on one day |
+| Ladder Match | Last in a day's puzzles won minus lost, then the day's best the next day |
+| Run-In | The best score on a puzzle with your first result in a game others have already played |
+| Falls Count Anywhere | The best score on a puzzle the day a new game first appears in the chat |
 | Main Eventer | Hold the belt: tiers at 1, 3 and 5 reigns |
 | Undisputed | Hold the belt 4 straight weeks |
 | Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |
-| Comeback Tour | Return after 30+ days away and win a day |
+| Surprise Return | Your first result after 30 or more days without one |
+| Comeback Tour | After a Surprise Return, at least 3 results a day on 5 of your first 7 days back |
 | Cutting a Promo | Most chat messages in a week |
 | Cream of the Crop | First on a week's leaderboard: tiers at 1, 5 and 20 weeks |
 | Oh Yeah! | Perfect in every game you played on a day, at least 3 |
@@ -107,7 +108,6 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Ring the Bell | The first result ever posted for a game |
 | Cage Match | A title match with only the two of you on the day, decided by one puzzle |
 | Steel Cage | A title match tied on puzzles won, decided by the margin |
-| Surprise Return | First result after 30+ days away |
 | Grudge Match | Beat someone the day after they beat you |
 | Monster Heel | Win the day 7 days in a row |
 | Fan Favorite | Beat the most different players in a month |

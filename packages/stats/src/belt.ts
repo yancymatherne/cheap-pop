@@ -50,8 +50,9 @@ interface Match {
 }
 
 /** Sorts better first: more won minus lost, then the bigger margin. */
-const better = (a: Match, b: Match) => b.won - b.lost - (a.won - a.lost) || b.margin - a.margin;
-const same = (a: Match, b: Match) => better(a, b) === 0;
+type Tally = Pick<Match, "won" | "lost" | "margin">;
+const better = (a: Tally, b: Tally) => b.won - b.lost - (a.won - a.lost) || b.margin - a.margin;
+const same = (a: Tally, b: Tally) => better(a, b) === 0;
 
 const daysBetween = (from: IsoDate, to: IsoDate) =>
   Temporal.PlainDate.from(from).until(Temporal.PlainDate.from(to)).days;
@@ -73,10 +74,10 @@ function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
   return result.shared >= TITLE_MATCH_MINIMUM ? result : undefined;
 }
 
-/** The one player clearly best of `ranked`, best first, or nothing on a tie at the top. */
-function clearBest(ranked: readonly (readonly [PlayerId, Match])[]): PlayerId | undefined {
+/** The one player clearly first of `ranked`, or nothing on a tie at the top. */
+function clearFirst(ranked: readonly (Tally & { player: PlayerId })[]): PlayerId | undefined {
   const [first, second] = ranked;
-  return first && (!second || !same(first[1], second[1])) ? first[0] : undefined;
+  return first && (!second || !same(first, second)) ? first.player : undefined;
 }
 
 /**
@@ -84,28 +85,55 @@ function clearBest(ranked: readonly (readonly [PlayerId, Match])[]): PlayerId | 
  * player with at least one match can be it, so one game never outranks a lost match; a
  * player alone on the day is it.
  */
-function daysBest(day: PuzzleDay): PlayerId | undefined {
+function daysBest(day: PuzzleDay, standings = dayStandings(day)): PlayerId | undefined {
   if (day.size === 1) return [...day.keys()][0];
-  return clearBest(dayStandings(day));
+  return clearFirst(standings);
 }
 
 /** Each player with at least one match on the day, their totals against everyone, best first. */
-function dayStandings(day: PuzzleDay): (readonly [PlayerId, Match])[] {
+function dayStandings(day: PuzzleDay): Standing[] {
   const players = [...day.keys()];
-  const totals = players.flatMap((player) => {
-    const total: Match = { won: 0, lost: 0, margin: 0, shared: 0 };
-    let matches = 0;
+  const standings: Standing[] = [];
+  for (const player of players) {
+    const standing: Standing = { player, won: 0, lost: 0, margin: 0, opponents: 0 };
     for (const other of players) {
       const one = other === player ? undefined : match(day, player, other);
       if (!one) continue;
-      matches += 1;
-      total.won += one.won;
-      total.lost += one.lost;
-      total.margin += one.margin;
+      standing.opponents += 1;
+      standing.won += one.won;
+      standing.lost += one.lost;
+      standing.margin += one.margin;
     }
-    return matches > 0 ? [[player, total] as const] : [];
-  });
-  return totals.toSorted((a, b) => better(a[1], b[1]));
+    if (standing.opponents > 0) standings.push(standing);
+  }
+  return standings.toSorted(better);
+}
+
+/** One day's standings: who posted, how each player with a match did, and the day's best. */
+export interface DayStandings {
+  date: IsoDate;
+  /** Everyone with a result that day. */
+  players: PlayerId[];
+  /** Each player with a match, best first. */
+  standings: Standing[];
+  best?: PlayerId;
+  /** The one player clearly last of the standings, when at least two have one. */
+  last?: PlayerId;
+}
+
+/** Every day's standings, oldest first. */
+export function standingsByDay(results: readonly Played[]): DayStandings[] {
+  const days: DayStandings[] = [];
+  for (const [date, day] of puzzleDays(results)) {
+    const standings = dayStandings(day);
+    const one: DayStandings = { date, players: [...day.keys()], standings };
+    const best = daysBest(day, standings);
+    if (best) one.best = best;
+    const last = standings.length > 1 ? clearFirst(standings.toReversed()) : undefined;
+    if (last) one.last = last;
+    days.push(one);
+  }
+  return days.toSorted((a, b) => compareText(a.date, b.date));
 }
 
 /**
@@ -147,12 +175,10 @@ export function titleHistory(results: readonly Played[]): Reign[] {
       .filter((player) => player !== champion.player)
       .flatMap((player) => {
         const one = match(day, player, champion.player);
-        return one ? [[player, one] as const] : [];
+        return one ? [{ player, ...one }] : [];
       });
-    const winners = matches
-      .filter(([, one]) => one.won > one.lost)
-      .toSorted((a, b) => better(a[1], b[1]));
-    const challenger = clearBest(winners);
+    const winners = matches.filter((one) => one.won > one.lost).toSorted(better);
+    const challenger = clearFirst(winners);
     if (challenger) {
       champion.to = dayBefore(date);
       champion.lostTo = challenger;
@@ -220,6 +246,10 @@ export interface Standing {
   player: PlayerId;
   won: number;
   lost: number;
+  /** Their points minus their opponents', summed over the shared puzzles. */
+  margin: number;
+  /** Players they had a match with. */
+  opponents: number;
 }
 
 /**
@@ -273,7 +303,7 @@ export function mainEvent(
     return {
       kind: "battle royal",
       date,
-      standings: dayStandings(day).map(([player, { won, lost }]) => ({ player, won, lost })),
+      standings: dayStandings(day),
       ...(leader && { leader }),
     };
   }
