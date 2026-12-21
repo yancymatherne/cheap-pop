@@ -27,6 +27,7 @@ import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
+import { PeriodPicker } from "../period-picker";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
@@ -46,13 +47,6 @@ const updated = (instant: string) =>
       minute: "2-digit",
       timeZoneName: "short",
     });
-
-const PERIODS: { period: Period; name: string }[] = [
-  { period: "day", name: "Day" },
-  { period: "week", name: "Week" },
-  { period: "month", name: "Month" },
-  { period: "all", name: "All" },
-];
 
 /**
  * The board on show: its period, and the category it is sorted on and which way. Kept for the
@@ -116,25 +110,7 @@ export function HomePage() {
         title="Leaderboard"
         aside={<span aria-live="polite">{label}</span>}
       >
-        <fieldset className="grid grid-cols-4 rounded-lg bg-muted p-1">
-          <legend className="sr-only">Period</legend>
-          {PERIODS.map((option) => (
-            <button
-              key={option.period}
-              type="button"
-              aria-pressed={option.period === period}
-              onClick={() => choose({ period: option.period })}
-              className={cn(
-                "h-9 rounded-md text-sm",
-                option.period === period
-                  ? "bg-card font-semibold shadow-sm"
-                  : "text-muted-foreground",
-              )}
-            >
-              {option.name}
-            </button>
-          ))}
-        </fieldset>
+        <PeriodPicker period={period} onChoose={(chosen) => choose({ period: chosen })} />
 
         {/* On phones the chips scroll sideways with no scrollbar: the chip cut off at the edge shows there is more. */}
         <fieldset

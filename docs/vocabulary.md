@@ -22,6 +22,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.
 - **Head-to-head:** won, lost and tied against one other player on the same puzzles; one pair's tally is a **matchup**.
 - **First post:** the first result ever posted for a game, in posting order. Published with the game as its player and puzzle date, never a time (ADR-009).
+- **Rivalry:** two players' head-to-head in full, on the rivalry page, over any day, week, month or all time: their record, each day's winner, who owns which game (and how often each played it), each one's **best run** (days in a row won outright, counting the days they shared a puzzle) and their **closest races** (the narrowest wins in points, and the week with the closest Puzzler Ratings).
 - **Finisher:** a player's best game by win rate: the largest share of their head-to-heads won in one game, with at least 10 there.
 - **Streak:** consecutive puzzle dates with a result.
 

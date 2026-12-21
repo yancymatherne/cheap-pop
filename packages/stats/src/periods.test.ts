@@ -1,5 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { inPeriod, latestDate, periodKey, periodLabel, previousPeriod } from "./periods";
+import {
+  inPeriod,
+  latestDate,
+  periodKey,
+  periodLabel,
+  nextPeriod,
+  previousPeriod,
+} from "./periods";
 
 describe("periodKey", () => {
   test("a week is keyed by its Monday", () => {
@@ -76,5 +83,14 @@ describe("previousPeriod", () => {
     expect(previousPeriod("month", "2027-01-01")).toBe("2026-12-01");
     expect(previousPeriod("month", "2026-03-01")).toBe("2026-02-01");
     expect(previousPeriod("all", "all")).toBeUndefined();
+  });
+});
+
+describe("nextPeriod", () => {
+  test("is the day, week or month after, across New Year; all time has none", () => {
+    expect(nextPeriod("day", "2026-12-31")).toBe("2027-01-01");
+    expect(nextPeriod("week", "2026-12-28")).toBe("2027-01-04");
+    expect(nextPeriod("month", "2026-01-01")).toBe("2026-02-01");
+    expect(nextPeriod("all", "all")).toBeUndefined();
   });
 });
