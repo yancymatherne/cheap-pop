@@ -6,6 +6,7 @@ import { recordValue } from "@/lib/records";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useSiteData } from "@/lib/site-data";
 import { pendingView } from "../data-view";
+import { LinkCard } from "../link-card";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
@@ -78,6 +79,8 @@ export function HallOfFamePage() {
           ))}
         </ul>
       </Section>
+
+      <LinkCard href="/fails" title="Group fails" detail="Puzzles that beat everyone" />
     </Shell>
   );
 }

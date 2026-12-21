@@ -47,3 +47,4 @@ export { brokenRecords, recordHolders } from "./holders";
 export type { BrokenRecord, Holder, RecordHolders } from "./holders";
 export { records } from "./records";
 export { ratingMetric } from "./rating";
+export { byPuzzle } from "./puzzles";

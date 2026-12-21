@@ -17,6 +17,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Score:** a result in the game's own terms (`693 / 1,000`, `3/6`, a time). A game's page ranks by score.
 - **Points:** a result as 0–100, its score out of the best possible. Everything across games uses points.
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
+- **Group fail:** a puzzle two or more played that none of them solved, listed on the Group fails page.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
 - **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.
