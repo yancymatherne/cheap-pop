@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { gameHref } from "@/lib/games";
-import { findPlayer, playerHref, rivalryHref } from "@/lib/players";
+import { findPlayer, playerHref } from "@/lib/players";
 import { MOST_PER_PART, type Matchup } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
@@ -25,6 +25,7 @@ import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
 import { HeadToHeadBar } from "../head-to-head-bar";
+import { RivalryLink } from "../rivalry/rivalry-link";
 import { BadgeRow } from "./badge-row";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
@@ -160,29 +161,28 @@ export function PlayerPage() {
       </Section>
 
       {matchups.length > 0 && (
-        <Section id="rivals-heading" title="Head-to-head" about="Won–lost–tied on the same puzzle.">
+        <Section
+          id="rivals-heading"
+          title="Head-to-head"
+          about="Won–lost–tied on the same puzzle. Tap a matchup for the whole rivalry."
+        >
           <ul className="divide-y rounded-2xl border bg-card">
             {matchups.map((pair) => {
               const opponent = players.get(pair.opponent);
               return (
-                <li key={pair.opponent} className="px-4 py-3 text-sm">
+                <li
+                  key={pair.opponent}
+                  className="relative px-4 py-3 text-sm has-[a.stretched:hover]:bg-muted/50"
+                >
                   <div className="flex items-center gap-3">
-                    <span className="min-w-0 flex-1">
+                    {/* Above the row's link, so the name still opens the opponent's page. */}
+                    <span className="relative z-10 min-w-0 flex-1">
                       <PlayerName player={opponent} />
                     </span>
-                    {opponent ? (
-                      <Link
-                        href={rivalryHref(player, opponent)}
-                        className="font-semibold tabular-nums underline-offset-2 hover:underline"
-                      >
-                        <Tally pair={pair} />
-                        <span className="sr-only">: rivalry</span>
-                      </Link>
-                    ) : (
-                      <span className="font-semibold tabular-nums">
-                        <Tally pair={pair} />
-                      </span>
-                    )}
+                    <span className="font-semibold tabular-nums">
+                      <Tally pair={pair} />
+                    </span>
+                    {opponent && <RivalryLink one={player} other={opponent} />}
                   </div>
                   <HeadToHeadBar
                     won={pair.wins}

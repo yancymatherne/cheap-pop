@@ -17,7 +17,7 @@ import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { Leaderboard } from "./leaderboard";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
-import { useSiteData } from "@/lib/site-data";
+import { useSiteData, type SiteData } from "@/lib/site-data";
 import { Notice, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
@@ -28,6 +28,7 @@ import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
 import { PeriodPicker } from "../period-picker";
+import { RivalryLink } from "../rivalry/rivalry-link";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
@@ -166,7 +167,7 @@ export function HomePage() {
         id="head-to-head-heading"
         title="Head-to-head"
         aside={label}
-        about="Each puzzle two players both did in the leaderboard's period. More points wins."
+        about="Each puzzle two players both did in the leaderboard's period. More points wins. Tap a matchup for the whole rivalry."
       >
         {pairs.length === 0 ? (
           <Notice title="No matchups yet">No two players have done the same puzzle.</Notice>
@@ -186,12 +187,19 @@ export function HomePage() {
                 <th scope="col" className="py-2 pl-3 text-right font-normal">
                   Tied
                 </th>
+                <th scope="col" className="py-2 pl-3">
+                  <span className="sr-only">Rivalry</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               {pairs.map((pair) => (
-                <tr key={`${pair.player}|${pair.opponent}`} className="border-b last:border-0">
-                  <td className="w-full max-w-0 py-2 font-medium">
+                <tr
+                  key={`${pair.player}|${pair.opponent}`}
+                  className="relative border-b last:border-0 has-[a.stretched:hover]:bg-muted/50"
+                >
+                  {/* Above the row's link, so each name still opens that player's page. */}
+                  <td className="relative z-10 w-full max-w-0 py-2 font-medium">
                     <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
                       <PlayerName player={players.get(pair.player)} />
                       <span className="hidden font-normal text-muted-foreground sm:inline">vs</span>
@@ -203,6 +211,9 @@ export function HomePage() {
                   <td className="py-2 pl-3 text-right font-semibold tabular-nums">{pair.wins}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.losses}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.ties}</td>
+                  <td className="py-2 pl-3 text-right">
+                    <RivalryPairLink pair={pair} players={players} period={period} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -231,4 +242,19 @@ export function HomePage() {
       </Link>
     </Shell>
   );
+}
+
+/** A matchup's rivalry link, when both players are known. */
+function RivalryPairLink({
+  pair,
+  players,
+  period,
+}: {
+  pair: Matchup;
+  players: SiteData["players"];
+  period: Period;
+}) {
+  const one = players.get(pair.player);
+  const other = players.get(pair.opponent);
+  return one && other ? <RivalryLink one={one} other={other} period={period} /> : null;
 }
