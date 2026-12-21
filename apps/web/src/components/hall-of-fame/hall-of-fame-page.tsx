@@ -28,14 +28,11 @@ export function HallOfFamePage() {
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
 
-  const { players, games, latest, records } = state.data;
+  const { players, gameName, latest, records } = state.data;
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
   // The game, for a record within one, then when: "Connections · Sep 26", "week of Sep 14".
   const when = (holder: Holder) =>
-    [
-      holder.game && (games.get(holder.game)?.name ?? holder.game),
-      holder.detail ?? formatDay(holder.date, latest),
-    ]
+    [holder.game && gameName(holder.game), holder.detail ?? formatDay(holder.date, latest)]
       .filter(Boolean)
       .join(" · ");
 

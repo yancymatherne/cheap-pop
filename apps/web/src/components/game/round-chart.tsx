@@ -1,16 +1,16 @@
 "use client";
 
 import { Users } from "lucide-react";
-import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
-import { count, playerShades, type Player, type Result } from "@cheap-pop/core";
+import { count, type Player, type Result } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { orDash, whole } from "@/lib/format";
 import { useReadySiteData } from "@/lib/site-data";
+import { usePlayerShade } from "@/lib/use-player-shade";
 
 const GROUP = "group";
 const wholeOrDash = orDash(whole);
@@ -110,8 +110,7 @@ function MarkerKey({ shape, color, dashed }: { shape: Shape; color: string; dash
  */
 export function RoundChart({ results, view }: { results: readonly Result[]; view: RoundsView }) {
   const players = useReadySiteData().manifest.players;
-  // Recharts draws with SVG attributes, so the player's shade is picked here, not in CSS.
-  const dark = useTheme().resolvedTheme === "dark";
+  const shade = usePlayerShade();
   const seriesOf = (
     key: string,
     player: Player | undefined,
@@ -139,7 +138,7 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
           player.id,
           player,
           results.filter((result) => result.player === player.id),
-          playerShades(player.color)[dark ? "dark" : "light"],
+          shade(player.color),
           shape,
         ),
       ),

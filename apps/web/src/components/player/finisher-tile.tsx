@@ -8,13 +8,13 @@ import { StatTileText, statTile } from "../stat-tile";
  * of 92 head-to-heads", or how many head-to-heads a game needs before there is one.
  */
 export function FinisherTile({ player }: { player: PlayerId }) {
-  const { results, games } = useReadySiteData();
+  const { results, gameName } = useReadySiteData();
   const best = finisher(results, player);
   return (
     <div className={statTile(false, "col-span-2")}>
       <StatTileText
         label="Finisher · best game by win rate"
-        value={best ? (games.get(best.game)?.name ?? best.game) : "Not yet"}
+        value={best ? gameName(best.game) : "Not yet"}
         detail={
           best
             ? `Won ${best.won} of ${best.of} head-to-heads`

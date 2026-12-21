@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { latestPuzzle, puzzleNumber, puzzleResults, resultCounts } from "./games";
+import { latestPuzzle, mostPlayed, puzzleNumber, puzzleResults, resultCounts } from "./games";
 
 const result = (game: string): Result => ({
   date: "2026-12-08",
@@ -72,5 +72,12 @@ describe("puzzleNumber", () => {
   test("numbers a numbered puzzle, and not a daily one", () => {
     expect(puzzleNumber("1276")).toBe("#1,276");
     expect(puzzleNumber("2026-12-08")).toBeUndefined();
+  });
+});
+
+describe("mostPlayed", () => {
+  test("the games with the most results, most first, then by ID, up to the limit", () => {
+    const posted = ["b", "a", "c", "c", "d"].map(result);
+    expect(mostPlayed(posted, 3)).toEqual(["c", "a", "b"]);
   });
 });

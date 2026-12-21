@@ -134,7 +134,7 @@ export function RivalryPage() {
     );
   }
 
-  const { results, latest, games, manifest } = state.data;
+  const { results, latest, gameName, manifest } = state.data;
   const { players } = manifest;
   const [one, other] = pair;
   const period = STEPPED.find((option) => option === params.get("period")) ?? "all";
@@ -177,7 +177,6 @@ export function RivalryPage() {
   const { record, days, games: owned, runs, closest, closestWeek } = view;
   const label = periodLabel(period, key, latest);
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
-  const gameName = (id: string) => games.get(id)?.name ?? id;
   const met = record.won + record.lost + record.tied > 0;
 
   return (

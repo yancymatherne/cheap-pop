@@ -1,4 +1,4 @@
-import type { Result } from "@cheap-pop/core";
+import { mean, type Result } from "@cheap-pop/core";
 import type { RoundsView } from "@cheap-pop/games";
 
 /**
@@ -15,8 +15,6 @@ export function roundAverages(
       const round = result.rounds?.[index];
       return round ? (view.of(round) ?? []) : [];
     });
-    return values.length > 0
-      ? values.reduce((total, value) => total + value, 0) / values.length
-      : undefined;
+    return mean(values);
   });
 }

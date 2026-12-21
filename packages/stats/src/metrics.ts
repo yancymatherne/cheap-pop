@@ -2,7 +2,7 @@
  * Core metrics per player. They count whatever results they are given, so one game's
  * metrics, or one week's, come from filtering the results first.
  */
-import type { PlayerId, Result } from "@cheap-pop/core";
+import { mean, type PlayerId, type Result } from "@cheap-pop/core";
 import { headToHead } from "./head-to-head";
 import { latestDate } from "./periods";
 import { streaks } from "./streaks";
@@ -29,9 +29,7 @@ export interface PlayerMetrics {
 
 /** Mean points of some results, 0 to 100; 0 for none. */
 export const averagePoints = (results: readonly Pick<Result, "points">[]): number =>
-  results.length === 0
-    ? 0
-    : results.reduce((sum, result) => sum + result.points, 0) / results.length;
+  mean(results, (result) => result.points) ?? 0;
 
 type Counted = Pick<Result, "game" | "puzzle" | "player" | "points" | "date" | "solved">;
 
