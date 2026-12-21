@@ -16,6 +16,8 @@ import {
   PLAYER_PALETTE,
   Temporal,
   type ChatDay,
+  type FirstPost,
+  type Game,
   type Player,
   type Result,
 } from "@cheap-pop/core";
@@ -112,10 +114,13 @@ export function buildData(input: BuildInput): DataFiles {
     return id ?? "";
   };
 
-  // Results: the first share per player and puzzle, in the run's (posting) order.
+  // Results: the first share per player and puzzle, in the run's (posting) order. Each game's
+  // first share is published too, as its player and puzzle date only (ADR-009).
   const results = new Map<string, Result>();
+  const firstPosts = new Map<string, FirstPost>();
   for (const parsed of input.run.shares) {
     const player = playerOf(parsed.sender);
+    if (!firstPosts.has(parsed.game)) firstPosts.set(parsed.game, { player, date: parsed.date });
     const key = `${parsed.game}|${parsed.puzzle}|${player}`;
     if (results.has(key)) continue;
     const { share } = parsed;
@@ -203,13 +208,18 @@ export function buildData(input: BuildInput): DataFiles {
     // The newest message, not the clock, so a re-run with nothing new changes nothing.
     lastUpdated: Temporal.Instant.from(newest === "" ? "1970-01-01T00:00Z" : newest).toString(),
     players: players.map((player, index) => toPlayer(player, index)),
-    games: gameList.map((game) => ({
-      id: game.id,
-      name: game.name,
-      url: game.url,
-      tags: game.tags,
-      pointsVersion: game.points.version,
-    })),
+    games: gameList.map((game) => {
+      const published: Game = {
+        id: game.id,
+        name: game.name,
+        url: game.url,
+        tags: game.tags,
+        pointsVersion: game.points.version,
+      };
+      const firstPost = firstPosts.get(game.id);
+      if (firstPost) published.firstPost = firstPost;
+      return published;
+    }),
     gameResultYears: yearsOf(gameResults),
     chatStatsYears: yearsOf(chatStats),
   };

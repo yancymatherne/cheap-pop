@@ -80,7 +80,7 @@ players:
 - To merge, move the absorbed player's senders and slugs onto the survivor (the slugs after the survivor's current one) and delete the absorbed entry. The survivor keeps their ID. The absorbed player's old links still work, because a past slug leads to its player, and their history follows on the next rebuild, because every result is assigned by its sender.
 - The same sender listed under two players is a **hard error**.
 - Each player has an **IANA time zone** (not a fixed offset) so DST is correct, including the weeks when the US and Europe switch on different dates. It is published, with the player's city, only when they agreed, for the map and local clocks.
-- **When anyone posted is never published**, as an hour, an order or a time after a reset. Results carry only what the share says.
+- **When anyone posted is never published**, as an hour, an order or a time after a reset. Results carry only what the share says. One exception, for the Ring the Bell badge: each game's **first post**, its player and puzzle date, is published with the game. It reveals who posted a game first, never when ([ADR-009](../adr/009-first-post-per-game.md)).
 
 ## Days
 

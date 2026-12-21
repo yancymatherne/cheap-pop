@@ -1,6 +1,6 @@
 import type { Game, Player } from "@cheap-pop/core";
 import { z } from "zod";
-import { gameId, playerId, slug, timeZone, year } from "./fields";
+import { gameId, isoDate, playerId, slug, timeZone, year } from "./fields";
 import { SCHEMA_VERSION } from "./version";
 
 /** A published player. See `Player` in `@cheap-pop/core`. */
@@ -28,6 +28,7 @@ export const gameSchema = z.strictObject({
     .array(z.string().regex(/^[a-z][a-z0-9-]{0,19}$/, "Expected a short lowercase tag"))
     .max(10),
   pointsVersion: z.int().min(1),
+  firstPost: z.strictObject({ player: playerId, date: isoDate }).optional(),
 }) satisfies z.ZodType<Game>;
 
 function duplicates(values: string[]): string[] {

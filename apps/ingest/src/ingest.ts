@@ -68,6 +68,16 @@ function isReplacedDataFile(root: string, path: string): boolean {
   );
 }
 
+/** Each game's first poster, as published (ADR-009): who and the puzzle date, never a time. */
+function firstPostSummary(manifest: DataFiles["manifest"]): string[] {
+  const names = new Map(manifest.players.map((player) => [player.id, player.name]));
+  return manifest.games.flatMap((game) =>
+    game.firstPost
+      ? [`First post     ${game.id}: ${names.get(game.firstPost.player)}, ${game.firstPost.date}`]
+      : [],
+  );
+}
+
 /** Chat days, and the chat messages and media in them. */
 function chatSummary(days: readonly { messages: number; media: number }[]): string {
   const messages = days.reduce((n, d) => n + d.messages, 0);
@@ -279,6 +289,7 @@ async function ingestWith(
       ),
       ...removedSummary(before, all),
       ...(perGame.size === 0 ? ["Results        none"] : []),
+      ...firstPostSummary(files.manifest),
       chatSummary([...files.chatStats.values()].flatMap((f) => f.days)),
       `Unplaced       ${run.unplaced.length === 0 ? "none" : run.unplaced.map((u) => `message ${u.messageId} (${u.game} ${u.share.raw}: ${u.reason})`).join(", ")}`,
       ...summary,
