@@ -12,15 +12,15 @@ import {
 import { badgeGroups, type ShownAward } from "@/lib/awards";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 
-/** What an icon's tooltip says. */
-interface Tip {
+/** What an icon's tooltip says: the trigger's `payload`, handed back to the tooltip. */
+interface TooltipPayload {
   title: string;
   detail?: string;
   day: string;
 }
 
 /** An award as a sentence, for screen readers: "Main Eventer II, 5 reigns, earned Dec 4". */
-const said = ({ title, detail, day }: Tip) =>
+const said = ({ title, detail, day }: TooltipPayload) =>
   [title, detail, `earned ${day}`].filter(Boolean).join(", ");
 
 /**
@@ -30,7 +30,7 @@ const said = ({ title, detail, day }: Tip) =>
  */
 export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; latest: IsoDate }) {
   // One tooltip for the row, so a tap on another icon moves it there.
-  const [tooltip] = useState(() => createTooltipHandle<Tip>());
+  const [tooltip] = useState(() => createTooltipHandle<TooltipPayload>());
   if (awards.length === 0) return null;
 
   // Base UI's tooltip ignores touch, so a tap opens it.
@@ -45,7 +45,7 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
         {badgeGroups(awards).map(({ definition, awards: tiers }) => (
           <li key={definition.id} className="flex">
             {tiers.map((award) => {
-              const tip: Tip = {
+              const payload: TooltipPayload = {
                 title: award.title,
                 ...(award.detail && { detail: award.detail }),
                 day: formatDay(award.earnedOn, latest),
@@ -56,8 +56,8 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                   key={id}
                   id={id}
                   handle={tooltip}
-                  payload={tip}
-                  aria-label={said(tip)}
+                  payload={payload}
+                  aria-label={said(payload)}
                   onPointerUp={tap}
                   // Or the tap's own click would close what the tap opened.
                   closeOnClick={false}
