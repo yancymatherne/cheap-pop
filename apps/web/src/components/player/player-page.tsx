@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { MOST_PER_PART } from "@cheap-pop/stats";
+import { MOST_PER_PART, type Matchup } from "@cheap-pop/stats";
 import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
@@ -24,6 +24,8 @@ import { Shell } from "../shell";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { HeadToHeadBar } from "../head-to-head-bar";
+import { RivalryLink } from "../rivalry/rivalry-link";
 import { BadgeRow } from "./badge-row";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
@@ -159,48 +161,36 @@ export function PlayerPage() {
       </Section>
 
       {matchups.length > 0 && (
-        <Section id="rivals-heading" title="Head-to-head" about="Won–lost–tied on the same puzzle.">
+        <Section
+          id="rivals-heading"
+          title="Head-to-head"
+          about="Won–lost–tied on the same puzzle. Tap a matchup for the whole rivalry."
+        >
           <ul className="divide-y rounded-2xl border bg-card">
             {matchups.map((pair) => {
               const opponent = players.get(pair.opponent);
-              const played = pair.wins + pair.losses + pair.ties;
               return (
-                <li key={pair.opponent} className="px-4 py-3 text-sm">
+                <li
+                  key={pair.opponent}
+                  className="relative px-4 py-3 text-sm has-[a.stretched:hover]:bg-muted/50"
+                >
                   <div className="flex items-center gap-3">
-                    <span className="min-w-0 flex-1">
+                    {/* Above the row's link, so the name still opens the opponent's page. */}
+                    <span className="relative z-10 min-w-0 flex-1">
                       <PlayerName player={opponent} />
                     </span>
                     <span className="font-semibold tabular-nums">
-                      <span aria-hidden="true">
-                        {pair.wins}–{pair.losses}
-                        {pair.ties > 0 && (
-                          <span className="font-normal text-muted-foreground">–{pair.ties}</span>
-                        )}
-                      </span>
-                      <span className="sr-only">
-                        {pair.wins} won, {pair.losses} lost, {pair.ties} tied
-                      </span>
+                      <Tally pair={pair} />
                     </span>
+                    {opponent && <RivalryLink one={player} other={opponent} />}
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-muted"
-                  >
-                    <span
-                      className="player bg-(--player)"
-                      style={{
-                        ...playerStyle(player.color),
-                        width: `${(100 * pair.wins) / played}%`,
-                      }}
-                    />
-                    <span
-                      className="player bg-(--player)"
-                      style={{
-                        ...(opponent && playerStyle(opponent.color)),
-                        width: `${(100 * pair.losses) / played}%`,
-                      }}
-                    />
-                  </span>
+                  <HeadToHeadBar
+                    won={pair.wins}
+                    lost={pair.losses}
+                    tied={pair.ties}
+                    colors={[player.color, opponent?.color]}
+                    className="mt-2"
+                  />
                 </li>
               );
             })}
@@ -256,5 +246,20 @@ export function PlayerPage() {
 
       <LatestResults results={theirs} />
     </Shell>
+  );
+}
+
+/** A matchup's won–lost–tied, with the ties muted and the whole read out in words. */
+function Tally({ pair }: { pair: Matchup }) {
+  return (
+    <>
+      <span aria-hidden="true">
+        {pair.wins}–{pair.losses}
+        {pair.ties > 0 && <span className="font-normal text-muted-foreground">–{pair.ties}</span>}
+      </span>
+      <span className="sr-only">
+        {pair.wins} won, {pair.losses} lost, {pair.ties} tied
+      </span>
+    </>
   );
 }

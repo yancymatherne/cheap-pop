@@ -7,7 +7,15 @@ export { streaks } from "./streaks";
 export type { Streaks } from "./streaks";
 export { BEST_RATING, MOST_PER_PART, puzzlerRating, RATING_VERSION } from "./rating";
 export type { PuzzlerRating, RatingComponents, RatingInputs } from "./rating";
-export { WEEKDAYS, inPeriod, latestDate, periodKey, periodLabel, previousPeriod } from "./periods";
+export {
+  WEEKDAYS,
+  inPeriod,
+  latestDate,
+  periodKey,
+  periodLabel,
+  nextPeriod,
+  previousPeriod,
+} from "./periods";
 export type { Period } from "./periods";
 export { placesOf } from "./places";
 export { earnAwards } from "./awards";

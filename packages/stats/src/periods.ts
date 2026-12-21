@@ -67,11 +67,16 @@ export function periodLabel(period: Period, key: string, latest: string): string
  * The key of the period before the one keyed `key`: the day, week or month before.
  * All time has none.
  */
-export function previousPeriod(period: Period, key: string): string | undefined {
+export const previousPeriod = (period: Period, key: string) => shift(period, key, -1);
+
+/** The key of the period after the one keyed `key`, as `previousPeriod` goes back. */
+export const nextPeriod = (period: Period, key: string) => shift(period, key, 1);
+
+function shift(period: Period, key: string, by: 1 | -1): string | undefined {
   if (period === "all") return undefined;
-  return day(key)
-    .subtract({ day: { days: 1 }, week: { weeks: 1 }, month: { months: 1 } }[period])
-    .toString();
+  const length =
+    period === "day" ? { days: by } : period === "week" ? { weeks: by } : { months: by };
+  return day(key).add(length).toString();
 }
 
 /** The results in the same period as `date`, such as the latest week. */
