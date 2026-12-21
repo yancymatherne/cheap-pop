@@ -10,6 +10,10 @@ Closes #
 
 - [ ]
 
+## Self-review
+
+<!-- Go through "Reviewing your own change" in CONTRIBUTING.md. Say what it turned up and what you changed, or "nothing" for each item that found nothing. -->
+
 ## Test plan
 
 <!-- What you ran and what you saw. -->

@@ -43,8 +43,9 @@ The full rules are in [`docs/research/02-data-pipeline-and-privacy.md`](docs/res
    - **Every issue can be checked.** Its checklist has a "Check:" line saying what to run and what you will see, so a pull request is never only "the tests pass". An issue that cannot name one is reshaped until it can. Epics and decisions are exempt; `create_issues.py` refuses any other issue without one.
 2. **Branch** from `main` as `<issue number>-<short-name>`, for example `7-repo-hygiene`.
 3. **One issue is about one pull request.** The pull request template asks for a summary, the issue's checklist and what you tested. Start the description with `Closes #<issue>`.
-4. **CI must pass.** `main` only accepts changes whose CI check is green. Run `pnpm check` before pushing to see the same result locally.
-5. **Squash and merge.** Each pull request lands on `main` as one commit, and merging deploys the site.
+4. **Review your own change** with the checklist below before asking for a review.
+5. **CI must pass.** `main` only accepts changes whose CI check is green. Run `pnpm check` before pushing to see the same result locally.
+6. **Squash and merge.** Each pull request lands on `main` as one commit, and merging deploys the site.
 
 The repo owner can push to `main` directly. That exists for one case: the ingest command committing `data/`, which is guarded by the leak check rather than by review.
 
@@ -73,6 +74,20 @@ When the last issue in a milestone closes:
    ```
 
 A release is a marker, not a deployment: the site is published on every push to `main`.
+
+## Reviewing your own change
+
+Before asking for a review, read the whole diff as a reviewer would and go through this list. `pnpm check` and screenshots show that the change works. They are not a review. Say in the pull request's Self-review section what the list turned up.
+
+- **Reuse before writing.** Search for an existing component or helper before writing new markup or logic: `PlayerName` for a player's name, `Section` for a titled part of a page, `mean` for an average, the site data's `gameName` for a game's name. The third time an expression appears, make it shared.
+- **A repeated look is a component.** When two places should look the same, share a component, not an exported class string. A string shares the colors and lets everything else drift.
+- **Variants over free options.** A shared component offers a few named variants, not separate size, type and layout props that combine into looks nobody designed. Let its type rule out the combinations that make no sense.
+- **Names say what they hold.** `playerAverage`, not `player`. A count ends in `Count`, so it can't be read as a list.
+- **Data types carry their key, not their display.** A record includes what identifies it, such as its `game`, so callers don't rebuild it from a Map. Values only a display needs, like a name or a 0 standing in for "none" so a chart can draw, stay in the component. Keep "none" (`undefined`) apart from 0.
+- **No glue.** No `!` to paper over a lookup, no unpacking an object only to rebuild it, no working out every case only to throw most away.
+- **No throwaway collections.** Avoid chains that build arrays and Maps only to read them once. A plain loop is fine when it reads more clearly.
+- **One destination per tappable row.** When a row is a link, nothing inside it is another link. Name any UX choice in the pull request rather than making it silently.
+- **Mind the other open pull requests.** Before opening one, check what is already open, and don't open one that edits the same files as another. Whether a change joins an open pull request or gets its own is a judgment: weigh how related it is against how many are already waiting.
 
 ## Code layout
 
