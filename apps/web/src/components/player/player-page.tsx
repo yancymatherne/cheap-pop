@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
-import { MOST_PER_PART, type Matchup } from "@cheap-pop/stats";
+import { MOST_PER_PART, earliestDate, type Matchup } from "@cheap-pop/stats";
 import { POINTS_MEASURE, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
@@ -72,7 +72,7 @@ export function PlayerPage() {
   const { results, manifest, latest, players, gameName } = state.data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
-  const first = theirs.map((result) => result.date).toSorted()[0];
+  const first = earliestDate(theirs);
   const week = profileWeek(results, player.id, latest);
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   inPeriod,
+  earliestDate,
   latestDate,
   periodKey,
   periodLabel,
@@ -73,6 +74,15 @@ describe("latestDate", () => {
       latestDate([{ date: "2026-12-08" }, { date: "2027-01-02" }, { date: "2026-12-31" }]),
     ).toBe("2027-01-02");
     expect(latestDate([])).toBe("");
+  });
+});
+
+describe("earliestDate", () => {
+  test("is the earliest puzzle date, or empty for no results", () => {
+    expect(
+      earliestDate([{ date: "2026-12-08" }, { date: "2025-03-02" }, { date: "2026-12-31" }]),
+    ).toBe("2025-03-02");
+    expect(earliestDate([])).toBe("");
   });
 });
 
