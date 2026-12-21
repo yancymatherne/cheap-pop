@@ -36,26 +36,26 @@ type Game = Manifest["games"][number];
 
 /** The published data and everything worked out from it once per load. */
 export interface SiteData {
-  manifest: Manifest;
-  results: Result[];
-  players: ReadonlyMap<PlayerId, Player>;
-  games: ReadonlyMap<string, Game>;
+  readonly manifest: Readonly<Manifest>;
+  readonly results: readonly Result[];
+  readonly players: ReadonlyMap<PlayerId, Player>;
+  readonly games: ReadonlyMap<string, Game>;
   /** The newest puzzle date in the data, which "this week" and how dates read go by. */
-  latest: IsoDate;
+  readonly latest: IsoDate;
   /** Every player's awards, newest first (ADR-007). */
-  awards: ShownAward[];
+  readonly awards: readonly ShownAward[];
   /** Every record with a holder. */
-  records: RecordHolders[];
+  readonly records: readonly RecordHolders[];
   /** Every reign, oldest first (ADR-008). */
-  reigns: readonly Reign[];
+  readonly reigns: readonly Reign[];
   /** The champion now, if the belt is held. */
-  champion?: PlayerId;
+  readonly champion?: PlayerId;
   /** The newest day's main event: tonight's title defense, or a battle royal for a vacant belt. */
-  main?: MainEvent;
+  readonly main?: MainEvent;
   /** Each full day's number one contender, oldest first (ADR-008 rule 8). */
-  contenders: readonly ContenderDay[];
+  readonly contenders: readonly ContenderDay[];
   /** The number one contender of the last full day, the day before the newest date, if any. */
-  contender?: PlayerId;
+  readonly contender?: PlayerId;
 }
 
 /** Loads the manifest, every result and the chat counts, and works out what every page shares. */
