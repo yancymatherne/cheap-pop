@@ -11,7 +11,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
 | M6 · Fun features | 24 |
-| M7 · Year in review and later | 15 |
+| M7 · Year in review and later | 17 |
 
 ## M0 · Foundations
 
@@ -1714,7 +1714,7 @@ Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091, CH-130
+**Sub-issues:** CH-140, CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091, CH-130, CH-139
 
 The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
@@ -1885,3 +1885,30 @@ The M5 review found nothing blocking; these edge cases of the build-time dedupe 
 - [ ] Each item fixed with a test, or declined in the pull request
 
 **Refs:** [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-139 — Compute awards at ingest
+
+**Labels:** `area:ingest`, `area:stats`, `type:feature`
+**Epic:** CH-084
+
+ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Measured in December 2026 with 37 badges on 1,663 results: 109 ms on the first run and 51 ms after that, on a laptop in Node, with the day's standings and the title history rebuilt by each badge that uses them (#231, closed then). Measure again first, and decline in the pull request if it is well under 100 ms. Moving awards to ingest means a badge rule change reaches the site only at the next ingest, since the build has no data. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's "derived stats are computed in the browser" for awards.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before
+- [ ] The site no longer runs the badges engine
+- [ ] ADR written
+
+**Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-140 — Architecture review
+
+**Labels:** `area:ingest`, `area:web`, `area:stats`, `type:chore`
+**Epic:** CH-084
+
+A review of the whole system, not one change at a time, across the usual concerns: package boundaries and where code lives, the data model and how its schema evolves, performance, privacy and security, error handling, testing, accessibility, build, deploy and dependencies, and maintainability. Known items to start from: `apps/web/src/lib/site-data.tsx` sits outside `lib/data`, and the shared data (`SiteData`, the views memoized per results array) is read-only one level deep only, since `core` and `schema` types are mutable. Write the findings, ranked by severity, as a review document in `docs/`; then fix the small ones in the pull request and add plan issues for the rest.
+
+**Done when:**
+- [ ] Review document in `docs/`, every finding ranked by severity
+- [ ] Each finding fixed, planned as an issue, or declined with a reason
+
+**Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
