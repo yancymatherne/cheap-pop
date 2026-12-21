@@ -42,11 +42,12 @@ import { useSiteData } from "@/lib/site-data";
 import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, pendingView } from "../data-view";
 import { HeadToHeadBar } from "../head-to-head-bar";
+import { HeadlineCard } from "../headline-card";
 import { PageHeader } from "../page-header";
 import { PeriodPicker, PeriodStepper } from "../period-picker";
 import { Section } from "../section";
 import { Shell } from "../shell";
-import { StatTile, statTile } from "../stat-tile";
+import { StatTile } from "../stat-tile";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
 
@@ -344,10 +345,7 @@ function RecordCard({
   // The first day's weekday, 1 for Monday, as its grid column.
   const firstColumn = days?.[0] && Temporal.PlainDate.from(days[0].date).dayOfWeek;
   return (
-    <section aria-labelledby="record-heading" className={statTile(true, "gap-3")}>
-      <h2 id="record-heading" className="text-xs">
-        {title}
-      </h2>
+    <HeadlineCard id="record-heading" title={title} className="flex flex-col gap-3">
       <p className="sr-only">
         {one.name}: {said(record)}
       </p>
@@ -393,7 +391,7 @@ function RecordCard({
           </ol>
         </>
       )}
-    </section>
+    </HeadlineCard>
   );
 }
 

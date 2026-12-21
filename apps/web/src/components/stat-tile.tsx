@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { HEADLINE_COLORS } from "./headline-card";
 
 interface StatTileProps {
   label: string;
@@ -12,7 +13,7 @@ interface StatTileProps {
 export const statTile = (strong = false, className?: string) =>
   cn(
     "flex flex-col gap-1 rounded-2xl border p-4 text-left",
-    strong ? "bg-primary text-primary-foreground" : "bg-card",
+    strong ? HEADLINE_COLORS : "bg-card",
     className,
   );
 
