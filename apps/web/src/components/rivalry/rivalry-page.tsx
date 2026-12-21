@@ -20,11 +20,12 @@ import {
   type Period,
   WEEKDAYS,
 } from "@cheap-pop/stats";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { puzzleNumber } from "@/lib/games";
 import { atMostOneDecimal, oneDecimal } from "@/lib/format";
 import { playerStyle } from "@/lib/player-color";
-import { findPlayer, rivalryHref } from "@/lib/players";
+import { findPlayer, playerHref, rivalryHref } from "@/lib/players";
 import {
   periodDays,
   rivalry,
@@ -351,9 +352,10 @@ function RecordCard({
       <p className="sr-only">
         {one.name}: {said(record)}
       </p>
-      <div aria-hidden="true" className="flex items-end justify-between gap-3">
+      {/* The numbers are said above; the names stay, as links to each player's page. */}
+      <div className="flex items-end justify-between gap-3">
         <Side player={one} wins={record.won} />
-        <span className="pb-6 text-sm opacity-80">
+        <span aria-hidden="true" className="pb-6 text-sm opacity-80">
           {record.tied} {record.tied === 1 ? "tie" : "ties"}
         </span>
         <Side player={other} wins={record.lost} end />
@@ -538,19 +540,24 @@ function PlayerSelect({
   );
 }
 
-/** One side of the record: wins, big, over the name. */
+/** One side of the record: wins, big, over the name, which opens the player's page. */
 function Side({ player, wins, end = false }: { player: Player; wins: number; end?: boolean }) {
   return (
     <div className={cn("min-w-0", end && "text-right")}>
-      <p className="font-heading text-5xl font-bold tabular-nums">{wins}</p>
-      <p
-        className="flex items-center gap-1.5 truncate text-sm font-semibold"
+      <p aria-hidden="true" className="font-heading text-5xl font-bold tabular-nums">
+        {wins}
+      </p>
+      <Link
+        href={playerHref(player)}
+        className={cn(
+          "flex items-center gap-1.5 text-sm font-semibold underline-offset-2 hover:underline",
+          end && "flex-row-reverse",
+        )}
         style={playerStyle(player.color)}
       >
-        {end && <span className="truncate">{player.name}</span>}
-        <span className="player size-2.5 shrink-0 rounded-full bg-(--player)" />
-        {!end && <span className="truncate">{player.name}</span>}
-      </p>
+        <span aria-hidden="true" className="player size-2.5 shrink-0 rounded-full bg-(--player)" />
+        <span className="truncate">{player.name}</span>
+      </Link>
     </div>
   );
 }

@@ -198,13 +198,13 @@ export function HomePage() {
                   key={`${pair.player}|${pair.opponent}`}
                   className="relative border-b last:border-0 has-[a.stretched:hover]:bg-muted/50"
                 >
-                  {/* Above the row's link, so each name still opens that player's page. */}
-                  <td className="relative z-10 w-full max-w-0 py-2 font-medium">
+                  {/* The names are not links of their own: the whole row opens the rivalry. */}
+                  <td className="w-full max-w-0 py-2 font-medium">
                     <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
-                      <PlayerName player={players.get(pair.player)} />
+                      <PlayerName player={players.get(pair.player)} link={false} />
                       <span className="hidden font-normal text-muted-foreground sm:inline">vs</span>
                       <span className="font-normal text-muted-foreground">
-                        <PlayerName player={players.get(pair.opponent)} />
+                        <PlayerName player={players.get(pair.opponent)} link={false} />
                       </span>
                     </span>
                   </td>

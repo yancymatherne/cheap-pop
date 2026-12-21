@@ -13,11 +13,11 @@ import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
+import { PlayerName } from "../player-name";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
 import { useSiteData } from "@/lib/site-data";
 import { Notice, pendingView } from "../data-view";
-import { PlayerName } from "../player-name";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
@@ -165,7 +165,7 @@ export function PlayerPage() {
         <Section
           id="rivals-heading"
           title="Head-to-head"
-          about="Won–lost–tied on the same puzzle. Tap a matchup for the whole rivalry."
+          about="Won–lost–tied on the same puzzle. Tap one for the whole rivalry."
         >
           <ul className="divide-y rounded-2xl border bg-card">
             {matchups.map((pair) => {
@@ -176,9 +176,9 @@ export function PlayerPage() {
                   className="relative px-4 py-3 text-sm has-[a.stretched:hover]:bg-muted/50"
                 >
                   <div className="flex items-center gap-3">
-                    {/* Above the row's link, so the name still opens the opponent's page. */}
-                    <span className="relative z-10 min-w-0 flex-1">
-                      <PlayerName player={opponent} />
+                    {/* Not a link of its own: the whole row opens the rivalry. */}
+                    <span className="min-w-0 flex-1">
+                      <PlayerName player={opponent} link={false} />
                     </span>
                     <span className="font-semibold tabular-nums">
                       <Tally pair={pair} />
