@@ -3,7 +3,7 @@
 import { count } from "@cheap-pop/core";
 import Link from "next/link";
 import { playerHref } from "@/lib/players";
-import { Avatar } from "../avatar";
+import { PlayerName } from "../player-name";
 import { useSiteData } from "@/lib/site-data";
 import { pendingView } from "../data-view";
 
@@ -24,8 +24,7 @@ export function PlayerList() {
             href={playerHref(player)}
             className="flex items-center gap-3 py-3 hover:bg-muted/50"
           >
-            <Avatar player={player} size={36} />
-            <span className="flex-1 font-medium">{player.name}</span>
+            <PlayerName player={player} size={36} link={false} className="flex-1 font-medium" />
             <span className="text-muted-foreground tabular-nums">
               {count(results.filter((result) => result.player === player.id).length, "result")}
             </span>
