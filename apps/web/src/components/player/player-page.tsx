@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { gameHref } from "@/lib/games";
 import { findPlayer, playerHref } from "@/lib/players";
 import { MOST_PER_PART, type Matchup } from "@cheap-pop/stats";
-import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
+import { POINTS_MEASURE, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
@@ -74,7 +74,6 @@ export function PlayerPage() {
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
   const week = profileWeek(results, player.id, latest);
-  const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
   const awards = state.data.awards.filter((award) => award.player === player.id);
@@ -152,12 +151,12 @@ export function PlayerPage() {
 
       <Section boxed id="days-heading" title={`Avg points per day · ${RECENT_WEEKS} weeks`}>
         <CalendarHeatmap
-          values={perDay(theirs, points)}
+          values={perDay(theirs, POINTS_MEASURE)}
           end={latest}
           weeks={RECENT_WEEKS}
           color={player.color}
           label={`${player.name}'s average points per day`}
-          describe={points.describe}
+          describe={POINTS_MEASURE.describe}
         />
       </Section>
 

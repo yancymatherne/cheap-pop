@@ -19,7 +19,7 @@ const valueOrDash = orDash(atMostOneDecimal);
 export function GroupActivity({ results, period }: { results: readonly Result[]; period: Period }) {
   const { latest } = useReadySiteData();
   const [measureId, setMeasureId] = useState("results");
-  const measure = MEASURES.find((option) => option.id === measureId) ?? MEASURES[0]!;
+  const measure = MEASURES.find((option) => option.id === measureId) ?? MEASURES[0];
 
   // The weekdays cover the leaderboard's period, as its numbers do.
   const weekdays = perWeekday(inPeriod(results, period, latest), measure);

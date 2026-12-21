@@ -42,7 +42,7 @@ export function profileWeek(
 ): ProfileWeek {
   const theirs = results.filter((result) => result.player === player);
   const week = inPeriod(theirs, "week", latest);
-  const before = inPeriod(theirs, "week", previousPeriod("week", periodKey("week", latest))!);
+  const before = inPeriod(theirs, "week", previousPeriod("week", periodKey("week", latest)));
   const rating = puzzlerRating(week);
   const earlier = puzzlerRating(before);
   const [metrics] = coreMetrics(theirs, latest);

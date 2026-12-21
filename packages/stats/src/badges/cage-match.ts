@@ -14,7 +14,7 @@ export const cageMatch = defineBadge({
     }
     return titleDefenses(facts.results).flatMap(({ date, champion, matches }) => {
       const [only] = matches;
-      if (!only || players.get(date)!.size !== 2 || Math.abs(only.won - only.lost) !== 1) return [];
+      if (!only || players.get(date)?.size !== 2 || Math.abs(only.won - only.lost) !== 1) return [];
       const challengerWon = only.won > only.lost;
       return [
         {

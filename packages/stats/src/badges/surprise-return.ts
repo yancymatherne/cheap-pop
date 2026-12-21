@@ -21,17 +21,18 @@ export interface Return {
 
 /** Every return, oldest first. */
 export function returns(results: readonly Pick<Result, "player" | "date">[]): Return[] {
-  const dates = Map.groupBy(results, (result) => result.player);
-  return [...dates]
-    .flatMap(([player, theirs]) => {
-      const days = [...new Set(theirs.map((result) => result.date))].toSorted();
-      return days.flatMap((date, index) => {
-        if (index === 0) return [];
-        const away = Temporal.PlainDate.from(days[index - 1]!).until(date).days - 1;
-        return away >= DAYS_AWAY_FOR_RETURN ? [{ player, date, away }] : [];
-      });
-    })
-    .toSorted((a, b) => compareText(a.date, b.date));
+  const found: Return[] = [];
+  for (const [player, theirs] of Map.groupBy(results, (result) => result.player)) {
+    let previous: IsoDate | undefined;
+    for (const date of new Set(theirs.map((result) => result.date).toSorted())) {
+      if (previous) {
+        const away = Temporal.PlainDate.from(previous).until(date).days - 1;
+        if (away >= DAYS_AWAY_FOR_RETURN) found.push({ player, date, away });
+      }
+      previous = date;
+    }
+  }
+  return found.toSorted((a, b) => compareText(a.date, b.date));
 }
 
 /** Your first result after 30 or more days without one. */

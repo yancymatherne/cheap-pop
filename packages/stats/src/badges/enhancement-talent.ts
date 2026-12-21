@@ -4,10 +4,13 @@ import { puzzleDays, type PuzzleDay } from "../belt";
 /** Puzzles shared with others that a day needs. */
 export const ENHANCEMENT_TALENT_PUZZLES = 3;
 
-/** The puzzles `player` shared with others on the day, or 0 unless they were last on each. */
-function lastOnAll(day: PuzzleDay, player: PlayerId): number {
+/**
+ * The puzzles `player` shared with others on the day, `mine` being their points on each, or 0
+ * unless they were last on each.
+ */
+function lastOnAll(day: PuzzleDay, player: PlayerId, mine: ReadonlyMap<string, number>): number {
   let shared = 0;
-  for (const [puzzle, points] of day.get(player)!) {
+  for (const [puzzle, points] of mine) {
     let others = 0;
     for (const [other, theirs] of day) {
       const against = other === player ? undefined : theirs.get(puzzle);
@@ -29,8 +32,8 @@ export const enhancementTalent = defineBadge({
   evaluate(facts) {
     const awards: Award[] = [];
     for (const [date, day] of puzzleDays(facts.results)) {
-      for (const player of day.keys()) {
-        const shared = lastOnAll(day, player);
+      for (const [player, mine] of day) {
+        const shared = lastOnAll(day, player, mine);
         if (shared >= ENHANCEMENT_TALENT_PUZZLES) {
           awards.push({ player, earnedOn: date, detail: `last on ${count(shared, "puzzle")}` });
         }

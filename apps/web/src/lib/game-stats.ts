@@ -52,10 +52,17 @@ const inBucket = (bucket: Bucket, value: number | undefined) =>
     ? value === undefined
     : value !== undefined && value >= bucket.from && value <= (bucket.to ?? bucket.from);
 
-/** How many of `results` fall in each bucket, in the buckets' order. */
-export function counts(results: readonly Result[], scale: Scale, bars: readonly Bucket[]) {
+/** Each bucket with how many of `results` fall in it, in the buckets' order. */
+export function counts(
+  results: readonly Result[],
+  scale: Scale,
+  bars: readonly Bucket[],
+): { bucket: Bucket; resultCount: number }[] {
   const values = results.map((result) => scale.of(result));
-  return bars.map((bucket) => values.filter((value) => inBucket(bucket, value)).length);
+  return bars.map((bucket) => ({
+    bucket,
+    resultCount: values.filter((value) => inBucket(bucket, value)).length,
+  }));
 }
 
 /**
@@ -87,11 +94,12 @@ export function hardestDay(results: readonly Result[], scale: Scale): HardestDay
   const sign = scale.better === "higher" ? 1 : -1;
   let hardest: HardestDay | undefined;
   for (const [puzzle, own] of Map.groupBy(results, (result) => result.puzzle)) {
+    const [first, second] = own;
     const average = scaleAverage(own, scale);
-    if (own.length < 2 || average === undefined) continue;
+    if (!first || !second || average === undefined) continue;
     if (hardest === undefined || sign * average < sign * hardest.average) {
       const fails = own.filter((result) => !result.solved).length;
-      hardest = { puzzle, date: own[0]!.date, average, fails };
+      hardest = { puzzle, date: first.date, average, fails };
     }
   }
   return hardest;

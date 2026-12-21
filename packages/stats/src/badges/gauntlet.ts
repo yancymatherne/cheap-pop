@@ -26,16 +26,17 @@ export const gauntlet = defineBadge({
       for (const player of matches.keys()) {
         if (earned.has(player)) continue;
         const beaten = new Set<PlayerId>();
+        let previous: IsoDate | undefined;
         for (let at = start; at < days.length; at++) {
-          const { date } = days[at]!;
-          if (
-            at > start &&
-            Temporal.PlainDate.from(days[at - 1]!.date)
-              .add({ days: 1 })
-              .toString() !== date
-          )
+          const day = days[at];
+          if (!day) break;
+          const { date } = day;
+          // Days in a row only.
+          if (previous && Temporal.PlainDate.from(previous).add({ days: 1 }).toString() !== date) {
             break;
-          const theirs = days[at]!.matches.get(player) ?? [];
+          }
+          previous = date;
+          const theirs = day.matches.get(player) ?? [];
           if (theirs.some((match) => beaten.has(match.opponent) && match.won < match.lost)) break;
           const fresh = theirs.filter(
             (match) => match.won > match.lost && !beaten.has(match.opponent),

@@ -18,12 +18,15 @@ export const awardTitle = (definition: Badge, tier: number | undefined): string 
 /** Every player's awards, newest first. */
 export function shownAwards(facts: Facts): ShownAward[] {
   const definitions = byId(badges);
-  return earnAwards(facts, badges)
-    .map((award) => {
-      const definition = definitions.get(award.badge)!;
-      return Object.assign(award, { definition, title: awardTitle(definition, award.tier) });
-    })
-    .toReversed();
+  const shown: ShownAward[] = [];
+  for (const award of earnAwards(facts, badges)) {
+    // Every award comes from one of `badges`, so each has its definition.
+    const definition = definitions.get(award.badge);
+    if (definition) {
+      shown.push(Object.assign(award, { definition, title: awardTitle(definition, award.tier) }));
+    }
+  }
+  return shown.toReversed();
 }
 
 /** One badge in a player's row: the badge, and its awards, lowest tier first. */

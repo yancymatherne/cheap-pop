@@ -36,11 +36,12 @@ export function puzzleResults(
   const posted = results
     .filter((result) => result.puzzle === puzzle)
     .toSorted((a, b) => b.points - a.points);
-  if (posted.length === 0) return undefined;
+  const [top] = posted;
+  if (!top) return undefined;
   const players = [...new Set(results.map((result) => result.player))];
   return {
     puzzle,
-    date: posted[0]!.date,
+    date: top.date,
     rows: [
       ...posted.map((result) => ({ player: result.player, result })),
       ...players

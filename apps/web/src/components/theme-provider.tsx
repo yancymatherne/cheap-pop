@@ -11,8 +11,14 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
   return <NextThemesProvider {...props} />;
 }
 
+interface Theme {
+  theme: string;
+  name: string;
+  Icon: typeof Monitor;
+}
+
 // In the order the switch steps through them.
-const THEMES = [
+const THEMES: readonly [Theme, ...Theme[]] = [
   { theme: "system", name: "System", Icon: Monitor },
   { theme: "light", name: "Light", Icon: Sun },
   { theme: "dark", name: "Dark", Icon: Moon },
@@ -34,7 +40,8 @@ export function ThemeSwitch({ className }: { className?: string }) {
   );
   const index = THEMES.findIndex((option) => option.theme === theme);
   const current = mounted ? THEMES[index] : undefined;
-  const next = THEMES[(index + 1) % THEMES.length]!;
+  // After the last, or an unknown saved theme, comes the first.
+  const next = THEMES[index + 1] ?? THEMES[0];
   const Icon = current?.Icon ?? SunMoon;
   return (
     <Button

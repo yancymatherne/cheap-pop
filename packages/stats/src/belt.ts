@@ -63,8 +63,9 @@ const dayBefore = (date: IsoDate) => Temporal.PlainDate.from(date).subtract({ da
 
 /** `one` against `other` on one day's puzzles, or nothing when they shared too few. */
 export function match(day: PuzzleDay, one: PlayerId, other: PlayerId) {
-  const mine = day.get(one)!;
-  const theirs = day.get(other)!;
+  const mine = day.get(one);
+  const theirs = day.get(other);
+  if (!mine || !theirs) return undefined;
   const result: Match = { won: 0, lost: 0, margin: 0, shared: 0 };
   for (const [puzzle, points] of mine) {
     const against = theirs.get(puzzle);
@@ -125,7 +126,7 @@ function dayStandings(day: PuzzleDay, matches = dayMatches(day)): Standing[] {
       lost: 0,
       margin: 0,
       opponents: 0,
-      puzzles: day.get(one.player)!.size,
+      puzzles: day.get(one.player)?.size ?? 0,
     };
     standing.opponents += 1;
     standing.won += one.won;
@@ -194,18 +195,21 @@ const walkBelt = perResults((results: readonly Played[]) => {
   const defenses: TitleDefense[] = [];
   let lastPlayed: IsoDate | undefined;
   for (const { date, best } of standingsByDay(results)) {
-    const day = days.get(date)!;
+    const day = days.get(date);
+    if (!day) continue;
     const reign = reigns.at(-1);
     const champion = reign && reign.to === undefined ? reign : undefined;
 
     if (champion) {
       // Days in a row the champ has been without a result, today included if they have none.
       const present = day.has(champion.player);
-      const away = daysBetween(lastPlayed!, date) - (present ? 1 : 0);
+      // Counted from the champ's last result, or from the day they took the belt.
+      const since = lastPlayed ?? champion.from;
+      const away = daysBetween(since, date) - (present ? 1 : 0);
       if (away >= DAYS_AWAY_TO_VACATE) {
         // Vacated on the seventh day away; the champ held it through the day before.
         champion.to = dayBefore(
-          Temporal.PlainDate.from(lastPlayed!).add({ days: DAYS_AWAY_TO_VACATE }).toString(),
+          Temporal.PlainDate.from(since).add({ days: DAYS_AWAY_TO_VACATE }).toString(),
         );
       } else if (!present) continue;
     }
@@ -357,7 +361,8 @@ export function mainEvent(
   if (results.length === 0) return undefined;
   const date = latestDate(results);
   const before = dayBefore(date);
-  const day = puzzleDays(results.filter((result) => result.date === date)).get(date)!;
+  const day = puzzleDays(results.filter((result) => result.date === date)).get(date);
+  if (!day) return undefined;
   // Held through the day before and not vacated on the day: still going, or lost that day.
   const reign = reigns.find(
     (one) =>

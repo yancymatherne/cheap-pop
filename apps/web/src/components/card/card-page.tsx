@@ -27,7 +27,7 @@ export function CardPage() {
   if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
 
   const { results, latest, games } = state.data;
-  const { active, retired } = theCard([...games.keys()], results, latest);
+  const { active, retired } = theCard([...games.values()], results, latest);
 
   return (
     <Shell>
@@ -39,7 +39,7 @@ export function CardPage() {
       {active.length > 0 && (
         <ul className="flex flex-col gap-2">
           {active.map((entry) => (
-            <CardRow key={entry.game} entry={entry} game={games.get(entry.game)!} />
+            <CardRow key={entry.game.id} entry={entry} />
           ))}
         </ul>
       )}
@@ -52,14 +52,14 @@ export function CardPage() {
           </summary>
           <ul className="divide-y border-t">
             {retired.map(({ game, last }) => (
-              <li key={game} className="relative flex items-center gap-3 p-3 hover:bg-muted/50">
+              <li key={game.id} className="relative flex items-center gap-3 p-3 hover:bg-muted/50">
                 <div className="min-w-0 flex-1">
-                  <GameLink game={games.get(game)!} />
+                  <GameLink game={game} />
                   <p className="text-xs text-muted-foreground">
                     Last played {lastPlayedMonth(last)}
                   </p>
                 </div>
-                <PlayLink game={games.get(game)!} className="relative" />
+                <PlayLink game={game} className="relative" />
               </li>
             ))}
           </ul>
@@ -70,7 +70,8 @@ export function CardPage() {
 }
 
 /** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({ entry, game }: { entry: CardGame; game: Game }) {
+function CardRow({ entry }: { entry: CardGame<Game> }) {
+  const { game } = entry;
   const players = useReadySiteData().manifest.players;
   const played = players.filter((player) => entry.played.has(player.id));
   return (

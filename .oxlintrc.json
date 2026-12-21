@@ -23,6 +23,7 @@
         "message": "Use Temporal from @cheap-pop/core: one way to handle dates (ADR-006)."
       }
     ],
+    "typescript/no-non-null-assertion": "error",
     "unicorn/require-module-specifiers": "off",
     "import/first": "error",
     "import/no-unassigned-import": [
@@ -33,6 +34,12 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off"
+      }
+    },
     {
       "files": ["packages/core/**"],
       "rules": {

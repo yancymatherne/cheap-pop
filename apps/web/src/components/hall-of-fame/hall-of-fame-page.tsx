@@ -43,7 +43,8 @@ export function HallOfFamePage() {
       <Section id="records-heading" title="Records">
         <ul className="divide-y rounded-2xl border bg-card">
           {records.map(({ record, holders }) => {
-            const holder = holders.at(-1)!;
+            const holder = holders.at(-1);
+            if (!holder) return null;
             const previous = holders.at(-2);
             return (
               <li key={record.id} className="flex items-center gap-3 px-4 py-3 text-sm">

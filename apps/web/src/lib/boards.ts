@@ -35,7 +35,8 @@ export interface Category {
   average?: true;
 }
 
-export const CATEGORIES: readonly Category[] = [
+/** The categories to choose from, the first the default. */
+export const CATEGORIES: readonly [Category, ...Category[]] = [
   {
     id: "rating",
     name: "Puzzler Rating",
