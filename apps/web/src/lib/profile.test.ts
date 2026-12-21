@@ -1,6 +1,14 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { bestGames, finisher, profileWeek, ratingTrend, rivals } from "./profile";
+import {
+  bestGames,
+  finisher,
+  gameShape,
+  profileWeek,
+  ratingTrend,
+  rivals,
+  SHAPE_GAMES,
+} from "./profile";
 
 const result = (player: string, date: string, points: number, game = "wordle"): Result => ({
   date,
@@ -118,4 +126,40 @@ test("finisher: the game with the largest share of head-to-heads won, at least 1
       "p_dave001",
     ),
   ).toBeUndefined();
+});
+
+/** `n` results of one game for `who`, each worth `points`, on days in a row. */
+const many = (who: string, game: string, n: number, points: number) =>
+  Array.from({ length: n }, (_, index) =>
+    result(who, `2026-11-${String(index + 1).padStart(2, "0")}`, points, game),
+  );
+
+describe("gameShape", () => {
+  test("the group's most-played games for everyone, most first, beside everyone else's average", () => {
+    const played = [
+      ...many("p_dave001", "wordle", 3, 40),
+      result("p_mel0001", "2026-12-01", 80, "wordle"),
+      ...many("p_dave001", "strands", 2, 60),
+      // Played once by Mel alone: no minimum, and nobody else to compare with.
+      result("p_mel0001", "2026-12-01", 100, "mini"),
+    ];
+    expect(gameShape(played, "p_mel0001")).toEqual([
+      { game: "wordle", player: 80, others: 40, results: 1 },
+      { game: "strands", player: undefined, others: 60, results: 0 },
+      { game: "mini", player: 100, others: undefined, results: 1 },
+    ]);
+    // Dave gets the same spokes in the same order.
+    expect(gameShape(played, "p_dave001").map((spoke) => spoke.game)).toEqual([
+      "wordle",
+      "strands",
+      "mini",
+    ]);
+  });
+
+  test("ten spokes at most", () => {
+    const twelve = Array.from({ length: 12 }, (_, index) =>
+      result("p_mel0001", "2026-12-01", 50, `game-${String(index).padStart(2, "0")}`),
+    );
+    expect(gameShape(twelve, "p_mel0001")).toHaveLength(SHAPE_GAMES);
+  });
 });
