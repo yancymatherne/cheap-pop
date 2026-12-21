@@ -151,38 +151,33 @@ export function finisher(results: readonly Result[], player: PlayerId): Finisher
   return best;
 }
 
-/** Spokes of a game shape: the group's most-played games. */
-export const SHAPE_GAMES = 10;
-
-/** One spoke of a player's game shape. */
-export interface ShapeGame {
-  game: GameId;
-  /** The player's average points in the game, 0 to 100: undefined when they have not played it. */
+/** One player's average points in a game, beside everyone else's. */
+export interface GameAverages {
+  /** The player's average points, 0 to 100: undefined when they have not played it. */
   player: number | undefined;
+  /** The player's results in the game, which their average rests on. */
+  results: number;
   /**
-   * Everyone else's average points in the game, over all their results: undefined when nobody
-   * else has played it. Not the whole group's, which a player who posts most of the results
-   * would mostly be.
+   * Everyone else's average points, over all their results: undefined when nobody else has
+   * played it. Not the whole group's, which a player who posts most of the results would
+   * mostly be.
    */
   others: number | undefined;
-  /** The player's results in the game, so a spike resting on a few can be told apart. */
-  results: number;
 }
 
-/**
- * A player's average points in each of the group's ten most-played games, beside everyone
- * else's. The spokes are the same for every player, most-played first (then by game), so any
- * two players' shapes line up. No minimum: a game played once shows that one result (ADR-005).
- */
-export function gameShape(results: readonly Result[], player: PlayerId): ShapeGame[] {
+/** A player's average points in each game anyone has played, beside everyone else's. */
+export function gameAverages(
+  results: readonly Result[],
+  player: PlayerId,
+): Map<GameId, GameAverages> {
   const totals = new Map<
     GameId,
-    { game: GameId; mine: number; mineCount: number; others: number; othersCount: number }
+    { mine: number; mineCount: number; others: number; othersCount: number }
   >();
   for (const result of results) {
     let total = totals.get(result.game);
     if (!total) {
-      total = { game: result.game, mine: 0, mineCount: 0, others: 0, othersCount: 0 };
+      total = { mine: 0, mineCount: 0, others: 0, othersCount: 0 };
       totals.set(result.game, total);
     }
     if (result.player === player) {
@@ -193,16 +188,13 @@ export function gameShape(results: readonly Result[], player: PlayerId): ShapeGa
       total.othersCount++;
     }
   }
-  return [...totals.values()]
-    .toSorted(
-      (a, b) =>
-        b.mineCount + b.othersCount - (a.mineCount + a.othersCount) || a.game.localeCompare(b.game),
-    )
-    .slice(0, SHAPE_GAMES)
-    .map((total) => ({
-      game: total.game,
+  const averages = new Map<GameId, GameAverages>();
+  for (const [game, total] of totals) {
+    averages.set(game, {
       player: total.mineCount > 0 ? total.mine / total.mineCount : undefined,
-      others: total.othersCount > 0 ? total.others / total.othersCount : undefined,
       results: total.mineCount,
-    }));
+      others: total.othersCount > 0 ? total.others / total.othersCount : undefined,
+    });
+  }
+  return averages;
 }

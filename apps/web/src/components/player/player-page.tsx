@@ -11,7 +11,7 @@ import { MEASURES, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
 import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
-import { bestGames, gameShape, profileWeek, ratingTrend, rivals } from "@/lib/profile";
+import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
@@ -27,7 +27,7 @@ import { StatTile } from "../stat-tile";
 import { HeadToHeadBar } from "../head-to-head-bar";
 import { RivalryLink } from "../rivalry/rivalry-link";
 import { BadgeRow } from "./badge-row";
-import { GameShape } from "./game-shape";
+import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
@@ -76,7 +76,6 @@ export function PlayerPage() {
   const week = profileWeek(results, player.id, latest);
   const points = MEASURES.find((measure) => measure.id === "points")!;
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
-  const shape = gameShape(results, player.id);
   const matchups = rivals(results, player.id);
   const awards = state.data.awards.filter((award) => award.player === player.id);
 
@@ -200,16 +199,18 @@ export function PlayerPage() {
         </Section>
       )}
 
-      {shape.length > 0 && (
-        <Section
-          boxed
-          id="shape-heading"
-          title="Avg points by game"
-          about="The group's most-played games, beside everyone else's average."
-        >
-          <GameShape shape={shape} player={player} name={(game) => games.get(game)?.name ?? game} />
-        </Section>
-      )}
+      <Section
+        boxed
+        id="radar-heading"
+        title="Avg points by game"
+        about="The group's most-played games, beside everyone else's average."
+      >
+        <GameRadar
+          results={results}
+          player={player}
+          name={(game) => games.get(game)?.name ?? game}
+        />
+      </Section>
 
       {best.length > 0 && (
         <Section id="best-heading" title="Best games">

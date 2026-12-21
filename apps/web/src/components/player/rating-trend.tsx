@@ -1,12 +1,12 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
-import { formatDay, playerShades, type Player } from "@cheap-pop/core";
+import { formatDay, type Player } from "@cheap-pop/core";
 import type { TrendWeek } from "@/lib/profile";
 import { formatRating } from "@/lib/boards";
 import { orDash } from "@/lib/format";
+import { usePlayerShade } from "@/lib/use-player-shade";
 
 const ratingOrDash = orDash(formatRating);
 
@@ -18,9 +18,7 @@ const TICK_EVERY = 4;
  * dashed, so neither relies on color. A week without results is a gap in the line. A table under it, for screen readers, has every number.
  */
 export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; player: Player }) {
-  // Recharts draws with SVG attributes, so the player's shade is picked here, not in CSS.
-  const dark = useTheme().resolvedTheme === "dark";
-  const color = playerShades(player.color)[dark ? "dark" : "light"];
+  const color = usePlayerShade()(player.color);
   const lines = [
     { key: "player", name: player.name, color, dashed: false },
     { key: "group", name: "Group", color: "var(--muted-foreground)", dashed: true },

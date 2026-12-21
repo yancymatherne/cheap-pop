@@ -7,6 +7,13 @@ export function resultCounts(results: readonly Result[]): Map<GameId, number> {
   return counts;
 }
 
+/** The `limit` games with the most results, most first, then by ID. */
+export const mostPlayed = (results: readonly Result[], limit: number): GameId[] =>
+  [...resultCounts(results)]
+    .toSorted(([a, more], [b, fewer]) => fewer - more || a.localeCompare(b))
+    .slice(0, limit)
+    .map(([game]) => game);
+
 /** A game's page. */
 export const gameHref = (game: GameId) => `/game?id=${encodeURIComponent(game)}`;
 
