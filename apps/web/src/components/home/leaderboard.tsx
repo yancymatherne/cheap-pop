@@ -40,9 +40,9 @@ function BoardCards({ rows, placed, before, category, period }: Board) {
           <Place player={row.player} placed={placed} before={before} period={period} large />
           <PlayerName
             player={players.get(row.player)}
-            size={40}
+            variant="list"
             detail={count(row.played, "result")}
-            className="flex-1 font-semibold"
+            className="flex-1"
           />
           <span className="flex shrink-0 flex-col items-end">
             <span className="font-heading text-lg leading-6 font-bold tabular-nums">

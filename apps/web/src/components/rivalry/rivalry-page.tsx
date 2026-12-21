@@ -543,11 +543,11 @@ function PlayerSelect({
 /** One side of the record: wins, big, over the name, which opens the player's page. */
 function Side({ player, wins, end = false }: { player: Player; wins: number; end?: boolean }) {
   return (
-    <div className={cn("min-w-0", end && "text-right")}>
+    <div className={cn("min-w-0 text-sm font-semibold", end && "text-right")}>
       <p aria-hidden="true" className="font-heading text-5xl font-bold tabular-nums">
         {wins}
       </p>
-      <PlayerName player={player} end={end} className="text-sm font-semibold" />
+      <PlayerName player={player} end={end} />
     </div>
   );
 }
@@ -636,12 +636,10 @@ function Row({
         <span className="block truncate text-sm font-semibold">{title}</span>
         <span className="block text-xs text-muted-foreground">{detail}</span>
       </span>
-      <PlayerName
-        player={winner}
-        end
-        detail={`by ${by}`}
-        className="shrink-0 text-sm font-semibold"
-      />
+      <span className="shrink-0 text-sm font-semibold">
+        <PlayerName player={winner} end />
+        <span className="block text-right text-xs font-normal text-muted-foreground">by {by}</span>
+      </span>
     </li>
   );
 }

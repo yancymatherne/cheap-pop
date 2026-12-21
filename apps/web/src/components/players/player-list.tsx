@@ -24,7 +24,7 @@ export function PlayerList() {
             href={playerHref(player)}
             className="flex items-center gap-3 py-3 hover:bg-muted/50"
           >
-            <PlayerName player={player} size={36} link={false} className="flex-1 font-medium" />
+            <PlayerName player={player} variant="list" link={false} className="flex-1" />
             <span className="text-muted-foreground tabular-nums">
               {count(results.filter((result) => result.player === player.id).length, "result")}
             </span>
