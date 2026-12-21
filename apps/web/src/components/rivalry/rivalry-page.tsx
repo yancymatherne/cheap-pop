@@ -20,12 +20,11 @@ import {
   type Period,
   WEEKDAYS,
 } from "@cheap-pop/stats";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { puzzleNumber } from "@/lib/games";
 import { atMostOneDecimal, oneDecimal } from "@/lib/format";
 import { playerStyle } from "@/lib/player-color";
-import { findPlayer, playerHref, rivalryHref } from "@/lib/players";
+import { findPlayer, rivalryHref } from "@/lib/players";
 import {
   periodDays,
   rivalry,
@@ -43,6 +42,7 @@ import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, pendingView } from "../data-view";
 import { HeadToHeadBar } from "../head-to-head-bar";
 import { HeadlineCard } from "../headline-card";
+import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
 import { PeriodPicker, PeriodStepper } from "../period-picker";
 import { Section } from "../section";
@@ -540,21 +540,11 @@ function PlayerSelect({
 /** One side of the record: wins, big, over the name, which opens the player's page. */
 function Side({ player, wins, end = false }: { player: Player; wins: number; end?: boolean }) {
   return (
-    <div className={cn("min-w-0", end && "text-right")}>
+    <div className={cn("min-w-0 text-sm font-semibold", end && "text-right")}>
       <p aria-hidden="true" className="font-heading text-5xl font-bold tabular-nums">
         {wins}
       </p>
-      <Link
-        href={playerHref(player)}
-        className={cn(
-          "flex items-center gap-1.5 text-sm font-semibold underline-offset-2 hover:underline",
-          end && "flex-row-reverse",
-        )}
-        style={playerStyle(player.color)}
-      >
-        <span aria-hidden="true" className="player size-2.5 shrink-0 rounded-full bg-(--player)" />
-        <span className="truncate">{player.name}</span>
-      </Link>
+      <PlayerName player={player} end={end} />
     </div>
   );
 }
@@ -643,16 +633,9 @@ function Row({
         <span className="block truncate text-sm font-semibold">{title}</span>
         <span className="block text-xs text-muted-foreground">{detail}</span>
       </span>
-      <span className="shrink-0 text-right">
-        <span className="flex items-center justify-end gap-1.5 text-sm font-semibold">
-          <span
-            aria-hidden="true"
-            className="player size-2.5 rounded-full bg-(--player)"
-            style={playerStyle(winner.color)}
-          />
-          {winner.name}
-        </span>
-        <span className="block text-xs text-muted-foreground">by {by}</span>
+      <span className="shrink-0 text-sm font-semibold">
+        <PlayerName player={winner} end />
+        <span className="block text-right text-xs font-normal text-muted-foreground">by {by}</span>
       </span>
     </li>
   );

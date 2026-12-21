@@ -1,11 +1,8 @@
 import { count } from "@cheap-pop/core";
 import type { Period } from "@cheap-pop/stats";
 import { cn } from "cn";
-import Link from "next/link";
 import { CATEGORIES, deltaSince, type BoardRow, type Category } from "@/lib/boards";
-import { playerHref } from "@/lib/players";
 import type { Sort } from "@/lib/sort";
-import { Avatar } from "../avatar";
 import { PlayerName } from "../player-name";
 import { Delta } from "../delta";
 import { SortHeader } from "../sort-header";
@@ -38,44 +35,31 @@ function BoardCards({ rows, placed, before, category, period }: Board) {
   const { players } = useReadySiteData();
   return (
     <ol className="divide-y rounded-2xl border bg-card sm:hidden">
-      {rows.map((row) => {
-        const player = players.get(row.player);
-        return (
-          <li key={row.player} className="flex items-center gap-3 px-3 py-3">
-            <Place player={row.player} placed={placed} before={before} period={period} large />
-            {player ? (
-              <Link
-                href={playerHref(player)}
-                className="flex min-w-0 flex-1 items-center gap-3 underline-offset-2 hover:underline"
-              >
-                <Avatar player={player} size={40} />
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold">{player.name}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {count(row.played, "result")}
-                  </span>
-                </span>
-              </Link>
-            ) : (
-              <span className="flex-1 text-muted-foreground">Unknown</span>
-            )}
-            <span className="flex shrink-0 flex-col items-end">
-              <span className="font-heading text-lg leading-6 font-bold tabular-nums">
-                {category.format(category.of(row))}
-                <span className="sr-only"> {category.column}</span>
-              </span>
-              {/* Kept when empty, so every value sits on its name's line. */}
-              <span className="h-4 text-xs">
-                <Delta
-                  delta={deltaSince(category, row, before?.rows.get(row.player))}
-                  format={category.format}
-                  period={period}
-                />
-              </span>
+      {rows.map((row) => (
+        <li key={row.player} className="flex items-center gap-3 px-3 py-3">
+          <Place player={row.player} placed={placed} before={before} period={period} large />
+          <PlayerName
+            player={players.get(row.player)}
+            variant="list"
+            detail={count(row.played, "result")}
+            className="flex-1"
+          />
+          <span className="flex shrink-0 flex-col items-end">
+            <span className="font-heading text-lg leading-6 font-bold tabular-nums">
+              {category.format(category.of(row))}
+              <span className="sr-only"> {category.column}</span>
             </span>
-          </li>
-        );
-      })}
+            {/* Kept when empty, so every value sits on its name's line. */}
+            <span className="h-4 text-xs">
+              <Delta
+                delta={deltaSince(category, row, before?.rows.get(row.player))}
+                format={category.format}
+                period={period}
+              />
+            </span>
+          </span>
+        </li>
+      ))}
     </ol>
   );
 }
