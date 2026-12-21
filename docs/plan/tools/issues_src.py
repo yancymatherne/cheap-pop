@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -442,6 +442,10 @@ issue("CH-077", "Badges UI", "M6", ["area:web", "type:feature"],
 issue("CH-078", "Rivalry page", "M6", ["area:web", "type:feature"],
       "Any two players: record, last 14 days, who owns which game, best runs, closest races.",
       ["Check: `pnpm dev`, open the Rivalry page for two players and see their record, the last 14 days and who owns which game", "Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"], ["CH-039", "CH-050", "CH-051"], ["ux", "design"])
+issue("CH-141", "Game spider chart on the player page", "M6", ["area:web", "type:feature"],
+      "A spider (radar) chart of a player's games: one spoke per game, out to their average points on it (0 to 100, so every game shares a scale), drawn in their color over the group's average on each game in grey. The shape shows at a glance which games are their strengths. Only games they have enough results in (about 10, so one lucky day does not make a spike), and no chart under three games, since two spokes make no shape. Spokes keep one order, such as the Card's, so two players' charts compare. Each spoke is labelled with the game's name, never by color alone, and the numbers are also given as text (a list or table screen readers can read). Later, the Rivalry page could draw both players on one chart.",
+      ["Check: `pnpm dev`, open a player's page and see a spider chart of their average points per game over the group's", "Games with too few results are left out, and a player with under three such games sees no chart", "Each spoke is labelled and the values can be read as text", "Reads in light and dark"],
+      ["CH-053"], ["ux"])
 issue("CH-079", "Hall of fame page", "M6", ["area:web", "type:feature"],
       "Rarest feat, all-time records, recently broken.", ["Check: `pnpm dev`, open the Hall of fame and see the rarest feat, all-time records with holder and date, and recently broken records", "Matches the Records mockup"], ["CH-046", "CH-051"], ["ux", "design"])
 issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],

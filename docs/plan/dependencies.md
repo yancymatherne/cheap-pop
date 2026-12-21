@@ -339,6 +339,7 @@ flowchart TD
   CH132["CH-132<br/>Compute awards at ingest"]
   CH077["CH-077<br/>Badges UI"]
   CH078["CH-078<br/>Rivalry page"]
+  CH141["CH-141<br/>Game spider chart on the player page"]
   CH079["CH-079<br/>Hall of fame page"]
   CH080["CH-080<br/>Group fails page"]
   CH081["CH-081<br/>Game rise and fall page"]
@@ -373,6 +374,7 @@ flowchart TD
   CH039 --> CH078
   CH050 --> CH078
   CH051 --> CH078
+  CH053 --> CH141
   CH046 --> CH079
   CH051 --> CH079
   CH044 --> CH080
