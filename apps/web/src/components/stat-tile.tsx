@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { HEADLINE_COLORS } from "./headline-card";
 
 interface StatTileProps {
   label: string;
@@ -8,20 +9,11 @@ interface StatTileProps {
   strong?: boolean;
 }
 
-/**
- * A screen's headline card: ink in the light theme, a dark grey in the dark one, as the Today
- * card has always been. Not the theme's `primary`, which turns near-white in the dark theme: a
- * bright slab that glares, and dims player colors, whose dark-theme shades are made for dark
- * backgrounds.
- */
-export const HEADLINE_CARD =
-  "bg-primary text-primary-foreground dark:bg-secondary dark:text-secondary-foreground";
-
 /** A stat tile's box, for a tile that is something else too, such as a button. */
 export const statTile = (strong = false, className?: string) =>
   cn(
     "flex flex-col gap-1 rounded-2xl border p-4 text-left",
-    strong ? HEADLINE_CARD : "bg-card",
+    strong ? HEADLINE_COLORS : "bg-card",
     className,
   );
 

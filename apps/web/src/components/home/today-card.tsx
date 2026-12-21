@@ -10,7 +10,7 @@ import {
 import { isToday } from "@/lib/games";
 import { useReadySiteData } from "@/lib/site-data";
 import { Avatar } from "../avatar";
-import { HEADLINE_CARD } from "../stat-tile";
+import { HeadlineCard } from "../headline-card";
 
 /**
  * The latest puzzle day as a show's lineup: who leads on average points, then the main event,
@@ -54,10 +54,10 @@ export function TodayCard({ results, date }: { results: readonly Result[]; date:
     .map((player) => ({ player, status: byPlayer.has(player.id) ? "no match yet" : absent }));
 
   return (
-    <section aria-labelledby="today-heading" className={cn("rounded-2xl p-4", HEADLINE_CARD)}>
-      <h2 id="today-heading" className="text-xs opacity-70">
-        {today ? "Today" : "Latest day"} · puzzles for {formatDay(date, date)}
-      </h2>
+    <HeadlineCard
+      id="today-heading"
+      title={`${today ? "Today" : "Latest day"} · puzzles for ${formatDay(date, date)}`}
+    >
       {leader && leading && (
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-heading text-2xl font-bold">{leading.name} leads</span>
@@ -89,7 +89,7 @@ export function TodayCard({ results, date }: { results: readonly Result[]; date:
           </ul>
         </>
       )}
-    </section>
+    </HeadlineCard>
   );
 }
 
