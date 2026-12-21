@@ -6,7 +6,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
 import { isToday, latestPuzzle } from "@/lib/games";
-import { COLUMNS, gameScale, leaderboard, sortStandings, type Column } from "@/lib/leaderboard";
+import {
+  COLUMN,
+  COLUMNS,
+  gameScale,
+  leaderboard,
+  sortStandings,
+  type Column,
+} from "@/lib/leaderboard";
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
@@ -66,7 +73,7 @@ export function GamePage() {
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
   const standings = sortStandings(
     leaderboard(results, manifest.players, scale),
-    COLUMNS.find((column) => column.id === sort.column) ?? COLUMNS[2]!,
+    COLUMN[sort.column],
     sort.direction,
     scale,
   );

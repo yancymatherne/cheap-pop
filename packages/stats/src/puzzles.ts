@@ -17,9 +17,9 @@ export const byPlayerDay = <T extends Pick<Result, "date" | "player">>(results: 
 
 /** The one result with the most points on a puzzle at least two played, or nothing on a tie. */
 export function soleBest<T extends Played>(puzzle: readonly T[]): T | undefined {
-  if (puzzle.length < 2) return undefined;
   const [first, second] = puzzle.toSorted((a, b) => b.points - a.points);
-  return first!.points > second!.points ? first : undefined;
+  if (!first || !second) return undefined;
+  return first.points > second.points ? first : undefined;
 }
 
 /**

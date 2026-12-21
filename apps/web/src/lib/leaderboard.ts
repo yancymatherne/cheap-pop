@@ -115,26 +115,30 @@ export interface Column {
   text: (standing: Standing) => string;
 }
 
-export const COLUMNS: readonly Column[] = [
-  {
+/** Each column by its ID. */
+export const COLUMN: Readonly<Record<Column["id"], Column>> = {
+  played: {
     id: "played",
     name: "Played",
     value: (standing) => standing.played,
     text: (standing) => standing.played.toString(),
   },
-  {
+  best: {
     id: "best",
     name: "Best",
     value: (standing, scale) => better(scale, scale.of(standing.best)),
     text: (standing) => standing.best.raw,
   },
-  {
+  average: {
     id: "average",
     name: "Average",
     value: (standing, scale) => better(scale, standing.average),
     text: (standing) => formatAverage(standing.average),
   },
-];
+};
+
+/** The columns in the order shown. */
+export const COLUMNS: readonly Column[] = [COLUMN.played, COLUMN.best, COLUMN.average];
 
 /**
  * Standings sorted on a column, `best` first or `worst` first, each placed on that column:
@@ -149,7 +153,7 @@ export function sortStandings(
 ): Standing[] {
   const places = placesOf(standings.map((standing) => column.value(standing, scale)));
   const placed = standings.map((standing, index) =>
-    Object.assign({}, standing, { place: places[index]! }),
+    Object.assign({}, standing, { place: places[index] ?? index + 1 }),
   );
   const order = direction === "best" ? 1 : -1;
   return placed.toSorted((a, b) => order * (a.place - b.place));

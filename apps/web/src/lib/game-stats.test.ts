@@ -52,7 +52,8 @@ describe("buckets", () => {
 describe("counts", () => {
   test("counts each bar's results, X included", () => {
     const results = [result(1), result(1), result(3), result(undefined)];
-    expect(counts(results, LOWER, buckets(results, LOWER))).toEqual([2, 0, 1, 1]);
+    const tally = counts(results, LOWER, buckets(results, LOWER));
+    expect(tally.map((bar) => bar.resultCount)).toEqual([2, 0, 1, 1]);
   });
 });
 

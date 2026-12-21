@@ -14,7 +14,9 @@ export const tenCount = defineBadge({
     const awards: Award[] = [];
     for (const theirs of byPlayerDay(facts.results)) {
       if (theirs.length < TEN_COUNT_RESULTS) continue;
-      const { player, date } = theirs[0]!;
+      const [first] = theirs;
+      if (!first) continue;
+      const { player, date } = first;
       awards.push({ player, earnedOn: date, detail: `${theirs.length} results in a day` });
     }
     return awards;

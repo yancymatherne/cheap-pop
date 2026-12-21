@@ -67,10 +67,18 @@ export function periodLabel(period: Period, key: string, latest: string): string
  * The key of the period before the one keyed `key`: the day, week or month before.
  * All time has none.
  */
-export const previousPeriod = (period: Period, key: string) => shift(period, key, -1);
+export function previousPeriod(period: Exclude<Period, "all">, key: string): string;
+export function previousPeriod(period: Period, key: string): string | undefined;
+export function previousPeriod(period: Period, key: string): string | undefined {
+  return shift(period, key, -1);
+}
 
 /** The key of the period after the one keyed `key`, as `previousPeriod` goes back. */
-export const nextPeriod = (period: Period, key: string) => shift(period, key, 1);
+export function nextPeriod(period: Exclude<Period, "all">, key: string): string;
+export function nextPeriod(period: Period, key: string): string | undefined;
+export function nextPeriod(period: Period, key: string): string | undefined {
+  return shift(period, key, 1);
+}
 
 function shift(period: Period, key: string, by: 1 | -1): string | undefined {
   if (period === "all") return undefined;

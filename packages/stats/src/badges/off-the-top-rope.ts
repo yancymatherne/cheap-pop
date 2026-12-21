@@ -1,4 +1,4 @@
-import { defineBadge, type Award } from "@cheap-pop/core";
+import { defineBadge, type Award, type Result } from "@cheap-pop/core";
 import { averagePoints } from "../metrics";
 import { latestDate, periodKey, weekEnded } from "../periods";
 import { byPuzzle, gameName } from "../puzzles";
@@ -15,11 +15,21 @@ export const offTheTopRope = defineBadge({
   kind: "once",
   evaluate(facts) {
     const latest = latestDate(facts.results);
-    const shared = [...byPuzzle(facts.results).values()].filter((puzzle) => puzzle.length >= 2);
+    // Each week's puzzles that at least two played.
+    const weeks = new Map<string, Result[][]>();
+    for (const puzzle of byPuzzle(facts.results).values()) {
+      const [first, second] = puzzle;
+      if (!first || !second) continue;
+      const week = periodKey("week", first.date);
+      const puzzles = weeks.get(week);
+      if (puzzles) {
+        puzzles.push(puzzle);
+      } else {
+        weeks.set(week, [puzzle]);
+      }
+    }
     const awards: Award[] = [];
-    for (const [week, puzzles] of Map.groupBy(shared, (puzzle) =>
-      periodKey("week", puzzle[0]!.date),
-    )) {
+    for (const [week, puzzles] of weeks) {
       const sunday = weekEnded(week, latest);
       if (!sunday) continue;
       const [hardest, next] = puzzles.toSorted((a, b) => averagePoints(a) - averagePoints(b));

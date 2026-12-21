@@ -15,7 +15,9 @@ export const cuttingAPromo = defineBadge({
   icon: "🎤",
   kind: "tiered",
   evaluate(facts) {
-    const latest = [latestDate(facts.results), latestDate(facts.chatDays)].toSorted().at(-1)!;
+    const lastResult = latestDate(facts.results);
+    const lastChat = latestDate(facts.chatDays);
+    const latest = lastResult > lastChat ? lastResult : lastChat;
     const weeks = Map.groupBy(facts.chatDays, (day) => periodKey("week", day.date));
     const won = new Map<PlayerId, number>();
     const awards: Award[] = [];

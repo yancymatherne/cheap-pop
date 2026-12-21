@@ -34,7 +34,7 @@ export function ScoreDistribution({
           const player = players.get(id);
           const average = scaleAverage(own, scale);
           const tally = counts(own, scale, bars);
-          const most = Math.max(...tally);
+          const most = tally.reduce((top, bar) => Math.max(top, bar.resultCount), 0);
           return (
             <div key={id} className="player" style={player && playerStyle(player.color)}>
               <h3 className="flex items-baseline gap-2 text-sm font-medium">
@@ -44,16 +44,16 @@ export function ScoreDistribution({
                 </span>
               </h3>
               <dl className="mt-1 grid grid-cols-[auto_1fr] items-center gap-x-2 text-xs tabular-nums">
-                {bars.map((bucket, index) => (
+                {tally.map(({ bucket, resultCount }) => (
                   <Fragment key={bucket.label}>
                     <dt className="text-muted-foreground">{bucket.label}</dt>
                     <dd className="flex items-center gap-1.5">
                       <span
                         aria-hidden="true"
                         className="h-3 rounded-sm bg-(--player)"
-                        style={{ width: `${(tally[index]! / most) * 80}%` }}
+                        style={{ width: `${(resultCount / most) * 80}%` }}
                       />
-                      {tally[index]}
+                      {resultCount}
                     </dd>
                   </Fragment>
                 ))}

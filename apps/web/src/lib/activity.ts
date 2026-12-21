@@ -18,7 +18,17 @@ export interface Measure {
   describe: (value: number) => string;
 }
 
-export const MEASURES: readonly Measure[] = [
+/** Average points per result, also the player page's activity measure. */
+export const POINTS_MEASURE: Measure = {
+  id: "points",
+  name: "Avg points",
+  about: "Average points per result: easy days and hard days.",
+  of: (results) => averagePoints(results),
+  describe: (value) => `${Math.round(value)} average points`,
+};
+
+/** The measures to choose from, the first the default. */
+export const MEASURES: readonly [Measure, ...Measure[]] = [
   {
     id: "results",
     name: "Results",
@@ -26,13 +36,7 @@ export const MEASURES: readonly Measure[] = [
     of: (results, days) => results.length / days,
     describe: (value) => count(value, "result", 1),
   },
-  {
-    id: "points",
-    name: "Avg points",
-    about: "Average points per result: easy days and hard days.",
-    of: (results) => averagePoints(results),
-    describe: (value) => `${Math.round(value)} average points`,
-  },
+  POINTS_MEASURE,
   {
     id: "rating",
     name: "Rating",

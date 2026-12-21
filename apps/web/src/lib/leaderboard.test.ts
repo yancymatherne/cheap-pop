@@ -1,11 +1,12 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
 import {
-  COLUMNS,
+  COLUMN,
   POINTS,
   leaderboard,
   scaleAverage,
   sortStandings,
+  type Column,
   type Scale,
 } from "./leaderboard";
 
@@ -115,7 +116,7 @@ describe("leaderboard", () => {
   });
 });
 
-const column = (id: string) => COLUMNS.find((option) => option.id === id)!;
+const column = (id: Column["id"]) => COLUMN[id];
 
 // Each row as its place and player: "1b".
 const order = (sorted: { player: Player; place: number }[]) =>

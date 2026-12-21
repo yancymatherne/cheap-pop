@@ -15,7 +15,9 @@ export const fiveStarMatch = defineBadge({
     for (const theirs of byPlayerDay(facts.results)) {
       const perfects = theirs.filter((result) => result.perfect).length;
       if (perfects < FIVE_STAR_PERFECTS) continue;
-      const { player, date } = theirs[0]!;
+      const [first] = theirs;
+      if (!first) continue;
+      const { player, date } = first;
       awards.push({ player, earnedOn: date, detail: `${count(perfects, "perfect")} in a day` });
     }
     return awards;

@@ -73,7 +73,7 @@ export function HomePage() {
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
   // A saved category this build no longer has falls back to the first.
-  const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0]!;
+  const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0];
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
   const { results, manifest, latest, players, awards } = state.data;
