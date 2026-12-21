@@ -5,6 +5,7 @@ import {
   type Player,
   type PlayerId,
   type Result,
+  mean,
 } from "@cheap-pop/core";
 import {
   averagePoints,
@@ -18,6 +19,9 @@ import {
   type PuzzlerRating,
 } from "@cheap-pop/stats";
 import { gameScale, leaderboard } from "./leaderboard";
+
+/** A result's points, for `mean`. */
+const points = (result: Result) => result.points;
 
 /** The profile's tiles: the latest week's rating and results, and the streaks. */
 export interface ProfileWeek {
@@ -47,7 +51,7 @@ export function profileWeek(
     change: rating && earlier && rating.rating - earlier.rating,
     played: week.length,
     games: new Set(week.map((result) => result.game)).size,
-    averagePoints: week.length > 0 ? averagePoints(week) : undefined,
+    averagePoints: mean(week, points),
     currentStreak: metrics?.currentStreak ?? 0,
     longestStreak: metrics?.longestStreak ?? 0,
   };
@@ -153,48 +157,40 @@ export function finisher(results: readonly Result[], player: PlayerId): Finisher
 
 /** One player's average points in a game, beside everyone else's. */
 export interface GameAverages {
-  /** The player's average points, 0 to 100: undefined when they have not played it. */
-  player: number | undefined;
+  game: GameId;
+  /**
+   * The player's average points, 0 to 100: undefined when they have not played it, which is
+   * not an average of 0.
+   */
+  playerAverage: number | undefined;
   /** The player's results in the game, which their average rests on. */
-  results: number;
+  playerResultCount: number;
   /**
    * Everyone else's average points, over all their results: undefined when nobody else has
    * played it. Not the whole group's, which a player who posts most of the results would
    * mostly be.
    */
-  others: number | undefined;
+  othersAverage: number | undefined;
 }
 
-/** A player's average points in each game anyone has played, beside everyone else's. */
+/** A player's average points in each of `games`, in that order, beside everyone else's. */
 export function gameAverages(
   results: readonly Result[],
   player: PlayerId,
-): Map<GameId, GameAverages> {
-  const totals = new Map<
-    GameId,
-    { mine: number; mineCount: number; others: number; othersCount: number }
-  >();
+  games: readonly GameId[],
+): GameAverages[] {
+  const split = new Map<GameId, { mine: Result[]; others: Result[] }>(
+    games.map((game) => [game, { mine: [], others: [] }]),
+  );
   for (const result of results) {
-    let total = totals.get(result.game);
-    if (!total) {
-      total = { mine: 0, mineCount: 0, others: 0, othersCount: 0 };
-      totals.set(result.game, total);
-    }
-    if (result.player === player) {
-      total.mine += result.points;
-      total.mineCount++;
-    } else {
-      total.others += result.points;
-      total.othersCount++;
-    }
+    const side = split.get(result.game);
+    if (!side) continue;
+    (result.player === player ? side.mine : side.others).push(result);
   }
-  const averages = new Map<GameId, GameAverages>();
-  for (const [game, total] of totals) {
-    averages.set(game, {
-      player: total.mineCount > 0 ? total.mine / total.mineCount : undefined,
-      results: total.mineCount,
-      others: total.othersCount > 0 ? total.others / total.othersCount : undefined,
-    });
-  }
-  return averages;
+  return Array.from(split, ([game, { mine, others }]) => ({
+    game,
+    playerAverage: mean(mine, points),
+    playerResultCount: mine.length,
+    othersAverage: mean(others, points),
+  }));
 }

@@ -69,7 +69,7 @@ export function PlayerPage() {
     );
   }
 
-  const { results, manifest, latest, players, games } = state.data;
+  const { results, manifest, latest, players, gameName } = state.data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = theirs.map((result) => result.date).toSorted()[0];
@@ -205,11 +205,7 @@ export function PlayerPage() {
         title="Avg points by game"
         about="The group's most-played games, beside everyone else's average."
       >
-        <GameRadar
-          results={results}
-          player={player}
-          name={(game) => games.get(game)?.name ?? game}
-        />
+        <GameRadar results={results} player={player} />
       </Section>
 
       {best.length > 0 && (
@@ -221,7 +217,7 @@ export function PlayerPage() {
                   href={gameHref(game.game)}
                   className="flex items-baseline justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-sm hover:bg-muted"
                 >
-                  <span className="font-medium">{games.get(game.game)?.name ?? game.game}</span>
+                  <span className="font-medium">{gameName(game.game)}</span>
                   <span className="text-muted-foreground tabular-nums">
                     avg {Math.round(game.averagePoints)} points · #{game.place} of {game.of}
                   </span>

@@ -8,6 +8,7 @@
 import {
   Temporal,
   byId,
+  type GameId,
   type IsoDate,
   type Player,
   type PlayerId,
@@ -40,6 +41,8 @@ export interface SiteData {
   readonly results: readonly Result[];
   readonly players: ReadonlyMap<PlayerId, Player>;
   readonly games: ReadonlyMap<string, Game>;
+  /** A game's name, or its ID for a game the manifest does not list. */
+  readonly gameName: (game: GameId) => string;
   /** The newest puzzle date in the data, which "this week" and how dates read go by. */
   readonly latest: IsoDate;
   /** Every player's awards, newest first (ADR-007). */
@@ -70,6 +73,7 @@ async function loadSiteData(): Promise<SiteData> {
   const champion = currentReign(reigns)?.player;
   const main = mainEvent(results, reigns);
   const latest = latestDate(results);
+  const games = byId(manifest.games);
   const contenders = contenderHistory(results);
   const last = contenders.at(-1);
   const contender =
@@ -80,7 +84,8 @@ async function loadSiteData(): Promise<SiteData> {
     manifest,
     results,
     players: byId(manifest.players),
-    games: byId(manifest.games),
+    games,
+    gameName: (game) => games.get(game)?.name ?? game,
     latest,
     awards: shownAwards(facts),
     records: heldRecords(facts),

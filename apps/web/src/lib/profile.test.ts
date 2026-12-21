@@ -127,20 +127,19 @@ const many = (who: string, game: string, n: number, points: number) =>
   );
 
 describe("gameAverages", () => {
-  test("each game's average for the player beside everyone else's, with no minimum", () => {
+  test("each game's average for the player beside everyone else's, in order, with no minimum", () => {
     const played = [
       ...many("p_dave001", "wordle", 3, 40),
       result("p_mel0001", "2026-12-01", 80, "wordle"),
       ...many("p_dave001", "strands", 2, 60),
       result("p_mel0001", "2026-12-01", 100, "mini"),
+      result("p_mel0001", "2026-12-01", 50, "connections"),
     ];
-    expect(gameAverages(played, "p_mel0001")).toEqual(
-      new Map([
-        ["wordle", { player: 80, results: 1, others: 40 }],
-        ["strands", { player: undefined, results: 0, others: 60 }],
-        // Played by Mel alone: nobody else to compare with.
-        ["mini", { player: 100, results: 1, others: undefined }],
-      ]),
-    );
+    expect(gameAverages(played, "p_mel0001", ["strands", "wordle", "mini"])).toEqual([
+      { game: "strands", playerAverage: undefined, playerResultCount: 0, othersAverage: 60 },
+      { game: "wordle", playerAverage: 80, playerResultCount: 1, othersAverage: 40 },
+      // Played by Mel alone: nobody else to compare with.
+      { game: "mini", playerAverage: 100, playerResultCount: 1, othersAverage: undefined },
+    ]);
   });
 });

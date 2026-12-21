@@ -5,19 +5,14 @@ import { count, type Player, type Result } from "@cheap-pop/core";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { mostPlayed } from "@/lib/games";
 import { gameAverages, type GameAverages } from "@/lib/profile";
+import { useReadySiteData } from "@/lib/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
 
 /** Spokes: the group's most-played games. */
 export const RADAR_GAMES = 10;
 
-/** One spoke: a game and its averages. */
-interface Spoke extends GameAverages {
-  game: string;
-  name: string;
-}
-
 /** Where the player's point sits on a spoke: their average, or the center for a game they have not played. */
-const playerPoint = (spoke: Spoke) => spoke.player ?? 0;
+const playerPoint = (spoke: GameAverages) => spoke.playerAverage ?? 0;
 
 const rounded = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));
 
@@ -28,22 +23,10 @@ const rounded = (value: number | undefined) => (value === undefined ? "–" : Ma
  * minimum (ADR-005): the tooltip and the table under it, for screen readers, give the results
  * each average rests on.
  */
-export function GameRadar({
-  results,
-  player,
-  name,
-}: {
-  results: readonly Result[];
-  player: Player;
-  /** A game's name, from its ID. */
-  name: (game: string) => string;
-}) {
+export function GameRadar({ results, player }: { results: readonly Result[]; player: Player }) {
   const color = usePlayerShade()(player.color);
-  const averages = gameAverages(results, player.id);
-  const spokes = mostPlayed(results, RADAR_GAMES).map((game): Spoke => {
-    const { player: mine, results: posted, others } = averages.get(game)!;
-    return { game, name: name(game), player: mine, results: posted, others };
-  });
+  const { gameName } = useReadySiteData();
+  const spokes = gameAverages(results, player.id, mostPlayed(results, RADAR_GAMES));
   if (spokes.length === 0) return null;
 
   return (
@@ -59,14 +42,18 @@ export function GameRadar({
           margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
         >
           <PolarGrid stroke="var(--border)" />
-          <PolarAngleAxis dataKey="name" tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} />
+          <PolarAngleAxis
+            dataKey="game"
+            tickFormatter={gameName}
+            tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+          />
           <PolarRadiusAxis domain={[0, 100]} tickCount={5} tick={false} axisLine={false} />
           <Tooltip
             cursor={{ stroke: "var(--border)" }}
             content={<SpokeTip spokes={spokes} player={player} />}
           />
           <Radar
-            dataKey="others"
+            dataKey="othersAverage"
             stroke="var(--muted-foreground)"
             strokeDasharray="4 4"
             fill="none"
@@ -117,13 +104,13 @@ export function GameRadar({
         <tbody>
           {spokes.map((spoke) => (
             <tr key={spoke.game}>
-              <th scope="row">{spoke.name}</th>
+              <th scope="row">{gameName(spoke.game)}</th>
               <td>
-                {spoke.player === undefined
+                {spoke.playerAverage === undefined
                   ? "–"
-                  : `${rounded(spoke.player)}, ${count(spoke.results, "result")}`}
+                  : `${rounded(spoke.playerAverage)}, ${count(spoke.playerResultCount, "result")}`}
               </td>
-              <td>{rounded(spoke.others)}</td>
+              <td>{rounded(spoke.othersAverage)}</td>
             </tr>
           ))}
         </tbody>
@@ -134,7 +121,7 @@ export function GameRadar({
 
 /**
  * A spoke's tooltip: the game, the player's average and the results behind it, everyone else's.
- * Recharts adds `active` and `label`, the spoke's game name.
+ * Recharts adds `active` and `label`, the spoke's game ID.
  */
 function SpokeTip({
   spokes,
@@ -142,23 +129,24 @@ function SpokeTip({
   active,
   label,
 }: {
-  spokes: readonly Spoke[];
+  spokes: readonly GameAverages[];
   player: Player;
   active?: boolean;
   label?: string | number;
 }) {
-  const spoke = active ? spokes.find((candidate) => candidate.name === label) : undefined;
+  const { gameName } = useReadySiteData();
+  const spoke = active ? spokes.find((candidate) => candidate.game === label) : undefined;
   if (!spoke) return null;
   return (
     <div style={{ ...TOOLTIP_STYLE, borderWidth: 1, padding: "6px 10px" }}>
-      <p className="font-semibold">{spoke.name}</p>
+      <p className="font-semibold">{gameName(spoke.game)}</p>
       <p>
         {player.name}:{" "}
-        {spoke.player === undefined
+        {spoke.playerAverage === undefined
           ? "not played"
-          : `${rounded(spoke.player)} (${count(spoke.results, "result")})`}
+          : `${rounded(spoke.playerAverage)} (${count(spoke.playerResultCount, "result")})`}
       </p>
-      <p className="text-muted-foreground">Everyone else: {rounded(spoke.others)}</p>
+      <p className="text-muted-foreground">Everyone else: {rounded(spoke.othersAverage)}</p>
     </div>
   );
 }
