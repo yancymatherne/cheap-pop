@@ -141,6 +141,14 @@ export interface Game {
   tags: string[];
   /** The version of the rule that turned this game's results into points. */
   pointsVersion: number;
+  /** The first result ever posted for the game, in posting order (ADR-009). */
+  firstPost?: FirstPost;
+}
+
+/** Who posted a game's first result, and that result's puzzle date. Never when it was posted. */
+export interface FirstPost {
+  player: PlayerId;
+  date: IsoDate;
 }
 
 /** Who and what the facts refer to. */

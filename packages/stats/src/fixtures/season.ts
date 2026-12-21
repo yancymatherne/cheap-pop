@@ -77,5 +77,17 @@ export function season(): Facts {
     .filter((result) => result.game === "geosports")
     // Ann talks the most, so a week's chat has a clear leader.
     .map(({ date, player }) => ({ date, player, messages: player === "p_ann" ? 3 : 2, media: 1 }));
-  return { results, chatDays, context: { players: [], games: [] } };
+  // Ann posted the late game first.
+  const late = {
+    id: "late",
+    name: "Late",
+    url: "https://example.com/late",
+    tags: [],
+    pointsVersion: 1,
+    firstPost: {
+      player: "p_ann",
+      date: Temporal.PlainDate.from("2026-09-01").add({ days: 100 }).toString(),
+    },
+  };
+  return { results, chatDays, context: { players: [], games: [late] } };
 }

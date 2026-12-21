@@ -124,6 +124,16 @@ describe("buildData", () => {
     expect(mel).not.toHaveProperty("postedLocalHour");
   });
 
+  test("publishes each game's first post in posting order: its player and puzzle date only", () => {
+    // Mel's old number posted the first GeoSports share, though it is listed fourth.
+    const geosports = build().manifest.games.find((game) => game.id === "geosports");
+    expect(geosports?.firstPost).toEqual({ player: "p_mel002", date: "2026-12-07" });
+    // A game nobody posted has none.
+    expect(
+      build().manifest.games.find((game) => game.id === "connections")?.firstPost,
+    ).toBeUndefined();
+  });
+
   test("lists every player with initials and a color in file order", () => {
     const { manifest } = build();
 

@@ -2,6 +2,7 @@ export type {
   ChatDay,
   Context,
   Facts,
+  FirstPost,
   Game,
   GameId,
   IsoDate,

@@ -37,6 +37,7 @@ import { mainEventer } from "./main-eventer";
 import { monsterHeel } from "./monster-heel";
 import { midCarder } from "./mid-carder";
 import { onFire } from "./on-fire";
+import { ringTheBell } from "./ring-the-bell";
 import { oneFall } from "./one-fall";
 import { runIn } from "./run-in";
 import { squashMatch } from "./squash-match";
@@ -79,6 +80,7 @@ export const badges: readonly Badge[] = [
   offTheTopRope,
   tapOut,
   creamOfTheCrop,
+  ringTheBell,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

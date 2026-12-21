@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { facts, result, scores } from "../fixtures/days";
 import { offTheTopRope } from "./off-the-top-rope";
 import { ohYeah } from "./oh-yeah";
+import { ringTheBell } from "./ring-the-bell";
 import { shootingStarPress } from "./shooting-star-press";
 import { tapOut } from "./tap-out";
 import { tenCount } from "./ten-count";
@@ -83,4 +84,41 @@ test("Tap Out: your first failed puzzle", () => {
     result("2026-01-03", "ann", "b", 0, { solved: false }),
   ];
   expect(said(tapOut.evaluate(facts(results)))).toEqual(["ann on 2026-01-02: failed a"]);
+});
+
+/** A game whose first post was `player`'s, on `date`. */
+const game = (id: string, player: string, date: string) => ({
+  id,
+  name: id,
+  url: `https://example.com/${id}`,
+  tags: [],
+  pointsVersion: 1,
+  firstPost: { player, date },
+});
+
+test("Ring the Bell: the first result ever posted for a game, after the warm-up", () => {
+  const results = [
+    result("2026-01-01", "ann", "a", 50),
+    // Game c arrives in the warm-up.
+    result("2026-01-03", "ben", "c", 50),
+    // Game b arrives on the 10th: Ben posted first, though Ann played it that day too.
+    result("2026-01-10", "ann", "b", 50),
+    result("2026-01-10", "ben", "b", 40),
+  ];
+  const known = (until: string) => ({
+    ...facts(results.filter((one) => one.date <= until)),
+    context: {
+      players: [],
+      games: [
+        game("a", "ann", "2026-01-01"),
+        game("b", "ben", "2026-01-10"),
+        game("c", "ben", "2026-01-03"),
+      ],
+    },
+  });
+  expect(said(ringTheBell.evaluate(known("2026-01-10")))).toEqual([
+    "ben on 2026-01-10: first to post b",
+  ]);
+  // Before that result is in, nothing.
+  expect(ringTheBell.evaluate(known("2026-01-09"))).toEqual([]);
 });

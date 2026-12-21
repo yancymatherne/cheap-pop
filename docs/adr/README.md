@@ -12,6 +12,7 @@ Short records of decisions that shape the project, so the reasoning outlives the
 | [006](006-temporal-for-dates.md) | Temporal for every date, through a polyfill that steps aside where the browser has it | Accepted |
 | [007](007-badges-in-the-browser.md) | Badges computed in the browser, one pass per badge; compute them at ingest once they outgrow it | Accepted |
 | [008](008-title-belt-rules.md) | Title belt: puzzles won against the champ, 3 shared, ties to the champ, vacated after 7 days away | Accepted |
+| [009](009-first-post-per-game.md) | Each game's first post (player and puzzle date) is published; posting times and the rest of the order never are | Accepted |
 
 ## When to write one
 
