@@ -1,6 +1,6 @@
 import { defineBadge } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { awardTitle, shownAwards } from "./awards";
+import { awardTitle, badgeGroups, shownAwards } from "./awards";
 
 const badge = (kind: "once" | "tiered" | "perPeriod") =>
   defineBadge({ id: "streak", name: "Workhorse", icon: "🐴", kind, evaluate: () => [] });
@@ -32,5 +32,41 @@ test("every player's awards, newest first, each titled", () => {
     "Workhorse I 2026-11-07",
     "Main Eventer I 2026-11-01",
     "Cream of the Crop I 2026-11-01",
+  ]);
+});
+
+test("a player's badges as a row: newest badge first, a tiered badge's tiers together and in order", () => {
+  const tiered = defineBadge({
+    id: "belt",
+    name: "Belt",
+    icon: "🏆",
+    kind: "tiered",
+    evaluate: () => [],
+  });
+  const once = defineBadge({
+    id: "bell",
+    name: "Bell",
+    icon: "🔔",
+    kind: "once",
+    evaluate: () => [],
+  });
+  const shown = (definition: typeof once, earnedOn: string, tier?: number) => ({
+    badge: definition.id,
+    player: "p_a",
+    earnedOn,
+    ...(tier && { tier }),
+    definition,
+    title: awardTitle(definition, tier),
+  });
+  // Newest first, as shownAwards gives them.
+  const awards = [
+    shown(tiered, "2026-12-04", 2),
+    shown(once, "2026-11-17"),
+    shown(tiered, "2026-09-11", 1),
+  ];
+
+  expect(badgeGroups(awards).map((group) => group.awards.map((award) => award.title))).toEqual([
+    ["Belt I", "Belt II"],
+    ["Bell"],
   ]);
 });

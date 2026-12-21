@@ -21,6 +21,7 @@ import { useSiteData } from "@/lib/site-data";
 import { Notice, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
+import { LatestBadges } from "./latest-badges";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
@@ -80,24 +81,21 @@ export function HomePage() {
   const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0]!;
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
-  const { manifest, latest } = state.data;
-  const results = inPeriod(state.data.results, period, latest);
+  const { results, manifest, latest, players, awards } = state.data;
+  const inThisPeriod = inPeriod(results, period, latest);
   const key = periodKey(period, latest);
   const label = periodLabel(period, key, latest);
-  const { players } = state.data;
-  const pairs = headToHead(results)
+  const pairs = headToHead(inThisPeriod)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
 
-  const rows = boardRows(results, latest);
+  const rows = boardRows(inThisPeriod, latest);
   const placed = places(rows, category);
   const sorted = sortRows(rows, placed, sort.direction);
   // The day, week or month before, for each player's move; all time has none.
   const previous = previousPeriod(period, key);
   const rowsBefore =
-    previous === undefined
-      ? undefined
-      : boardRows(inPeriod(state.data.results, period, previous), latest);
+    previous === undefined ? undefined : boardRows(inPeriod(results, period, previous), latest);
   const before = rowsBefore && {
     rows: new Map(rowsBefore.map((row) => [row.player, row])),
     placed: places(rowsBefore, category),
@@ -111,7 +109,7 @@ export function HomePage() {
         subtitle={`Updated ${updated(manifest.lastUpdated)}`}
       />
 
-      <TodayCard results={state.data.results} date={latest} />
+      <TodayCard results={results} date={latest} />
 
       <Section
         id="leaderboard-heading"
@@ -186,6 +184,8 @@ export function HomePage() {
         )}
       </Section>
 
+      <LatestBadges awards={awards} players={players} latest={latest} />
+
       <Section
         id="head-to-head-heading"
         title="Head-to-head"
@@ -234,9 +234,9 @@ export function HomePage() {
         )}
       </Section>
 
-      <GroupActivity results={state.data.results} period={period} />
+      <GroupActivity results={results} period={period} />
 
-      <LatestResults results={state.data.results} />
+      <LatestResults results={results} />
 
       <Link
         href="/belt"

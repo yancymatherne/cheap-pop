@@ -25,3 +25,25 @@ export function shownAwards(facts: Facts): ShownAward[] {
     })
     .toReversed();
 }
+
+/** One badge in a player's row: the badge, and its awards, lowest tier first. */
+export interface BadgeGroup {
+  definition: Badge;
+  awards: ShownAward[];
+}
+
+/**
+ * A player's awards as a row of badges: one group per badge, newest first by its newest
+ * award, so a tiered badge's tiers sit together (three trophies for Main Eventer III).
+ *
+ * @param awards - The player's awards, newest first, as `shownAwards` gives them.
+ */
+export function badgeGroups(awards: readonly ShownAward[]): BadgeGroup[] {
+  const groups = new Map<string, BadgeGroup>();
+  for (const award of awards) {
+    const group = groups.get(award.badge);
+    if (group) group.awards.unshift(award);
+    else groups.set(award.badge, { definition: award.definition, awards: [award] });
+  }
+  return [...groups.values()];
+}

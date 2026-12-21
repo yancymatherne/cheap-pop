@@ -24,6 +24,7 @@ import { Shell } from "../shell";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
+import { BadgeRow } from "./badge-row";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
@@ -86,6 +87,7 @@ export function PlayerPage() {
           ` · ${count(gamesPlayed, "game")}`
         }
       />
+      <BadgeRow awards={awards} latest={latest} />
 
       <div className="grid grid-cols-2 gap-3">
         <StatTile
