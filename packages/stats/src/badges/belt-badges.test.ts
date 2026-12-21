@@ -4,7 +4,7 @@ import { mainEventer } from "./main-eventer";
 import { midCarder } from "./mid-carder";
 import { undisputed } from "./undisputed";
 
-test("Main Eventer: tiers at the first, third and fifth reign, on the day each starts", () => {
+test("Main Eventer: tiers at the 1st, 3rd, 6th and 10th reign, on the day each starts", () => {
   // Ann and Ben trade the belt every day for six days: Ann starts reigns 1, 2 and 3.
   const results = dates("2026-01-01", 6).flatMap((date, i) =>
     day(date, "ann", i % 2 === 0 ? 90 : 10).concat(day(date, "ben", i % 2 === 0 ? 10 : 90)),
@@ -21,22 +21,22 @@ test("Main Eventer: tiers at the first, third and fifth reign, on the day each s
   ]);
 });
 
-test("Undisputed: a reign that lasts 28 days, earned on the 28th", () => {
-  const held = dates("2026-01-01", 28).flatMap((date) =>
+test("Undisputed: a reign that lasts 90 days, earned on the 90th", () => {
+  const held = dates("2026-01-01", 90).flatMap((date) =>
     day(date, "ann", 90).concat(day(date, "ben", 10)),
   );
   expect(undisputed.evaluate(facts(held)).map((a) => `${a.player} ${a.earnedOn}`)).toEqual([
-    "ann 2026-01-28",
+    "ann 2026-03-31",
   ]);
-  expect(undisputed.evaluate(facts(held.filter((r) => r.date < "2026-01-28")))).toEqual([]);
+  expect(undisputed.evaluate(facts(held.filter((r) => r.date < "2026-03-31")))).toEqual([]);
 });
 
-test("Mid-Carder: tiers at 7, 30 and 100 days as number one contender", () => {
+test("Mid-Carder: tiers at 3, 30, 100 and 200 days as number one contender", () => {
   // Ann holds the belt and Ben is the contender every full day: 30 full days, then one more.
   const results = dates("2026-01-01", 31).flatMap((date) =>
     day(date, "ann", 90).concat(day(date, "ben", 50), day(date, "cat", 10)),
   );
   expect(
     midCarder.evaluate(facts(results)).map((a) => `${a.player} tier ${a.tier} on ${a.earnedOn}`),
-  ).toEqual(["ben tier 1 on 2026-01-07", "ben tier 2 on 2026-01-30"]);
+  ).toEqual(["ben tier 1 on 2026-01-03", "ben tier 2 on 2026-01-30"]);
 });

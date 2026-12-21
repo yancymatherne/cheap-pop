@@ -1,12 +1,11 @@
 import { defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
-import { standingsByDay } from "../belt";
-import { clearLeader } from "../leader";
-import { periodKey, previousPeriod } from "../periods";
+import { standingsByDay, titleHistory } from "../belt";
+import { TAG_TEAM_DAYS } from "./tag-team";
 
-/** Matches a rival must have won against you in the month. */
-export const HEEL_TURN_WINS = 3;
-
-/** Win a match against the player who beat you in the most matches last month, at least 3. */
+/**
+ * Turn on your partner: take the belt from a tag team partner, someone you finished first and
+ * second with at least 5 times before that day.
+ */
 export const heelTurn = defineBadge({
   id: "heel-turn",
   name: "Heel Turn",
@@ -14,26 +13,25 @@ export const heelTurn = defineBadge({
   kind: "once",
   evaluate(facts) {
     const names = new Map(facts.context.players.map((player) => [player.id, player.name]));
-    // For each month and player, how many matches each opponent won against them.
-    const beatenBy = new Map<string, Map<PlayerId, number>>();
+    const days = standingsByDay(facts.results);
     const awards: Award[] = [];
-    for (const { date, matches } of standingsByDay(facts.results)) {
-      const month = periodKey("month", date);
-      const lastMonth = previousPeriod("month", month);
-      for (const { player: winner, opponent: loser, won, lost } of matches) {
-        if (won <= lost) continue;
-        const key = `${month}|${loser}`;
-        const theirs = beatenBy.get(key) ?? new Map<PlayerId, number>();
-        theirs.set(winner, (theirs.get(winner) ?? 0) + 1);
-        beatenBy.set(key, theirs);
-        const rival = clearLeader(beatenBy.get(`${lastMonth}|${winner}`) ?? [], HEEL_TURN_WINS);
-        if (rival === loser) {
-          awards.push({
-            player: winner,
-            earnedOn: date,
-            detail: `beat ${names.get(loser) ?? loser}`,
-          });
-        }
+    for (const { player: champion, to, lostTo } of titleHistory(facts.results)) {
+      if (!to || !lostTo) continue;
+      const pair = new Set<PlayerId>([champion, lostTo]);
+      let together = 0;
+      for (const { date, best, runnerUp } of days) {
+        if (date > to) break;
+        if (best && runnerUp && pair.has(best) && pair.has(runnerUp)) together++;
+      }
+      if (together < TAG_TEAM_DAYS) continue;
+      // The day after the champion's last day is the day the belt changed hands.
+      const taken = days.find((day) => day.date > to)?.date;
+      if (taken) {
+        awards.push({
+          player: lostTo,
+          earnedOn: taken,
+          detail: `took the belt from ${names.get(champion) ?? champion}`,
+        });
       }
     }
     return awards;

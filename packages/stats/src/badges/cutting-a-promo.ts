@@ -3,7 +3,7 @@ import { clearLeader } from "../leader";
 import { latestDate, periodKey, weekEnded } from "../periods";
 
 /** Weeks with the most messages for each tier, the same steps as Cream of the Crop. */
-export const CUTTING_A_PROMO_TIERS: readonly number[] = [1, 5, 20];
+export const CUTTING_A_PROMO_TIERS: readonly number[] = [1, 5, 20, 50];
 
 /**
  * Most chat messages in a week, Monday to Sunday, at 1, 5 and 20 weeks. A week counts on its

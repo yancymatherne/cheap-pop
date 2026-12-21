@@ -74,48 +74,50 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 
 ### Wrestling-themed candidates
 
-| Badge | Rule |
-|-------|------|
-| Squash Match | The day's best without losing a single shared puzzle, against at least 2 opponents |
-| Last One Standing | The day's best on a day every player so far posted a result, at least 5 |
-| Kick Out | Solve on the last possible try (Connections with 3 mistakes, The Loop on the 5th) |
-| Botch | Botch a puzzle others didn't, at least 2 of them |
-| Jobber | Lose more puzzles than you win, 7 days in a row that you played (affectionate) |
-| Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good |
-| Catering | 7 days in a row without a result, after you started playing: around for the food |
-| Heel Turn | Win a match against the player who beat you in the most matches last month, at least 3 |
-| Iron Man | A result in every game anyone posted in the last 30 days, all on one day, at least 5 games |
-| Ladder Match | Last in a day's puzzles won minus lost, then the day's best the next day |
-| Run-In | The best score on a puzzle with your first result in a game others have already played, after the warm-up (the data's first 7 days) |
-| Falls Count Anywhere | The best score on a puzzle the day a new game first appears in the chat, after the warm-up |
-| Main Eventer | Hold the belt: tiers at 1, 3 and 5 reigns |
-| Undisputed | Hold the belt 4 straight weeks |
-| Mid-Carder | Days as number one contender: tiers at 7, 30 and 100 |
-| Surprise Return | Your first result after 30 or more days without one |
-| Comeback Tour | After a Surprise Return, at least 3 results a day on 5 of your first 7 days back |
-| Cutting a Promo | Most chat messages in a week, Monday to Sunday: tiers at 1, 5 and 20 weeks |
-| Cream of the Crop | First on a week's leaderboard: tiers at 1, 5 and 20 weeks |
-| Oh Yeah! | Perfect in every game you played on a day, at least 3 |
-| Ten Count | 10 results in one day |
-| Street Fight | Beat every opponent head to head on a day, at least 3 opponents |
-| Triple Threat | The best score in 5 different games on one day |
-| Tag Team | Two players finish first and second on the same day 5 times; both earn it |
-| Handicap Match | The day's best while playing fewer puzzles than everyone you beat |
-| Off the Top Rope | Perfect on the week's hardest puzzle (lowest average points) |
-| Shooting Star Press | The only perfect on a puzzle at least 3 players did |
-| Tap Out | Your first failed puzzle |
-| One Fall | Take the belt by a single puzzle |
-| Ring the Bell | The first result ever posted for a game, after the warm-up: needs each game's first poster published (posting order, never times) |
-| Cage Match | A title match won by one puzzle, on a day only the champion and the challenger played |
-| Champion Advantage | Keep the belt in a title match tied on puzzles won, at any score: a tie goes to the champion |
-| Grudge Match | Beat someone the day after they beat you |
-| Monster Heel | The day's best 7 days in a row |
-| Fan Favorite | Win matches against 3 different players in a month |
-| Finisher | Profile label: your best game by win rate, the largest share of head-to-heads won, at least 10 |
+| Badge | Rule | Good or bad |
+|-------|------|-------------|
+| Workhorse | Works every night: a result on days in a row, tiers at 7, 30, 100 and 200 days | good |
+| Main Eventer | Hold the belt: tiers at 1, 3, 6 and 10 reigns | good |
+| Undisputed | Hold the belt 3 straight months (90 days) | good |
+| Mid-Carder | Days as number one contender: tiers at 3, 30, 100 and 200 | good |
+| Cream of the Crop | First on a week's leaderboard (the Puzzler Rating, no minimum): tiers at 1, 5, 20 and 50 weeks | good |
+| Cutting a Promo | Most chat messages in a week, Monday to Sunday: tiers at 1, 5, 20 and 50 weeks | good |
+| Squash Match | The day's best without losing a single shared puzzle, against at least 2 opponents | good |
+| Last One Standing | The day's best on a day every player so far posted a result, at least 5 | good |
+| Monster Heel | The day's best 30 days in a row | good |
+| Gauntlet | On days in a row, win a match against someone not yet beaten in the run each day, without losing a match to anyone already beaten, until 4 different players are beaten | good |
+| Small Package | The roll-up upset: win a match against the day's best | good |
+| Handicap Match | The day's best while playing fewer puzzles than everyone you beat | good |
+| Ladder Match | Last in a day's puzzles won minus lost, then the day's best the next day | good |
+| Tag Team | Two players finish first and second on the same day 5 times; both earn it | good |
+| Heel Turn | Take the belt from your tag team partner: someone you finished first and second with at least 5 times before | good |
+| Grudge Match | Win a match against the player who beat you in the most matches last month, at least 3 | good |
+| Open Challenge | All comers: win matches against 3 different players in a month | good |
+| One Fall | Take the belt by a single puzzle | good |
+| Cage Match | A title match won by one puzzle, on a day only the champion and the challenger played | good |
+| Champion Advantage | Keep the belt in a title match tied on puzzles won, at any score: a tie goes to the champion | good |
+| Five-Star Match | 5 perfect results in one day | good |
+| Shooting Star Press | The only perfect on a puzzle at least 3 players did | good |
+| Off the Top Rope | Perfect on the week's hardest puzzle (lowest average points) | good |
+| Kick Out | Solve on the last possible try (Connections with 3 mistakes, The Loop on the 5th) | good |
+| Iron Man | A result in every game anyone posted in the last 30 days, all on one day, at least 5 games | good |
+| Ten Count | 10 results in one day | good |
+| Run-In | The best score on a puzzle with your first result in a game others have already played, after the warm-up (the data's first 7 days) | good |
+| Falls Count Anywhere | The best score on a puzzle the day a new game first appears in the chat, after the warm-up | good |
+| Ring the Bell | The first result ever posted for a game, after the warm-up (each game's first post, ADR-009) | good |
+| Surprise Return | Your first result after 30 or more days without one | good |
+| Comeback Tour | After a Surprise Return, at least 3 results a day on 5 of your first 7 days back | good |
+| Botch | Botch a puzzle others didn't, at least 2 of them | bad |
+| Tap Out | Your first failed puzzle | bad |
+| Jobber | Lose more puzzles than you win, 7 days in a row that you played (affectionate) | bad |
+| Enhancement Talent | Finish last on every puzzle you shared with others in a day (at least 3): you made everyone look good | bad |
+| Count-Out | A streak of 10 days or more ends: you didn't make it back to the ring | bad |
+| Catering | 7 days in a row without a result, after you started playing: around for the food | bad |
+| Finisher | Profile label: your best game by win rate, the largest share of head-to-heads won, at least 10 | label |
 
 ### Other candidates from the mockups
 
-On fire (streak), Streak at risk notices. (First to post, 3am solver and Always last use post times, which are never published: local script only, CH-091.)
+Workhorse (streak), Streak at risk notices. (First to post, 3am solver and Always last use post times, which are never published: local script only, CH-091.)
 
 Avoid WWE-trademarked event names and wrestler catchphrases; generic wrestling terms are fine.
 

@@ -2,7 +2,7 @@ import { count, defineBadge, type PlayerId } from "@cheap-pop/core";
 import { contenderHistory } from "../contender";
 
 /** Days as number one contender for each tier. */
-export const MID_CARDER_TIERS: readonly number[] = [7, 30, 100];
+export const MID_CARDER_TIERS: readonly number[] = [3, 30, 100, 200];
 
 /** One step below the main event: days as number one contender, earned the day each tier is reached. */
 export const midCarder = defineBadge({

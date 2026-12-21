@@ -2,7 +2,7 @@ import type { Award } from "@cheap-pop/core";
 import { expect, test } from "vitest";
 import { facts, result, scores } from "../fixtures/days";
 import { offTheTopRope } from "./off-the-top-rope";
-import { ohYeah } from "./oh-yeah";
+import { fiveStarMatch } from "./five-star-match";
 import { ringTheBell } from "./ring-the-bell";
 import { shootingStarPress } from "./shooting-star-press";
 import { tapOut } from "./tap-out";
@@ -13,16 +13,16 @@ const said = (awards: Award[]) => awards.map((a) => `${a.player} on ${a.earnedOn
 
 const perfect = { perfect: true };
 
-test("Oh Yeah!: perfect in every game played on a day, at least 3", () => {
+test("Five-Star Match: 5 perfect results in one day", () => {
   const results = [
-    ...["a", "b", "c"].map((game) => result("2026-01-01", "ann", game, 100, perfect)),
-    // One of four is not perfect.
-    ...["a", "b", "c"].map((game) => result("2026-01-02", "ann", game, 100, perfect)),
-    result("2026-01-02", "ann", "d", 60),
-    // Only two games.
-    ...["a", "b"].map((game) => result("2026-01-03", "ben", game, 100, perfect)),
+    ...["a", "b", "c", "d", "e"].map((game) => result("2026-01-01", "ann", game, 100, perfect)),
+    result("2026-01-01", "ann", "f", 60),
+    // Four perfects only.
+    ...["a", "b", "c", "d"].map((game) => result("2026-01-02", "ben", game, 100, perfect)),
   ];
-  expect(said(ohYeah.evaluate(facts(results)))).toEqual(["ann on 2026-01-01: perfect in 3 games"]);
+  expect(said(fiveStarMatch.evaluate(facts(results)))).toEqual([
+    "ann on 2026-01-01: 5 perfects in a day",
+  ]);
 });
 
 test("Ten Count: 10 results in one day", () => {

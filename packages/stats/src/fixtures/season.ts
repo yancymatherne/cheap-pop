@@ -20,7 +20,7 @@ function skips(p: number, n: number): boolean {
 /**
  * A made-up season of 120 days. Players skip days and games in patterns, points vary, and
  * a result of 70 or more counts as perfect, so streaks, runs, tiers and weekly ratings all
- * come up, each record changes hands at least once, one reign lasts weeks, and one player
+ * come up, each record changes hands at least once, one reign lasts three months, and one player
  * returns after a long time away, and a new game arrives late.
  */
 export function season(): Facts {
@@ -32,13 +32,18 @@ export function season(): Facts {
       // On day 90 Cat plays every game and five more: ten results, the most anyone has in a day.
       const binge = p === 2 && n === 90;
       for (const [g, game] of (binge ? [...GAMES, ...BONUS] : GAMES).entries()) {
-        // Ben is unbeatable from day 60 to 94 and plays every game, so he holds the belt for
-        // weeks and is the day's best day after day.
-        const hot = p === 1 && n >= 60 && n < 95;
-        if (!binge && !hot && (n + p + g) % 3 === 0 && g > 0) continue;
+        // Ben is unbeatable from day 20 to 111 and plays every game, so he holds the belt for
+        // three months and is the day's best day after day.
+        const hot = p === 1 && n >= 20 && n < 112;
+        // On day 115 Cat plays three games only and wins them all, against Ann and Dan on four:
+        // the day's best on fewer puzzles.
+        const handicap = p === 2 && n === 115;
+        if (handicap) {
+          if (!["geosports", "maptap", "wordle"].includes(game)) continue;
+        } else if (!binge && !hot && (n + p + g) % 3 === 0 && g > 0) continue;
         // Dan comes back cold and loses every puzzle for ten days.
         const cold = p === 3 && n >= 60 && n < 70;
-        const points = hot ? 100 : cold ? 0 : (n * 37 + p * 53 + g * 11) % 101;
+        const points = hot || handicap ? 100 : cold ? 0 : (n * 37 + p * 53 + g * 11) % 101;
         results.push({
           date,
           game,
@@ -66,6 +71,54 @@ export function season(): Facts {
       date,
       game: "late",
       puzzle: date,
+      player,
+      raw: `${points}`,
+      points,
+      solved: true,
+      perfect: false,
+    });
+  }
+  // On day 120 Ann is the day's best, beating Cat and Dan on games d to f, but Ben rolls
+  // her up 2–1 on games a to c.
+  const last = Temporal.PlainDate.from("2026-09-01").add({ days: 120 }).toString();
+  for (const [player, game, points] of [
+    ["p_ann", "a", 90],
+    ["p_ann", "b", 90],
+    ["p_ann", "c", 10],
+    ["p_ben", "a", 91],
+    ["p_ben", "b", 10],
+    ["p_ben", "c", 11],
+    ...["d", "e", "f"].flatMap((other): [string, string, number][] => [
+      ["p_ann", other, 90],
+      ["p_cat", other, 10],
+      ["p_dan", other, 10],
+    ]),
+  ] satisfies [string, string, number][]) {
+    results.push({
+      date: last,
+      game,
+      puzzle: last,
+      player,
+      raw: `${points}`,
+      points,
+      solved: true,
+      perfect: false,
+    });
+  }
+  // The day after, only Ann and Ben play, and Ben wins their title match 2–1.
+  const cage = Temporal.PlainDate.from("2026-09-01").add({ days: 121 }).toString();
+  for (const [player, game, points] of [
+    ["p_ann", "a", 90],
+    ["p_ann", "b", 10],
+    ["p_ann", "c", 10],
+    ["p_ben", "a", 10],
+    ["p_ben", "b", 90],
+    ["p_ben", "c", 90],
+  ] satisfies [string, string, number][]) {
+    results.push({
+      date: cage,
+      game,
+      puzzle: cage,
       player,
       raw: `${points}`,
       points,
