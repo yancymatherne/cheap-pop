@@ -9,6 +9,7 @@ export { BEST_RATING, MOST_PER_PART, puzzlerRating, RATING_VERSION } from "./rat
 export type { PuzzlerRating, RatingComponents, RatingInputs } from "./rating";
 export {
   WEEKDAYS,
+  earliestDate,
   inPeriod,
   latestDate,
   periodKey,

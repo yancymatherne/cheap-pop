@@ -29,6 +29,10 @@ export const WEEKDAYS: readonly { letter: string; name: string }[] = Array.from(
 export const latestDate = (results: readonly { date: string }[]): string =>
   results.reduce((max, result) => (result.date > max ? result.date : max), "");
 
+/** The earliest puzzle date in the results: where the data starts. An empty string for no results. */
+export const earliestDate = (results: readonly { date: string }[]): string =>
+  results.reduce((min, result) => (min === "" || result.date < min ? result.date : min), "");
+
 /** The key of the period a puzzle date falls in: the day itself, a week's Monday, a month's first day. */
 export function periodKey(period: Period, date: string): string {
   if (period === "all") return "all";
