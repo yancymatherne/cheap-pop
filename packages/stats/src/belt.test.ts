@@ -17,7 +17,7 @@ const day = (date: string, player: string, ...points: number[]): Result[] =>
     perfect: false,
   }));
 
-const reigns = (history: Reign[]) =>
+const reigns = (history: readonly Reign[]) =>
   history.map(
     (r) => `${r.player} ${r.from}..${r.to ?? "now"}` + (r.lostTo ? ` lost to ${r.lostTo}` : ""),
   );
