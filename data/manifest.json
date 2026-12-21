@@ -59,7 +59,11 @@
         "groups",
         "mistakes"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-09-11"
+      }
     },
     {
       "id": "digit-party",
@@ -69,7 +73,11 @@
         "numbers",
         "logic"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-09-11"
+      }
     },
     {
       "id": "geohistory",
@@ -79,7 +87,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_wt5wd9",
+        "date": "2026-09-10"
+      }
     },
     {
       "id": "geoscreen",
@@ -89,7 +101,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-10-08"
+      }
     },
     {
       "id": "geosports",
@@ -99,7 +115,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-09-11"
+      }
     },
     {
       "id": "krillion",
@@ -110,7 +130,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-11-17"
+      }
     },
     {
       "id": "maptap",
@@ -121,7 +145,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-09-10"
+      }
     },
     {
       "id": "revealed",
@@ -131,7 +159,11 @@
         "picture",
         "clues"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_wt5wd9",
+        "date": "2026-09-10"
+      }
     },
     {
       "id": "the-loop",
@@ -141,7 +173,11 @@
         "trivia",
         "attempts"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_wt5wd9",
+        "date": "2026-09-11"
+      }
     },
     {
       "id": "tightrope",
@@ -152,7 +188,11 @@
         "score",
         "rounds"
       ],
-      "pointsVersion": 3
+      "pointsVersion": 3,
+      "firstPost": {
+        "player": "p_wt5wd9",
+        "date": "2026-09-10"
+      }
     }
   ],
   "gameResultYears": [
