@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { dates, day, facts, scores } from "../fixtures/days";
 import { cageMatch } from "./cage-match";
 import { championAdvantage } from "./champion-advantage";
+import { heelTurn } from "./heel-turn";
 import { monsterHeel } from "./monster-heel";
 import { oneFall } from "./one-fall";
 
@@ -60,11 +61,31 @@ test("Champion Advantage: the champion keeps the belt on a tie in puzzles won", 
   ]);
 });
 
-test("Monster Heel: the day's best 7 days in a row; a day off ends the run", () => {
-  const unbroken = run(dates("2026-01-01", 7));
+test("Monster Heel: the day's best 30 days in a row; a day off ends the run", () => {
+  const unbroken = run(dates("2026-01-01", 30));
   expect(said(monsterHeel.evaluate(facts(unbroken)))).toEqual([
-    "ann on 2026-01-07: 7 days in a row",
+    "ann on 2026-01-30: 30 days in a row",
   ]);
-  const broken = run(dates("2026-01-01", 8).filter((_, i) => i !== 3));
+  const broken = run(dates("2026-01-01", 31).filter((_, i) => i !== 3));
   expect(monsterHeel.evaluate(facts(broken))).toEqual([]);
+});
+
+test("Heel Turn: take the belt from a tag team partner, 5 days first and second together before", () => {
+  // Ann holds the belt with Ben second for 5 days, then Ben takes it.
+  const together = dates("2026-01-01", 5).flatMap((date) =>
+    day(date, "ann", 90).concat(day(date, "ben", 50), day(date, "cat", 10)),
+  );
+  const betrayal = day("2026-01-06", "ben", 90).concat(day("2026-01-06", "ann", 50));
+  const names = [{ id: "ann", name: "Ann", slugs: ["ann"], initials: "A", color: "#336699" }];
+  const known = (results: typeof together) => ({
+    ...facts(results),
+    context: { players: names, games: [] },
+  });
+  expect(said(heelTurn.evaluate(known([...together, ...betrayal])))).toEqual([
+    "ben on 2026-01-06: took the belt from Ann",
+  ]);
+  // Four days together is not a team yet.
+  const early = together.filter((r) => r.date !== "2026-01-05");
+  const soon = day("2026-01-05", "ben", 90).concat(day("2026-01-05", "ann", 50));
+  expect(heelTurn.evaluate(known([...early, ...soon]))).toEqual([]);
 });

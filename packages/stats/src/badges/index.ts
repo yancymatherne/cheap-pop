@@ -7,13 +7,12 @@
  */
 import type { Badge } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
-import { fanFavorite } from "./fan-favorite";
+import { openChallenge } from "./open-challenge";
 import { grudgeMatch } from "./grudge-match";
 import { handicapMatch } from "./handicap-match";
-import { streetFight } from "./street-fight";
 import { tagTeam } from "./tag-team";
-import { tripleThreat } from "./triple-threat";
-import { ohYeah } from "./oh-yeah";
+import { gauntlet } from "./gauntlet";
+import { fiveStarMatch } from "./five-star-match";
 import { tenCount } from "./ten-count";
 import { shootingStarPress } from "./shooting-star-press";
 import { offTheTopRope } from "./off-the-top-rope";
@@ -28,6 +27,8 @@ import { cuttingAPromo } from "./cutting-a-promo";
 import { enhancementTalent } from "./enhancement-talent";
 import { fallsCountAnywhere } from "./falls-count-anywhere";
 import { heelTurn } from "./heel-turn";
+import { countOut } from "./count-out";
+import { smallPackage } from "./small-package";
 import { ironMan } from "./iron-man";
 import { jobber } from "./jobber";
 import { kickOut } from "./kick-out";
@@ -36,7 +37,7 @@ import { lastOneStanding } from "./last-one-standing";
 import { mainEventer } from "./main-eventer";
 import { monsterHeel } from "./monster-heel";
 import { midCarder } from "./mid-carder";
-import { onFire } from "./on-fire";
+import { workhorse } from "./workhorse";
 import { ringTheBell } from "./ring-the-bell";
 import { oneFall } from "./one-fall";
 import { runIn } from "./run-in";
@@ -45,7 +46,7 @@ import { surpriseReturn } from "./surprise-return";
 import { undisputed } from "./undisputed";
 
 export const badges: readonly Badge[] = [
-  onFire,
+  workhorse,
   mainEventer,
   undisputed,
   midCarder,
@@ -68,20 +69,21 @@ export const badges: readonly Badge[] = [
   cageMatch,
   championAdvantage,
   monsterHeel,
-  streetFight,
   tagTeam,
   handicapMatch,
   grudgeMatch,
-  fanFavorite,
-  tripleThreat,
-  ohYeah,
+  openChallenge,
+  gauntlet,
+  fiveStarMatch,
   tenCount,
   shootingStarPress,
   offTheTopRope,
   tapOut,
   creamOfTheCrop,
   ringTheBell,
+  countOut,
+  smallPackage,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 
-export { ON_FIRE_TIERS } from "./on-fire";
+export { WORKHORSE_TIERS } from "./workhorse";

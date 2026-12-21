@@ -2,9 +2,9 @@ import { count, defineBadge, type PlayerId } from "@cheap-pop/core";
 import { titleHistory } from "../belt";
 
 /** Reigns as champion for each tier. */
-export const MAIN_EVENTER_TIERS: readonly number[] = [1, 3, 5];
+export const MAIN_EVENTER_TIERS: readonly number[] = [1, 5, 20, 50];
 
-/** A belt badge: champion once, three times and five times, earned the day each reign starts. */
+/** A belt badge: champion 1, 5, 20 and 50 times, earned the day each reign starts. */
 export const mainEventer = defineBadge({
   id: "main-eventer",
   name: "Main Eventer",

@@ -3,9 +3,9 @@ import { titleHistory } from "../belt";
 import { latestDate } from "../periods";
 
 /** Days a reign must last. */
-export const UNDISPUTED_DAYS = 28;
+export const UNDISPUTED_DAYS = 90;
 
-/** A belt badge: hold the belt 4 straight weeks, earned the day the reign reaches 28 days. */
+/** A belt badge: hold the belt 3 straight months, earned the day the reign reaches 90 days. */
 export const undisputed = defineBadge({
   id: "undisputed",
   name: "Undisputed",

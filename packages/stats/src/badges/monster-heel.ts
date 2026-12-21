@@ -2,9 +2,9 @@ import { Temporal, defineBadge, type Award, type IsoDate, type PlayerId } from "
 import { standingsByDay } from "../belt";
 
 /** Days in a row as the day's best. */
-export const MONSTER_HEEL_DAYS = 7;
+export const MONSTER_HEEL_DAYS = 30;
 
-/** The day's best 7 days in a row. */
+/** The day's best 30 days in a row. */
 export const monsterHeel = defineBadge({
   id: "monster-heel",
   name: "Monster Heel",

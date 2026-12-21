@@ -5,7 +5,7 @@ import { roman } from "./format";
 /** An award with the badge it is for, ready to show. */
 export interface ShownAward extends EarnedAward {
   definition: Badge;
-  /** The badge's name, with its tier for a tiered one: "On Fire II". */
+  /** The badge's name, with its tier for a tiered one: "Workhorse II". */
   title: string;
 }
 

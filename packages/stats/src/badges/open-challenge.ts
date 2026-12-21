@@ -3,12 +3,12 @@ import { standingsByDay } from "../belt";
 import { periodKey } from "../periods";
 
 /** Different players to beat in a month. */
-export const FAN_FAVORITE_PLAYERS = 3;
+export const OPEN_CHALLENGE_PLAYERS = 3;
 
-/** Win matches against 3 different players in a month, earned on the day of the third. */
-export const fanFavorite = defineBadge({
-  id: "fan-favorite",
-  name: "Fan Favorite",
+/** All comers: win matches against 3 different players in a month, earned on the day of the third. */
+export const openChallenge = defineBadge({
+  id: "open-challenge",
+  name: "Open Challenge",
   icon: "📣",
   kind: "once",
   evaluate(facts) {
@@ -22,7 +22,7 @@ export const fanFavorite = defineBadge({
         if (theirs.has(opponent)) continue;
         theirs.add(opponent);
         beaten.set(key, theirs);
-        if (theirs.size === FAN_FAVORITE_PLAYERS) {
+        if (theirs.size === OPEN_CHALLENGE_PLAYERS) {
           awards.push({ player, earnedOn: date, detail: `beat ${theirs.size} players in a month` });
         }
       }

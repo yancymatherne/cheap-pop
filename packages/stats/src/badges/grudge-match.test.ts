@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import { day, facts } from "../fixtures/days";
-import { heelTurn } from "./heel-turn";
+import { grudgeMatch } from "./grudge-match";
 
-test("Heel Turn: a match won against whoever beat you in the most matches last month, at least 3", () => {
+test("Grudge Match: a match won against whoever beat you in the most matches last month, at least 3", () => {
   const results = [
     // In January Ben beats Ann three times and Cat twice; Ann beats Dan once.
     ...["2026-01-05", "2026-01-06", "2026-01-07"].flatMap((date) =>
@@ -20,7 +20,7 @@ test("Heel Turn: a match won against whoever beat you in the most matches last m
   ];
   const ben = { id: "ben", name: "Ben", slugs: ["ben"], initials: "B", color: "#336699" };
   const known = { ...facts(results), context: { players: [ben], games: [] } };
-  expect(heelTurn.evaluate(known).map((a) => `${a.player} on ${a.earnedOn}: ${a.detail}`)).toEqual([
-    "ann on 2026-02-02: beat Ben",
-  ]);
+  expect(
+    grudgeMatch.evaluate(known).map((a) => `${a.player} on ${a.earnedOn}: ${a.detail}`),
+  ).toEqual(["ann on 2026-02-02: beat Ben"]);
 });

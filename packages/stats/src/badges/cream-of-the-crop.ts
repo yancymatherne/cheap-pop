@@ -4,11 +4,11 @@ import { latestDate, periodKey, weekEnded } from "../periods";
 import { puzzlerRating } from "../rating";
 
 /** Weeks first on the board for each tier. */
-export const CREAM_OF_THE_CROP_TIERS: readonly number[] = [1, 5, 20];
+export const CREAM_OF_THE_CROP_TIERS: readonly number[] = [1, 5, 20, 50];
 
 /**
  * First on a week's board, the Puzzler Rating over that week's results (everyone ranked, no
- * minimum: ADR-005), at 1, 5 and 20 weeks. A week counts on its Sunday once it is over, and for
+ * minimum: ADR-005), at 1, 5, 20 and 50 weeks. A week counts on its Sunday once it is over, and for
  * nobody on a tie.
  */
 export const creamOfTheCrop = defineBadge({
