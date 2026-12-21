@@ -7,6 +7,7 @@
  */
 import { Temporal, compareText, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
 import { latestDate } from "./periods";
+import { perResults } from "./per-results";
 
 type Played = Pick<Result, "player" | "date" | "game" | "puzzle" | "points">;
 
@@ -29,17 +30,19 @@ export interface Reign {
 /** One day's points: each player's points on each puzzle they did, keyed by game and puzzle. */
 export type PuzzleDay = Map<PlayerId, Map<string, number>>;
 
-/** Results grouped by day, then player, then puzzle. */
-export function puzzleDays(results: readonly Played[]): Map<IsoDate, PuzzleDay> {
-  const days = new Map<IsoDate, PuzzleDay>();
-  for (const result of results) {
-    const day = days.get(result.date) ?? new Map<PlayerId, Map<string, number>>();
-    const theirs = day.get(result.player) ?? new Map<string, number>();
-    theirs.set(`${result.game}|${result.puzzle}`, result.points);
-    days.set(result.date, day.set(result.player, theirs));
-  }
-  return days;
-}
+/** Results grouped by day, then player, then puzzle. Shared: never change it. */
+export const puzzleDays = perResults(
+  (results: readonly Played[]): ReadonlyMap<IsoDate, PuzzleDay> => {
+    const days = new Map<IsoDate, PuzzleDay>();
+    for (const result of results) {
+      const day = days.get(result.date) ?? new Map<PlayerId, Map<string, number>>();
+      const theirs = day.get(result.player) ?? new Map<string, number>();
+      theirs.set(`${result.game}|${result.puzzle}`, result.points);
+      days.set(result.date, day.set(result.player, theirs));
+    }
+    return days;
+  },
+);
 
 /** Puzzles won and lost by one player against another on one day, and the points margin. */
 export interface Match {
@@ -149,8 +152,8 @@ export interface DayStandings {
   last?: PlayerId;
 }
 
-/** Every day's standings, oldest first. */
-export function standingsByDay(results: readonly Played[]): DayStandings[] {
+/** Every day's standings, oldest first. Shared: never change them. */
+export const standingsByDay = perResults((results: readonly Played[]): readonly DayStandings[] => {
   const days: DayStandings[] = [];
   for (const [date, day] of puzzleDays(results)) {
     const matches = dayMatches(day);
@@ -166,26 +169,31 @@ export function standingsByDay(results: readonly Played[]): DayStandings[] {
     days.push(one);
   }
   return days.toSorted((a, b) => compareText(a.date, b.date));
-}
+});
 
 /**
  * Every reign, oldest first. The last one goes on unless it has a `to`; then the belt is
- * vacant. Before the first day with a clear day's best there is no champion.
+ * vacant. Before the first day with a clear day's best there is no champion. Shared: never
+ * change it.
  */
-export const titleHistory = (results: readonly Played[]): Reign[] => walkBelt(results).reigns;
+export const titleHistory = (results: readonly Played[]): readonly Reign[] =>
+  walkBelt(results).reigns;
 
-/** Every day the champion going into it posted a result, with their title matches, oldest first. */
-export const titleDefenses = (results: readonly Played[]): TitleDefense[] =>
+/**
+ * Every day the champion going into it posted a result, with their title matches, oldest
+ * first. Shared: never change it.
+ */
+export const titleDefenses = (results: readonly Played[]): readonly TitleDefense[] =>
   walkBelt(results).defenses;
 
 /** The belt day by day: every reign, and every day the champion defended it. */
-function walkBelt(results: readonly Played[]): { reigns: Reign[]; defenses: TitleDefense[] } {
+const walkBelt = perResults((results: readonly Played[]) => {
   const days = puzzleDays(results);
 
   const reigns: Reign[] = [];
   const defenses: TitleDefense[] = [];
   let lastPlayed: IsoDate | undefined;
-  for (const date of [...days.keys()].toSorted(compareText)) {
+  for (const { date, best } of standingsByDay(results)) {
     const day = days.get(date)!;
     const reign = reigns.at(-1);
     const champion = reign && reign.to === undefined ? reign : undefined;
@@ -202,7 +210,6 @@ function walkBelt(results: readonly Played[]): { reigns: Reign[]; defenses: Titl
       } else if (!present) continue;
     }
     if (!champion || champion.to !== undefined) {
-      const best = daysBest(day);
       if (best) {
         reigns.push({ player: best, from: date });
         lastPlayed = date;
@@ -228,7 +235,7 @@ function walkBelt(results: readonly Played[]): { reigns: Reign[]; defenses: Titl
     }
   }
   return { reigns, defenses };
-}
+});
 
 /** The champ against each challenger who shared at least 3 puzzles with them, most won first. */
 function titleMatches(day: PuzzleDay, champion: PlayerId): TitleMatch[] {

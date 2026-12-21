@@ -47,13 +47,13 @@ export interface SiteData {
   /** Every record with a holder. */
   records: RecordHolders[];
   /** Every reign, oldest first (ADR-008). */
-  reigns: Reign[];
+  reigns: readonly Reign[];
   /** The champion now, if the belt is held. */
   champion?: PlayerId;
   /** The newest day's main event: tonight's title defense, or a battle royal for a vacant belt. */
   main?: MainEvent;
   /** Each full day's number one contender, oldest first (ADR-008 rule 8). */
-  contenders: ContenderDay[];
+  contenders: readonly ContenderDay[];
   /** The number one contender of the last full day, the day before the newest date, if any. */
   contender?: PlayerId;
 }

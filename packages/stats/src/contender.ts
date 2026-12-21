@@ -8,6 +8,7 @@
 import { compareText, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
 import { puzzleDays, titleHistory, type PuzzleDay, type Reign } from "./belt";
 import { latestDate } from "./periods";
+import { perResults } from "./per-results";
 
 type Played = Pick<Result, "player" | "date" | "game" | "puzzle" | "points">;
 
@@ -48,20 +49,22 @@ export interface ContenderDay {
 /**
  * Each full day's number one contender, oldest first: every day before the newest date in
  * the results, whose results may still be coming in. Days with a tie at the top, or nobody
- * sharing a puzzle, have none.
+ * sharing a puzzle, have none. Shared: never change it.
  */
-export function contenderHistory(results: readonly Played[]): ContenderDay[] {
-  if (results.length === 0) return [];
-  const latest = latestDate(results);
-  const reigns = titleHistory(results);
-  return [...puzzleDays(results)]
-    .filter(([date]) => date < latest)
-    .toSorted(([a], [b]) => compareText(a, b))
-    .flatMap(([date, day]) => {
-      const champion = championOn(reigns, date);
-      const [first, second] = [...placeShareTotals(day)]
-        .filter(([player]) => player !== champion)
-        .toSorted((a, b) => b[1] - a[1]);
-      return first && (!second || second[1] < first[1]) ? [{ date, player: first[0] }] : [];
-    });
-}
+export const contenderHistory = perResults(
+  (results: readonly Played[]): readonly ContenderDay[] => {
+    if (results.length === 0) return [];
+    const latest = latestDate(results);
+    const reigns = titleHistory(results);
+    return [...puzzleDays(results)]
+      .filter(([date]) => date < latest)
+      .toSorted(([a], [b]) => compareText(a, b))
+      .flatMap(([date, day]) => {
+        const champion = championOn(reigns, date);
+        const [first, second] = [...placeShareTotals(day)]
+          .filter(([player]) => player !== champion)
+          .toSorted((a, b) => b[1] - a[1]);
+        return first && (!second || second[1] < first[1]) ? [{ date, player: first[0] }] : [];
+      });
+  },
+);
