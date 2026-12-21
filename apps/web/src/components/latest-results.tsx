@@ -21,7 +21,7 @@ export function LatestResults({
   results: readonly Result[];
   opens?: "game" | "player";
 }) {
-  const { players, games, latest } = useReadySiteData();
+  const { players, gameName, latest } = useReadySiteData();
   const shown = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, LATEST);
   if (shown.length === 0) return null;
   return (
@@ -29,7 +29,6 @@ export function LatestResults({
       <ul className="flex flex-col gap-2">
         {shown.map((result) => {
           const player = players.get(result.player);
-          const game = games.get(result.game);
           const number = puzzleNumber(result.puzzle);
           return (
             <li key={`${result.game}|${result.puzzle}|${result.player}`}>
@@ -44,7 +43,7 @@ export function LatestResults({
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">
-                    {player?.name ?? "Unknown"} · {game?.name ?? result.game}
+                    {player?.name ?? "Unknown"} · {gameName(result.game)}
                     {number && ` ${number}`}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">

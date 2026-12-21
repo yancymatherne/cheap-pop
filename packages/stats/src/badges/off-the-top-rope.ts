@@ -1,10 +1,7 @@
-import { defineBadge, type Award, type Result } from "@cheap-pop/core";
+import { defineBadge, type Award } from "@cheap-pop/core";
+import { averagePoints } from "../metrics";
 import { latestDate, periodKey, weekEnded } from "../periods";
 import { byPuzzle, gameName } from "../puzzles";
-
-/** A puzzle's average points. */
-const average = (puzzle: readonly Pick<Result, "points">[]) =>
-  puzzle.reduce((sum, result) => sum + result.points, 0) / puzzle.length;
 
 /**
  * Perfect on the week's hardest puzzle: the lowest average points of any puzzle at least two
@@ -25,8 +22,8 @@ export const offTheTopRope = defineBadge({
     )) {
       const sunday = weekEnded(week, latest);
       if (!sunday) continue;
-      const [hardest, next] = puzzles.toSorted((a, b) => average(a) - average(b));
-      if (!hardest || (next && average(next) === average(hardest))) continue;
+      const [hardest, next] = puzzles.toSorted((a, b) => averagePoints(a) - averagePoints(b));
+      if (!hardest || (next && averagePoints(next) === averagePoints(hardest))) continue;
       for (const result of hardest.filter((one) => one.perfect)) {
         awards.push({
           player: result.player,

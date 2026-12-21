@@ -3,7 +3,7 @@ import { playerStyle } from "@/lib/player-color";
 
 /**
  * A head-to-head as one bar: the first player's wins in their color from the left, the other's
- * from the right, and ties as the gap between. Decoration only: the numbers say it in words.
+ * from the right, and ties as the gap between: the text color, faint, so it shows on any card. Decoration only: the numbers say it in words.
  */
 export function HeadToHeadBar({
   won,
@@ -24,7 +24,10 @@ export function HeadToHeadBar({
   return (
     <span
       aria-hidden="true"
-      className={cn("flex h-1.5 justify-between overflow-hidden rounded-full bg-muted", className)}
+      className={cn(
+        "flex h-1.5 justify-between overflow-hidden rounded-full bg-current/20",
+        className,
+      )}
     >
       <Part share={won / played} color={colors[0]} />
       <Part share={lost / played} color={colors[1]} />

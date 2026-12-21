@@ -41,12 +41,13 @@ import { useSiteData } from "@/lib/site-data";
 import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, pendingView } from "../data-view";
 import { HeadToHeadBar } from "../head-to-head-bar";
+import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
 import { PeriodPicker, PeriodStepper } from "../period-picker";
 import { Section } from "../section";
 import { Shell } from "../shell";
-import { StatTile, statTile } from "../stat-tile";
+import { StatTile } from "../stat-tile";
 
 const TO_PLAYERS = { href: "/players", label: "Players" };
 
@@ -134,7 +135,7 @@ export function RivalryPage() {
     );
   }
 
-  const { results, latest, games, manifest } = state.data;
+  const { results, latest, gameName, manifest } = state.data;
   const { players } = manifest;
   const [one, other] = pair;
   const period = STEPPED.find((option) => option === params.get("period")) ?? "all";
@@ -177,7 +178,6 @@ export function RivalryPage() {
   const { record, days, games: owned, runs, closest, closestWeek } = view;
   const label = periodLabel(period, key, latest);
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
-  const gameName = (id: string) => games.get(id)?.name ?? id;
   const met = record.won + record.lost + record.tied > 0;
 
   return (
@@ -345,10 +345,7 @@ function RecordCard({
   // The first day's weekday, 1 for Monday, as its grid column.
   const firstColumn = days?.[0] && Temporal.PlainDate.from(days[0].date).dayOfWeek;
   return (
-    <section aria-labelledby="record-heading" className={statTile(true, "gap-3")}>
-      <h2 id="record-heading" className="text-xs">
-        {title}
-      </h2>
+    <HeadlineCard id="record-heading" title={title} className="flex flex-col gap-3">
       <p className="sr-only">
         {one.name}: {said(record)}
       </p>
@@ -394,7 +391,7 @@ function RecordCard({
           </ol>
         </>
       )}
-    </section>
+    </HeadlineCard>
   );
 }
 

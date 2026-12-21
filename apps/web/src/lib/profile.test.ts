@@ -1,6 +1,6 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { bestGames, finisher, profileWeek, ratingTrend, rivals } from "./profile";
+import { bestGames, finisher, gameAverages, profileWeek, ratingTrend, rivals } from "./profile";
 
 const result = (player: string, date: string, points: number, game = "wordle"): Result => ({
   date,
@@ -118,4 +118,28 @@ test("finisher: the game with the largest share of head-to-heads won, at least 1
       "p_dave001",
     ),
   ).toBeUndefined();
+});
+
+/** `n` results of one game for `who`, each worth `points`, on days in a row. */
+const many = (who: string, game: string, n: number, points: number) =>
+  Array.from({ length: n }, (_, index) =>
+    result(who, `2026-11-${String(index + 1).padStart(2, "0")}`, points, game),
+  );
+
+describe("gameAverages", () => {
+  test("each game's average for the player beside everyone else's, in order, with no minimum", () => {
+    const played = [
+      ...many("p_dave001", "wordle", 3, 40),
+      result("p_mel0001", "2026-12-01", 80, "wordle"),
+      ...many("p_dave001", "strands", 2, 60),
+      result("p_mel0001", "2026-12-01", 100, "mini"),
+      result("p_mel0001", "2026-12-01", 50, "connections"),
+    ];
+    expect(gameAverages(played, "p_mel0001", ["strands", "wordle", "mini"])).toEqual([
+      { game: "strands", playerAverage: undefined, playerResultCount: 0, othersAverage: 60 },
+      { game: "wordle", playerAverage: 80, playerResultCount: 1, othersAverage: 40 },
+      // Played by Mel alone: nobody else to compare with.
+      { game: "mini", playerAverage: 100, playerResultCount: 1, othersAverage: undefined },
+    ]);
+  });
 });

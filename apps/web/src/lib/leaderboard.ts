@@ -1,4 +1,4 @@
-import { byId, type Player, type Result } from "@cheap-pop/core";
+import { byId, mean, type Player, type Result } from "@cheap-pop/core";
 import { getGame } from "@cheap-pop/games";
 import { placesOf } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
@@ -36,10 +36,7 @@ export function gameScale(id: string): { scale: Scale; label: string; caption: s
 
 /** The mean of a scale over the results that have a value on it; `undefined` when none do. */
 export function scaleAverage(results: readonly Result[], scale: Scale): number | undefined {
-  const values = results.map((result) => scale.of(result)).filter((value) => value !== undefined);
-  return values.length > 0
-    ? values.reduce((sum, value) => sum + value, 0) / values.length
-    : undefined;
+  return mean(results.map((result) => scale.of(result)).filter((value) => value !== undefined));
 }
 
 /** A number on a scale, turned so higher is better; no value ranks below any value. */
