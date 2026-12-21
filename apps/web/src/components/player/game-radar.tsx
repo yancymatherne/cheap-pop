@@ -10,13 +10,14 @@ import { usePlayerShade } from "@/lib/use-player-shade";
 /** Spokes: the group's most-played games. */
 export const RADAR_GAMES = 10;
 
-/** One spoke: a game's averages, its name, and where the player's point is drawn. */
+/** One spoke: a game and its averages. */
 interface Spoke extends GameAverages {
   game: string;
   name: string;
-  /** The player's average, or the center for a game they have not played. */
-  drawn: number;
 }
+
+/** Where the player's point sits on a spoke: their average, or the center for a game they have not played. */
+const playerPoint = (spoke: Spoke) => spoke.player ?? 0;
 
 const rounded = (value: number | undefined) => (value === undefined ? "–" : Math.round(value));
 
@@ -41,7 +42,7 @@ export function GameRadar({
   const averages = gameAverages(results, player.id);
   const spokes = mostPlayed(results, RADAR_GAMES).map((game): Spoke => {
     const { player: mine, results: posted, others } = averages.get(game)!;
-    return { game, name: name(game), player: mine, results: posted, others, drawn: mine ?? 0 };
+    return { game, name: name(game), player: mine, results: posted, others };
   });
   if (spokes.length === 0) return null;
 
@@ -72,7 +73,7 @@ export function GameRadar({
             isAnimationActive={false}
           />
           <Radar
-            dataKey="drawn"
+            dataKey={playerPoint}
             stroke={color}
             strokeWidth={2}
             fill={color}
