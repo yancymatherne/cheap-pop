@@ -21,6 +21,7 @@ import { useSiteData } from "@/lib/site-data";
 import { Notice, pendingView } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
+import { LatestBadges } from "./latest-badges";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
@@ -185,6 +186,8 @@ export function HomePage() {
           />
         )}
       </Section>
+
+      <LatestBadges awards={state.data.awards} players={state.data.players} latest={latest} />
 
       <Section
         id="head-to-head-heading"
