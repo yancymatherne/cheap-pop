@@ -28,6 +28,17 @@ describe("the unknown-score report", () => {
     expect(unknownScores(messages)).toEqual([]);
   });
 
+  test("the minimums can be changed: a game posted twice on one day shows only when allowed", () => {
+    const games = registered.filter((game) => game.id !== "connections");
+    const twice = messages.filter((message) => message.text.startsWith("Connections")).slice(0, 2);
+    const oneDay = twice.map((message) => Object.assign({}, message, { tsUtc: twice[0]!.tsUtc }));
+
+    expect(unknownScores(oneDay, { games })).toEqual([]);
+    expect(unknownScores(oneDay, { games, minCount: 2, minDays: 1 }).map((g) => g.count)).toEqual([
+      2,
+    ]);
+  });
+
   test("reads a share with blank lines as one: header above, score line below", () => {
     const tightrope =
       "Tightrope, a daily trivia game | Britannica\n\nDec. 7, 2026\n\n T I G H T R O P E\n✅ ✅ ✅ 💔 🎉\n\nMy Score: 1940";

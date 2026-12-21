@@ -33,8 +33,9 @@ export interface UnknownGroup {
 }
 
 /**
- * The minimum evidence for a group to be reported: posted this many times, on more than
- * one day. A one-off comment that happens to hold a score ("beat that 9/10") stays out.
+ * The default minimum evidence for a group to be reported: posted this many times, on more
+ * than one day. A one-off comment that happens to hold a score ("beat that 9/10") stays out.
+ * Both can be lowered for one run, to look for a game someone has only just started.
  */
 export const MIN_COUNT = 3;
 export const MIN_DAYS = 2;
@@ -131,12 +132,20 @@ function shareLabels(segment: string): string[] {
  * first.
  *
  * @param names - Names to redact from labels: the private names and the export's senders.
+ * @param minCount - Posts a group needs; {@link MIN_COUNT} unless given.
+ * @param minDays - Days a group needs; {@link MIN_DAYS} unless given.
  */
 export function unknownScores(
   messages: readonly ReportMessage[],
-  options: { games?: readonly GameDef[]; names?: readonly string[] } = {},
+  options: {
+    games?: readonly GameDef[];
+    names?: readonly string[];
+    minCount?: number;
+    minDays?: number;
+  } = {},
 ): UnknownGroup[] {
   const gameList = options.games ?? registered;
+  const { minCount = MIN_COUNT, minDays = MIN_DAYS } = options;
   const redact = [
     ...(options.names ?? []).map((name) => nameRule(name).pattern),
     ...PATTERN_RULES.map((rule) => rule.pattern),
@@ -170,7 +179,7 @@ export function unknownScores(
         days: new Set(days).size,
       };
     })
-    .filter((group) => group.count >= MIN_COUNT && group.days >= MIN_DAYS)
+    .filter((group) => group.count >= minCount && group.days >= minDays)
     .map(({ days: _days, ...group }) => group)
     .toSorted((a, b) => b.count - a.count || compareText(a.label, b.label));
 }
