@@ -4,9 +4,9 @@ import { mainEventer } from "./main-eventer";
 import { midCarder } from "./mid-carder";
 import { undisputed } from "./undisputed";
 
-test("Main Eventer: tiers at the 1st, 3rd, 6th and 10th reign, on the day each starts", () => {
-  // Ann and Ben trade the belt every day for six days: Ann starts reigns 1, 2 and 3.
-  const results = dates("2026-01-01", 6).flatMap((date, i) =>
+test("Main Eventer: tiers at the 1st, 5th, 20th and 50th reign, on the day each starts", () => {
+  // Ann and Ben trade the belt every day for ten days: Ann starts reigns 1 to 5.
+  const results = dates("2026-01-01", 10).flatMap((date, i) =>
     day(date, "ann", i % 2 === 0 ? 90 : 10).concat(day(date, "ben", i % 2 === 0 ? 10 : 90)),
   );
   expect(
@@ -16,8 +16,8 @@ test("Main Eventer: tiers at the 1st, 3rd, 6th and 10th reign, on the day each s
   ).toEqual([
     "ann tier 1 on 2026-01-01: 1 reign",
     "ben tier 1 on 2026-01-02: 1 reign",
-    "ann tier 2 on 2026-01-05: 3 reigns",
-    "ben tier 2 on 2026-01-06: 3 reigns",
+    "ann tier 2 on 2026-01-09: 5 reigns",
+    "ben tier 2 on 2026-01-10: 5 reigns",
   ]);
 });
 

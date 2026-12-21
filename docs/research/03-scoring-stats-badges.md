@@ -77,7 +77,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Badge | Rule | Good or bad |
 |-------|------|-------------|
 | Workhorse | Works every night: a result on days in a row, tiers at 7, 30, 100 and 200 days | good |
-| Main Eventer | Hold the belt: tiers at 1, 3, 6 and 10 reigns | good |
+| Main Eventer | Hold the belt: tiers at 1, 5, 20 and 50 reigns | good |
 | Undisputed | Hold the belt 3 straight months (90 days) | good |
 | Mid-Carder | Days as number one contender: tiers at 3, 30, 100 and 200 | good |
 | Cream of the Crop | First on a week's leaderboard (the Puzzler Rating, no minimum): tiers at 1, 5, 20 and 50 weeks | good |
