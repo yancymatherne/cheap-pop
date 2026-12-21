@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 24 |
+| M6 · Fun features | 25 |
 | M7 · Year in review and later | 17 |
 
 ## M0 · Foundations
@@ -961,7 +961,7 @@ Which days are hot for puzzles, on Home beside the boards: the group's results p
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-041 (Puzzler Rating), CH-039 (Same-day head-to-head), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
-**Blocks:** CH-115, CH-057, CH-077, CH-086
+**Blocks:** CH-115, CH-057, CH-077, CH-141, CH-086
 
 Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.
 
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1587,6 +1587,22 @@ Any two players: record, last 14 days, who owns which game, best runs, closest r
 - [ ] Each player is drawn in their color from the manifest
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-141 — Game spider chart on the player page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-053 (Player profile screen)
+
+A spider (radar) chart of a player's games: one spoke per game, out to their average points on it (0 to 100, so every game shares a scale), drawn in their color over the group's average on each game in grey. The shape shows at a glance which games are their strengths. Only games they have enough results in (about 10, so one lucky day does not make a spike), and no chart under three games, since two spokes make no shape. Spokes keep one order, such as the Card's, so two players' charts compare. Each spoke is labelled with the game's name, never by color alone, and the numbers are also given as text (a list or table screen readers can read). Later, the Rivalry page could draw both players on one chart.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open a player's page and see a spider chart of their average points per game over the group's
+- [ ] Games with too few results are left out, and a player with under three such games sees no chart
+- [ ] Each spoke is labelled and the values can be read as text
+- [ ] Reads in light and dark
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ### CH-079 — Hall of fame page
 

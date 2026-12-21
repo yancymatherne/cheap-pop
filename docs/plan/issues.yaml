@@ -871,7 +871,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
+    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"]
     refs: []
     body: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -1055,6 +1055,16 @@ issues:
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
     body: "Any two players: record, last 14 days, who owns which game, best runs, closest races."
     done: ["Check: `pnpm dev`, open the Rivalry page for two players and see their record, the last 14 days and who owns which game", "Matches the Rivalry mockup", "Each player is drawn in their color from the manifest"]
+  - id: CH-141
+    title: "Game spider chart on the player page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-053"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "A spider (radar) chart of a player's games: one spoke per game, out to their average points on it (0 to 100, so every game shares a scale), drawn in their color over the group's average on each game in grey. The shape shows at a glance which games are their strengths. Only games they have enough results in (about 10, so one lucky day does not make a spike), and no chart under three games, since two spokes make no shape. Spokes keep one order, such as the Card's, so two players' charts compare. Each spoke is labelled with the game's name, never by color alone, and the numbers are also given as text (a list or table screen readers can read). Later, the Rivalry page could draw both players on one chart."
+    done: ["Check: `pnpm dev`, open a player's page and see a spider chart of their average points per game over the group's", "Games with too few results are left out, and a player with under three such games sees no chart", "Each spoke is labelled and the values can be read as text", "Reads in light and dark"]
   - id: CH-079
     title: "Hall of fame page"
     milestone: M6
