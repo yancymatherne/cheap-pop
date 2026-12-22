@@ -130,6 +130,7 @@ Each lives in its game's folder (in the family's, for GeoGames), except Perfect,
 | Bullseye | MapTap | A 100 on a round that counts triple | once |
 | Two Lanterns | Krillion | Two 🏮, the best tier seen, in one puzzle | once |
 | One in a Krillion | Krillion | A 🌟, the gem: a prompt scoring 100, the most it can. Nobody has one yet | tiered |
+| Speed Climber | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
 
 Revealed's zero-reveal solve is its Perfect. Left out: a last-life Tightrope finish (a quarter of all games), and badges for a perfect score alone, which Perfect covers.
 
