@@ -1,34 +1,33 @@
-import { RATING_PART_MAX, type PuzzlerRating } from "@cheap-pop/stats";
+import { RATING_PART_MAX, type PuzzlerRating, type RatingPart } from "@cheap-pop/stats";
 import { oneDecimal, percent } from "@/lib/format";
 
 /**
  * A Puzzler Rating's four parts (ADR-005): what each measured, and how many of the rating's
  * points it adds, as text and as a bar in the player's color. The four add up to the rating.
  */
-export function RatingParts({ rating }: { rating: PuzzlerRating }) {
-  const { parts: added, inputs } = rating;
-  const parts = [
-    { name: "Solve %", value: percent(inputs.solveRate), adds: added.solve },
+export function RatingParts({ rating: { parts } }: { rating: PuzzlerRating }) {
+  const rows: { name: string; part: RatingPart; measured: string }[] = [
+    { name: "Solve %", part: parts.solve, measured: percent(parts.solve.measured) },
     {
       name: "Points per result",
-      value: Math.round(inputs.pointsPerResult).toString(),
-      adds: added.points,
+      part: parts.points,
+      measured: Math.round(parts.points.measured).toString(),
     },
-    { name: "Perfect %", value: percent(inputs.perfectRate), adds: added.perfect },
+    { name: "Perfect %", part: parts.perfect, measured: percent(parts.perfect.measured) },
     {
       name: "Botch % (lower is better)",
-      value: percent(inputs.botchRate),
-      adds: added.botch,
+      part: parts.botch,
+      measured: percent(parts.botch.measured),
     },
   ];
   return (
     <ul className="flex flex-col gap-3">
-      {parts.map((part) => (
-        <li key={part.name} className="text-sm">
+      {rows.map(({ name, part, measured }) => (
+        <li key={name} className="text-sm">
           <div className="flex justify-between gap-3">
-            <span>{part.name}</span>
+            <span>{name}</span>
             <span className="shrink-0 text-muted-foreground tabular-nums">
-              {part.value} · adds {oneDecimal(part.adds)}
+              {measured} · adds {oneDecimal(part.adds)}
             </span>
           </div>
           <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-muted">
