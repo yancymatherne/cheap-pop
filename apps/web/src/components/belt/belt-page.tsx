@@ -4,7 +4,6 @@ import { count, formatDay, type IsoDate, type Player } from "@cheap-pop/core";
 import { championTime, currentReign, daysHeld, reignDays, type Reign } from "@cheap-pop/stats";
 import { RECENT_WEEKS } from "@/lib/activity";
 import { recordValue } from "@/lib/records";
-import { usePageTitle } from "@/lib/use-page-title";
 import { useSiteData } from "@/lib/site-data";
 import { playerStyle } from "@/lib/player-color";
 import { Avatar } from "../avatar";
@@ -49,7 +48,6 @@ function championDays(
  * days as champion, then the title history with every reign, last because it only grows.
  */
 export function BeltPage() {
-  usePageTitle("Title belt");
   const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;

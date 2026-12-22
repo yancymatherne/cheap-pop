@@ -1,4 +1,4 @@
-import { formatDay, type IsoDate } from "@cheap-pop/core";
+import { count, formatDay, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
 import { isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "../player-name";
 import { RoundDetail } from "./round-detail";
@@ -36,36 +36,60 @@ export function LatestPuzzleCard({ puzzle }: { puzzle: PuzzleResults }) {
  * not posted the puzzle.
  */
 export function PuzzleRows({ puzzle }: { puzzle: PuzzleResults }) {
-  const { players } = useReadySiteData();
   return (
     <ul className="divide-y rounded-2xl border bg-card">
       {puzzle.rows.map(({ player, result }) => (
-        <li key={player} className="flex items-center gap-3 px-4 py-3 text-sm">
-          <span className="flex min-w-0 flex-1 flex-col gap-1 font-medium">
-            <PlayerName player={players.get(player)} />
-            {/* Under the name, so a long row of tiles never squeezes it. */}
-            {result?.rounds && (
-              <span aria-hidden="true" className="ml-7 text-base leading-none">
-                <RoundDetail rounds={result.rounds} tiles />
-              </span>
-            )}
-          </span>
-          {result ? (
-            <span className="shrink-0 text-right">
-              <span className="block font-semibold whitespace-nowrap tabular-nums">
-                {result.raw}
-              </span>
-              <span className="block text-xs text-muted-foreground tabular-nums">
-                {Math.round(result.points)} points
-              </span>
-            </span>
-          ) : (
-            <span className="text-muted-foreground">
-              {isToday(puzzle.date) ? "not yet" : "no result"}
-            </span>
-          )}
-        </li>
+        <ResultRow
+          key={player}
+          player={player}
+          result={result}
+          missing={isToday(puzzle.date) ? "not yet" : "no result"}
+        />
       ))}
     </ul>
+  );
+}
+
+/**
+ * One player's result on a puzzle, as a list item: their name with the game's tiles under it,
+ * then the result and its points, or `missing` when they have none. The two columns share line
+ * heights, so the result lines up with the name and the points with the tiles.
+ */
+export function ResultRow({
+  player,
+  result,
+  missing,
+}: {
+  player: PlayerId;
+  result: Result | undefined;
+  /** What to say for a player with no result, such as "not yet". */
+  missing?: string;
+}) {
+  const { players } = useReadySiteData();
+  return (
+    <li className="flex items-start gap-3 px-4 py-3 text-sm">
+      <span className="flex min-w-0 flex-1 flex-col gap-1 font-medium">
+        <PlayerName player={players.get(player)} />
+        {/* Under the name, so a long row of tiles never squeezes it. */}
+        {result?.rounds && (
+          <span aria-hidden="true" className="ml-7 text-base leading-5">
+            <RoundDetail rounds={result.rounds} tiles />
+          </span>
+        )}
+      </span>
+      {result ? (
+        <span className="flex shrink-0 flex-col gap-1 text-right">
+          {/* As tall as the name's line, then the tiles' line. */}
+          <span className="leading-6 font-semibold whitespace-nowrap tabular-nums">
+            {result.raw}
+          </span>
+          <span className="text-xs leading-5 text-muted-foreground tabular-nums">
+            {count(Math.round(result.points), "point")}
+          </span>
+        </span>
+      ) : (
+        <span className="leading-6 text-muted-foreground">{missing}</span>
+      )}
+    </li>
   );
 }

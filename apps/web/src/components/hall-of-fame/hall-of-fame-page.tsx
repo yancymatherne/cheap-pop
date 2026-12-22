@@ -3,7 +3,6 @@
 import { Temporal, compareText, count, formatDay, formatMonth } from "@cheap-pop/core";
 import { earliestDate, type Holder } from "@cheap-pop/stats";
 import { recordValue } from "@/lib/records";
-import { usePageTitle } from "@/lib/use-page-title";
 import { useSiteData } from "@/lib/site-data";
 import { pendingView } from "../data-view";
 import { PageHeader } from "../page-header";
@@ -27,7 +26,6 @@ const brokenAt = (row: { holder: Holder; previous?: Holder | undefined }) =>
  * that stood.
  */
 export function HallOfFamePage() {
-  usePageTitle("Hall of fame");
   const state = useSiteData();
   const pending = pendingView(state);
   if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;

@@ -8,7 +8,7 @@ import { ThemeSwitch } from "./theme-provider";
 // The Map joins with the map itself (M7). A game page belongs to the Card; a player's page and
 // a rivalry to Players.
 const TABS = [
-  { href: "/", name: "Boards", Icon: Trophy, also: ["/hall-of-fame"] },
+  { href: "/", name: "Boards", Icon: Trophy, also: ["/hall-of-fame", "/fails"] },
   { href: "/card", name: "Card", Icon: ListChecks, also: ["/game"] },
   { href: "/players", name: "Players", Icon: Users, also: ["/player", "/rivalry"] },
 ];
