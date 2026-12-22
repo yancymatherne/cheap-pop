@@ -1,7 +1,9 @@
 import type { Facts, Result } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
 import { describe, expect, test } from "vitest";
-import { perfectBadges } from "./perfect";
+import { perfectIn } from "./perfect";
+
+const perfectBadges = games.map(perfectIn);
 
 const result = (game: string, date: string, perfect: boolean): Result => ({
   date,
@@ -19,8 +21,8 @@ const factsOf = (results: Result[]): Facts => ({
   context: { players: [], games: [] },
 });
 
-describe("perfectBadges", () => {
-  test("gives every game its own", () => {
+describe("perfectIn", () => {
+  test("gives each game its own", () => {
     expect(perfectBadges.map((badge) => badge.id)).toEqual(
       games.map((game) => `perfect-${game.id}`),
     );
