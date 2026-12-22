@@ -30,13 +30,10 @@ test("feudHref links a pair, all time unless a period is given", () => {
   );
 });
 
-// Old paths that only send old links on to a renamed page, so they aren't pages of their own.
-const REDIRECTS = new Set(["/overall", "/players", "/rivalry", "/fails"]);
-
 test("every page in the app is in the list, and the list has no others", () => {
-  const routes = globSync("**/page.tsx", { cwd: new URL("../app", import.meta.url) })
-    .map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`)
-    .filter((route) => !REDIRECTS.has(route));
+  const routes = globSync("**/page.tsx", { cwd: new URL("../app", import.meta.url) }).map(
+    (file) => `/${file.replace(/\/?page\.tsx$/, "")}`,
+  );
   expect(routes.toSorted()).toEqual(
     Object.values(PAGES)
       .map((page) => page.href)
