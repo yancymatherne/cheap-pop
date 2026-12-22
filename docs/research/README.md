@@ -17,6 +17,7 @@ These notes capture the brainstorming and decisions made before any code was wri
 | 05 | [Features and UX](05-features-and-ux.md) | Screens, maps and time zones, year in review, recap image, rivalry, trends, hall of fame, dark mode, wrestling theme |
 | 06 | [Open questions](06-open-questions.md) | Decisions still to make |
 | 07 | [Game catalog](07-game-catalog.md) | Real share samples per game, parsing rules, families, data-model implications |
+| 08 | [UX and product review](08-ux-product-review.md) | The whole site reviewed at the end of M6: strengths, weaknesses, wrestling names, bigger ideas; each finding an M7 issue |
 
 Mockups live in [`../design`](../design/README.md).
 
