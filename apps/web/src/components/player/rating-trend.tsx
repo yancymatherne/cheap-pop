@@ -97,25 +97,28 @@ export function RatingTrend({ trend, player }: { trend: readonly TrendWeek[]; pl
           })}
         </LineChart>
       </div>
-      <table className="sr-only">
-        <caption>Weekly Puzzler Rating</caption>
-        <thead>
-          <tr>
-            <th scope="col">Week of</th>
-            <th scope="col">{player.name}</th>
-            <th scope="col">Group</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((week) => (
-            <tr key={week.week}>
-              <th scope="row">{week.label}</th>
-              <td>{ratingOrDash(week.player)}</td>
-              <td>{ratingOrDash(week.group)}</td>
+      {/* In a box: a table keeps its content's width, so `sr-only` on it would widen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>Weekly Puzzler Rating</caption>
+          <thead>
+            <tr>
+              <th scope="col">Week of</th>
+              <th scope="col">{player.name}</th>
+              <th scope="col">Group</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((week) => (
+              <tr key={week.week}>
+                <th scope="row">{week.label}</th>
+                <td>{ratingOrDash(week.player)}</td>
+                <td>{ratingOrDash(week.group)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

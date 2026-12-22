@@ -11,37 +11,33 @@ import { inScope } from "./scope";
 /** Raised whenever a constant below changes, so old ratings are not compared with new. */
 export const RATING_VERSION = 1;
 
-/** The most any component scores, as in passer rating. */
-export const MOST_PER_PART = 2.375;
+/** The most any part scores on passer rating's own scale; 39.6 in rating points. */
+const MOST_PER_PART = 2.375;
+
+/** A part's score in rating points: passer rating's (÷ 6) × 100, which sets its scale. */
+const inRatingPoints = (score: number) => (score / 6) * 100;
+
+/** The most one part adds to the rating, at 2.375: 39.6. */
+export const RATING_PART_MAX = inRatingPoints(MOST_PER_PART);
 
 /** The best rating there is, every part at its most: 158.3. */
-export const BEST_RATING = ((4 * MOST_PER_PART) / 6) * 100;
+export const BEST_RATING = 4 * RATING_PART_MAX;
 
-/** Each component from 0 to 2.375, about 1.0 for a typical result. */
-export interface RatingComponents {
-  /** (solve % − 86%) × 17. */
-  solve: number;
-  /** (points per result − 65) × 0.068. */
-  points: number;
-  /** Perfect % × 7.5. */
-  perfect: number;
-  /** 2.375 − botch % × 28.5: a botch is a fail or under 40 points. */
-  botch: number;
-}
+/** The rating's four parts: solves, points per result and perfects push it up, botches down. */
+export type RatingPartId = "solve" | "points" | "perfect" | "botch";
 
-/** What the components are worked out from: shares from 0 to 1, and mean points. */
-export interface RatingInputs {
-  solveRate: number;
-  pointsPerResult: number;
-  perfectRate: number;
-  botchRate: number;
+/** One part of a rating: what it measured over the results, and what that adds. */
+export interface RatingPart {
+  /** A share of the results from 0 to 1, or for `points` the mean points per result. */
+  measured: number;
+  /** What it adds to the rating, from 0 to 39.6. */
+  adds: number;
 }
 
 export interface PuzzlerRating {
-  /** (sum of the components ÷ 6) × 100: from 0 to 158.3. */
+  /** From 0 to 158.3: the sum of the parts. */
   rating: number;
-  components: RatingComponents;
-  inputs: RatingInputs;
+  parts: Record<RatingPartId, RatingPart>;
 }
 
 type Rated = Pick<Result, "points" | "solved" | "perfect">;
@@ -58,21 +54,31 @@ export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefi
   if (results.length === 0) return undefined;
   const share = (counts: (result: Rated) => boolean) =>
     results.filter(counts).length / results.length;
-  const inputs: RatingInputs = {
-    solveRate: share((result) => result.solved),
-    pointsPerResult: averagePoints(results),
-    perfectRate: share((result) => result.perfect),
-    botchRate: share(isBotch),
+  const measured: Record<RatingPartId, number> = {
+    solve: share((result) => result.solved),
+    points: averagePoints(results),
+    perfect: share((result) => result.perfect),
+    botch: share(isBotch),
   };
-
-  const components: RatingComponents = {
-    solve: clamp((inputs.solveRate - 0.86) * 17),
-    points: clamp((inputs.pointsPerResult - 65) * 0.068),
-    perfect: clamp(inputs.perfectRate * 7.5),
-    botch: clamp(MOST_PER_PART - inputs.botchRate * 28.5),
+  // Each scaled as ADR-005 sets out, on passer rating's own 0 to 2.375.
+  const scaled: Record<RatingPartId, number> = {
+    solve: (measured.solve - 0.86) * 17,
+    points: (measured.points - 65) * 0.068,
+    perfect: measured.perfect * 7.5,
+    botch: MOST_PER_PART - measured.botch * 28.5,
   };
-  const sum = components.solve + components.points + components.perfect + components.botch;
-  return { rating: (sum / 6) * 100, components, inputs };
+  const part = (id: RatingPartId): RatingPart => ({
+    measured: measured[id],
+    adds: inRatingPoints(clamp(scaled[id])),
+  });
+  const parts = {
+    solve: part("solve"),
+    points: part("points"),
+    perfect: part("perfect"),
+    botch: part("botch"),
+  };
+  const rating = parts.solve.adds + parts.points.adds + parts.perfect.adds + parts.botch.adds;
+  return { rating, parts };
 }
 
 /**
