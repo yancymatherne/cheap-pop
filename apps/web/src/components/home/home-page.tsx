@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import { Temporal } from "@cheap-pop/core";
 import { LinkCard } from "../link-card";
 import {
@@ -120,15 +119,8 @@ function HomeContent() {
       >
         <PeriodPicker period={period} onChoose={(chosen) => choose({ period: chosen })} />
 
-        {/* On phones the chips scroll sideways with no scrollbar: the chip cut off at the edge shows there is more. */}
-        <fieldset
-          className={cn(
-            "-mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 [scrollbar-width:none]",
-            // Room for the chips' taller tap areas, which the scrolling row would clip.
-            "-my-2.5 py-2.5",
-            "sm:mx-0 sm:flex-wrap sm:px-0",
-          )}
-        >
+        {/* The chips wrap, so every category shows even on a phone: a row that scrolled hid half of them. */}
+        <fieldset className="flex flex-wrap gap-x-2 gap-y-4">
           <legend className="sr-only">Category</legend>
           {CATEGORIES.map((option) => (
             <Button
@@ -137,8 +129,8 @@ function HomeContent() {
               variant={option.id === category.id ? "default" : "outline"}
               aria-pressed={option.id === category.id}
               onClick={() => sortBy(option.id)}
-              // Looks 28 px tall; taps land in 44.
-              className="relative shrink-0 rounded-full after:absolute after:inset-x-0 after:-inset-y-2.5"
+              // Looks 28 px tall; taps land in 44, which the rows' 16 px gap keeps from overlapping.
+              className="relative rounded-full after:absolute after:inset-x-0 after:-inset-y-2"
             >
               {option.name}
               {/* Tapping the chosen chip again turns the order around, as its column heading does. */}
