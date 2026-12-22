@@ -1,4 +1,9 @@
+"use client";
+
 import type { Player } from "@cheap-pop/core";
+import type { ReactElement } from "react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { playerStyle } from "@/lib/player-color";
 import { useLoadedSiteData } from "@/lib/site-data";
 
@@ -6,8 +11,8 @@ import { useLoadedSiteData } from "@/lib/site-data";
  * A player's initials on their color, for beside their name (research/05). The initials are
  * hidden from screen readers, since the name is right there; the champion's belt and the
  * number one contender's mark are not, so "current champion" or "number one contender" is
- * read out, and shown on hover. Both come from the site data, so they show wherever the player
- * does; the belt page's champion card labels both.
+ * read out, and named in a tooltip on hover. Both come from the site data, so they show
+ * wherever the player does; the belt page's champion card labels both.
  */
 export function Avatar({
   player,
@@ -20,9 +25,8 @@ export function Avatar({
   const site = useLoadedSiteData();
   const champion = site?.champion === player.id;
   const contender = site?.contender === player.id;
-  return (
+  const avatar = (
     <span
-      title={champion ? "Current champion" : contender ? "Number one contender" : undefined}
       className="player relative inline-flex shrink-0 items-center justify-center rounded-full bg-(--player) font-semibold text-(--player-ink)"
       style={{ ...playerStyle(player.color), width: size, height: size, fontSize: size * 0.42 }}
     >
@@ -30,6 +34,28 @@ export function Avatar({
       {champion && <Belt />}
       {contender && <ContenderMark size={size} />}
     </span>
+  );
+  if (champion) return <MarkTooltip about="Current champion">{avatar}</MarkTooltip>;
+  if (contender) return <MarkTooltip about="Number one contender">{avatar}</MarkTooltip>;
+  return avatar;
+}
+
+/**
+ * The charts' tooltip on a marked avatar, on hover only. The avatar is not a button: it sits
+ * inside its player's link, and the link's name already reads the mark out.
+ */
+function MarkTooltip({ about, children }: { about: string; children: ReactElement }) {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger render={children} />
+        <TooltipContent>
+          <div style={TOOLTIP_STYLE} className="border px-3 py-2 shadow-sm">
+            {about}
+          </div>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }
 
