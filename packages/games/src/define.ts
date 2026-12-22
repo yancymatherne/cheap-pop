@@ -121,7 +121,7 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   lastTry?: number;
   /**
    * Set when the game can't be failed: every share counts as solved, so a solve rate says
-   * nothing, and its page shows the group's easiest day instead.
+   * nothing, and its page leaves it out.
    */
   cannotFail?: true;
   /** How its page breaks results down by round. Games without rounds leave it out. */

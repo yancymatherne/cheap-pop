@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { cn } from "cn";
 import { count, formatDay, type Result } from "@cheap-pop/core";
 import { groupDays, type GroupDay } from "@/lib/game-stats";
 import { puzzleNumber, puzzleResults } from "@/lib/games";
@@ -17,9 +18,9 @@ import { percent } from "@/lib/format";
 import { useReadySiteData } from "@/lib/site-data";
 
 /**
- * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
- * often the group solves the game. A game that can't be failed has no solve rate to show, so
- * its second tile is the puzzle the group found easiest instead.
+ * The puzzles the group found hardest and easiest, each opening that puzzle's results, then
+ * how often the group solves the game, for a game that can be failed: for one that can't,
+ * a solve rate is always 100%.
  */
 export function GameStats({
   results,
@@ -34,16 +35,21 @@ export function GameStats({
   const failed = results.filter((result) => !result.solved).length;
   const rate = (results.length - failed) / results.length;
   return (
-    <section aria-label="Game stats" className="grid grid-cols-2 gap-3">
+    <section
+      aria-label="Game stats"
+      className={cn("grid grid-cols-2 gap-3", !cannotFail && "sm:grid-cols-3")}
+    >
       {days && <DayTile label="Hardest day" day={days.hardest} results={results} />}
-      {cannotFail ? (
-        days && <DayTile label="Easiest day" day={days.easiest} results={results} />
-      ) : (
-        <StatTile
-          label="Group solve rate"
-          value={percent(rate)}
-          detail={`${count(failed, "fail")} all time`}
-        />
+      {days && <DayTile label="Easiest day" day={days.easiest} results={results} />}
+      {/* Under the two days on a phone; beside them where there is room. */}
+      {!cannotFail && (
+        <div className="col-span-2 grid sm:col-span-1">
+          <StatTile
+            label="Group solve rate"
+            value={percent(rate)}
+            detail={`${count(failed, "fail")} all time`}
+          />
+        </div>
       )}
     </section>
   );
