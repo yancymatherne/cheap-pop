@@ -55,6 +55,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Title history:** every reign in order, on the Belt page.
 - **Main event** and **undercard:** the latest day on Home as a show's lineup: the title matches, or a **battle royal** for a vacant belt (everyone against everyone; the day's best takes it), then everyone else with how many results they have posted.
 - **Vacated:** the belt with no champion, after a champ goes 7 days without a result. Not "forfeited" or "stripped" on the site.
+- **Avatar mark:** the champion's gold strap or the contender's "#1" on their avatar, wherever they show; the belt page explains both.
 - **Number one contender** (the contender): each day, the player other than the champion with the highest sum of place shares; a label with no say over the belt. Counted in days as number one contender (ADR-008).
 - **Day's best:** the player with the most puzzles won minus lost against everyone that day; takes a vacant belt.
 - **Latest results:** the newest results, on Home. Earlier notes called it "promos"; the site does not.

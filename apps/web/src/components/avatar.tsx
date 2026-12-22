@@ -6,7 +6,8 @@ import { useLoadedSiteData } from "@/lib/site-data";
  * A player's initials on their color, for beside their name (research/05). The initials are
  * hidden from screen readers, since the name is right there; the champion's belt and the
  * number one contender's mark are not, so "current champion" or "number one contender" is
- * read out. Both come from the site data, so they show wherever the player does.
+ * read out, and shown on hover. Both come from the site data, so they show wherever the player
+ * does; the belt page explains them.
  */
 export function Avatar({
   player,
@@ -21,6 +22,7 @@ export function Avatar({
   const contender = site?.contender === player.id;
   return (
     <span
+      title={champion ? "Current champion" : contender ? "Number one contender" : undefined}
       className="player relative inline-flex shrink-0 items-center justify-center rounded-full bg-(--player) font-semibold text-(--player-ink)"
       style={{ ...playerStyle(player.color), width: size, height: size, fontSize: size * 0.42 }}
     >
