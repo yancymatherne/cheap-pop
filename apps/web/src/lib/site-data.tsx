@@ -14,6 +14,7 @@ import {
   type PlayerId,
   type Result,
 } from "@cheap-pop/core";
+import { games as gameDefs } from "@cheap-pop/games";
 import type { Manifest } from "@cheap-pop/schema";
 import {
   contenderHistory,
@@ -31,7 +32,7 @@ import { shownAwards, type ShownAward } from "./awards";
 import { api } from "./data/client";
 import { useData, type Loaded } from "./data/use-data";
 import { siteFacts } from "./facts";
-import { heldRecords } from "./records";
+import { heldRecords, heldRecordsIn } from "./records";
 
 type Game = Manifest["games"][number];
 
@@ -49,6 +50,8 @@ export interface SiteData {
   readonly awards: readonly ShownAward[];
   /** Every record with a holder. */
   readonly records: readonly RecordHolders[];
+  /** The records held within each game, by its ID; a game nobody holds one in is left out. */
+  readonly recordsByGame: ReadonlyMap<GameId, readonly RecordHolders[]>;
   /** Every reign, oldest first (ADR-008). */
   readonly reigns: readonly Reign[];
   /** The champion now, if the belt is held. */
@@ -89,6 +92,12 @@ async function loadSiteData(): Promise<SiteData> {
     latest,
     awards: shownAwards(facts),
     records: heldRecords(facts),
+    recordsByGame: new Map(
+      gameDefs.flatMap((game) => {
+        const held = heldRecordsIn(facts, game);
+        return held.length > 0 ? [[game.id, held] as const] : [];
+      }),
+    ),
     reigns,
     ...(champion && { champion }),
     ...(main && { main }),

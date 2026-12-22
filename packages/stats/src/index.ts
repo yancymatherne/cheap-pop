@@ -21,7 +21,7 @@ export type { Period } from "./periods";
 export { placesOf } from "./places";
 export { earnAwards } from "./awards";
 export type { EarnedAward } from "./awards";
-export { allBadges, gameBadges, wrestlingBadges, WORKHORSE_TIERS } from "./badges";
+export { allBadges, badgesByGame, gameBadges, wrestlingBadges, WORKHORSE_TIERS } from "./badges";
 export {
   DAYS_AWAY_TO_VACATE,
   TITLE_MATCH_MINIMUM,
@@ -45,6 +45,6 @@ export { contenderHistory } from "./contender";
 export type { ContenderDay } from "./contender";
 export { brokenRecords, recordHolders } from "./holders";
 export type { BrokenRecord, Holder, RecordHolders } from "./holders";
-export { records } from "./records";
+export { records, recordsIn } from "./records";
 export { ratingMetric } from "./rating";
 export { byPuzzle } from "./puzzles";

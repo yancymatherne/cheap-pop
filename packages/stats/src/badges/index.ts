@@ -5,7 +5,7 @@
  * folder and reach here through `GameDef.badges`, so games never import stats. The engine
  * that turns badges into awards is `../awards.ts`.
  */
-import type { Badge } from "@cheap-pop/core";
+import type { Badge, GameId } from "@cheap-pop/core";
 import { games } from "@cheap-pop/games";
 import { openChallenge } from "./open-challenge";
 import { grudgeMatch } from "./grudge-match";
@@ -44,13 +44,18 @@ import { runIn } from "./run-in";
 import { squashMatch } from "./squash-match";
 import { surpriseReturn } from "./surprise-return";
 import { undisputed } from "./undisputed";
-import { perfectBadges } from "./perfect";
+import { perfectIn } from "./perfect";
 
-/** Badges about one game: its Perfect badge and its own, game by game. */
-export const gameBadges: readonly Badge[] = [
-  ...perfectBadges,
-  ...games.flatMap((game) => game.badges ?? []),
-];
+/**
+ * Each game's badges, by its ID: its Perfect badge, so a new game has one from its first day,
+ * then its own.
+ */
+export const badgesByGame: ReadonlyMap<GameId, readonly Badge[]> = new Map(
+  games.map((game) => [game.id, [perfectIn(game), ...(game.badges ?? [])]]),
+);
+
+/** Badges about one game, game by game. */
+export const gameBadges: readonly Badge[] = [...badgesByGame.values()].flat();
 
 /** Badges earned in any game: the wrestling badges. */
 export const wrestlingBadges: readonly Badge[] = [

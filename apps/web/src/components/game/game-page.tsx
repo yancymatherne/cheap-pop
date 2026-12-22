@@ -19,6 +19,7 @@ import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useReadySiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
+import { GameBadgesAndRecords } from "./game-badges-records";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
 import { LatestResults } from "../latest-results";
@@ -178,6 +179,8 @@ function GameContent() {
           {roundsView && withRounds.length > 0 && (
             <RoundChart results={withRounds} view={roundsView} />
           )}
+
+          <GameBadgesAndRecords game={game.id} />
 
           <LatestResults results={results} opens="player" />
         </>

@@ -1,5 +1,6 @@
 /** Every record: the generic ones here, then each game's own. */
-import { games } from "@cheap-pop/games";
+import type { RecordDef } from "@cheap-pop/core";
+import { games, type GameDef } from "@cheap-pop/games";
 import { ratingMetric } from "../rating";
 import { longestReign, mostDaysAsChampion, mostReigns } from "./belt";
 import { bestWeek } from "./from-metric";
@@ -16,4 +17,13 @@ export const records = [
   perfectRun,
   mostInADay,
   ...games.flatMap((game) => game.records ?? []),
+];
+
+/**
+ * The records held within one game, to work out on that game's results alone: perfects in a
+ * row, then the game's own.
+ */
+export const recordsIn = (game: GameDef): readonly RecordDef[] => [
+  perfectRun,
+  ...(game.records ?? []),
 ];
