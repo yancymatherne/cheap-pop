@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { RECENT_DAYS, periodDays, rivalry, rivalryPuzzles } from "./rivalry";
+import { RECENT_DAYS, periodDays, feud, feudPuzzles } from "./feud";
 
 const result = (player: string, date: string, points: number, game = "wordle"): Result => ({
   date,
@@ -31,9 +31,9 @@ const results = [
   result("ben", "2026-12-06", 70),
 ];
 const recent = periodDays("all", "all", "2026-12-06");
-const ann = rivalry(results, "ann", "ben", recent);
+const ann = feud(results, "ann", "ben", recent);
 
-describe("rivalry", () => {
+describe("feud", () => {
   test("the record and each game, with how often each played it, from the first player's side", () => {
     expect(ann.record).toEqual({ won: 3, lost: 1, tied: 1 });
     expect(ann.games).toEqual([
@@ -64,7 +64,7 @@ describe("rivalry", () => {
   });
 
   test("from the other side, everything flips", () => {
-    const ben = rivalry(results, "ben", "ann", recent);
+    const ben = feud(results, "ben", "ann", recent);
     expect(ben.record).toEqual({ won: 1, lost: 3, tied: 1 });
     expect(ben.runs[1]).toEqual(ann.runs[0]);
   });
@@ -85,11 +85,11 @@ describe("periodDays", () => {
   });
 });
 
-describe("rivalryPuzzles", () => {
+describe("feudPuzzles", () => {
   test("each puzzle either did, with each one's result or none", () => {
     const day = results.filter(({ date }) => date >= "2026-12-05");
     expect(
-      rivalryPuzzles(day, "ann", "ben").map(({ puzzle, results: [mine, theirs] }) => [
+      feudPuzzles(day, "ann", "ben").map(({ puzzle, results: [mine, theirs] }) => [
         puzzle,
         mine?.raw,
         theirs?.raw,

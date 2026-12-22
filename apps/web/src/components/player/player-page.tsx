@@ -26,7 +26,7 @@ import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
 import { HeadToHeadBar } from "../head-to-head-bar";
-import { RivalryLink } from "../rivalry/rivalry-link";
+import { FeudLink } from "../feud/feud-link";
 import { BadgeRow } from "./badge-row";
 import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
@@ -42,7 +42,7 @@ import { PAGES, gameHref, playerHref } from "@/lib/pages";
  */
 export function PlayerPage() {
   return (
-    <Shell back={PAGES.players}>
+    <Shell back={PAGES.roster}>
       <WhenReady>
         <PlayerContent />
       </WhenReady>
@@ -66,7 +66,7 @@ function PlayerContent() {
     return (
       <Notice title={slug ? "Player not found" : "No player chosen"}>
         {slug && `There is no player called “${slug}”. `}
-        <Link href={PAGES.players.href} className="underline underline-offset-2">
+        <Link href={PAGES.roster.href} className="underline underline-offset-2">
           See everyone
         </Link>
         .
@@ -169,7 +169,7 @@ function PlayerContent() {
         <Section
           id="rivals-heading"
           title="Head-to-head"
-          about="Won–lost–tied on the same puzzle. Tap one for the whole rivalry."
+          about="Won–lost–tied on the same puzzle. Tap one for the whole feud."
         >
           <ul className="divide-y rounded-2xl border bg-card">
             {matchups.map((pair) => {
@@ -180,14 +180,14 @@ function PlayerContent() {
                   className="relative px-4 py-3 text-sm has-[a.stretched:hover]:bg-muted/50"
                 >
                   <div className="flex items-center gap-3">
-                    {/* Not a link of its own: the whole row opens the rivalry. */}
+                    {/* Not a link of its own: the whole row opens the feud. */}
                     <span className="min-w-0 flex-1">
                       <PlayerName player={opponent} link={false} />
                     </span>
                     <span className="font-semibold tabular-nums">
                       <Tally pair={pair} />
                     </span>
-                    {opponent && <RivalryLink one={player} other={opponent} />}
+                    {opponent && <FeudLink one={player} other={opponent} />}
                   </div>
                   <HeadToHeadBar
                     won={pair.wins}

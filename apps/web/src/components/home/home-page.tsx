@@ -25,7 +25,7 @@ import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
 import { PeriodPicker } from "../period-picker";
-import { RivalryLink } from "../rivalry/rivalry-link";
+import { FeudLink } from "../feud/feud-link";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
@@ -164,7 +164,7 @@ function HomeContent() {
         id="head-to-head-heading"
         title="Head-to-head"
         aside={label}
-        about="Each puzzle two players both did in the leaderboard's period. More points wins. Tap a matchup for the whole rivalry."
+        about="Each puzzle two players both did in the leaderboard's period. More points wins. Tap a matchup for the whole feud."
       >
         {pairs.length === 0 ? (
           <Notice title="No matchups yet">No two players have done the same puzzle.</Notice>
@@ -185,7 +185,7 @@ function HomeContent() {
                   Tied
                 </th>
                 <th scope="col" className="py-2 pl-3">
-                  <span className="sr-only">Rivalry</span>
+                  <span className="sr-only">Feud</span>
                 </th>
               </tr>
             </thead>
@@ -195,7 +195,7 @@ function HomeContent() {
                   key={`${pair.player}|${pair.opponent}`}
                   className="relative border-b last:border-0 has-[a.stretched:hover]:bg-muted/50"
                 >
-                  {/* The names are not links of their own: the whole row opens the rivalry. */}
+                  {/* The names are not links of their own: the whole row opens the feud. */}
                   <td className="w-full max-w-0 py-2 font-medium">
                     <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
                       <PlayerName player={players.get(pair.player)} link={false} />
@@ -209,7 +209,7 @@ function HomeContent() {
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.losses}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.ties}</td>
                   <td className="py-2 pl-3 text-right">
-                    <RivalryPairLink pair={pair} players={players} period={period} />
+                    <FeudPairLink pair={pair} players={players} period={period} />
                   </td>
                 </tr>
               ))}
@@ -223,8 +223,8 @@ function HomeContent() {
   );
 }
 
-/** A matchup's rivalry link, when both players are known. */
-function RivalryPairLink({
+/** A matchup's feud link, when both players are known. */
+function FeudPairLink({
   pair,
   players,
   period,
@@ -235,5 +235,5 @@ function RivalryPairLink({
 }) {
   const one = players.get(pair.player);
   const other = players.get(pair.opponent);
-  return one && other ? <RivalryLink one={one} other={other} period={period} /> : null;
+  return one && other ? <FeudLink one={one} other={other} period={period} /> : null;
 }

@@ -11,7 +11,7 @@ export const HEADLINE_COLORS =
 
 /**
  * A screen's headline: what it leads with, on a dark card under a small heading, as Home's
- * Today card and a rivalry's record. `className` lays out the content, heading included.
+ * Today card and a feud's record. `className` lays out the content, heading included.
  */
 export function HeadlineCard({
   id,

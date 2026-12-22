@@ -14,21 +14,21 @@ import { StatTile } from "../stat-tile";
 import { PAGES, gameHref } from "@/lib/pages";
 
 /**
- * Group fails (the Fails mockup): how many puzzles beat everyone who played them and which
+ * Botchamania, the group fails (the Fails mockup): how many puzzles beat everyone who played them and which
  * game did it most, then each one, newest first, with everyone's result.
  */
-export function FailsPage() {
+export function BotchamaniaPage() {
   return (
     <Shell>
       <HonorLinks />
       <WhenReady>
-        <FailsContent />
+        <BotchamaniaContent />
       </WhenReady>
     </Shell>
   );
 }
 
-function FailsContent() {
+function BotchamaniaContent() {
   const { results, gameName } = useReadySiteData();
   const fails = groupFails(results);
   const worst = worstOffenders(fails);
@@ -37,7 +37,7 @@ function FailsContent() {
   return (
     <>
       <PageHeader
-        title={PAGES.fails.title}
+        title={PAGES.botchamania.title}
         subtitle="Puzzles that beat everyone who played them, when two or more did."
       />
       {fails.length === 0 ? (

@@ -18,14 +18,14 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Points:** a result as 0–100, its score out of the best possible. Everything across games uses points.
 - **Form:** a player's average score in one game over their last 10 results, once they have 10. The game page's Last 10 column, and each player's line on its score chart.
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
-- **Group fail:** a puzzle two or more played that none of them solved, listed on the Group fails page.
+- **Group fail:** a puzzle two or more played that none of them solved, listed on the **Botchamania** page, named for the wrestling blooper series.
 - **Hardest day** and **easiest day:** the puzzle of a game two or more played with the group's worst or best average, on its page. A game that **can't be failed** (every share counts as solved) shows no group solve rate, which would always be 100%.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
 - **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.
 - **Head-to-head:** won, lost and tied against one other player on the same puzzles; one pair's tally is a **matchup**.
 - **First post:** the first result ever posted for a game, in posting order. Published with the game as its player and puzzle date, never a time (ADR-009).
-- **Rivalry:** two players' head-to-head in full, on the rivalry page, over any day, week, month or all time: their record, each day's winner, who owns which game (and how often each played it), each one's **best run** (days in a row won outright, counting the days they shared a puzzle) and their **closest races** (the narrowest wins in points, and the week with the closest Puzzler Ratings).
+- **Feud:** two players' head-to-head in full, on the feud page, over any day, week, month or all time: their record, each day's winner, who owns which game (and how often each played it), each one's **best run** (days in a row won outright, counting the days they shared a puzzle) and their **closest races** (the narrowest wins in points, and the week with the closest Puzzler Ratings).
 - **Finisher:** a player's best game by win rate: the largest share of their head-to-heads won in one game, with at least 10 there.
 - **Streak:** consecutive puzzle dates with a result.
 
@@ -48,7 +48,8 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 ## Screens and theme
 
-- **Honors:** the belt, Hall of fame, Badges and Group fails, the pages under the **Title** tab. "Title" is the tab's label only; in code it would read as a page's title.
+- **Roster:** the page and tab listing every player.
+- **Honors:** the belt, Hall of fame, Badges and Botchamania, the pages under the **Title** tab. "Title" is the tab's label only; in code it would read as a page's title.
 - **The card:** today's games and who has played each.
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
 - **Match:** two players on a day they shared at least 3 puzzles; whoever won more of those puzzles wins it.

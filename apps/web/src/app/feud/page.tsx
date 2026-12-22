@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { RivalryPage } from "@/components/rivalry/rivalry-page";
+import { FeudPage } from "@/components/feud/feud-page";
 import { PAGES } from "@/lib/pages";
 
-export const metadata: Metadata = { title: PAGES.rivalry.title };
+export const metadata: Metadata = { title: PAGES.feud.title };
 
 // One static page for every pair; `?a=` and `?b=` pick the two players in the browser, by slug.
-export default function Rivalry() {
+export default function Feud() {
   return (
     <Suspense>
-      <RivalryPage />
+      <FeudPage />
     </Suspense>
   );
 }

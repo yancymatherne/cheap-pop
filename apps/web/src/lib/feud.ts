@@ -15,12 +15,12 @@ export interface Tally {
 }
 
 /** One of the days shown: the puzzles both did that day, or no tally when they shared none. */
-export interface RivalryDay extends Partial<Tally> {
+export interface FeudDay extends Partial<Tally> {
   date: IsoDate;
 }
 
 /** A game either played: their head-to-head on it, and how many results each posted. */
-export interface RivalryGame extends Tally {
+export interface FeudGame extends Tally {
   game: GameId;
   /** The first player's results in the game, then the second's. */
   played: [number, number];
@@ -49,14 +49,14 @@ export interface RatingRace {
   ratings: [number, number];
 }
 
-/** Two players' head-to-head in full, over the results given (research/05, the Rivalry mockup). */
-export interface Rivalry {
+/** Two players' head-to-head in full, over the results given (research/05, the Feud mockup). */
+export interface Feud {
   /** Every puzzle both did. */
   record: Tally;
   /** The days asked for, in the order asked. */
-  days: RivalryDay[];
+  days: FeudDay[];
   /** Each game either played, most shared puzzles first, then most results. */
-  games: RivalryGame[];
+  games: FeudGame[];
   /** Each player's longest run of days won, if they have one. */
   runs: [Run | undefined, Run | undefined];
   /** The narrowest wins, closest first. */
@@ -66,7 +66,7 @@ export interface Rivalry {
 }
 
 /** One puzzle either player did, with each one's result. */
-export interface RivalryPuzzle {
+export interface FeudPuzzle {
   game: GameId;
   puzzle: string;
   /** The first player's result, then the second's: undefined for one who did not post it. */
@@ -77,7 +77,7 @@ const empty = (): Tally => ({ won: 0, lost: 0, tied: 0 });
 
 const shared = (tally: Tally) => tally.won + tally.lost + tally.tied;
 
-const played = (game: RivalryGame) => game.played[0] + game.played[1];
+const played = (game: FeudGame) => game.played[0] + game.played[1];
 
 /** Adds one puzzle to a tally: more points wins (as `headToHead` counts it). */
 function count(tally: Tally, mine: number, theirs: number) {
@@ -112,19 +112,19 @@ export function periodDays(period: Period, key: string, latest: IsoDate): IsoDat
  *
  * @param dates - The days to show one by one (see `periodDays`).
  */
-export function rivalry(
+export function feud(
   results: readonly Result[],
   one: PlayerId,
   other: PlayerId,
   dates: readonly IsoDate[],
-): Rivalry {
+): Feud {
   // Each puzzle's result from the first player, to meet the other's.
   const mine = new Map<string, Result>();
   for (const result of results) {
     if (result.player === one) mine.set(puzzleKey(result), result);
   }
   const record = empty();
-  const games = new Map<GameId, RivalryGame>();
+  const games = new Map<GameId, FeudGame>();
   const byDay = new Map<IsoDate, Tally>();
   const races: Race[] = [];
   const weeks = new Map<IsoDate, [Result[], Result[]]>();
@@ -197,12 +197,12 @@ export function rivalry(
 }
 
 /** Every puzzle either player did in `results` (such as one day's), in the results' order. */
-export function rivalryPuzzles(
+export function feudPuzzles(
   results: readonly Result[],
   one: PlayerId,
   other: PlayerId,
-): RivalryPuzzle[] {
-  const puzzles = new Map<string, RivalryPuzzle>();
+): FeudPuzzle[] {
+  const puzzles = new Map<string, FeudPuzzle>();
   for (const result of results) {
     if (result.player !== one && result.player !== other) continue;
     const key = puzzleKey(result);
