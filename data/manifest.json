@@ -51,6 +51,21 @@
   ],
   "games": [
     {
+      "id": "catfishing",
+      "name": "catfishing.net",
+      "url": "https://catfishing.net",
+      "tags": [
+        "trivia",
+        "score",
+        "rounds"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-11-29"
+      }
+    },
+    {
       "id": "connections",
       "name": "Connections",
       "url": "https://www.nytimes.com/games/connections",
@@ -119,6 +134,21 @@
       "firstPost": {
         "player": "p_i9l9ys",
         "date": "2026-09-11"
+      }
+    },
+    {
+      "id": "kabloom",
+      "name": "Kabloom",
+      "url": "https://kabloom.io",
+      "tags": [
+        "trivia",
+        "score",
+        "rounds"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_w0t129",
+        "date": "2026-12-12"
       }
     },
     {
