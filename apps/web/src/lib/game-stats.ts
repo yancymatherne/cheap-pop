@@ -12,7 +12,7 @@ export interface Bucket {
 }
 
 /** Scores spanning at most this many whole numbers get a bar each; wider ones are binned. */
-const MOST_BARS = 8;
+const MOST_BARS = 11;
 
 /** Roughly how many bins a wide score is split into. */
 const BINS = 6;
@@ -27,7 +27,8 @@ function niceWidth(raw: number): number {
  * The bars for a game's scores, best first: one per value for a small whole-number score
  * (Connections' 0 to 4 mistakes), even-width bins for a wide one (GeoSports' 505 to 988 in
  * bins of 100), and "X" last for results with no score. Best first: the lowest bar first when
- * lower is better. Scores are whole numbers.
+ * lower is better. A half score (catfishing.net's 3.5) counts in the bar below it, as each bar
+ * holds every score from its own value up to the next bar's.
  */
 export function buckets(results: readonly Result[], scale: Scale): Bucket[] {
   const values = results.map((result) => scale.of(result));
@@ -50,7 +51,7 @@ export function buckets(results: readonly Result[], scale: Scale): Bucket[] {
 const inBucket = (bucket: Bucket, value: number | undefined) =>
   bucket.from === undefined
     ? value === undefined
-    : value !== undefined && value >= bucket.from && value <= (bucket.to ?? bucket.from);
+    : value !== undefined && value >= bucket.from && value < (bucket.to ?? bucket.from) + 1;
 
 /** Each bucket with how many of `results` fall in it, in the buckets' order. */
 export function counts(

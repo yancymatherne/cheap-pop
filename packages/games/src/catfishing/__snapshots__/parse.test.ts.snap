@@ -1,0 +1,346 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`catfishing > fixture best-then-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 48,
+      "meta": {
+        "score": 7,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 902,
+      },
+      "raw": "7/10",
+      "rounds": [
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#902 - 7/10
+🐈🐈🐈🐈🐟
+🐈🐈🐟🐈🐟",
+  ],
+}
+`;
+
+exports[`catfishing > fixture blank-line-first.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 48,
+      "meta": {
+        "score": 5,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 903,
+      },
+      "raw": "5/10",
+      "rounds": [
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#903 - 5/10
+🐈🐟🐟🐈🐈
+🐈🐟🐟🐈🐟",
+  ],
+}
+`;
+
+exports[`catfishing > fixture comment-on-score.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 26,
+      "meta": {
+        "score": 4,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 905,
+      },
+      "raw": "4/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#905 - 4/10",
+  ],
+}
+`;
+
+exports[`catfishing > fixture half-right.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 50,
+      "meta": {
+        "score": 3.5,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 902,
+      },
+      "raw": "3.5/10",
+      "rounds": [
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🥚",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#902 - 3.5/10
+🐟🥚🐈🐟🐟
+🐈🐟🐟🐈🐟",
+  ],
+}
+`;
+
+exports[`catfishing > fixture no-rows.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 26,
+      "meta": {
+        "score": 5,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 908,
+      },
+      "raw": "5/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#908 - 5/10",
+  ],
+}
+`;
+
+exports[`catfishing > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`catfishing > fixture typical.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 48,
+      "meta": {
+        "score": 3,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 889,
+      },
+      "raw": "3/10",
+      "rounds": [
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#889 - 3/10
+🐟🐈🐟🐟🐟
+🐈🐟🐟🐟🐈",
+  ],
+}
+`;
+
+exports[`catfishing > fixture zero.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 48,
+      "meta": {
+        "score": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 904,
+      },
+      "raw": "0/10",
+      "rounds": [
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#904 - 0/10
+🐟🐟🐟🐟🐟
+🐟🐟🐟🐟🐟",
+  ],
+}
+`;
