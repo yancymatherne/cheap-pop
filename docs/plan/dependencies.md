@@ -347,6 +347,7 @@ flowchart TD
   CH083["CH-083<br/>Game-specific badges"]
   CH102["CH-102<br/>catfishing.net"]
   CH142["CH-142<br/>Kabloom"]
+  CH143["CH-143<br/>Score by day on the game page"]
   CH044 --> CH045
   CH045 --> CH131
   CH044 --> CH046
@@ -393,6 +394,7 @@ flowchart TD
   CH099 --> CH102
   CH070 --> CH142
   CH099 --> CH142
+  CH055 --> CH143
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
@@ -401,6 +403,7 @@ flowchart TD
   CH051["CH-051<br/>App shell, navigation and routing"]:::ext
   CH052["CH-052<br/>Home / Boards screen"]:::ext
   CH053["CH-053<br/>Player profile screen"]:::ext
+  CH055["CH-055<br/>Game detail screen"]:::ext
   CH061["CH-061<br/>NYT family helper and Connections"]:::ext
   CH063["CH-063<br/>Britannica family helper and Tightrope"]:::ext
   CH064["CH-064<br/>Revealed"]:::ext

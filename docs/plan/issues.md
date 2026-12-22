@@ -10,7 +10,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 27 |
+| M6 · Fun features | 28 |
 | M7 · Year in review and later | 16 |
 
 ## M0 · Foundations
@@ -994,7 +994,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
-**Blocks:** CH-118, CH-119, CH-115, CH-057, CH-086
+**Blocks:** CH-118, CH-119, CH-115, CH-057, CH-143, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083, CH-102, CH-142
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083, CH-102, CH-142, CH-143
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1711,6 +1711,23 @@ Numbered (`Kabloom #53`); a climb of 8 trivia questions in the day's category, o
 - [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
 
 **Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-143 — Score by day on the game page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-055 (Game detail screen)
+
+Replace the game page's Distribution and Points table with one chart: every result as a dot at its score on its day, in the player's color, and a line for each player's average over their last 10 results, drawn once they have 10. It shows each player's form, which nothing else on the site does, and spread still shows as the dots' height; the two sections it replaces took most of the page (four players by eight rows of bars on catfishing.net). The score's axis is on the left, with the best at the top, so Connections' 0 mistakes and The Loop's first try are up there too. It runs to the game's best possible (`score.max`) or the best seen, and starts at the round tick below the lowest result rather than at 0: on the 1,000-point games every result is above 500, so an axis from 0 leaves the bottom half empty and squeezes the lines together. Where the game has a best possible, ticks fall every 20 points (540 on Tightrope's 2,700, 140 on Krillion's 700) so both axes read in round numbers. Points are on the right at the same ticks, which replaces the points table and runs to the best score rather than stopping at the best anyone has posted. A result with no score (a fail) sits on a row of its own below the axis. The switch from dots to a line is per player, at those same 10 results: a player with fewer keeps full-strength dots and no line, and a player with a line has their dots faded behind it (GeoSports' 208 results are a cloud otherwise). A switch for the whole game would fade the few results of a new player, who has no line to stand in for them. The text alternative is a 'Last 10' column on the game's leaderboard: each player's average over their last 10 results, which also says the same as the lines. Mocked in December 2026 with real results for every game: from 0, the GeoGames and MapTap charts were more than half empty, and Tightrope's and Krillion's ticks read 37 and 74, or 29, 57 and 86, points.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open GeoSports, Connections and catfishing.net and see the chart in place of Distribution and Points table, with trend lines only for players with 10 results, whose dots are faded, and full-strength dots for the rest
+- [ ] Points on the right match the game's points at each tick, Connections' uneven ones included, and a game with a best possible has ticks every 20 points
+- [ ] The axis starts at the round tick below the lowest result
+- [ ] The leaderboard has a Last 10 column, and the lines can be read as text
+- [ ] Reads in light and dark, at 320 px and on desktop
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
 ## M7 · Year in review and later
 
