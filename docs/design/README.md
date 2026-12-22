@@ -60,7 +60,7 @@ When anyone posted is never published (doc 03), so the mockups' post-time panels
 
   These are six of the eight colors in Okabe and Ito's "Color Universal Design" palette (black is the ink, yellow is too faint on the light background), three of them nudged slightly so that every two colors stay apart with protanopia and deuteranopia, which CI checks (`palette.test.ts`); the dark shades and avatar text are ours. The mockups still show the original values. The palette lives in `packages/core/src/palette.ts`. Ingest publishes each player's light color; the site looks up the dark shade and avatar text there.
 
-  **Colors follow the order of players in `aliases.yaml`:** the first gets blue, the second orange, and so on. Reordering, inserting or removing a player changes the colors of everyone after them, so add new players at the end. Pinning a color per player is CH-113 (M7).
+  **Colors follow the order of players in `aliases.yaml`:** the first gets blue, the second orange, and so on. Reordering, inserting or removing a player changes the colors of everyone after them, so add new players at the end. Pinning a color per player is CH-113 (M8).
 
 - **Ups and downs:** ▲/▼ plus blue (`#0B5CAD` light, `#7DB8FF` dark) for up and orange (`#B4570B` / `#FFB86B`) for down. No red/green.
 - **Game colors are untouched:** Wordle-style tiles keep the game's own colors, with the result always shown as text.

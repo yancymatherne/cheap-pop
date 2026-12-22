@@ -10,8 +10,9 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 28 |
-| M7 · Year in review and later | 16 |
+| M6 · Fun features | 27 |
+| M7 · UX review | 21 |
+| M8 · Year in review and later | 18 |
 
 ## M0 · Foundations
 
@@ -896,7 +897,7 @@ Bottom nav (Boards, Card, Players; Map joins with the map in M7), query-slug rou
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-043 (Leaderboards), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-118, CH-111, CH-115, CH-057, CH-116, CH-077, CH-082, CH-086
+**Blocks:** CH-118, CH-111, CH-057, CH-116, CH-077, CH-082, CH-086
 
 Today card, period tabs (Day, Week, Month, All: M3 built all but Day), category chips, leaderboard with each player's number of results and moves since the period before (no minimum to qualify, ADR-005), latest results feed, and when the data was last updated, in the visitor's own date. Home takes over the Overall page's tables, and `/overall` redirects to it. The mockup's badges wait for M6.
 
@@ -945,7 +946,7 @@ Merging two players keeps the absorbed one as an entry with `mergedInto`, in `al
 **Labels:** `area:stats`, `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-052 (Home / Boards screen), CH-054 (Calendar heatmap component)
-**Blocks:** CH-115, CH-127, CH-117
+**Blocks:** CH-127, CH-117
 
 Which days are hot for puzzles, on Home beside the boards: the group's results per puzzle date as a calendar heatmap (CH-054) for the selected period, and a Monday-to-Sunday strip of average results per day under it. By puzzle date, never by when anyone posted. On the data to Dec 8, 2026, a day ranged from 4 to 27 results; by weekday the averages run from 15.1 (Sunday) to 17.8 (Wednesday).
 
@@ -961,7 +962,7 @@ Which days are hot for puzzles, on Home beside the boards: the group's results p
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-041 (Puzzler Rating), CH-039 (Same-day head-to-head), CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing), CH-054 (Calendar heatmap component)
-**Blocks:** CH-115, CH-057, CH-077, CH-141, CH-086
+**Blocks:** CH-057, CH-077, CH-141, CH-086
 
 Stat tiles, rating parts, rating trend (Recharts, direct labels), calendar heatmap, head-to-head, best games.
 
@@ -994,7 +995,7 @@ CSS grid with shadcn Tooltip, single-hue ramp. (No hour × weekday view: when an
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-038 (Apply the points rules), CH-051 (App shell, navigation and routing), CH-099 (Basic page for any game)
-**Blocks:** CH-118, CH-119, CH-115, CH-057, CH-143, CH-086
+**Blocks:** CH-118, CH-119, CH-057, CH-143, CH-086
 
 Grows the basic game page (CH-099): play link, today's results (tiles in the game's own colors with the result as text), distributions, points table, game stats.
 
@@ -1150,7 +1151,7 @@ For games whose results have `rounds`, a section on the game page showing each r
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-047
 **Blocked by:** CH-050 (Avatar component with champion belt), CH-051 (App shell, navigation and routing)
-**Blocks:** CH-115, CH-057
+**Blocks:** CH-057
 
 Play links for active games sorted by recent popularity, who played today, “I'm…” picker saved per device, retired section.
 
@@ -1309,7 +1310,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083, CH-102, CH-142, CH-143
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-082, CH-083, CH-102, CH-142, CH-143
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1632,21 +1633,6 @@ Puzzles that beat everyone who tried, with each person's result.
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 
-### CH-081 — Game rise and fall page
-
-**Labels:** `area:web`, `type:feature`
-**Epic:** CH-071
-**Blocked by:** CH-044 (Core metrics), CH-051 (App shell, navigation and routing)
-
-Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.
-
-**Done when:**
-- [ ] Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards
-- [ ] Matches the Trends mockup
-- [ ] Game series use the theme's game colors, not a default chart palette
-
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
-
 ### CH-082 — Streak at risk banner
 
 **Labels:** `area:web`, `type:feature`
@@ -1729,25 +1715,287 @@ Replace the game page's Distribution and Points table with one chart: every resu
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
-## M7 · Year in review and later
+## M7 · UX review
 
-The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats.
+The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone.
 
 ### CH-115 — UX review of the core screens
 
 **Labels:** `area:web`, `type:chore`
-**Epic:** CH-084
-**Blocked by:** CH-052 (Home / Boards screen), CH-053 (Player profile screen), CH-055 (Game detail screen), CH-056 (The Card screen), CH-111 (Group activity: calendar and day of week)
+**Epic:** CH-144
 **Blocks:** CH-124, CH-125, CH-126
 
-Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).
+The walk through every screen was done in December 2026 and written up in research/08; its findings are this milestone's other issues. What is left is the step no walk can do: once those are taken or declined, show the site to one or two of the group on their phones, watch where they go and what they miss, and file what they find. Keyboard, screen readers and sizes were the accessibility pass (CH-057).
 
 **Done when:**
-- [ ] Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups
-- [ ] Every finding is fixed or filed as an issue, listed in the PR
 - [ ] At least one person from the group has tried it on their phone
+- [ ] Every finding is fixed or filed as an issue, listed in the PR
 
-**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-144 — Epic: UX review
+
+**Labels:** `type:epic`
+**Sub-issues:** CH-145, CH-146, CH-165, CH-155, CH-147, CH-148, CH-149, CH-150, CH-151, CH-152, CH-153, CH-154, CH-156, CH-158, CH-159, CH-160, CH-161, CH-162, CH-163, CH-115
+
+The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone. Parent of this milestone's issues (sub-issues).
+
+**Done when:**
+- [ ] All sub-issues closed
+
+### CH-145 — Badge page
+
+**Labels:** `area:web`, `area:stats`, `type:feature`
+**Epic:** CH-144
+**Blocks:** CH-146, CH-155
+
+A page listing every badge, the way the Hall of fame lists records: its icon, name and a one-line rule, who holds it and since when, each tier, and the badges nobody has earned yet, greyed. Tapping a badge anywhere (Latest badges, a player's wall and list) goes to it. It is where the wrestling puns get explained: about 60 badges are named things like Small Package and Catering, and today nothing says what they mean; `/badges` is a 404. The rule text comes from each badge's definition, so a new badge appears without page changes.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Badges and see every badge with its rule and holders, unearned ones included
+- [ ] A badge on Home or a player page links to it
+- [ ] A new badge needs no change to the page
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-146 — The belt, Hall of fame and Group fails in the navigation
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+**Blocked by:** CH-145 (Badge page)
+**Blocks:** CH-154
+
+The title belt, Hall of fame and Group fails are reached only from link cards at the bottom of Boards, about 2,800 px down on a phone, and Rivalry only from the bottom of Players and from head-to-head rows. Give them a place in the navigation: a fourth tab ("Belt" or "Title", with Hall of fame and Group fails beneath it) or a "More" tab, decided in the PR with screenshots of both at 320 px. The badge page (CH-145) goes in the same place.
+
+**Done when:**
+- [ ] Check: at 320 px and on desktop, reach the belt, Hall of fame, Group fails, Rivalry and Badges from the navigation from any page
+- [ ] The current tab is shown on each of those pages
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-165 — No retired games on The Card
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-144
+
+The Card splits games into those played in the last 30 days and retired ones, played before but not since, hidden behind "Show retired games". Drop the idea: one list of every game, sorted by most recently played and most results, so games nobody plays any more sink to the bottom on their own, with nothing hidden. A game nobody has played yet still has a place on the list. Settle the exact order in the PR (last played day first, or results first and last played for ties) with screenshots of both. Remove `RetiredGame` and the retired section from `lib/card.ts` and the page, and the word from research/05 and the design README. Raised by the owner after the December 2026 review.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open The Card and see every game in one list, ones not played lately at the bottom, nothing collapsed
+- [ ] No retired games left in code or docs
+- [ ] The order is tested in `card.test.ts`
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md), [05-features-and-ux.md](../research/05-features-and-ux.md)
+
+### CH-155 — A shorter player page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+**Blocked by:** CH-145 (Badge page)
+
+The player page runs to about 5,900 px on a phone, most of it badges: a wall of about 50 unlabelled emoji, with tiered badges repeated (🌀🌀, 🏮🏮, which looks like a bug), then a list of about 50 rows. Show each badge once with its tier, the latest few with "All badges →" to the badge page (CH-145), and decide in the PR what else can fold away.
+
+**Done when:**
+- [ ] Check: at 420 px the player page is about half its length, with every badge still reachable
+- [ ] A tiered badge shows once, with its tier
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-147 — Explain the avatar marks
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+Avatars carry marks: the "#1" bubble for the number one contender and the gold strap for the champion. Nothing says so. Explain them where people meet them, with a tooltip or accessible name on the mark and a line on the belt page, and decide whether the contender's "#1" reads as first place on a leaderboard, which it is not.
+
+**Done when:**
+- [ ] Check: hover or focus a marked avatar and read what the mark means
+- [ ] The belt page says what each mark is
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-148 — More on the Players page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+Players lists names and result counts, nothing else. Add a line each, such as the player's form or rating this week, belt status and newest badge, so the page is worth opening for itself.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Players and see more than a count for each player
+- [ ] Works at 320 px
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-149 — Home's day summary when few have posted
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+On a day only one player has posted, the summary says "Salty Jackal leads" with everyone else at "no results". Say so instead ("Only Salty Jackal has posted so far"), or show the previous full day until a second player posts; decide in the PR.
+
+**Done when:**
+- [ ] Check: with a dry run's data where one player has posted on the latest day, Home's summary reads sensibly
+- [ ] A normal day looks as it does now
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-150 — Leaderboard metric chips on a phone
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+The leaderboard's eight metric chips overflow at 420 px: "Days act…" is cut off with no sign the row scrolls. Fit them (fewer, a select, two rows) or show that the row scrolls.
+
+**Done when:**
+- [ ] Check: at 320 px and 420 px every metric can be chosen, and it is clear how
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-151 — Mark leaders with few results
+
+**Labels:** `area:web`, `area:stats`, `type:feature`
+**Epic:** CH-144
+
+Ultimate Scone leads a week on 16 results over 3 days, against Salty Jackal's 63. That follows ADR-005's no minimum, but reads as unfair. Mark a place earned on few results ("provisional", a lighter row, or a footnote) without adding a minimum, and add the word to the vocabulary.
+
+**Done when:**
+- [ ] Check: a week where a player leads on few results shows the mark
+- [ ] The order is unchanged
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-152 — Wins without halves
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+The leaderboard's Wins shows 37.5, ties counted as halves, which looks like a bug. Show wins and ties apart (37–1) or explain the halves in the caption; decide in the PR.
+
+**Done when:**
+- [ ] Check: a leaderboard with ties shows wins in a way that reads as intended
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-153 — Latest results on Home
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+Home's Latest results was six rows from one player on one day, which adds little. Make it a feed worth reading (one row per player, or only notable results) or drop it from Home, since each game and player page has its own.
+
+**Done when:**
+- [ ] Check: Home's latest results, if kept, shows more than one player on a typical day
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-154 — A shorter Home
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+**Blocked by:** CH-146 (The belt, Hall of fame and Group fails in the navigation)
+
+Home is about 2,800 px on a phone: the day, leaderboard, latest badges, head-to-head, activity heatmap, weekdays, latest results, then the links. Trim it to what someone opening it from the chat wants first (the day, the leaderboard, the belt) and move or fold the rest; the bottom links go once the navigation has them (CH-146).
+
+**Done when:**
+- [ ] Check: at 420 px Home is clearly shorter, and nothing removed is lost from the site
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-156 — Explain the rating breakdown
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+The player page's Puzzler Rating breakdown shows rows like "100% · 2.38" with nothing saying what 2.38 is (the part's share of the rating, out of 2.375). Label it, and fix the tile that wraps as "63 · 12 / games".
+
+**Done when:**
+- [ ] Check: the breakdown says what each number is
+- [ ] No tile wraps mid-value at 320 px
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-158 — A game's stats for games that can't be failed
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+"Group solve rate 100% · 0 fails" says nothing for catfishing.net, Kabloom and digit.party, where every result counts as solved. Show another figure for those games (perfect rate, best day), chosen from what the game can have.
+
+**Done when:**
+- [ ] Check: catfishing.net, Kabloom and digit.party show a figure that can vary
+- [ ] Games that can be failed are unchanged
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-159 — A game's badges and records on its page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+A game's own badges (Perfect in, Pinpoint, Purple First…) and records (perfects in a row) aren't on its page. Show who holds them.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open Connections and see its badges and records with their holders
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-160 — Badge tiers on one line, and no repeated cards
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+Roman numeral tiers wrap onto their own line ("Perfect in Kabloom / I"), and Latest badges shows two identical "Perfect in Kabloom I" cards side by side for two players. Keep the tier with the name, and show a badge earned by several players on one day once, with their names.
+
+**Done when:**
+- [ ] Check: at 320 px no tier sits alone on a line
+- [ ] Latest badges shows a badge earned by two players on one day once
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-161 — Rivalry: only shared games, and the period once
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-144
+
+Rivalry's "Who owns which game" lists games the pair never shared ("Kabloom 0 – 0"), and the period appears twice, in the selector and again as "All time" under it. Leave out games without a shared puzzle and show the period once.
+
+**Done when:**
+- [ ] Check: a pair's rivalry lists only games they shared, and the period appears once
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-162 — Wrestling names for the game badges
+
+**Labels:** `area:games`, `area:stats`, `type:chore`
+**Epic:** CH-144
+
+The game badges are game-themed rather than wrestling. Suggestions from research/08: Bullseye → Sharpshooter, Pinpoint → Pinfall, Card in Reverse → Reversal, Speed Climber → Quick Count, One Percenter → Generational Talent; keep Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire, which are the games' own references. Also Mid-Carder, which rewards days as number one contender. The owner picks the names; renames keep each badge's ID, so nothing earned is lost. Update research/03.
+
+**Done when:**
+- [ ] Owner has chosen each name, or kept it
+- [ ] Check: a player page shows the new names on badges earned before the rename
+- [ ] research/03 updated
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-163 — Wrestling names for pages
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-144
+
+Suggestions from research/08: Players → Roster, Rivalry → Feud, Group fails → Botchamania (the wrestling blooper series). The owner picks; the old paths keep working, and the vocabulary changes with the names.
+
+**Done when:**
+- [ ] Owner has chosen each name, or kept it
+- [ ] Check: the old paths still open the page
+- [ ] Vocabulary updated
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+## M8 · Year in review and later
+
+The game rise and fall page, the "I'm…" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats.
 
 ### CH-030 — Player slugs and merges in the manifest
 
@@ -1778,12 +2026,56 @@ Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
+### CH-081 — Game rise and fall page
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-044 (Core metrics), CH-051 (App shell, navigation and routing)
+
+Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards
+- [ ] Matches the Trends mockup
+- [ ] Game series use the theme's game colors, not a default chart palette
+
+**Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
+
+### CH-164 — "I'm…" picker
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-084
+**Blocks:** CH-157
+
+Pick yourself once, kept on the device and never published. The site then marks you everywhere: your row in leaderboards, your line in charts, your rivalries first. It is the most useful single addition from the review, since today the site cannot answer "am I winning?" without reading every row. Left over from The Card (CH-056), which asked for it and closed without it. Moved to M8 after the review: while results arrive only when the owner runs an ingest, the site's "today" is usually a day or more behind, so knowing what you have left to play today is worth little. With no pick, the site is as it is now.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, pick a player, reload, and see them marked on Boards, a game and The Card
+- [ ] Clearing the pick returns the site to how it is now
+- [ ] Nothing about the pick leaves the device
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-157 — Today on The Card
+
+**Labels:** `area:web`, `type:feature`
+**Epic:** CH-084
+**Blocked by:** CH-164 ("I'm…" picker)
+
+The Card is the natural "what's left to play" page, but it leads with results in 30 days; who posted on the latest day is a row of small avatars with no label, which reads as the game's leader (Connections had none on Dec 19). Make today the point: for each game, who has posted today, said in words, or "nobody yet"; with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's "today" is only as fresh as the last ingest.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, open The Card and read who has posted each game today, or that nobody has
+- [ ] With a player picked, their games left today stand out
+
+**Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-140, CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-103, CH-113, CH-091, CH-130, CH-139
+**Sub-issues:** CH-081, CH-164, CH-157, CH-140, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-103, CH-113, CH-091, CH-130, CH-139
 
-The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
+The game rise and fall page, the "I'm…" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
 **Done when:**
 - [ ] All sub-issues closed

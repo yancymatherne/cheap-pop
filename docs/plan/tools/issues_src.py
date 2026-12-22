@@ -7,7 +7,8 @@ MILESTONES = [
     ("M4", "Core screens", "Theme, accessibility, avatars, app shell, Home, Player, Game, The Card."),
     ("M5", "Ingest done properly", "The review leftovers in one issue, then the data that records and the belt will rely on: overlapping exports, the duplicate-result rule, import robustness and chat stats."),
     ("M6", "Fun features", "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk."),
-    ("M7", "Year in review and later", "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."),
+    ("M7", "UX review", "The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone."),
+    ("M8", "Year in review and later", "The game rise and fall page, the \"I'm…\" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."),
 ]
 
 R = {  # doc refs
@@ -19,6 +20,7 @@ R = {  # doc refs
     "open": "docs/research/06-open-questions.md",
     "cat": "docs/research/07-game-catalog.md",
     "design": "docs/design/README.md",
+    "review": "docs/research/08-ux-product-review.md",
 }
 
 I = []
@@ -265,9 +267,9 @@ issue("CH-056", "The Card screen", "M4", ["area:web", "type:feature"],
       ["Check: `pnpm dev`, open The Card, pick yourself, and see the games you have left today highlighted", "Matches The Card mockup", "Picker highlights remaining games"],
       ["CH-050", "CH-051"], ["ux", "design"])
 issue("CH-115", "UX review of the core screens", "M7", ["area:web", "type:chore"],
-      "Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057).",
-      ["Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups", "Every finding is fixed or filed as an issue, listed in the PR", "At least one person from the group has tried it on their phone"],
-      ["CH-052", "CH-053", "CH-055", "CH-056", "CH-111"], ["ux", "design"])
+      "The walk through every screen was done in December 2026 and written up in research/08; its findings are this milestone's other issues. What is left is the step no walk can do: once those are taken or declined, show the site to one or two of the group on their phones, watch where they go and what they miss, and file what they find. Keyboard, screen readers and sizes were the accessibility pass (CH-057).",
+      ["At least one person from the group has tried it on their phone", "Every finding is fixed or filed as an issue, listed in the PR"],
+      [], ["review", "ux"])
 issue("CH-057", "Accessibility and responsive pass", "M4", ["area:web", "type:chore"],
       "Audit core screens: contrast, keyboard, labels, touch targets, desktop layouts, simulator review in light/dark.",
       ["Check: the checklist in the pull request, with each screen's result at 320 px and 1440 px in light and dark", "Issues found are fixed or filed", "Checklist recorded in the PR"],
@@ -349,7 +351,7 @@ issue("CH-027", "Partial and overlapping exports", "M5", ["area:ingest", "type:f
       "Dedupe key = minute timestamp + resolved player + normalized text; per-minute occurrence counts with `max(stored, seen)`; strip edited markers. (The exporter's time zone is already recorded per import.) The M1 review confirmed the gaps: the store keys on the raw sender, so two spellings of one player keep two rows, and `<This message was edited>` stays in the text, so an edit adds a second row; both double-count chat. Since aliases change after import, deduping on the resolved player at build time may be simpler than in the store.",
       ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"],
       ["CH-016", "CH-018"], ["pipe"])
-issue("CH-030", "Player slugs and merges in the manifest", "M7", ["area:ingest", "type:feature"],
+issue("CH-030", "Player slugs and merges in the manifest", "M8", ["area:ingest", "type:feature"],
       "Slug collisions already stop ingest, and a merged player's old links already work as the survivor's past slugs. Left: when a player's `name` changes in `aliases.yaml`, ingest puts the slug of the new name first and keeps the old one as a past slug, so old links keep working without editing slugs by hand.",
       ["Check: rename a player in a copy of `aliases.yaml`, run `pnpm ingest <export> --dry-run`, and see the new slug first and the old one kept in `data/manifest.json`", "Rename keeps the old slug resolvable", "Collision produces a clear error"],
       ["CH-018", "CH-020"], ["pipe"])
@@ -365,13 +367,13 @@ issue("CH-096", "Import robustness", "M5", ["area:ingest", "type:chore"],
       "From the M1 and M2 reviews. `--dry-run` wrote to the store and `aliases.yaml`, so a dry run with the wrong `--tz` changed the next real run: a dry run should change neither, and its output should say how to restore `data/`. Have ingest refuse lines that look like an unknown timestamp layout instead of joining them to the previous message (reuse inspect's check). Count as media only known placeholders, not any short text in angle brackets. Drop the unused `player` column and test-only exports. Dropped as unnecessary with one person importing in one time zone: a way to remove one import and a warning for copies at a whole-hour offset (both for a wrong `--tz`), the time-never-runs-backwards check when only one date order is possible, masking the sender in the duplicate-sender error, and resolving symlinks before the outside-any-repo check.",
       ["Check: the store and `aliases.yaml` are byte-identical before and after `pnpm ingest <export> --dry-run`", "Check: `pnpm ingest` on a fixture export with a line in an unknown timestamp layout stops and names the line", "Only known media placeholders count as media", "Each case above has a test"],
       ["CH-027"], ["pipe"])
-issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"],
+issue("CH-116", "Remove the /overall redirect", "M8", ["area:web", "type:chore"],
       "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.",
       ["Check: `pnpm dev`, open `/overall` and see the 404 page", "`overall` appears nowhere in `apps/web/src`"],
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083", "CH-102", "CH-142", "CH-143"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-082", "CH-083", "CH-102", "CH-142", "CH-143"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -450,7 +452,7 @@ issue("CH-079", "Hall of fame page", "M6", ["area:web", "type:feature"],
       "Rarest feat, all-time records, recently broken.", ["Check: `pnpm dev`, open the Hall of fame and see the rarest feat, all-time records with holder and date, and recently broken records", "Matches the Records mockup"], ["CH-046", "CH-051"], ["ux", "design"])
 issue("CH-080", "Group fails page", "M6", ["area:web", "type:feature"],
       "Puzzles that beat everyone who tried, with each person's result.", ["Check: `pnpm dev`, open the Fails page and see each puzzle that beat everyone who tried, with each person's result", "Matches the Fails mockup"], ["CH-044", "CH-051"], ["ux", "design"])
-issue("CH-081", "Game rise and fall page", "M6", ["area:web", "type:feature"],
+issue("CH-081", "Game rise and fall page", "M8", ["area:web", "type:feature"],
       "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans.", ["Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards", "Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"], ["CH-044", "CH-051"], ["ux", "design"])
 issue("CH-082", "Streak at risk banner", "M6", ["area:web", "type:feature"],
       "Countdown to when each streak's game resets for streaks of 7+ days. Resets differ by game (local midnight for Wordle, midnight Eastern for GeoSports, 3am Eastern for Spelling Bee; see the reset table in docs/research/07), so this adds a `reset` setting to `defineGame` and fills it in for every game.", ["Check: `pnpm dev` with a player on a streak of 7+ days shows the banner counting down to that game's reset", "Matches the mockup", "Uses each game's reset, in the player's time zone for local-midnight games", "Every registered game has a `reset`"], ["CH-044", "CH-052"], ["ux"])
@@ -472,53 +474,140 @@ issue("CH-143", "Score by day on the game page", "M6", ["area:web", "type:featur
       ["Check: `pnpm dev`, open GeoSports, Connections and catfishing.net and see the chart in place of Distribution and Points table, with trend lines only for players with 10 results, whose dots are faded, and full-strength dots for the rest", "Points on the right match the game's points at each tick, Connections' uneven ones included, and a game with a best possible has ticks every 20 points", "The axis starts at the round tick below the lowest result", "The leaderboard has a Last 10 column, and the lines can be read as text", "Reads in light and dark, at 320 px and on desktop"],
       ["CH-055"], ["ux"])
 
-# ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-140", "CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
-issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
+# ---------------- M7 UX review
+epic("CH-144", "M7", ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-115"])
+issue("CH-145", "Badge page", "M7", ["area:web", "area:stats", "type:feature"],
+      "A page listing every badge, the way the Hall of fame lists records: its icon, name and a one-line rule, who holds it and since when, each tier, and the badges nobody has earned yet, greyed. Tapping a badge anywhere (Latest badges, a player's wall and list) goes to it. It is where the wrestling puns get explained: about 60 badges are named things like Small Package and Catering, and today nothing says what they mean; `/badges` is a 404. The rule text comes from each badge's definition, so a new badge appears without page changes.",
+      ["Check: `pnpm dev`, open Badges and see every badge with its rule and holders, unearned ones included", "A badge on Home or a player page links to it", "A new badge needs no change to the page"],
+      [], ["review"])
+issue("CH-146", "The belt, Hall of fame and Group fails in the navigation", "M7", ["area:web", "type:feature"],
+      "The title belt, Hall of fame and Group fails are reached only from link cards at the bottom of Boards, about 2,800 px down on a phone, and Rivalry only from the bottom of Players and from head-to-head rows. Give them a place in the navigation: a fourth tab (\"Belt\" or \"Title\", with Hall of fame and Group fails beneath it) or a \"More\" tab, decided in the PR with screenshots of both at 320 px. The badge page (CH-145) goes in the same place.",
+      ["Check: at 320 px and on desktop, reach the belt, Hall of fame, Group fails, Rivalry and Badges from the navigation from any page", "The current tab is shown on each of those pages"],
+      ["CH-145"], ["review"])
+issue("CH-164", "\"I'm…\" picker", "M8", ["area:web", "type:feature"],
+      "Pick yourself once, kept on the device and never published. The site then marks you everywhere: your row in leaderboards, your line in charts, your rivalries first. It is the most useful single addition from the review, since today the site cannot answer \"am I winning?\" without reading every row. Left over from The Card (CH-056), which asked for it and closed without it. Moved to M8 after the review: while results arrive only when the owner runs an ingest, the site's \"today\" is usually a day or more behind, so knowing what you have left to play today is worth little. With no pick, the site is as it is now.",
+      ["Check: `pnpm dev`, pick a player, reload, and see them marked on Boards, a game and The Card", "Clearing the pick returns the site to how it is now", "Nothing about the pick leaves the device"],
+      [], ["review"])
+issue("CH-157", "Today on The Card", "M8", ["area:web", "type:feature"],
+      "The Card is the natural \"what's left to play\" page, but it leads with results in 30 days; who posted on the latest day is a row of small avatars with no label, which reads as the game's leader (Connections had none on Dec 19). Make today the point: for each game, who has posted today, said in words, or \"nobody yet\"; with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's \"today\" is only as fresh as the last ingest.",
+      ["Check: `pnpm dev`, open The Card and read who has posted each game today, or that nobody has", "With a player picked, their games left today stand out"],
+      ["CH-164"], ["review"])
+issue("CH-165", "No retired games on The Card", "M7", ["area:web", "type:chore"],
+      "The Card splits games into those played in the last 30 days and retired ones, played before but not since, hidden behind \"Show retired games\". Drop the idea: one list of every game, sorted by most recently played and most results, so games nobody plays any more sink to the bottom on their own, with nothing hidden. A game nobody has played yet still has a place on the list. Settle the exact order in the PR (last played day first, or results first and last played for ties) with screenshots of both. Remove `RetiredGame` and the retired section from `lib/card.ts` and the page, and the word from research/05 and the design README. Raised by the owner after the December 2026 review.",
+      ["Check: `pnpm dev`, open The Card and see every game in one list, ones not played lately at the bottom, nothing collapsed", "No retired games left in code or docs", "The order is tested in `card.test.ts`"],
+      [], ["review", "ux"])
+issue("CH-155", "A shorter player page", "M7", ["area:web", "type:feature"],
+      "The player page runs to about 5,900 px on a phone, most of it badges: a wall of about 50 unlabelled emoji, with tiered badges repeated (🌀🌀, 🏮🏮, which looks like a bug), then a list of about 50 rows. Show each badge once with its tier, the latest few with \"All badges →\" to the badge page (CH-145), and decide in the PR what else can fold away.",
+      ["Check: at 420 px the player page is about half its length, with every badge still reachable", "A tiered badge shows once, with its tier"],
+      ["CH-145"], ["review"])
+issue("CH-147", "Explain the avatar marks", "M7", ["area:web", "type:feature"],
+      "Avatars carry marks: the \"#1\" bubble for the number one contender and the gold strap for the champion. Nothing says so. Explain them where people meet them, with a tooltip or accessible name on the mark and a line on the belt page, and decide whether the contender's \"#1\" reads as first place on a leaderboard, which it is not.",
+      ["Check: hover or focus a marked avatar and read what the mark means", "The belt page says what each mark is"],
+      [], ["review"])
+issue("CH-148", "More on the Players page", "M7", ["area:web", "type:feature"],
+      "Players lists names and result counts, nothing else. Add a line each, such as the player's form or rating this week, belt status and newest badge, so the page is worth opening for itself.",
+      ["Check: `pnpm dev`, open Players and see more than a count for each player", "Works at 320 px"],
+      [], ["review"])
+issue("CH-149", "Home's day summary when few have posted", "M7", ["area:web", "type:feature"],
+      "On a day only one player has posted, the summary says \"Salty Jackal leads\" with everyone else at \"no results\". Say so instead (\"Only Salty Jackal has posted so far\"), or show the previous full day until a second player posts; decide in the PR.",
+      ["Check: with a dry run's data where one player has posted on the latest day, Home's summary reads sensibly", "A normal day looks as it does now"],
+      [], ["review"])
+issue("CH-150", "Leaderboard metric chips on a phone", "M7", ["area:web", "type:feature"],
+      "The leaderboard's eight metric chips overflow at 420 px: \"Days act…\" is cut off with no sign the row scrolls. Fit them (fewer, a select, two rows) or show that the row scrolls.",
+      ["Check: at 320 px and 420 px every metric can be chosen, and it is clear how"],
+      [], ["review"])
+issue("CH-151", "Mark leaders with few results", "M7", ["area:web", "area:stats", "type:feature"],
+      "Ultimate Scone leads a week on 16 results over 3 days, against Salty Jackal's 63. That follows ADR-005's no minimum, but reads as unfair. Mark a place earned on few results (\"provisional\", a lighter row, or a footnote) without adding a minimum, and add the word to the vocabulary.",
+      ["Check: a week where a player leads on few results shows the mark", "The order is unchanged"],
+      [], ["review"])
+issue("CH-152", "Wins without halves", "M7", ["area:web", "type:feature"],
+      "The leaderboard's Wins shows 37.5, ties counted as halves, which looks like a bug. Show wins and ties apart (37–1) or explain the halves in the caption; decide in the PR.",
+      ["Check: a leaderboard with ties shows wins in a way that reads as intended"],
+      [], ["review"])
+issue("CH-153", "Latest results on Home", "M7", ["area:web", "type:feature"],
+      "Home's Latest results was six rows from one player on one day, which adds little. Make it a feed worth reading (one row per player, or only notable results) or drop it from Home, since each game and player page has its own.",
+      ["Check: Home's latest results, if kept, shows more than one player on a typical day"],
+      [], ["review"])
+issue("CH-154", "A shorter Home", "M7", ["area:web", "type:feature"],
+      "Home is about 2,800 px on a phone: the day, leaderboard, latest badges, head-to-head, activity heatmap, weekdays, latest results, then the links. Trim it to what someone opening it from the chat wants first (the day, the leaderboard, the belt) and move or fold the rest; the bottom links go once the navigation has them (CH-146).",
+      ["Check: at 420 px Home is clearly shorter, and nothing removed is lost from the site"],
+      ["CH-146"], ["review"])
+issue("CH-156", "Explain the rating breakdown", "M7", ["area:web", "type:feature"],
+      "The player page's Puzzler Rating breakdown shows rows like \"100% · 2.38\" with nothing saying what 2.38 is (the part's share of the rating, out of 2.375). Label it, and fix the tile that wraps as \"63 · 12 / games\".",
+      ["Check: the breakdown says what each number is", "No tile wraps mid-value at 320 px"],
+      [], ["review"])
+issue("CH-158", "A game's stats for games that can't be failed", "M7", ["area:web", "type:feature"],
+      "\"Group solve rate 100% · 0 fails\" says nothing for catfishing.net, Kabloom and digit.party, where every result counts as solved. Show another figure for those games (perfect rate, best day), chosen from what the game can have.",
+      ["Check: catfishing.net, Kabloom and digit.party show a figure that can vary", "Games that can be failed are unchanged"],
+      [], ["review"])
+issue("CH-159", "A game's badges and records on its page", "M7", ["area:web", "type:feature"],
+      "A game's own badges (Perfect in, Pinpoint, Purple First…) and records (perfects in a row) aren't on its page. Show who holds them.",
+      ["Check: `pnpm dev`, open Connections and see its badges and records with their holders"],
+      [], ["review"])
+issue("CH-160", "Badge tiers on one line, and no repeated cards", "M7", ["area:web", "type:feature"],
+      "Roman numeral tiers wrap onto their own line (\"Perfect in Kabloom / I\"), and Latest badges shows two identical \"Perfect in Kabloom I\" cards side by side for two players. Keep the tier with the name, and show a badge earned by several players on one day once, with their names.",
+      ["Check: at 320 px no tier sits alone on a line", "Latest badges shows a badge earned by two players on one day once"],
+      [], ["review"])
+issue("CH-161", "Rivalry: only shared games, and the period once", "M7", ["area:web", "type:feature"],
+      "Rivalry's \"Who owns which game\" lists games the pair never shared (\"Kabloom 0 – 0\"), and the period appears twice, in the selector and again as \"All time\" under it. Leave out games without a shared puzzle and show the period once.",
+      ["Check: a pair's rivalry lists only games they shared, and the period appears once"],
+      [], ["review"])
+issue("CH-162", "Wrestling names for the game badges", "M7", ["area:games", "area:stats", "type:chore"],
+      "The game badges are game-themed rather than wrestling. Suggestions from research/08: Bullseye → Sharpshooter, Pinpoint → Pinfall, Card in Reverse → Reversal, Speed Climber → Quick Count, One Percenter → Generational Talent; keep Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire, which are the games' own references. Also Mid-Carder, which rewards days as number one contender. The owner picks the names; renames keep each badge's ID, so nothing earned is lost. Update research/03.",
+      ["Owner has chosen each name, or kept it", "Check: a player page shows the new names on badges earned before the rename", "research/03 updated"],
+      [], ["review"])
+issue("CH-163", "Wrestling names for pages", "M7", ["area:web", "type:chore"],
+      "Suggestions from research/08: Players → Roster, Rivalry → Feud, Group fails → Botchamania (the wrestling blooper series). The owner picks; the old paths keep working, and the vocabulary changes with the names.",
+      ["Owner has chosen each name, or kept it", "Check: the old paths still open the page", "Vocabulary updated"],
+      [], ["review"])
+
+# ---------------- M8 Year in review and later
+epic("CH-084", "M8", ["CH-081", "CH-164", "CH-157", "CH-140", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
+issue("CH-085", "Story engine and interest scoring", "M8", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
       ["CH-045", "CH-044", "CH-046"], ["score"])
-issue("CH-086", "Player year in review", "M7", ["area:web", "type:feature"],
+issue("CH-086", "Player year in review", "M8", ["area:web", "type:feature"],
       "Swipeable cards per player (rarest feat, nemesis, night-owl rating, biggest week…), shareable.",
       ["Matches the Wrapped mockup"], ["CH-085", "CH-052", "CH-053", "CH-055", "CH-074", "CH-077"], ["ux", "design"])
-issue("CH-087", "Group year in review", "M7", ["area:web", "type:feature"],
+issue("CH-087", "Group year in review", "M8", ["area:web", "type:feature"],
       "Totals, game of the year, champion, busiest day, chat stats, shared losses.",
       ["Matches the Group Wrapped mockup"], ["CH-085", "CH-031", "CH-086"], ["ux", "design"])
-issue("CH-088", "Sunday recap image, paste text and link preview", "M7", ["area:ingest", "area:web", "type:feature"],
+issue("CH-088", "Sunday recap image, paste text and link preview", "M8", ["area:ingest", "area:web", "type:feature"],
       "Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG link-preview image (same rendering pipeline) so shared links show the current leader.",
       ["Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"], ["CH-043", "CH-022"], ["ux"])
-issue("CH-090", "Map: reset wave and rivalry arcs", "M7", ["area:web", "type:feature"],
+issue("CH-090", "Map: reset wave and rivalry arcs", "M8", ["area:web", "type:feature"],
       "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.",
       ["Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"], ["CH-039", "CH-051"], ["ux", "design"])
 
 # Games found by Discover (CH-069) that the group rarely plays (Sep-Dec 2026 export): last
 # in the plan, and worth doing only if they are still being played by then.
-issue("CH-101", "Time Machine", "M7", ["area:games", "type:feature"],
+issue("CH-101", "Time Machine", "M8", ["area:games", "type:feature"],
       "Dated (ISO date in the header); guesses out of 6, lower is better; one row per guess (🟥 with ⬆ or ⬇, then 🟩). Rarely played: 10 shares from 2 players, Sep-Oct 2026. Confirm the arrows' meaning and the play link first; samples in the catalog.",
       PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
-issue("CH-103", "Stat Sharks", "M7", ["area:games", "type:feature"],
+issue("CH-103", "Stat Sharks", "M8", ["area:games", "type:feature"],
       "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of 🟢 ending at the first 🔴. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog.",
       PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
 
 # Last in the plan. The owner decided (2026-12-14) that when anyone posts never appears on
 # the site or in GitHub, so everything built on post times is a local script.
-issue("CH-113", "Player colors by name, pinned per player", "M7", ["area:core", "area:ingest", "area:web", "type:chore"],
+issue("CH-113", "Player colors by name, pinned per player", "M8", ["area:core", "area:ingest", "area:web", "type:chore"],
       "Ingest hands out player colors by position in `aliases.yaml` and publishes the hex; the site matches the hex to the palette for the dark shade (CH-048). Colors only stay stable because the list's order does: reordering, inserting or removing a player shifts everyone after them. Let each player pin a color with an optional `color:` in `aliases.yaml`, by Okabe–Ito name (`blue`, `orange`, `reddish-purple`, `bluish-green`, `sky-blue`, `vermillion`), with order only for players without one, and publish the name instead of the hex so the schema accepts only palette colors. Roll out in two steps so the live site never breaks: first the schema and site accept a hex or a name (schema version unchanged) and ingest publishes names; after the next ingest, drop the hex. Deferred from M4: nothing breaks while the list keeps its order (#141, #142).",
       ["Check: reorder two players in `aliases.yaml` that pin their colors, run `pnpm ingest --dry-run`, and see each keep their color", "An unknown color name in `aliases.yaml` stops ingest with a clear error", "The manifest publishes names; hex is gone from the schema, the site and the palette after the second step", "Schema version unchanged; no outage between the steps"],
       ["CH-048"], ["ux", "pipe"])
-issue("CH-091", "Post-time stats, local only", "M7", ["area:ingest", "area:stats", "type:feature"],
+issue("CH-091", "Post-time stats, local only", "M8", ["area:ingest", "area:stats", "type:feature"],
       "A local script that reads the SQLite store in `~/.cheap-pop` and prints post-time stats in the terminal: posting-hour strips per player, score vs time of day, first to post, time after each game's reset (CH-082), Dark Match (solves after local midnight). When anyone posted is never published: the script writes nothing to `data/` or the repo.",
       ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"],
       ["CH-044", "CH-082"], ["score", "pipe"])
-issue("CH-130", "Leftovers from the M5 review", "M7", ["area:ingest", "type:chore"],
+issue("CH-130", "Leftovers from the M5 review", "M8", ["area:ingest", "type:chore"],
       "The M5 review found nothing blocking; these edge cases of the build-time dedupe (`store/distinct.ts`) were left for the end of the project. All need unusual timing, and none has happened in the real export. An edit can change which of two same-minute shares of one puzzle wins \"first post wins\": the edited row gets a newer id, so the correction posted after it can sort first; keep the dropped original's position (the lowest id in the edit group). A message sent twice in a minute and then edited once counts three times, not twice. Importing an older export after a newer one keeps both an edited message and its original (the README says to ingest oldest first); decide whether to handle it or leave the note. Decline in the pull request any item that no longer applies.",
       ["Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals", "Each item fixed with a test, or declined in the pull request"],
       [], ["pipe"])
-issue("CH-139", "Compute awards at ingest", "M7", ["area:ingest", "area:stats", "type:feature"],
+issue("CH-139", "Compute awards at ingest", "M8", ["area:ingest", "area:stats", "type:feature"],
       "ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: then compute them at ingest and publish them, its option B. Measured in December 2026 with 37 badges on 1,663 results: 109 ms on the first run and 51 ms after that, on a laptop in Node, with the day's standings and the title history rebuilt by each badge that uses them (#231, closed then). Measure again first, and decline in the pull request if it is well under 100 ms. Moving awards to ingest means a badge rule change reaches the site only at the next ingest, since the build has no data. Ingest runs `earnAwards` and writes an awards file in `data/` with a zod schema, the whitelist and the leak check; the site reads it instead of computing; the summary lists new badges (optionally warning when a run would remove one, option D). Write an ADR that amends ADR-001's \"derived stats are computed in the browser\" for awards.",
       ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the badges engine", "ADR written"],
       [], ["score", "arch"])
-issue("CH-140", "Architecture review", "M7", ["area:ingest", "area:web", "area:stats", "type:chore"],
+issue("CH-140", "Architecture review", "M8", ["area:ingest", "area:web", "area:stats", "type:chore"],
       "A review of the whole system, not one change at a time, across the usual concerns: package boundaries and where code lives, the data model and how its schema evolves, performance, privacy and security, error handling, testing, accessibility, build, deploy and dependencies, and maintainability. Known items to start from: `apps/web/src/lib/site-data.tsx` sits outside `lib/data`, and the shared data (`SiteData`, the views memoized per results array) is read-only one level deep only, since `core` and `schema` types are mutable. The calendar heatmap's tooltip data is an inline type in a `tip` variable, while the badge row's is `TooltipPayload`: one name for both. The player and game pages each read `state.data` twice, where Home destructures it once. Write the findings, ranked by severity, as a review document in `docs/`; then fix the small ones in the pull request and add plan issues for the rest.",
       ["Review document in `docs/`, every finding ranked by severity", "Each finding fixed, planned as an issue, or declined with a reason"],
       [], ["arch"])

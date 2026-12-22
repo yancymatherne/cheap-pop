@@ -13,7 +13,8 @@ flowchart LR
   M4["M4 · Core screens"]
   M5["M5 · Ingest done properly"]
   M6["M6 · Fun features"]
-  M7["M7 · Year in review and later"]
+  M7["M7 · UX review"]
+  M8["M8 · Year in review and later"]
   M0 --> M1
   M0 --> M2
   M0 --> M3
@@ -23,19 +24,19 @@ flowchart LR
   M1 --> M3
   M1 --> M4
   M1 --> M5
-  M1 --> M7
+  M1 --> M8
   M2 --> M3
   M2 --> M4
   M2 --> M6
-  M2 --> M7
+  M2 --> M8
   M3 --> M4
   M3 --> M6
-  M3 --> M7
+  M3 --> M8
   M4 --> M6
-  M4 --> M7
+  M4 --> M8
   M5 --> M6
-  M5 --> M7
-  M6 --> M7
+  M5 --> M8
+  M6 --> M8
   M7 --> M4
 ```
 
@@ -342,7 +343,6 @@ flowchart TD
   CH141["CH-141<br/>Game spider chart on the player page"]
   CH079["CH-079<br/>Hall of fame page"]
   CH080["CH-080<br/>Group fails page"]
-  CH081["CH-081<br/>Game rise and fall page"]
   CH082["CH-082<br/>Streak at risk banner"]
   CH083["CH-083<br/>Game-specific badges"]
   CH102["CH-102<br/>catfishing.net"]
@@ -382,8 +382,6 @@ flowchart TD
   CH051 --> CH079
   CH044 --> CH080
   CH051 --> CH080
-  CH044 --> CH081
-  CH051 --> CH081
   CH044 --> CH082
   CH052 --> CH082
   CH045 --> CH083
@@ -414,13 +412,45 @@ flowchart TD
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
-## M7 · Year in review and later
+## M7 · UX review
 
 ```mermaid
 flowchart TD
   CH115["CH-115<br/>UX review of the core screens"]
+  CH145["CH-145<br/>Badge page"]
+  CH146["CH-146<br/>The belt, Hall of fame and Group fails in the navigation"]
+  CH165["CH-165<br/>No retired games on The Card"]
+  CH155["CH-155<br/>A shorter player page"]
+  CH147["CH-147<br/>Explain the avatar marks"]
+  CH148["CH-148<br/>More on the Players page"]
+  CH149["CH-149<br/>Home's day summary when few have posted"]
+  CH150["CH-150<br/>Leaderboard metric chips on a phone"]
+  CH151["CH-151<br/>Mark leaders with few results"]
+  CH152["CH-152<br/>Wins without halves"]
+  CH153["CH-153<br/>Latest results on Home"]
+  CH154["CH-154<br/>A shorter Home"]
+  CH156["CH-156<br/>Explain the rating breakdown"]
+  CH158["CH-158<br/>A game's stats for games that can't be failed"]
+  CH159["CH-159<br/>A game's badges and records on its page"]
+  CH160["CH-160<br/>Badge tiers on one line, and no repeated cards"]
+  CH161["CH-161<br/>Rivalry: only shared games, and the period once"]
+  CH162["CH-162<br/>Wrestling names for the game badges"]
+  CH163["CH-163<br/>Wrestling names for pages"]
+  CH145 --> CH146
+  CH145 --> CH155
+  CH146 --> CH154
+  classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
+```
+
+## M8 · Year in review and later
+
+```mermaid
+flowchart TD
   CH030["CH-030<br/>Player slugs and merges in the manifest"]
   CH116["CH-116<br/>Remove the /overall redirect"]
+  CH081["CH-081<br/>Game rise and fall page"]
+  CH164["CH-164<br/>'I'm…' picker"]
+  CH157["CH-157<br/>Today on The Card"]
   CH085["CH-085<br/>Story engine and interest scoring"]
   CH086["CH-086<br/>Player year in review"]
   CH087["CH-087<br/>Group year in review"]
@@ -433,14 +463,12 @@ flowchart TD
   CH130["CH-130<br/>Leftovers from the M5 review"]
   CH139["CH-139<br/>Compute awards at ingest"]
   CH140["CH-140<br/>Architecture review"]
-  CH052 --> CH115
-  CH053 --> CH115
-  CH055 --> CH115
-  CH056 --> CH115
-  CH111 --> CH115
   CH018 --> CH030
   CH020 --> CH030
   CH052 --> CH116
+  CH044 --> CH081
+  CH051 --> CH081
+  CH164 --> CH157
   CH045 --> CH085
   CH044 --> CH085
   CH046 --> CH085
@@ -478,13 +506,11 @@ flowchart TD
   CH052["CH-052<br/>Home / Boards screen"]:::ext
   CH053["CH-053<br/>Player profile screen"]:::ext
   CH055["CH-055<br/>Game detail screen"]:::ext
-  CH056["CH-056<br/>The Card screen"]:::ext
   CH070["CH-070<br/>Scaffold command for new games"]:::ext
   CH074["CH-074<br/>Belt screen and champion overlay everywhere"]:::ext
   CH077["CH-077<br/>Badges UI"]:::ext
   CH082["CH-082<br/>Streak at risk banner"]:::ext
   CH099["CH-099<br/>Basic page for any game"]:::ext
-  CH111["CH-111<br/>Group activity: calendar and day of week"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
 ```
 
@@ -508,6 +534,6 @@ The longest chain (19 issues) sets the minimum sequence of work:
 14. CH-041 — Puzzler Rating
 15. CH-043 — Leaderboards
 16. CH-052 — Home / Boards screen
-17. CH-111 — Group activity: calendar and day of week
-18. CH-115 — UX review of the core screens
-19. CH-124 — Theme switch placement
+17. CH-077 — Badges UI
+18. CH-086 — Player year in review
+19. CH-087 — Group year in review

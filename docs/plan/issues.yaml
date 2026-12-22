@@ -22,8 +22,11 @@ milestones:
     title: "Fun features"
     description: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk."
   - key: M7
+    title: "UX review"
+    description: "The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone."
+  - key: M8
     title: "Year in review and later"
-    description: "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."
+    description: "The game rise and fall page, the \"I'm\u2026\" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats."
 issues:
   - id: CH-001
     title: "Epic: Foundations"
@@ -589,12 +592,12 @@ issues:
     title: "UX review of the core screens"
     milestone: M7
     labels: ["area:web", "type:chore"]
-    epic: "CH-084"
-    blocked_by: ["CH-052", "CH-053", "CH-055", "CH-056", "CH-111"]
+    epic: "CH-144"
+    blocked_by: []
     sub_issues: []
-    refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
-    body: "Once Home, Player, Game and the Card are built, review the site as a whole rather than screen by screen. Walk every screen at 360 px and on a desktop, in light and dark, beside its mockup, and the paths between them (a WhatsApp link to Boards, to a player, to a game, back). Look for what each screen PR could not: the same things shown the same way everywhere (names, places, periods, numbers, captions), hierarchy and what a visitor sees first, copy, empty and loading states, and what each PR left out of its mockup (the theme switch's place, for one). Show it to one or two of the group on their phones. Every finding is fixed in this PR or filed as an issue. Keyboard, screen readers and sizes are the accessibility pass (CH-057)."
-    done: ["Check: walk Boards, a player, a game and the Card at 360 px and 1440 px in light and dark, beside the mockups", "Every finding is fixed or filed as an issue, listed in the PR", "At least one person from the group has tried it on their phone"]
+    refs: ["docs/research/08-ux-product-review.md", "docs/research/05-features-and-ux.md"]
+    body: "The walk through every screen was done in December 2026 and written up in research/08; its findings are this milestone's other issues. What is left is the step no walk can do: once those are taken or declined, show the site to one or two of the group on their phones, watch where they go and what they miss, and file what they find. Keyboard, screen readers and sizes were the accessibility pass (CH-057)."
+    done: ["At least one person from the group has tried it on their phone", "Every finding is fixed or filed as an issue, listed in the PR"]
   - id: CH-057
     title: "Accessibility and responsive pass"
     milestone: M4
@@ -817,7 +820,7 @@ issues:
     done: ["Check: `pnpm ingest <export> --dry-run` twice with an overlapping second export (or the same export again) shows no new messages and unchanged chat counts", "Fixture: full export then partial post-phone-reset export merges correctly", "Contact renamed on a new phone still dedupes", "Repeated identical messages counted correctly"]
   - id: CH-030
     title: "Player slugs and merges in the manifest"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-018", "CH-020"]
@@ -857,7 +860,7 @@ issues:
     done: ["Check: the store and `aliases.yaml` are byte-identical before and after `pnpm ingest <export> --dry-run`", "Check: `pnpm ingest` on a fixture export with a line in an unknown timestamp layout stops and names the line", "Only known media placeholders count as media", "Each case above has a test"]
   - id: CH-116
     title: "Remove the /overall redirect"
-    milestone: M7
+    milestone: M8
     labels: ["area:web", "type:chore"]
     epic: "CH-084"
     blocked_by: ["CH-052"]
@@ -871,7 +874,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083", "CH-102", "CH-142", "CH-143"]
+    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-082", "CH-083", "CH-102", "CH-142", "CH-143"]
     refs: []
     body: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -1087,9 +1090,9 @@ issues:
     done: ["Check: `pnpm dev`, open the Fails page and see each puzzle that beat everyone who tried, with each person's result", "Matches the Fails mockup"]
   - id: CH-081
     title: "Game rise and fall page"
-    milestone: M6
+    milestone: M8
     labels: ["area:web", "type:feature"]
-    epic: "CH-071"
+    epic: "CH-084"
     blocked_by: ["CH-044", "CH-051"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
@@ -1145,19 +1148,239 @@ issues:
     refs: ["docs/research/05-features-and-ux.md"]
     body: "Replace the game page's Distribution and Points table with one chart: every result as a dot at its score on its day, in the player's color, and a line for each player's average over their last 10 results, drawn once they have 10. It shows each player's form, which nothing else on the site does, and spread still shows as the dots' height; the two sections it replaces took most of the page (four players by eight rows of bars on catfishing.net). The score's axis is on the left, with the best at the top, so Connections' 0 mistakes and The Loop's first try are up there too. It runs to the game's best possible (`score.max`) or the best seen, and starts at the round tick below the lowest result rather than at 0: on the 1,000-point games every result is above 500, so an axis from 0 leaves the bottom half empty and squeezes the lines together. Where the game has a best possible, ticks fall every 20 points (540 on Tightrope's 2,700, 140 on Krillion's 700) so both axes read in round numbers. Points are on the right at the same ticks, which replaces the points table and runs to the best score rather than stopping at the best anyone has posted. A result with no score (a fail) sits on a row of its own below the axis. The switch from dots to a line is per player, at those same 10 results: a player with fewer keeps full-strength dots and no line, and a player with a line has their dots faded behind it (GeoSports' 208 results are a cloud otherwise). A switch for the whole game would fade the few results of a new player, who has no line to stand in for them. The text alternative is a 'Last 10' column on the game's leaderboard: each player's average over their last 10 results, which also says the same as the lines. Mocked in December 2026 with real results for every game: from 0, the GeoGames and MapTap charts were more than half empty, and Tightrope's and Krillion's ticks read 37 and 74, or 29, 57 and 86, points."
     done: ["Check: `pnpm dev`, open GeoSports, Connections and catfishing.net and see the chart in place of Distribution and Points table, with trend lines only for players with 10 results, whose dots are faded, and full-strength dots for the rest", "Points on the right match the game's points at each tick, Connections' uneven ones included, and a game with a best possible has ticks every 20 points", "The axis starts at the round tick below the lowest result", "The leaderboard has a Last 10 column, and the lines can be read as text", "Reads in light and dark, at 320 px and on desktop"]
-  - id: CH-084
-    title: "Epic: Year in review and later"
+  - id: CH-144
+    title: "Epic: UX review"
     milestone: M7
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-140", "CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"]
+    sub_issues: ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-115"]
     refs: []
-    body: "The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
+    body: "The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone. Parent of this milestone's issues (sub-issues)."
+    done: ["All sub-issues closed"]
+  - id: CH-145
+    title: "Badge page"
+    milestone: M7
+    labels: ["area:web", "area:stats", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "A page listing every badge, the way the Hall of fame lists records: its icon, name and a one-line rule, who holds it and since when, each tier, and the badges nobody has earned yet, greyed. Tapping a badge anywhere (Latest badges, a player's wall and list) goes to it. It is where the wrestling puns get explained: about 60 badges are named things like Small Package and Catering, and today nothing says what they mean; `/badges` is a 404. The rule text comes from each badge's definition, so a new badge appears without page changes."
+    done: ["Check: `pnpm dev`, open Badges and see every badge with its rule and holders, unearned ones included", "A badge on Home or a player page links to it", "A new badge needs no change to the page"]
+  - id: CH-146
+    title: "The belt, Hall of fame and Group fails in the navigation"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: ["CH-145"]
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The title belt, Hall of fame and Group fails are reached only from link cards at the bottom of Boards, about 2,800 px down on a phone, and Rivalry only from the bottom of Players and from head-to-head rows. Give them a place in the navigation: a fourth tab (\"Belt\" or \"Title\", with Hall of fame and Group fails beneath it) or a \"More\" tab, decided in the PR with screenshots of both at 320 px. The badge page (CH-145) goes in the same place."
+    done: ["Check: at 320 px and on desktop, reach the belt, Hall of fame, Group fails, Rivalry and Badges from the navigation from any page", "The current tab is shown on each of those pages"]
+  - id: CH-164
+    title: "\"I'm\u2026\" picker"
+    milestone: M8
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Pick yourself once, kept on the device and never published. The site then marks you everywhere: your row in leaderboards, your line in charts, your rivalries first. It is the most useful single addition from the review, since today the site cannot answer \"am I winning?\" without reading every row. Left over from The Card (CH-056), which asked for it and closed without it. Moved to M8 after the review: while results arrive only when the owner runs an ingest, the site's \"today\" is usually a day or more behind, so knowing what you have left to play today is worth little. With no pick, the site is as it is now."
+    done: ["Check: `pnpm dev`, pick a player, reload, and see them marked on Boards, a game and The Card", "Clearing the pick returns the site to how it is now", "Nothing about the pick leaves the device"]
+  - id: CH-157
+    title: "Today on The Card"
+    milestone: M8
+    labels: ["area:web", "type:feature"]
+    epic: "CH-084"
+    blocked_by: ["CH-164"]
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The Card is the natural \"what's left to play\" page, but it leads with results in 30 days; who posted on the latest day is a row of small avatars with no label, which reads as the game's leader (Connections had none on Dec 19). Make today the point: for each game, who has posted today, said in words, or \"nobody yet\"; with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's \"today\" is only as fresh as the last ingest."
+    done: ["Check: `pnpm dev`, open The Card and read who has posted each game today, or that nobody has", "With a player picked, their games left today stand out"]
+  - id: CH-165
+    title: "No retired games on The Card"
+    milestone: M7
+    labels: ["area:web", "type:chore"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md", "docs/research/05-features-and-ux.md"]
+    body: "The Card splits games into those played in the last 30 days and retired ones, played before but not since, hidden behind \"Show retired games\". Drop the idea: one list of every game, sorted by most recently played and most results, so games nobody plays any more sink to the bottom on their own, with nothing hidden. A game nobody has played yet still has a place on the list. Settle the exact order in the PR (last played day first, or results first and last played for ties) with screenshots of both. Remove `RetiredGame` and the retired section from `lib/card.ts` and the page, and the word from research/05 and the design README. Raised by the owner after the December 2026 review."
+    done: ["Check: `pnpm dev`, open The Card and see every game in one list, ones not played lately at the bottom, nothing collapsed", "No retired games left in code or docs", "The order is tested in `card.test.ts`"]
+  - id: CH-155
+    title: "A shorter player page"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: ["CH-145"]
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The player page runs to about 5,900 px on a phone, most of it badges: a wall of about 50 unlabelled emoji, with tiered badges repeated (\ud83c\udf00\ud83c\udf00, \ud83c\udfee\ud83c\udfee, which looks like a bug), then a list of about 50 rows. Show each badge once with its tier, the latest few with \"All badges \u2192\" to the badge page (CH-145), and decide in the PR what else can fold away."
+    done: ["Check: at 420 px the player page is about half its length, with every badge still reachable", "A tiered badge shows once, with its tier"]
+  - id: CH-147
+    title: "Explain the avatar marks"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Avatars carry marks: the \"#1\" bubble for the number one contender and the gold strap for the champion. Nothing says so. Explain them where people meet them, with a tooltip or accessible name on the mark and a line on the belt page, and decide whether the contender's \"#1\" reads as first place on a leaderboard, which it is not."
+    done: ["Check: hover or focus a marked avatar and read what the mark means", "The belt page says what each mark is"]
+  - id: CH-148
+    title: "More on the Players page"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Players lists names and result counts, nothing else. Add a line each, such as the player's form or rating this week, belt status and newest badge, so the page is worth opening for itself."
+    done: ["Check: `pnpm dev`, open Players and see more than a count for each player", "Works at 320 px"]
+  - id: CH-149
+    title: "Home's day summary when few have posted"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "On a day only one player has posted, the summary says \"Salty Jackal leads\" with everyone else at \"no results\". Say so instead (\"Only Salty Jackal has posted so far\"), or show the previous full day until a second player posts; decide in the PR."
+    done: ["Check: with a dry run's data where one player has posted on the latest day, Home's summary reads sensibly", "A normal day looks as it does now"]
+  - id: CH-150
+    title: "Leaderboard metric chips on a phone"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The leaderboard's eight metric chips overflow at 420 px: \"Days act\u2026\" is cut off with no sign the row scrolls. Fit them (fewer, a select, two rows) or show that the row scrolls."
+    done: ["Check: at 320 px and 420 px every metric can be chosen, and it is clear how"]
+  - id: CH-151
+    title: "Mark leaders with few results"
+    milestone: M7
+    labels: ["area:web", "area:stats", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Ultimate Scone leads a week on 16 results over 3 days, against Salty Jackal's 63. That follows ADR-005's no minimum, but reads as unfair. Mark a place earned on few results (\"provisional\", a lighter row, or a footnote) without adding a minimum, and add the word to the vocabulary."
+    done: ["Check: a week where a player leads on few results shows the mark", "The order is unchanged"]
+  - id: CH-152
+    title: "Wins without halves"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The leaderboard's Wins shows 37.5, ties counted as halves, which looks like a bug. Show wins and ties apart (37\u20131) or explain the halves in the caption; decide in the PR."
+    done: ["Check: a leaderboard with ties shows wins in a way that reads as intended"]
+  - id: CH-153
+    title: "Latest results on Home"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Home's Latest results was six rows from one player on one day, which adds little. Make it a feed worth reading (one row per player, or only notable results) or drop it from Home, since each game and player page has its own."
+    done: ["Check: Home's latest results, if kept, shows more than one player on a typical day"]
+  - id: CH-154
+    title: "A shorter Home"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: ["CH-146"]
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Home is about 2,800 px on a phone: the day, leaderboard, latest badges, head-to-head, activity heatmap, weekdays, latest results, then the links. Trim it to what someone opening it from the chat wants first (the day, the leaderboard, the belt) and move or fold the rest; the bottom links go once the navigation has them (CH-146)."
+    done: ["Check: at 420 px Home is clearly shorter, and nothing removed is lost from the site"]
+  - id: CH-156
+    title: "Explain the rating breakdown"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The player page's Puzzler Rating breakdown shows rows like \"100% \u00b7 2.38\" with nothing saying what 2.38 is (the part's share of the rating, out of 2.375). Label it, and fix the tile that wraps as \"63 \u00b7 12 / games\"."
+    done: ["Check: the breakdown says what each number is", "No tile wraps mid-value at 320 px"]
+  - id: CH-158
+    title: "A game's stats for games that can't be failed"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "\"Group solve rate 100% \u00b7 0 fails\" says nothing for catfishing.net, Kabloom and digit.party, where every result counts as solved. Show another figure for those games (perfect rate, best day), chosen from what the game can have."
+    done: ["Check: catfishing.net, Kabloom and digit.party show a figure that can vary", "Games that can be failed are unchanged"]
+  - id: CH-159
+    title: "A game's badges and records on its page"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "A game's own badges (Perfect in, Pinpoint, Purple First\u2026) and records (perfects in a row) aren't on its page. Show who holds them."
+    done: ["Check: `pnpm dev`, open Connections and see its badges and records with their holders"]
+  - id: CH-160
+    title: "Badge tiers on one line, and no repeated cards"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Roman numeral tiers wrap onto their own line (\"Perfect in Kabloom / I\"), and Latest badges shows two identical \"Perfect in Kabloom I\" cards side by side for two players. Keep the tier with the name, and show a badge earned by several players on one day once, with their names."
+    done: ["Check: at 320 px no tier sits alone on a line", "Latest badges shows a badge earned by two players on one day once"]
+  - id: CH-161
+    title: "Rivalry: only shared games, and the period once"
+    milestone: M7
+    labels: ["area:web", "type:feature"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Rivalry's \"Who owns which game\" lists games the pair never shared (\"Kabloom 0 \u2013 0\"), and the period appears twice, in the selector and again as \"All time\" under it. Leave out games without a shared puzzle and show the period once."
+    done: ["Check: a pair's rivalry lists only games they shared, and the period appears once"]
+  - id: CH-162
+    title: "Wrestling names for the game badges"
+    milestone: M7
+    labels: ["area:games", "area:stats", "type:chore"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "The game badges are game-themed rather than wrestling. Suggestions from research/08: Bullseye \u2192 Sharpshooter, Pinpoint \u2192 Pinfall, Card in Reverse \u2192 Reversal, Speed Climber \u2192 Quick Count, One Percenter \u2192 Generational Talent; keep Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire, which are the games' own references. Also Mid-Carder, which rewards days as number one contender. The owner picks the names; renames keep each badge's ID, so nothing earned is lost. Update research/03."
+    done: ["Owner has chosen each name, or kept it", "Check: a player page shows the new names on badges earned before the rename", "research/03 updated"]
+  - id: CH-163
+    title: "Wrestling names for pages"
+    milestone: M7
+    labels: ["area:web", "type:chore"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: ["docs/research/08-ux-product-review.md"]
+    body: "Suggestions from research/08: Players \u2192 Roster, Rivalry \u2192 Feud, Group fails \u2192 Botchamania (the wrestling blooper series). The owner picks; the old paths keep working, and the vocabulary changes with the names."
+    done: ["Owner has chosen each name, or kept it", "Check: the old paths still open the page", "Vocabulary updated"]
+  - id: CH-084
+    title: "Epic: Year in review and later"
+    milestone: M8
+    labels: ["type:epic"]
+    epic: null
+    blocked_by: []
+    sub_issues: ["CH-081", "CH-164", "CH-157", "CH-140", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"]
+    refs: []
+    body: "The game rise and fall page, the \"I'm\u2026\" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
   - id: CH-085
     title: "Story engine and interest scoring"
-    milestone: M7
+    milestone: M8
     labels: ["area:stats", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-045", "CH-044", "CH-046"]
@@ -1167,7 +1390,7 @@ issues:
     done: ["Deterministic selection", "New stories compete without code changes elsewhere"]
   - id: CH-086
     title: "Player year in review"
-    milestone: M7
+    milestone: M8
     labels: ["area:web", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-085", "CH-052", "CH-053", "CH-055", "CH-074", "CH-077"]
@@ -1177,7 +1400,7 @@ issues:
     done: ["Matches the Wrapped mockup"]
   - id: CH-087
     title: "Group year in review"
-    milestone: M7
+    milestone: M8
     labels: ["area:web", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-085", "CH-031", "CH-086"]
@@ -1187,7 +1410,7 @@ issues:
     done: ["Matches the Group Wrapped mockup"]
   - id: CH-088
     title: "Sunday recap image, paste text and link preview"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "area:web", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-043", "CH-022"]
@@ -1197,7 +1420,7 @@ issues:
     done: ["Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"]
   - id: CH-090
     title: "Map: reset wave and rivalry arcs"
-    milestone: M7
+    milestone: M8
     labels: ["area:web", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-039", "CH-051"]
@@ -1207,7 +1430,7 @@ issues:
     done: ["Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"]
   - id: CH-101
     title: "Time Machine"
-    milestone: M7
+    milestone: M8
     labels: ["area:games", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-070", "CH-099"]
@@ -1217,7 +1440,7 @@ issues:
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
   - id: CH-103
     title: "Stat Sharks"
-    milestone: M7
+    milestone: M8
     labels: ["area:games", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-070", "CH-099"]
@@ -1227,7 +1450,7 @@ issues:
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
   - id: CH-113
     title: "Player colors by name, pinned per player"
-    milestone: M7
+    milestone: M8
     labels: ["area:core", "area:ingest", "area:web", "type:chore"]
     epic: "CH-084"
     blocked_by: ["CH-048"]
@@ -1237,7 +1460,7 @@ issues:
     done: ["Check: reorder two players in `aliases.yaml` that pin their colors, run `pnpm ingest --dry-run`, and see each keep their color", "An unknown color name in `aliases.yaml` stops ingest with a clear error", "The manifest publishes names; hex is gone from the schema, the site and the palette after the second step", "Schema version unchanged; no outage between the steps"]
   - id: CH-091
     title: "Post-time stats, local only"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "area:stats", "type:feature"]
     epic: "CH-084"
     blocked_by: ["CH-044", "CH-082"]
@@ -1247,7 +1470,7 @@ issues:
     done: ["Check: the script prints the stats for the real store in the terminal", "`git status` is clean after running it"]
   - id: CH-130
     title: "Leftovers from the M5 review"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "type:chore"]
     epic: "CH-084"
     blocked_by: []
@@ -1257,7 +1480,7 @@ issues:
     done: ["Check: `pnpm ingest <export> --dry-run` on the real export still shows 0 new messages and the same chat totals", "Each item fixed with a test, or declined in the pull request"]
   - id: CH-139
     title: "Compute awards at ingest"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "area:stats", "type:feature"]
     epic: "CH-084"
     blocked_by: []
@@ -1267,7 +1490,7 @@ issues:
     done: ["Check: `pnpm ingest <export> --dry-run` writes the awards file and lists new badges, and `pnpm dev` shows the same badges on a player page as before", "The site no longer runs the badges engine", "ADR written"]
   - id: CH-140
     title: "Architecture review"
-    milestone: M7
+    milestone: M8
     labels: ["area:ingest", "area:web", "area:stats", "type:chore"]
     epic: "CH-084"
     blocked_by: []

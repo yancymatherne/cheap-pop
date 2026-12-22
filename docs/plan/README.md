@@ -20,7 +20,7 @@ python3 docs/plan/tools/generate.py docs/plan
 
 ## Shape
 
-8 milestones, each with an epic (parent issue). Issue counts per milestone are at the top of [`issues.md`](issues.md).
+9 milestones, each with an epic (parent issue). Issue counts per milestone are at the top of [`issues.md`](issues.md).
 
 | Milestone | Goal |
 |-----------|------|
@@ -30,10 +30,11 @@ python3 docs/plan/tools/generate.py docs/plan
 | M3 Scoring and stats engine | Points that compare across games, head-to-head, core metrics, Puzzler Rating, leaderboards, on a growing Overall page |
 | M4 Core screens | Theme and accessibility, avatars, app shell, Home, Player, Game (with a round breakdown), The Card |
 | M5 Ingest done properly | Overlapping exports, import robustness, slugs on rename, chat stats gaps, the duplicate-result rule, small fixes from the M1 and M2 reviews |
-| M6 Fun features | Badges and records engines, then belt, badges, rivalry, hall of fame, group fails, trends, streak at risk |
-| M7 Year in review and later | Stories, year in review, recap image, link previews, map, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks; last, a local script for post-time stats, never published |
+| M6 Fun features | Badges and records engines, then belt, badges, rivalry, hall of fame, group fails, streak at risk |
+| M7 UX review | The findings of the December 2026 UX and product review ([research/08](../research/08-ux-product-review.md)): a badge page, the belt in the navigation, one list on The Card, shorter pages, clearer numbers, wrestling names; last, someone from the group on their phone |
+| M8 Year in review and later | The game rise and fall page, the "I'm…" picker and today on The Card, stories, year in review, recap image, link previews, map, then parsers for rarely played games: Time Machine, catfishing.net, Stat Sharks; last, a local script for post-time stats, never published |
 
-Milestones overlap: an issue can start as soon as its blockers close. M5's ingest work can slot in whenever a new export needs it; only M6 and M7 depend on it.
+Milestones overlap: an issue can start as soon as its blockers close. M5's ingest work can slot in whenever a new export needs it; only M6 and later depend on it.
 
 Why this order: every pull request should have something to run and look at. The basic game page comes first, so each new parser is checked by opening its game's page with the full history. Scoring (M3) then has real data from many games to design against, and the core screens (M4) grow the basic game page instead of replacing it.
 
