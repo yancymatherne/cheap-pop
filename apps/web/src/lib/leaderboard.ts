@@ -3,16 +3,19 @@ import { getGame } from "@cheap-pop/games";
 import { placesOf } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
 import { atMostOneDecimal, orDash, whole } from "./format";
+import { formOf } from "./form";
 
 /** What a leaderboard ranks on: a number per result, and which way is better. */
 export interface Scale {
   /** The number for a result, or `undefined` when it has none (it still counts as played). */
   of(result: Result): number | undefined;
   better: "higher" | "lower";
+  /** The best possible score, when the game has one (GeoSports' 1,000). */
+  max?: number;
 }
 
 /** Points, 0 to 100: the scale that compares across games. */
-export const POINTS: Scale = { of: (result) => result.points, better: "higher" };
+export const POINTS: Scale = { of: (result) => result.points, better: "higher", max: 100 };
 
 /**
  * How a game's page ranks: on the game's own score (GeoSports out of 1,000, a Wordle's
@@ -25,7 +28,11 @@ export function gameScale(id: string): { scale: Scale; label: string; caption: s
     return { scale: POINTS, label: "points", caption: "Average points out of 100, all time" };
   const { label, max, failsLeftOut } = def.score;
   return {
-    scale: { of: (result) => def.score.of(result), better: def.better },
+    scale: {
+      of: (result) => def.score.of(result),
+      better: def.better,
+      ...(max !== undefined && { max }),
+    },
     label,
     caption:
       `Average ${label}${max === undefined ? "" : ` out of ${max.toLocaleString("en-US")}`}, all time` +
@@ -54,6 +61,8 @@ export interface Standing {
   average: number | undefined;
   /** The player's best result on the scale, as they shared it. */
   best: Result;
+  /** Their form: the average over their last 10 results; `undefined` before they have 10. */
+  form: number | undefined;
 }
 
 /**
@@ -88,7 +97,16 @@ export function leaderboard(
           better(scale, scale.of(result)) > better(scale, scale.of(top)) ? result : top,
         first,
       );
-      return [{ player, played: own.length, average: scaleAverage(own, scale), best, place: 0 }];
+      return [
+        {
+          player,
+          played: own.length,
+          average: scaleAverage(own, scale),
+          best,
+          form: formOf(own, scale),
+          place: 0,
+        },
+      ];
     })
     .toSorted(
       (a, b) =>
@@ -108,7 +126,7 @@ export const formatAverage = orDash((value) =>
 
 /** A game leaderboard's sortable column: its heading, what it ranks on and how it reads. */
 export interface Column {
-  id: "played" | "best" | "average";
+  id: "played" | "best" | "average" | "form";
   name: string;
   /** The standing's value, higher is better whichever way the game's scale runs. */
   value: (standing: Standing, scale: Scale) => number;
@@ -135,10 +153,16 @@ export const COLUMN: Readonly<Record<Column["id"], Column>> = {
     value: (standing, scale) => better(scale, standing.average),
     text: (standing) => formatAverage(standing.average),
   },
+  form: {
+    id: "form",
+    name: "Last 10",
+    value: (standing, scale) => better(scale, standing.form),
+    text: (standing) => formatAverage(standing.form),
+  },
 };
 
 /** The columns in the order shown. */
-export const COLUMNS: readonly Column[] = [COLUMN.played, COLUMN.best, COLUMN.average];
+export const COLUMNS: readonly Column[] = [COLUMN.played, COLUMN.best, COLUMN.average, COLUMN.form];
 
 /**
  * Standings sorted on a column, `best` first or `worst` first, each placed on that column:

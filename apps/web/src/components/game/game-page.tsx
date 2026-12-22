@@ -25,7 +25,7 @@ import { LatestResults } from "../latest-results";
 import { PlayLink } from "../play-link";
 import { PlayerName } from "../player-name";
 import { RoundChart } from "./round-chart";
-import { PointsTable, ScoreDistribution } from "./score-distribution";
+import { ScoreChart } from "./score-chart";
 import { SortHeader } from "../sort-header";
 import { Shell } from "../shell";
 import { Section } from "../section";
@@ -35,8 +35,17 @@ import { PAGES } from "@/lib/pages";
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
 /**
- * A game's page: where to play it, its stats, its latest puzzle, the leaderboard, rounds where
- * it has them, how each player's scores spread, and its points table.
+ * Columns that give way to names on a narrow screen unless they are the sort: Best, the widest,
+ * below 640 px, and Played below 400 px, so names still read on the narrowest phones.
+ */
+const NARROW: Partial<Record<Column["id"], string>> = {
+  best: "hidden sm:table-cell",
+  played: "hidden min-[400px]:table-cell",
+};
+
+/**
+ * A game's page: where to play it, its stats, its latest puzzle, the leaderboard, every result
+ * by day with each player's form, and rounds where it has them.
  */
 export function GamePage() {
   return (
@@ -68,7 +77,7 @@ function GameContent() {
   }
 
   const results = allResults.filter((result) => result.game === game.id);
-  const { scale, label, caption } = gameScale(game.id);
+  const { scale, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
   const standings = sortStandings(
@@ -78,9 +87,7 @@ function GameContent() {
     scale,
   );
   const sortBy = (column: Column["id"]) => setSort(nextSort(sort, column));
-  // Best, the widest, gives way to names on a narrow screen unless it is the sort.
-  const narrow = (column: Column) =>
-    column.id === "best" && sort.column !== "best" && "hidden sm:table-cell";
+  const narrow = (column: Column) => column.id !== sort.column && NARROW[column.id];
   const lastPuzzle = latestPuzzle(results);
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
 
@@ -116,7 +123,7 @@ function GameContent() {
           <Section
             id="leaderboard-heading"
             title="Leaderboard"
-            about={`${caption}. Best is the result as it was shared. Sort by any column.`}
+            about={`${caption}. Best is the result as it was shared; Last 10 is the average of each player's last 10. Sort by any column.`}
           >
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground">
@@ -164,12 +171,11 @@ function GameContent() {
             </table>
           </Section>
 
+          <ScoreChart results={results} scale={scale} />
+
           {roundsView && withRounds.length > 0 && (
             <RoundChart results={withRounds} view={roundsView} />
           )}
-
-          <ScoreDistribution results={results} scale={scale} label={label} />
-          <PointsTable results={results} scale={scale} />
 
           <LatestResults results={results} opens="player" />
         </>
