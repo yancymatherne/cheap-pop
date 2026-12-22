@@ -871,7 +871,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083", "CH-102", "CH-142"]
+    sub_issues: ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083", "CH-102", "CH-142", "CH-143"]
     refs: []
     body: "The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -1135,6 +1135,16 @@ issues:
     refs: ["docs/research/07-game-catalog.md"]
     body: "Numbered (`Kabloom #53`); a climb of 8 trivia questions in the day's category, out of 8, higher is better. The header gives the category, the score and, for a full climb, the title reached (`Kabloom #53 \u00b7 TV shows \ud83c\udf0b 8/8 \u00b7 Golden Summit`); the next line is the climb, one \ud83e\uddd7 per answer right, then \ud83c\udf0b where it ended and \u2601\ufe0f for the rest, or \ud83d\udc51 at the top. The category goes in `meta`. An early share (#48) has no category and a row of \ud83d\udfe9 instead of climbers. 8 shares, #48 to #55, Dec 2026. Play link https://kabloom.io. Samples in the catalog."
     done: ["Real samples added as fixtures (anonymized), including edge cases", "`defineGame` with puzzle identity, direction, points mapping, perfect and botch rules", "Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`", "Snapshot tests pass; catalog entry in docs/research/07 updated", "Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history"]
+  - id: CH-143
+    title: "Score by day on the game page"
+    milestone: M6
+    labels: ["area:web", "type:feature"]
+    epic: "CH-071"
+    blocked_by: ["CH-055"]
+    sub_issues: []
+    refs: ["docs/research/05-features-and-ux.md"]
+    body: "Replace the game page's Distribution and Points table with one chart: every result as a dot at its score on its day, in the player's color, and a line for each player's average over their last 10 results, drawn once they have 10. It shows each player's form, which nothing else on the site does, and spread still shows as the dots' height; the two sections it replaces took most of the page (four players by eight rows of bars on catfishing.net). The score's axis is on the left, from 0 to the game's best possible (`score.max`) or the best seen, with the best at the top, so Connections' 0 mistakes and The Loop's first try are up there too. Points are on the right at the same ticks, which replaces the points table and runs to the best score rather than stopping at the best anyone has posted. A result with no score (a fail) sits on a row of its own below the axis. The switch from dots to a line is per player, at those same 10 results: a player with fewer keeps full-strength dots and no line, and a player with a line has their dots faded behind it (GeoSports' 208 results are a cloud otherwise). A switch for the whole game would fade the few results of a new player, who has no line to stand in for them. The text alternative is a 'Last 10' column on the game's leaderboard: each player's average over their last 10 results, which also says the same as the lines. Mocked in December 2026 with real catfishing.net and GeoSports results, starting the axis at 0; revisit starting near the lowest result if the big games look too empty."
+    done: ["Check: `pnpm dev`, open GeoSports, Connections and catfishing.net and see the chart in place of Distribution and Points table, with trend lines only for players with 10 results, whose dots are faded, and full-strength dots for the rest", "Points on the right match the game's points at each tick, Connections' uneven ones included", "The leaderboard has a Last 10 column, and the lines can be read as text", "Reads in light and dark, at 320 px and on desktop"]
   - id: CH-084
     title: "Epic: Year in review and later"
     milestone: M7
