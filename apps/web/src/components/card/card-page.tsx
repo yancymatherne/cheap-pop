@@ -14,12 +14,9 @@ import { PAGES, gameHref } from "@/lib/pages";
 
 type Game = Manifest["games"][number];
 
-/** A month as "Aug 2025", for when a retired game was last played. */
-const lastPlayedMonth = (date: string) => formatMonth(date, { year: true });
-
 /**
- * The Card: a play link for every game the group plays now, the busiest first, with who has
- * played on the latest day. Games nobody has played in a while fold away at the bottom.
+ * The Card: a play link for every game, the busiest first, with who has played on the latest
+ * day. A game nobody plays any more sinks to the bottom, saying when it was last played.
  */
 export function CardPage() {
   return (
@@ -33,50 +30,26 @@ export function CardPage() {
 
 function CardContent() {
   const { results, latest, games, manifest } = useReadySiteData();
-  const { active, retired } = theCard([...games.values()], manifest.players, results, latest);
+  const cardGames = theCard([...games.values()], manifest.players, results, latest);
 
   return (
     <>
       <PageHeader
         title={PAGES.card.title}
-        subtitle={`${formatDay(latest, latest)} · ${count(active.length, "game")} on the card`}
+        subtitle={`${formatDay(latest, latest)} · ${count(cardGames.length, "game")} on the card`}
       />
 
-      {active.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {active.map((onCard) => (
-            <CardRow key={onCard.game.id} {...onCard} />
-          ))}
-        </ul>
-      )}
-
-      {retired.length > 0 && (
-        <details className="group rounded-xl border border-dashed">
-          <summary className="cursor-pointer p-3 text-center text-sm font-medium">
-            <span className="group-open:hidden">Show {count(retired.length, "retired game")}</span>
-            <span className="hidden group-open:inline">Hide retired games</span>
-          </summary>
-          <ul className="divide-y border-t">
-            {retired.map(({ game, last }) => (
-              <li key={game.id} className="relative flex items-center gap-3 p-3 hover:bg-muted/50">
-                <div className="min-w-0 flex-1">
-                  <GameLink game={game} />
-                  <p className="text-xs text-muted-foreground">
-                    Last played {lastPlayedMonth(last)}
-                  </p>
-                </div>
-                <PlayLink game={game} className="relative" />
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <ul className="flex flex-col gap-2">
+        {cardGames.map((cardGame) => (
+          <CardRow key={cardGame.game.id} {...cardGame} />
+        ))}
+      </ul>
     </>
   );
 }
 
 /** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({ game, recent, played }: CardGame<Game, Player>) {
+function CardRow({ game, recent, last, played }: CardGame<Game, Player>) {
   return (
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">
       <div className="min-w-0 flex-1">
@@ -92,7 +65,11 @@ function CardRow({ game, recent, played }: CardGame<Game, Player>) {
           <span className="sr-only">
             {played.length > 0 && `Played: ${played.map((player) => player.name).join(", ")}. `}
           </span>
-          {count(recent, "result")} in {RECENT_DAYS} days
+          {recent > 0
+            ? `${count(recent, "result")} in ${RECENT_DAYS} days`
+            : last
+              ? `Last played ${formatMonth(last, { year: true })}`
+              : "Not played yet"}
         </p>
       </div>
       <PlayLink game={game} className="relative" />

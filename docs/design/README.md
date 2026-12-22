@@ -22,7 +22,7 @@ When anyone posted is never published (doc 03), so the mockups' post-time panels
 | `Player.dc.html` | Player profile: stat tiles, Puzzler Rating breakdown, rating trend, calendar heatmap, head-to-head, best games |
 | `Game.dc.html` | Game detail: Play link, today's results, guess distributions, points table, game stats |
 | `Map.dc.html` | Map and local time: reset wave and rivalry arcs (schematic; real map uses d3-geo), local clocks. Its posting-hour strips, score vs time of day and fastest after reset are dropped from the site (see below) |
-| `Card.dc.html` | The Card: play links for every game, who has played today, an "I'm…" picker that highlights your remaining games, retired games (interactive) |
+| `Card.dc.html` | The Card: play links for every game, who has played today, an "I'm…" picker that highlights your remaining games, and games no longer played at the bottom (interactive; the mockup still folds them away, which the site no longer does) |
 
 ### Dark mode
 
