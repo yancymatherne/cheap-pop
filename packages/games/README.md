@@ -33,6 +33,7 @@ This package runs in the browser as well as in the ingest CLI, so game code must
    export default defineGame({
      id: "example-game", // same as the folder name
      name: "Example Game",
+     icon: "🎲", // for its Perfect badge: an emoji no badge uses yet
      url: "https://example.com/play",
      tags: ["guesses"],
      puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1 },
@@ -94,6 +95,7 @@ import { defineGame, type GameFamily } from "../define";
 interface Config {
   id: string;
   name: string;
+  icon: string;
   url: string;
   max: number;
 }
@@ -102,6 +104,7 @@ export const scoreOutOf: GameFamily<Config> = (config) =>
   defineGame({
     id: config.id,
     name: config.name,
+    icon: config.icon,
     url: config.url,
     tags: ["score"],
     puzzle: { kind: "dated" },
@@ -121,6 +124,7 @@ import { scoreOutOf } from "../_families/score-out-of";
 export default scoreOutOf({
   id: "example-geo",
   name: "Example Geo",
+  icon: "🧭",
   url: "https://example.com",
   max: 1000,
 });

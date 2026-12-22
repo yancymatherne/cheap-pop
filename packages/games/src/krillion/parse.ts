@@ -28,7 +28,22 @@ export type KrillionMeta = {
 
 /** Prompts in a puzzle. */
 export const PROMPTS = 7;
-const PROMPT_MAX = 100;
+/** The most a prompt can score: One in a Krillion. */
+export const PROMPT_MAX = 100;
+
+/** One in a Krillion, the rarest answer, also called the gem: the most a prompt scores. */
+export const ONE_IN_A_KRILLION = "🌟";
+
+/** Each tier's points (research/07). */
+export const TIER_POINTS: Record<string, number> = {
+  [ONE_IN_A_KRILLION]: PROMPT_MAX,
+  "🏮": 85,
+  "🦑": 60,
+  "🐟": 30,
+  "🤡": 15,
+  "🫧": 10,
+  "⬛": 0,
+};
 
 const HEADER = /^Krillion #(\d{1,5})(?: 🦐)?\n(\d{1,3})$/gmu;
 

@@ -36,6 +36,8 @@ import { parse } from "./parse";
 export default defineGame({
   id: "${id}",
   name: "${words(id).join(" ")}",
+  // An emoji no badge uses yet: a test fails on one that is taken.
+  icon: "🎲",
   url: "https://example.com/${id}",
   tags: [],
   puzzle: { kind: "dated" },

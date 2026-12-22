@@ -258,6 +258,7 @@ describe("ingest", { timeout: 30_000 }, () => {
     const greedy = defineGame({
       id: "greedy",
       name: "Greedy",
+      icon: "🎲",
       url: "https://example.com",
       tags: [],
       puzzle: { kind: "dated" },

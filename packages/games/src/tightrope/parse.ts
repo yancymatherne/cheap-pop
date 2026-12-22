@@ -24,6 +24,11 @@ import type { Share } from "../define";
 import { isBritannicaLink, nextLine, previousLine } from "../_families/britannica";
 import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
 
+/** Questions in a game. */
+export const QUESTIONS = 9;
+/** The most one question can score, assumed: the best score seen is 2,440 of 2,700. */
+export const QUESTION_MAX = 300;
+
 export type TightropeMeta = {
   /** The total score; each question's share falls the longer the answer takes. */
   score: number;

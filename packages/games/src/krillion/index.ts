@@ -1,18 +1,9 @@
+import { oneInAKrillion, twoLanterns } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
-import { PROMPTS, parse, type KrillionMeta } from "./parse";
+import { PROMPTS, TIER_POINTS, parse, type KrillionMeta } from "./parse";
 
 const MAX = PROMPTS * 100;
-
-/** Each tier's points (research/07). One in a Krillion (100) is left out: its emoji is not known. */
-const TIER_POINTS: Record<string, number> = {
-  "🏮": 85,
-  "🦑": 60,
-  "🐟": 30,
-  "🤡": 15,
-  "🫧": 10,
-  "⬛": 0,
-};
 
 /**
  * Higher is better: the total out of 700. Points are the total out of 700 (ADR-004). Perfect is 700
@@ -21,6 +12,7 @@ const TIER_POINTS: Record<string, number> = {
 export default defineGame<KrillionMeta>({
   id: "krillion",
   name: "Krillion",
+  icon: "🦑",
   url: "https://krillion.io",
   tags: ["words", "score", "rounds"],
   puzzle: { kind: "numbered", epoch: "2026-07-16", epochNumber: 1 },
@@ -33,4 +25,5 @@ export default defineGame<KrillionMeta>({
     measure: "Average points out of 100",
     of: (round) => TIER_POINTS[round.tier ?? ""],
   },
+  badges: [twoLanterns, oneInAKrillion],
 });

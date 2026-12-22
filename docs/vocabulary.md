@@ -30,6 +30,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 ## Badges
 
 - **Badge:** something a player can earn, defined once (Workhorse, Last One Standing). Not "achievement".
+- **Game badge:** a badge for one game only, defined in the game's folder (`badges` on its definition). Every game also has a **Perfect** badge, under the game's own emoji (`icon`).
 - **Award:** one player earning one badge, on the day it was earned (`earnedOn`).
 - **Kind:** how often a badge can be earned: `once`, `perPeriod` (once per period) or `tiered`.
 - **Tier:** a tiered badge's level, shown as a roman numeral ("Workhorse II"). Not "rank" or "level".

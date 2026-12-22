@@ -115,6 +115,24 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Catering | 7 days in a row without a result, after you started playing: around for the food | bad |
 | Finisher | Profile label: your best game by win rate, the largest share of head-to-heads won, at least 10 | label |
 
+### Game-specific
+
+Each lives in its game's folder (in the family's, for GeoGames), except Perfect, which every game gets from the stats package so a new game has one from its first day. Every tiered one counts results, with tiers at the 1st, 10th and 50th (`TALLY_TIERS`).
+
+| Badge | Game | Rule | Kind |
+|-------|------|------|------|
+| Perfect in *game* | every game | Perfect by the game's own rule, under the game's own emoji | tiered |
+| Purple First | Connections | Solve after finding purple, the hardest group, first | tiered |
+| Card in Reverse | Connections | Find the groups hardest to easiest: purple, blue, green, yellow | once |
+| Pinpoint | each GeoGame | 3 or more rounds of 100 (the game's own emoji) in one result. All five is that game's Perfect | tiered |
+| Fastest on the Wire | Tightrope | All nine right, averaging 250 or more points a question out of 300: a question's points fall as its timer runs | tiered |
+| Grand Slam | Revealed | Solve one in every category | once |
+| Bullseye | MapTap | A 100 on a round that counts triple | once |
+| Two Lanterns | Krillion | Two 🏮, the best tier seen, in one puzzle | once |
+| One in a Krillion | Krillion | A 🌟, the gem: a prompt scoring 100, the most it can. Nobody has one yet | tiered |
+
+Revealed's zero-reveal solve is its Perfect. Left out: a last-life Tightrope finish (a quarter of all games), and badges for a perfect score alone, which Perfect covers.
+
 ### Other candidates from the mockups
 
 Workhorse (streak), Streak at risk notices. (First to post, 3am solver and Always last use post times, which are never published: local script only, CH-091.)

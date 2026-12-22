@@ -35,7 +35,7 @@ export type RevealedMeta = {
  * The categories the game uses. Only these are stored: the category line is typed text
  * that gets published, so anything else is left out (the share still counts).
  */
-const CATEGORIES = new Set([
+export const CATEGORIES: ReadonlySet<string> = new Set([
   "Person",
   "Place",
   "Animals & Nature",

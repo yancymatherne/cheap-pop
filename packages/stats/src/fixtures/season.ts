@@ -17,6 +17,25 @@ function skips(p: number, n: number): boolean {
   return (n * 7 + p * 13) % (4 + p) === 0;
 }
 
+/** Day `n` of the season. */
+const seasonDay = (n: number) => Temporal.PlainDate.from("2026-09-01").add({ days: n }).toString();
+
+/** Cat's perfect result in `game` on day `n`, for the showcase at the season's end. */
+const shown = (n: number, game: string, extra: Partial<Result>): Result => ({
+  date: seasonDay(n),
+  game,
+  puzzle: seasonDay(n),
+  player: "p_cat",
+  raw: "",
+  points: 100,
+  solved: true,
+  perfect: true,
+  ...extra,
+});
+
+/** Rounds with these tiers. */
+const rounds = (tiers: string[]) => tiers.map((tier) => ({ tier }));
+
 /**
  * A made-up season of 120 days. Players skip days and games in patterns, points vary, and
  * a result of 70 or more counts as perfect, so streaks, runs, tiers and weekly ratings all
@@ -126,6 +145,44 @@ export function season(): Facts {
       perfect: false,
     });
   }
+  // From day 122 Cat shows off in every registered game, earning each game's own badges and
+  // its Perfect badge: on the first day a perfect result in each, then a Revealed a day until
+  // she has solved one in every category.
+  results.push(
+    shown(122, "connections", {
+      meta: { mistakes: 0, groupOrder: ["purple", "blue", "green", "yellow"] },
+    }),
+    ...(
+      [
+        ["geosports", "🏆"],
+        ["geohistory", "📜"],
+        ["geoscreen", "🎬"],
+      ] as const
+    ).map(([game, theme]) =>
+      shown(122, game, { rounds: rounds(Array(5).fill(theme)), meta: { score: 1000 } }),
+    ),
+    shown(122, "maptap", {
+      rounds: Array.from({ length: 5 }, () => ({ value: 100, max: 100 })),
+      meta: { score: 1000 },
+    }),
+    shown(122, "krillion", { rounds: rounds(Array(7).fill("🏮")), meta: { score: 595 } }),
+    shown(123, "krillion", {
+      perfect: false,
+      rounds: rounds(["🌟", "🏮", "🏮", "🦑", "🦑", "🦑", "🦑"]),
+      meta: { score: 510 },
+    }),
+    shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
+    shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
+    ...[
+      "Person",
+      "Place",
+      "Animals & Nature",
+      "Science & Tech",
+      "Arts & Culture",
+      "History & Society",
+    ].map((category, day) => shown(122 + day, "revealed", { meta: { reveals: 0, category } })),
+  );
   const chatDays = results
     .filter((result) => result.game === "geosports")
     // Ann talks the most, so a week's chat has a clear leader.

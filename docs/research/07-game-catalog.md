@@ -264,7 +264,7 @@ Krillion #145 🦐
 
 - **Puzzle identity:** numbered (`#145`); #1 was 2026-07-16, which the chat's post dates confirm. Play link: https://krillion.io.
 - **Score:** total points (`meta.score`), higher is better. Seven prompts, each scored by answer rarity, so the max is 700. Points: the total out of 700: average 41.
-- **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Tiers, worked out from the group's 36 shares (every total exact) and matching the tier names and points in Krillion guides (December 2026): ⬛ 0 (no answer, or one the game rejects), 🫧 Plankton 10, 🤡 Too Clever 15, 🐟 Schooler 30, 🦑 Rare 60, 🏮 Deep Cut 85, and One in a Krillion 100, whose emoji is not yet known: no one in the chat has had one.
+- **Rounds:** one tier emoji per prompt, stored as shared in `rounds[].tier`. The game doesn't show a tier's points, so none are stored. Tiers, worked out from the group's 36 shares (every total exact) and matching the tier names and points in Krillion guides (December 2026): ⬛ 0 (no answer, or one the game rejects), 🫧 Plankton 10, 🤡 Too Clever 15, 🐟 Schooler 30, 🦑 Rare 60, 🏮 Deep Cut 85, and 🌟 One in a Krillion 100, also called the gem: no one in the chat has had one yet.
 - **Title emoji** (🦐) is the same on every share: the game's logo, not a rank. The game does rank a day's total (0–150 plankton up to 450+ one in a krillion), but shares from 120 to 415 all show 🦐. Not stored.
 - **Perfect:** 700. **Botch:** under 40 points, a total under 280: 17 of 36, the group's typical result (the lowest is 120, the highest 415).
 

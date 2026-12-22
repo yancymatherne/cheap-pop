@@ -50,6 +50,11 @@ describe("every registered badge", () => {
   );
 });
 
+test("no two badges share an icon, so a badge row tells them apart", () => {
+  const icons = badges.map((badge) => badge.icon);
+  expect(icons.filter((icon, index) => icons.indexOf(icon) !== index)).toEqual([]);
+});
+
 test("the check catches a badge judged by the latest day", () => {
   // Whoever has the most points so far, dated on the latest day: it moves as data grows.
   const leader = defineBadge({

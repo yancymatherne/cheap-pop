@@ -8,7 +8,7 @@ export const MAIN_EVENTER_TIERS: readonly number[] = [1, 5, 20, 50];
 export const mainEventer = defineBadge({
   id: "main-eventer",
   name: "Main Eventer",
-  icon: "🏆",
+  icon: "🤼",
   kind: "tiered",
   evaluate(facts) {
     const reigns = new Map<PlayerId, number>();

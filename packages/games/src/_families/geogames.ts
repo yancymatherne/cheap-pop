@@ -16,6 +16,7 @@
  *
  * @see docs/research/07-game-catalog.md
  */
+import { defineBadge, tallyAwards, type Badge, type Result } from "@cheap-pop/core";
 import { defineGame, type GameFamily, type Share } from "../define";
 import { outOf } from "../points";
 import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
@@ -25,6 +26,8 @@ export interface GeoGamesConfig {
   id: string;
   /** The name exactly as the share header writes it, such as `GeoSports`. */
   name: string;
+  /** An emoji for the game, for its Perfect badge. */
+  icon: string;
   /** The play link. Its host is the domain line of a share. */
   url: string;
   /** The game's own top-tier round emoji, better than 🟢: 🏆 for GeoSports. */
@@ -111,6 +114,29 @@ function parseGeoGames(config: GeoGamesConfig, text: string): Share<GeoMeta>[] {
   return shares;
 }
 
+/** Perfect rounds a result needs for Pinpoint. All five is a perfect score, a badge of its own. */
+export const PINPOINT_ROUNDS = 3;
+
+/** Results with 3 or more rounds of 100 (the game's own emoji), counted to the usual tiers. */
+function pinpoint(config: GeoGamesConfig): Badge {
+  const perfectRounds = (result: Result) =>
+    result.rounds?.filter((round) => round.tier === config.theme).length ?? 0;
+  return defineBadge({
+    id: `${config.id}-pinpoint`,
+    name: "Pinpoint",
+    icon: config.theme,
+    kind: "tiered",
+    evaluate: ({ results }) =>
+      tallyAwards(
+        results.filter(
+          (result) => result.game === config.id && perfectRounds(result) >= PINPOINT_ROUNDS,
+        ),
+        (times) =>
+          `${PINPOINT_ROUNDS}+ perfect rounds in ${config.name}${times === 1 ? "" : `, ${times} times`}`,
+      ),
+  });
+}
+
 /**
  * Defines one GeoGame.
  *
@@ -123,6 +149,7 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
   defineGame<GeoMeta>({
     id: config.id,
     name: config.name,
+    icon: config.icon,
     url: config.url,
     tags: ["score", "rounds"],
     puzzle: { kind: "dated" },
@@ -137,4 +164,5 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
       of: (round) =>
         round.tier === undefined ? undefined : [config.theme, "🟢"].includes(round.tier) ? 100 : 0,
     },
+    badges: [pinpoint(config)],
   });
