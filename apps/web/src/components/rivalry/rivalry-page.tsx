@@ -176,7 +176,9 @@ function RivalryContent() {
   const { record, days, games: owned, runs, closest, closestWeek } = view;
   const label = periodLabel(period, key, latest);
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
-  const met = record.won + record.lost + record.tied > 0;
+  const met = faced(record);
+  // Only the games they both did a puzzle of: a game only one of them plays has no owner.
+  const sharedGames = owned.filter(faced);
 
   return (
     <>
@@ -200,11 +202,8 @@ function RivalryContent() {
 
       <div className="flex flex-col gap-1">
         <PeriodPicker period={period} onChoose={choosePeriod} />
-        {period === "all" ? (
-          <p aria-live="polite" className="py-3 text-center text-sm font-semibold">
-            {label}
-          </p>
-        ) : (
+        {/* All time needs no stepper, and the picker already says it. */}
+        {period !== "all" && (
           <PeriodStepper
             label={label}
             onPrevious={
@@ -228,7 +227,6 @@ function RivalryContent() {
             <RecordCard
               record={record}
               days={period === "day" ? undefined : days}
-              title={period === "all" ? "Head-to-head · all time" : `Head-to-head · ${label}`}
               daysTitle={period === "all" ? `Last ${RECENT_DAYS} days` : "Each day"}
               alignDays={period !== "all"}
               one={one}
@@ -262,13 +260,15 @@ function RivalryContent() {
               </ul>
             </Section>
           ) : (
-            <Section boxed id="games-heading" title="Who owns which game">
-              <ul className="flex flex-col gap-4">
-                {owned.map((game) => (
-                  <GameRow key={game.game} game={game} name={gameName(game.game)} pair={pair} />
-                ))}
-              </ul>
-            </Section>
+            sharedGames.length > 0 && (
+              <Section boxed id="games-heading" title="Who owns which game">
+                <ul className="flex flex-col gap-4">
+                  {sharedGames.map((game) => (
+                    <GameRow key={game.game} game={game} name={gameName(game.game)} pair={pair} />
+                  ))}
+                </ul>
+              </Section>
+            )
           )}
 
           {period !== "day" && met && (
@@ -318,11 +318,16 @@ function RivalryContent() {
   );
 }
 
-/** The record over the period, big, with its days one by one under it. */
+/** Whether the two did any puzzle in common: a won, lost or tied one. */
+const faced = (tally: Tally) => tally.won + tally.lost + tally.tied > 0;
+
+/**
+ * The record over the period, big, with its days one by one under it. Its title leaves the
+ * period out: the picker and stepper right above it say it.
+ */
 function RecordCard({
   record,
   days,
-  title,
   daysTitle,
   alignDays,
   one,
@@ -332,7 +337,6 @@ function RecordCard({
   record: Tally;
   /** None for a single day. */
   days: RivalryDay[] | undefined;
-  title: string;
   daysTitle: string;
   /** Start the first day under its weekday, as a calendar does, for a week or month. */
   alignDays: boolean;
@@ -343,7 +347,7 @@ function RecordCard({
   // The first day's weekday, 1 for Monday, as its grid column.
   const firstColumn = days?.[0] && Temporal.PlainDate.from(days[0].date).dayOfWeek;
   return (
-    <HeadlineCard id="record-heading" title={title} className="flex flex-col gap-3">
+    <HeadlineCard id="record-heading" title="Head-to-head" className="flex flex-col gap-3">
       <p className="sr-only">
         {one.name}: {said(record)}
       </p>
@@ -403,35 +407,26 @@ function GameRow({
   name: string;
   pair: [Player, Player];
 }) {
-  const met = game.won + game.lost + game.tied > 0;
   return (
     <li className="text-sm">
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-medium">{name}</span>
         <span className="text-muted-foreground tabular-nums">
-          {met ? (
-            <>
-              <span aria-hidden="true">
-                {one.name} {game.won} – {game.lost} {other.name}
-              </span>
-              <span className="sr-only">
-                {one.name}: {said(game)}
-              </span>
-            </>
-          ) : (
-            "No puzzles in common"
-          )}
+          <span aria-hidden="true">
+            {one.name} {game.won} – {game.lost} {other.name}
+          </span>
+          <span className="sr-only">
+            {one.name}: {said(game)}
+          </span>
         </span>
       </div>
-      {met && (
-        <HeadToHeadBar
-          won={game.won}
-          lost={game.lost}
-          tied={game.tied}
-          colors={[one.color, other.color]}
-          className="mt-1.5"
-        />
-      )}
+      <HeadToHeadBar
+        won={game.won}
+        lost={game.lost}
+        tied={game.tied}
+        colors={[one.color, other.color]}
+        className="mt-1.5"
+      />
       <p className="mt-1 flex justify-between text-xs text-muted-foreground tabular-nums">
         <span>
           <span className="sr-only">{one.name}: </span>
