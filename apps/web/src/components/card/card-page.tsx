@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { count, formatDay, formatMonth } from "@cheap-pop/core";
+import { count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { Avatar } from "../avatar";
@@ -32,8 +32,8 @@ export function CardPage() {
 }
 
 function CardContent() {
-  const { results, latest, games } = useReadySiteData();
-  const { active, retired } = theCard([...games.values()], results, latest);
+  const { results, latest, games, manifest } = useReadySiteData();
+  const { active, retired } = theCard([...games.values()], manifest.players, results, latest);
 
   return (
     <>
@@ -44,8 +44,8 @@ function CardContent() {
 
       {active.length > 0 && (
         <ul className="flex flex-col gap-2">
-          {active.map((entry) => (
-            <CardRow key={entry.game.id} entry={entry} />
+          {active.map((onCard) => (
+            <CardRow key={onCard.game.id} {...onCard} />
           ))}
         </ul>
       )}
@@ -76,10 +76,7 @@ function CardContent() {
 }
 
 /** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({ entry }: { entry: CardGame<Game> }) {
-  const { game } = entry;
-  const players = useReadySiteData().manifest.players;
-  const played = players.filter((player) => entry.played.has(player.id));
+function CardRow({ game, recent, played }: CardGame<Game, Player>) {
   return (
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">
       <div className="min-w-0 flex-1">
@@ -95,7 +92,7 @@ function CardRow({ entry }: { entry: CardGame<Game> }) {
           <span className="sr-only">
             {played.length > 0 && `Played: ${played.map((player) => player.name).join(", ")}. `}
           </span>
-          {count(entry.recent, "result")} in {RECENT_DAYS} days
+          {count(recent, "result")} in {RECENT_DAYS} days
         </p>
       </div>
       <PlayLink game={game} className="relative" />
