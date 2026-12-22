@@ -28,3 +28,33 @@ export const speedClimber = defineBadge({
         `The top in ${SPEED_CLIMB_SEC} seconds or less${times === 1 ? "" : `, ${times} times`}`,
     ),
 });
+
+/** The share of that day's climbers to the top a climb must beat. */
+export const ONE_PERCENT_FASTER_THAN = 99;
+
+/** Whether a result reached the top faster than {@link ONE_PERCENT_FASTER_THAN}% of the day's. */
+const topOnePercent = (result: Result) => {
+  const fasterThan = result.meta?.fasterThan;
+  return (
+    result.game === "kabloom" &&
+    typeof fasterThan === "number" &&
+    fasterThan >= ONE_PERCENT_FASTER_THAN
+  );
+};
+
+/**
+ * The top faster than 99% of everyone who reached it that day, by the share's own time line:
+ * against all of Kabloom's players, not just the group. Counted to the usual tiers.
+ */
+export const onePercenter = defineBadge({
+  id: "one-percenter",
+  name: "One Percenter",
+  icon: "🚀",
+  kind: "tiered",
+  evaluate: ({ results }) =>
+    tallyAwards(
+      results.filter(topOnePercent),
+      (times) =>
+        `The top faster than ${ONE_PERCENT_FASTER_THAN}% of the day's climbers${times === 1 ? "" : `, ${times} times`}`,
+    ),
+});

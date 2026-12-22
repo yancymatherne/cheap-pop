@@ -340,7 +340,7 @@ https://kabloom.io/b/54-6
 - **Score:** questions answered before time ran out, out of 8, higher is better (`meta.score`). Points: the score out of 8, so 6/8 is 75. **Perfect:** 8/8, the top. **Botch:** under 40 points, a score under 4: none yet.
 - **The climb:** one emoji per question. ⭐, 🔥 and 🧗 are all answers right: they add up to the score (5 ⭐ and 3 🧗 in an 8/8; 🧗🔥🧗 in a 3/8). What sets ⭐ and 🔥 apart is not on the site, and the owner doesn't know either (speed or rarity, perhaps); they are kept per question for a later badge. 🌋 is where time ran out, ☁️ each question not reached, 👑 the top. Kept as rounds; the question chart leaves ☁️ out rather than counting it wrong.
 - **Header:** the category between the number and the 🌋 (`TV shows`, `Video games`, `Countries`, `General knowledge`, `Movies`) and, for 8/8, the title reached (`Golden Summit`), both in `meta`. No title is known for less than 8.
-- **Time:** since #57, `⏱️ Top in 0:45 · faster than 91%` after the climb: `timeSec`. Only seen on a full climb. The Speed Climber badge is the top in 30 seconds or less.
+- **Time:** since #57, `⏱️ Top in 0:45 · faster than 91%` after the climb: `timeSec`. Only seen on a full climb. The percent goes in `meta.fasterThan`. Badges: Speed Climber is the top in 30 seconds or less, One Percenter faster than 99%.
 - **Then** a line of the game's own, about the climb (`Not one answer wasted. Only 17% reached the top.`, or `My Q2 answer was the one I needed at Q4 🤦` after a 3/8), and the link, whose path is the puzzle and the score (`/b/57-8`). The sentence is taken only when the link follows it.
 - **Early format:** #48 had no category, a 🟩 per answer right and a bare `kabloom.io`.
 - **Play link:** https://kabloom.io.

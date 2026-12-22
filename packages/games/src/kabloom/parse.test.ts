@@ -35,7 +35,7 @@ describe("kabloom", () => {
       solved: true,
       perfect: true,
       timeSec: 45,
-      meta: { score: 8, category: "Movies", title: "Golden Summit" },
+      meta: { score: 8, category: "Movies", title: "Golden Summit", fasterThan: 91 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("⭐⭐⭐⭐⭐🧗🧗🧗");
     expect(share?.rounds?.map((round) => game.rounds?.of(round))).toEqual(Array(8).fill(100));

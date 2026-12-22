@@ -31,6 +31,8 @@ export type KabloomMeta = {
   category?: string;
   /** The title reached by a full climb, such as "Golden Summit". */
   title?: string;
+  /** The percent of that day's climbs to the top this one was faster than, from the time line. */
+  fasterThan?: number;
 };
 
 /** Questions in a climb. */
@@ -39,7 +41,7 @@ export const QUESTIONS = 8;
 const HEADER =
   /^Kabloom #(\d{1,5})(?: · ([^\n·🌋]+?))? 🌋 (\d)\/8(?: · ([A-Za-z][A-Za-z ]*[A-Za-z]))?$/gmu;
 const CLIMB = /\n((?:⭐|🔥|🧗|🟩|🌋|☁️|☁|👑){1,9})(?=\n|$)/uy;
-const TIME = /\n⏱️? Top in (\d{1,2}):(\d{2}) · faster than \d{1,3}%(?=\n|$)/uy;
+const TIME = /\n⏱️? Top in (\d{1,2}):(\d{2}) · faster than (\d{1,3})%(?=\n|$)/uy;
 const LINK =
   /(?:\n[^\n]*)?\n(?:https?:\/\/)?(?:www\.)?kabloom\.io(?:\/b\/\d{1,5}-\d)?\/?(?=\n|$)/uy;
 
@@ -75,7 +77,12 @@ export function parse(text: string): Share<KabloomMeta>[] {
       perfect: score === QUESTIONS,
       ...(time && { timeSec: Number(time[1]) * 60 + Number(time[2]) }),
       ...(marks?.length === QUESTIONS && { rounds: marks.map((tier) => ({ tier })) }),
-      meta: { score, ...(category && { category }), ...(match[4] && { title: match[4] }) },
+      meta: {
+        score,
+        ...(category && { category }),
+        ...(match[4] && { title: match[4] }),
+        ...(time && { fasterThan: Number(time[3]) }),
+      },
     });
   }
   return shares;

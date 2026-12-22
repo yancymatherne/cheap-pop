@@ -278,6 +278,7 @@ exports[`kabloom > fixture timed-after-krillion.txt 1`] = `
       "end": 202,
       "meta": {
         "category": "Movies",
+        "fasterThan": 91,
         "score": 8,
         "title": "Golden Summit",
       },
