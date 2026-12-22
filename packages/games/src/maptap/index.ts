@@ -17,6 +17,7 @@ export default defineGame<MapTapMeta>({
   tags: ["geography", "score", "rounds"],
   puzzle: { kind: "dated" },
   better: "higher",
+  cannotFail: true,
   parse,
   points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },

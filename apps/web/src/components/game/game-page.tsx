@@ -78,7 +78,9 @@ function GameContent() {
 
   const results = allResults.filter((result) => result.game === game.id);
   const { scale, caption } = gameScale(game.id);
-  const roundsView = getGame(game.id)?.rounds;
+  // Its definition, for what the published data does not say: its rounds, its direction.
+  const definition = getGame(game.id);
+  const roundsView = definition?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
   const standings = sortStandings(
     leaderboard(results, manifest.players, scale),
@@ -98,7 +100,7 @@ function GameContent() {
         action={<PlayLink game={game} />}
         subtitle={
           <>
-            {getGame(game.id)?.better === "lower" && "Lower is better · "}
+            {definition?.better === "lower" && "Lower is better · "}
             {count(results.length, "result")}
             {results.length > 0 && ` since ${formatDay(first, latest)}`}
           </>
@@ -117,7 +119,7 @@ function GameContent() {
         <Notice title="No results yet">Nobody has posted a {game.name} result so far.</Notice>
       ) : (
         <>
-          <GameStats results={results} scale={scale} />
+          <GameStats results={results} scale={scale} cannotFail={definition?.cannotFail === true} />
           {lastPuzzle && <LatestPuzzleCard puzzle={lastPuzzle} />}
 
           <Section

@@ -45,6 +45,15 @@ describe("the registry", () => {
     },
   );
 
+  test.each(games.map((game) => [game.id, game] as const))(
+    "%s: can be failed exactly when one of its fixtures is",
+    (id, game) => {
+      const shares = fixtureTexts(id).flatMap((text) => game.parse(text));
+
+      expect(shares.some((share) => !share.solved)).toBe(!game.cannotFail);
+    },
+  );
+
   test("getGame returns undefined for an unknown game", () => {
     expect(getGame("no-such-game")).toBeUndefined();
   });

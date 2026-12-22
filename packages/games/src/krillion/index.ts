@@ -17,6 +17,7 @@ export default defineGame<KrillionMeta>({
   tags: ["words", "score", "rounds"],
   puzzle: { kind: "numbered", epoch: "2026-07-16", epochNumber: 1 },
   better: "higher",
+  cannotFail: true,
   parse,
   points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
   score: { label: "score", max: MAX, of: (result) => result.meta?.score },
