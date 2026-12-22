@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { atMostOneDecimal, oneDecimal, orDash, percent, roman, whole } from "./format";
+import { atMostOneDecimal, oneDecimal, orDash, percent, roman, whole, withHalf } from "./format";
 
 describe("number formatters", () => {
   test("whole rounds and separates thousands", () => {
@@ -14,6 +14,14 @@ describe("number formatters", () => {
   test("atMostOneDecimal drops a zero decimal", () => {
     expect(atMostOneDecimal(18)).toBe("18");
     expect(atMostOneDecimal(2.5)).toBe("2.5");
+  });
+
+  test("withHalf writes a half as ½", () => {
+    expect(withHalf(37.5)).toBe("37½");
+    expect(withHalf(0.5)).toBe("½");
+    expect(withHalf(12)).toBe("12");
+    expect(withHalf(1250.5)).toBe("1,250½");
+    expect(withHalf(0)).toBe("0");
   });
 
   test("orDash reads a missing value as a dash", () => {
