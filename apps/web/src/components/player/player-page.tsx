@@ -20,6 +20,7 @@ import { Notice, WhenReady } from "../data-view";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
+import { LatestBadges } from "../latest-badges";
 import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
@@ -30,7 +31,7 @@ import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
-import { PAGES, badgeHref, gameHref, playerHref } from "@/lib/pages";
+import { PAGES, gameHref, playerHref } from "@/lib/pages";
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -229,33 +230,7 @@ function PlayerContent() {
         </Section>
       )}
 
-      {awards.length > 0 && (
-        <Section
-          id="badges-heading"
-          title="Badges"
-          about="Newest first, with the day each was earned."
-        >
-          <ul className="divide-y rounded-2xl border bg-card">
-            {awards.map((award) => (
-              <li
-                key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
-                className="flex items-baseline gap-3 px-4 py-3 text-sm"
-              >
-                <span aria-hidden="true">{award.definition.icon}</span>
-                <span className="min-w-0 flex-1">
-                  <Link href={badgeHref(award.badge)} className="font-medium hover:underline">
-                    {award.title}
-                  </Link>
-                  {award.detail && <span className="text-muted-foreground"> · {award.detail}</span>}
-                </span>
-                <span className="text-muted-foreground tabular-nums">
-                  {formatDay(award.earnedOn, latest)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <LatestBadges awards={awards} latest={latest} />
 
       <LatestResults results={theirs} />
     </>

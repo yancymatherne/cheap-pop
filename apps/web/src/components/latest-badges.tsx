@@ -1,16 +1,17 @@
 import { formatDay, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
 import Link from "next/link";
 import type { ShownAward } from "@/lib/awards";
-import { BadgeIcon } from "../badge-icon";
-import { Section } from "../section";
+import { BadgeIcon } from "./badge-icon";
+import { Section } from "./section";
 import { PAGES, badgeHref } from "@/lib/pages";
 
 /** Cards in the strip. */
 const SHOWN = 8;
 
 /**
- * The newest badges anyone earned, as a strip of cards to scroll sideways: each the badge, who
- * earned it and when, linking to the badge on the badges page.
+ * The newest badges earned, as a strip of cards to scroll sideways: each the badge, who earned
+ * it and when, linking to the badge on the badges page. On Home they are anyone's; on a player's
+ * page only theirs, so the cards leave out the name.
  */
 export function LatestBadges({
   awards,
@@ -18,7 +19,8 @@ export function LatestBadges({
   latest,
 }: {
   awards: readonly ShownAward[];
-  players: ReadonlyMap<PlayerId, Player>;
+  /** For naming who earned each; left out when every award is one player's. */
+  players?: ReadonlyMap<PlayerId, Player>;
   latest: IsoDate;
 }) {
   if (awards.length === 0) return null;
@@ -34,10 +36,10 @@ export function LatestBadges({
     >
       <ul className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
         {awards.slice(0, SHOWN).map((award) => {
-          const player = players.get(award.player);
+          const earnedOn = formatDay(award.earnedOn, latest);
           return (
             <li
-              key={`${award.player}|${award.badge}|${award.tier ?? 0}`}
+              key={`${award.player}|${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
               className="w-40 flex-none snap-start"
             >
               <Link
@@ -47,7 +49,9 @@ export function LatestBadges({
                 <BadgeIcon icon={award.definition.icon} />
                 <p className="mt-2.5 text-sm font-semibold">{award.title}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {player?.name ?? "Unknown"} · {formatDay(award.earnedOn, latest)}
+                  {players
+                    ? `${players.get(award.player)?.name ?? "Unknown"} · ${earnedOn}`
+                    : earnedOn}
                 </p>
                 {award.detail && (
                   <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">

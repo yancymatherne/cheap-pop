@@ -21,7 +21,7 @@ import { useReadySiteData, type SiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
-import { LatestBadges } from "./latest-badges";
+import { LatestBadges } from "../latest-badges";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
