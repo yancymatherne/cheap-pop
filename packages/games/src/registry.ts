@@ -13,6 +13,7 @@ import digitParty from "./digit-party";
 import geohistory from "./geohistory";
 import geoscreen from "./geoscreen";
 import geosports from "./geosports";
+import kabloom from "./kabloom";
 import krillion from "./krillion";
 import maptap from "./maptap";
 import revealed from "./revealed";
@@ -27,6 +28,7 @@ export const games: readonly GameDef[] = [
   geohistory,
   geoscreen,
   geosports,
+  kabloom,
   krillion,
   maptap,
   revealed,

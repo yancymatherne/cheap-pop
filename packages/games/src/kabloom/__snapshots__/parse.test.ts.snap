@@ -1,0 +1,329 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`kabloom > fixture early.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 111,
+      "meta": {
+        "score": 8,
+        "title": "Golden Summit",
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 48,
+      },
+      "raw": "8/8",
+      "rounds": [
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+        {
+          "tier": "🟩",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Kabloom #48 🌋 8/8 · Golden Summit
+🟩🟩🟩🟩🟩🟩🟩🟩
+Not one answer wasted. Only 34% reached the top.
+kabloom.io",
+  ],
+}
+`;
+
+exports[`kabloom > fixture fire.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 110,
+      "meta": {
+        "category": "Animals",
+        "score": 3,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 56,
+      },
+      "raw": "3/8",
+      "rounds": [
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🔥",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🌋",
+        },
+        {
+          "tier": "☁",
+        },
+        {
+          "tier": "☁",
+        },
+        {
+          "tier": "☁",
+        },
+        {
+          "tier": "☁",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Kabloom #56 · Animals 🌋 3/8
+🧗🔥🧗🌋☁☁☁☁
+My Q2 answer was the one I needed at Q4 🤦
+https://kabloom.io/b/56-3",
+  ],
+}
+`;
+
+exports[`kabloom > fixture no-link.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 73,
+      "meta": {
+        "category": "General knowledge",
+        "score": 8,
+        "title": "Golden Summit",
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 52,
+      },
+      "raw": "8/8",
+      "rounds": [
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Kabloom #52 · General knowledge 🌋 8/8 · Golden Summit
+🧗🧗🧗🧗🧗🧗🧗🧗👑",
+  ],
+}
+`;
+
+exports[`kabloom > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`kabloom > fixture short-climb.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 74,
+      "meta": {
+        "category": "Video games",
+        "score": 6,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 54,
+      },
+      "raw": "6/8",
+      "rounds": [
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🌋",
+        },
+        {
+          "tier": "☁",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Kabloom #54 · Video games 🌋 6/8
+🧗🧗🧗🧗🧗🧗🌋☁
+https://kabloom.io/b/54-6",
+  ],
+}
+`;
+
+exports[`kabloom > fixture summit.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 139,
+      "meta": {
+        "category": "TV shows",
+        "score": 8,
+        "title": "Golden Summit",
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 53,
+      },
+      "raw": "8/8",
+      "rounds": [
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Kabloom #53 · TV shows 🌋 8/8 · Golden Summit
+🧗🧗🧗🧗🧗🧗🧗🧗👑
+Not one answer wasted. Only 33% reached the top.
+https://kabloom.io/b/53-8",
+  ],
+}
+`;
+
+exports[`kabloom > fixture timed-after-krillion.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 202,
+      "meta": {
+        "category": "Movies",
+        "fasterThan": 91,
+        "score": 8,
+        "title": "Golden Summit",
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 57,
+      },
+      "raw": "8/8",
+      "rounds": [
+        {
+          "tier": "⭐",
+        },
+        {
+          "tier": "⭐",
+        },
+        {
+          "tier": "⭐",
+        },
+        {
+          "tier": "⭐",
+        },
+        {
+          "tier": "⭐",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+        {
+          "tier": "🧗",
+        },
+      ],
+      "solved": true,
+      "start": 38,
+      "timeSec": 45,
+    },
+  ],
+  "texts": [
+    "Kabloom #57 · Movies 🌋 8/8 · Golden Summit
+⭐⭐⭐⭐⭐🧗🧗🧗👑
+⏱ Top in 0:45 · faster than 91%
+Not one answer wasted. Only 17% reached the top.
+https://kabloom.io/b/57-8",
+  ],
+}
+`;

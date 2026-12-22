@@ -175,6 +175,11 @@ export function season(): Facts {
     shown(122, "the-loop", { attempts: 1 }),
     shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
     shown(122, "catfishing", { rounds: rounds(Array(10).fill("🐈")), meta: { score: 10 } }),
+    shown(122, "kabloom", {
+      rounds: rounds(Array(8).fill("⭐")),
+      timeSec: 28,
+      meta: { score: 8, fasterThan: 99 },
+    }),
     ...[
       "Person",
       "Place",
