@@ -16,9 +16,9 @@ const speedClimb = (result: Result) =>
  * hard on purpose, from the owner's 0:45 that was faster than 91%. Only shares with the time
  * line (#57 on) can earn it. Counted to the usual tiers.
  */
-export const speedClimber = defineBadge({
-  id: "speed-climber",
-  name: "Speed Climber",
+export const quickCount = defineBadge({
+  id: "quick-count",
+  name: "Quick Count",
   icon: "⏱️",
   rule: `The top of Kabloom in ${SPEED_CLIMB_SEC} seconds or less, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
@@ -47,9 +47,9 @@ const topOnePercent = (result: Result) => {
  * The top faster than 99% of everyone who reached it that day, by the share's own time line:
  * against all of Kabloom's players, not just the group. Counted to the usual tiers.
  */
-export const onePercenter = defineBadge({
-  id: "one-percenter",
-  name: "One Percenter",
+export const generationalTalent = defineBadge({
+  id: "generational-talent",
+  name: "Generational Talent",
   icon: "🚀",
   rule: `The top of Kabloom faster than ${ONE_PERCENT_FASTER_THAN}% of that day's climbers, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",

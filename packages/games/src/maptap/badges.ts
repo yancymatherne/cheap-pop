@@ -5,9 +5,9 @@ import { ROUND_WEIGHTS } from "./parse";
 const HEAVIEST = Math.max(...ROUND_WEIGHTS);
 
 /** A perfect 100 on a round that counts triple. */
-export const bullseye = defineBadge({
-  id: "bullseye",
-  name: "Bullseye",
+export const sharpshooter = defineBadge({
+  id: "sharpshooter",
+  name: "Sharpshooter",
   icon: "🎯",
   rule: "100 on one of MapTap's last two rounds, which count triple.",
   kind: "once",

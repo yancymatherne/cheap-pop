@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { decemberDays, factsOf, result } from "../_fixtures/result";
-import { onePercenter, speedClimber } from "./badges";
+import { generationalTalent, quickCount } from "./badges";
 
 const climbed = (date: string, score: number, timeSec?: number) =>
   result("kabloom", date, { meta: { score }, ...(timeSec !== undefined && { timeSec }) });
 
-describe("speedClimber", () => {
+describe("quickCount", () => {
   test("counts climbs to the top in 30 seconds or less, with tiers at the 1st and 10th", () => {
     const [first = "", ...rest] = decemberDays(11);
     const results = [
@@ -15,7 +15,7 @@ describe("speedClimber", () => {
       climbed(first, 7, 20),
       ...rest.map((day) => climbed(day, 8, 30)),
     ];
-    expect(speedClimber.evaluate(factsOf(results))).toEqual([
+    expect(quickCount.evaluate(factsOf(results))).toEqual([
       { player: "p_ann", earnedOn: "2026-12-02", tier: 1, detail: "The top in 30 seconds or less" },
       {
         player: "p_ann",
@@ -30,12 +30,12 @@ describe("speedClimber", () => {
 const timed = (date: string, fasterThan: number) =>
   result("kabloom", date, { timeSec: 40, meta: { score: 8, fasterThan } });
 
-describe("onePercenter", () => {
+describe("generationalTalent", () => {
   test("counts climbs faster than 99% of the day's, with tiers at the 1st and 10th", () => {
     const [first = "", ...rest] = decemberDays(11);
     // 98% is not enough.
     const results = [timed(first, 98), ...rest.map((day) => timed(day, 99))];
-    expect(onePercenter.evaluate(factsOf(results))).toEqual([
+    expect(generationalTalent.evaluate(factsOf(results))).toEqual([
       {
         player: "p_ann",
         earnedOn: "2026-12-02",

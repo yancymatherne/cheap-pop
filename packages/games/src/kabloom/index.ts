@@ -1,6 +1,6 @@
 import { defineGame } from "../define";
 import { outOf } from "../points";
-import { onePercenter, speedClimber } from "./badges";
+import { generationalTalent, quickCount } from "./badges";
 import { QUESTIONS, parse, type KabloomMeta } from "./parse";
 
 /** Each question by its climb mark: right (⭐, 🔥, 🧗, or 🟩 in the early shares), or where time ran out. */
@@ -28,5 +28,5 @@ export default defineGame<KabloomMeta>({
     measure: "Answered right, as a percentage of those who reached it",
     of: (round) => MARK_POINTS[round.tier ?? ""],
   },
-  badges: [speedClimber, onePercenter],
+  badges: [quickCount, generationalTalent],
 });

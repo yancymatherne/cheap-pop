@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { decemberDays, factsOf, result } from "../_fixtures/result";
-import { cardInReverse, purpleFirst } from "./badges";
+import { reversal, purpleFirst } from "./badges";
 
 const played = (date: string, groupOrder: string[], extra = {}) =>
   result("connections", date, { meta: { mistakes: 0, groupOrder }, ...extra });
@@ -21,13 +21,13 @@ describe("purpleFirst", () => {
   });
 });
 
-describe("cardInReverse", () => {
+describe("reversal", () => {
   test("is earned only for the groups hardest to easiest", () => {
     const results = [
       played("2026-12-01", ["purple", "blue", "yellow", "green"]),
       played("2026-12-02", ["purple", "blue", "green", "yellow"]),
     ];
-    expect(cardInReverse.evaluate(factsOf(results))).toEqual([
+    expect(reversal.evaluate(factsOf(results))).toEqual([
       { player: "p_ann", earnedOn: "2026-12-02", detail: "Purple, blue, green, yellow" },
     ]);
   });

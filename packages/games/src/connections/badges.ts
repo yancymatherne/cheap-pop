@@ -27,9 +27,9 @@ export const purpleFirst = defineBadge({
 const HARDEST_FIRST = ["purple", "blue", "green", "yellow"];
 
 /** Find every group in reverse order of difficulty: purple, blue, green, then yellow. */
-export const cardInReverse = defineBadge({
-  id: "card-in-reverse",
-  name: "Card in Reverse",
+export const reversal = defineBadge({
+  id: "reversal",
+  name: "Reversal",
   icon: "🔄",
   rule: "Solve Connections purple, blue, green, then yellow.",
   kind: "once",
