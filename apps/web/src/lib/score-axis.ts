@@ -89,19 +89,20 @@ export function scoreAxis(results: readonly Result[], scale: Scale): ScoreAxis |
   const bottom = roundTo(worst, step, !higher);
   const count = Math.max(1, Math.round(Math.abs(top - bottom) / step));
   const toward = higher ? -1 : 1;
-  const values = Array.from({ length: count + 1 }, (_, index) => tidy(top + toward * index * step));
+  const tickAt = (index: number) => tidy(top + toward * index * step);
+  const values = Array.from({ length: count + 1 }, (_, index) => tickAt(index));
 
   const line = linearPoints(scored);
   const pointsAt = (tick: number) =>
     line
-      ? range([line(tick)])
+      ? `${Math.round(line(tick))}`
       : range(scored.filter((point) => point.value === tick).map((point) => point.points));
   const fails = results.filter((result) => scale.of(result) === undefined);
   return {
     ticks: values.map((value) => ({ value, points: pointsAt(value) })),
     ...(fails.length > 0 && {
       fail: {
-        value: tidy((values.at(-1) ?? top) + toward * step),
+        value: tickAt(count + 1),
         points: range(fails.map((result) => result.points)),
       },
     }),

@@ -11,7 +11,7 @@ import { Section } from "../section";
 import { orDash, whole } from "@/lib/format";
 import { useReadySiteData } from "@/lib/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
-import { Marker, MarkerKey, shapeOf, type Shape } from "../chart-markers";
+import { Marker, MarkerKey, shapeAt, type Shape } from "../chart-markers";
 
 const GROUP = "group";
 const wholeOrDash = orDash(whole);
@@ -43,7 +43,7 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
     // Everyone with rounds, by name; each keeps the shape of their place in the published list,
     // the order their colors come in, so a player's shape is the same in every game.
     ...players
-      .map((player) => ({ player, shape: shapeOf(players, player.id) }))
+      .map((player, place) => ({ player, shape: shapeAt(place) }))
       .filter(({ player }) => results.some((result) => result.player === player.id))
       .toSorted((a, b) => a.player.name.localeCompare(b.player.name))
       .map(({ player, shape }) =>

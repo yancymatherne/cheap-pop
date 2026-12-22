@@ -1,5 +1,3 @@
-import type { Player } from "@cheap-pop/core";
-
 /**
  * Each player's line gets its own marker as well as its color, so the lines tell apart without
  * color (ADR-001); the same shape stands beside their name in the table.
@@ -104,10 +102,7 @@ export function MarkerKey({
 }
 
 /**
- * A player's marker shape: by their place in the published list, the order their colors come
- * in, so a player has the same shape in every chart and every game.
+ * A player's marker shape, by their place in the published player list, the order their colors
+ * come in, so a player has the same shape in every chart and every game.
  */
-export function shapeOf(players: readonly Player[], id: string): Shape {
-  const place = players.findIndex((player) => player.id === id);
-  return SHAPES[Math.max(0, place) % SHAPES.length] ?? "circle";
-}
+export const shapeAt = (place: number): Shape => SHAPES[place % SHAPES.length] ?? "circle";
