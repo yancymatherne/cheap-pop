@@ -1,4 +1,5 @@
 import { formatDay, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
+import { cn } from "cn";
 import Link from "next/link";
 import type { ShownAward } from "@/lib/awards";
 import { BadgeIcon } from "./badge-icon";
@@ -34,7 +35,14 @@ export function LatestBadges({
         </Link>
       }
     >
-      <ul className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
+      <ul
+        className={cn(
+          "-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1",
+          // A scrollbar that stays on screen from tablets up, where a mouse can't swipe: Chrome,
+          // Edge and Safari draw it; Firefox keeps its own. Phones swipe edge to edge, with no bar.
+          "sm:mx-0 sm:scroll-px-0 sm:px-0 sm:pb-3 sm:[&::-webkit-scrollbar]:h-1.5 sm:[&::-webkit-scrollbar-thumb]:rounded-full sm:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/30",
+        )}
+      >
         {awards.slice(0, SHOWN).map((award) => {
           const earnedOn = formatDay(award.earnedOn, latest);
           return (
