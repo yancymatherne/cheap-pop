@@ -1,21 +1,24 @@
 "use client";
 
-import { ListChecks, Trophy, Users } from "lucide-react";
+import { Crown, ListChecks, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-provider";
+import { HONOR_PAGES } from "./honor-links";
 import { PAGES } from "@/lib/pages";
 
-// The Map joins with the map itself (M7). A game page belongs to the Card; a player's page and
-// a rivalry to Players.
+// The Map joins with the map itself (M8). A game page belongs to the Card; a player's page and
+// a rivalry to Players; the Hall of fame, Badges and Group fails to the Title, with the belt.
 const TABS = [
+  { page: PAGES.boards, label: PAGES.boards.title, Icon: Trophy, also: [] },
+  { page: PAGES.card, label: PAGES.card.title, Icon: ListChecks, also: [PAGES.game] },
+  { page: PAGES.belt, label: "Title", Icon: Crown, also: HONOR_PAGES },
   {
-    page: PAGES.boards,
-    Icon: Trophy,
-    also: [PAGES.belt, PAGES.hallOfFame, PAGES.fails, PAGES.badges],
+    page: PAGES.players,
+    label: PAGES.players.title,
+    Icon: Users,
+    also: [PAGES.player, PAGES.rivalry],
   },
-  { page: PAGES.card, Icon: ListChecks, also: [PAGES.game] },
-  { page: PAGES.players, Icon: Users, also: [PAGES.player, PAGES.rivalry] },
 ];
 
 /**
@@ -33,8 +36,8 @@ export function AppNav() {
         <Link href={PAGES.boards.href} className="hidden font-heading text-lg font-bold md:block">
           Cheap Pop
         </Link>
-        <ul className="grid flex-1 grid-cols-3 md:flex md:flex-none md:gap-1">
-          {TABS.map(({ page: { href, title }, Icon, also }) => {
+        <ul className="grid flex-1 grid-cols-4 md:flex md:flex-none md:gap-1">
+          {TABS.map(({ page: { href }, label, Icon, also }) => {
             const current = pathname === href || also.some((other) => other.href === pathname);
             return (
               <li key={href}>
@@ -44,7 +47,7 @@ export function AppNav() {
                   className={`flex h-14 flex-col items-center justify-center gap-0.5 text-xs md:h-12 md:flex-row md:gap-2 md:px-3 md:text-sm ${current ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Icon aria-hidden="true" className="size-5 md:size-4" strokeWidth={1.8} />
-                  {title}
+                  {label}
                 </Link>
               </li>
             );

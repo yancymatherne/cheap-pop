@@ -47,6 +47,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 ## Screens and theme
 
+- **Honors:** the belt, Hall of fame, Badges and Group fails, the pages under the **Title** tab. "Title" is the tab's label only; in code it would read as a page's title.
 - **The card:** today's games and who has played each.
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
 - **Match:** two players on a day they shared at least 3 puzzles; whoever won more of those puzzles wins it.
