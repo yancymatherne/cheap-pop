@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDay, type Badge, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
-import { badges, gameBadges } from "@cheap-pop/stats";
+import { allBadges, gameBadges, wrestlingBadges } from "@cheap-pop/stats";
 import { cn } from "cn";
 import { useEffect } from "react";
 import { badgeHolders, type BadgeHolder } from "@/lib/awards";
@@ -33,8 +33,7 @@ export function BadgesPage() {
 function BadgesContent() {
   const { awards, players, latest } = useReadySiteData();
   const holders = badgeHolders(awards);
-  const gameIds = new Set(gameBadges.map((badge) => badge.id));
-  const earnedCount = badges.filter((badge) => holders.has(badge.id)).length;
+  const earnedCount = allBadges.filter((badge) => holders.has(badge.id)).length;
   // A link to one badge (`badgeHref`): the rows render only once the data is in, after the
   // browser looked for the anchor, so scroll to it here and mark it.
   const target = decodeURIComponent(window.location.hash.slice(1));
@@ -60,10 +59,10 @@ function BadgesContent() {
     <>
       <PageHeader
         title={PAGES.badges.title}
-        subtitle={`How to earn each badge, and who has. ${earnedCount} of ${badges.length} earned so far.`}
+        subtitle={`How to earn each badge, and who has. ${earnedCount} of ${allBadges.length} earned so far.`}
       />
       <Section id="wrestling-badges-heading" title="Wrestling badges" about="Earned in any game.">
-        {badgeList(badges.filter((badge) => !gameIds.has(badge.id)))}
+        {badgeList(wrestlingBadges)}
       </Section>
       <Section id="game-badges-heading" title="Game badges" about="Each game's own.">
         {badgeList(gameBadges)}

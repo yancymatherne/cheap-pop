@@ -52,7 +52,8 @@ export const gameBadges: readonly Badge[] = [
   ...games.flatMap((game) => game.badges ?? []),
 ];
 
-export const badges: readonly Badge[] = [
+/** Badges earned in any game: the wrestling badges. */
+export const wrestlingBadges: readonly Badge[] = [
   workhorse,
   mainEventer,
   undisputed,
@@ -90,7 +91,9 @@ export const badges: readonly Badge[] = [
   ringTheBell,
   countOut,
   smallPackage,
-  ...gameBadges,
 ];
+
+/** Every badge, wrestling then game. */
+export const allBadges: readonly Badge[] = [...wrestlingBadges, ...gameBadges];
 
 export { WORKHORSE_TIERS } from "./workhorse";

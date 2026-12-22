@@ -123,13 +123,13 @@ test("a badge's holders: each player once, highest tier first, then most awards,
   ]);
 
   expect(holders.get("belt")).toEqual([
-    { player: "p_a", tier: 2, awardCount: 2, since: "2026-12-04" },
-    { player: "p_c", tier: 1, awardCount: 1, since: "2026-09-30" },
-    { player: "p_b", tier: 1, awardCount: 1, since: "2026-10-01" },
+    { definition: tiered, player: "p_a", tier: 2, awardCount: 2, since: "2026-12-04" },
+    { definition: tiered, player: "p_c", tier: 1, awardCount: 1, since: "2026-09-30" },
+    { definition: tiered, player: "p_b", tier: 1, awardCount: 1, since: "2026-10-01" },
   ]);
   expect(holders.get("week")).toEqual([
-    { player: "p_a", tier: undefined, awardCount: 2, since: "2026-10-19" },
-    { player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
+    { definition: repeated, player: "p_a", tier: undefined, awardCount: 2, since: "2026-10-19" },
+    { definition: repeated, player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
   ]);
   expect(holders.has("nobody")).toBe(false);
 });
