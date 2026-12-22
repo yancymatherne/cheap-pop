@@ -14,8 +14,14 @@ export const RATING_VERSION = 1;
 /** The most any component scores, as in passer rating. */
 export const MOST_PER_PART = 2.375;
 
+/** A component in rating points: passer rating's (÷ 6) × 100, which sets its scale. */
+const inRatingPoints = (component: number) => (component / 6) * 100;
+
+/** The most one part adds to the rating, at 2.375: 39.6. */
+export const RATING_PART_MAX = inRatingPoints(MOST_PER_PART);
+
 /** The best rating there is, every part at its most: 158.3. */
-export const BEST_RATING = ((4 * MOST_PER_PART) / 6) * 100;
+export const BEST_RATING = 4 * RATING_PART_MAX;
 
 /** Each component from 0 to 2.375, about 1.0 for a typical result. */
 export interface RatingComponents {
@@ -38,9 +44,12 @@ export interface RatingInputs {
 }
 
 export interface PuzzlerRating {
-  /** (sum of the components ÷ 6) × 100: from 0 to 158.3. */
+  /** (sum of the components ÷ 6) × 100: from 0 to 158.3. The sum of `parts`. */
   rating: number;
+  /** The components on passer rating's own scale, 0 to 2.375 each, as ADR-005 works them. */
   components: RatingComponents;
+  /** The same in rating points, 0 to 39.6 each: what each adds, so the four make the rating. */
+  parts: RatingComponents;
   inputs: RatingInputs;
 }
 
@@ -71,8 +80,14 @@ export function puzzlerRating(results: readonly Rated[]): PuzzlerRating | undefi
     perfect: clamp(inputs.perfectRate * 7.5),
     botch: clamp(MOST_PER_PART - inputs.botchRate * 28.5),
   };
-  const sum = components.solve + components.points + components.perfect + components.botch;
-  return { rating: (sum / 6) * 100, components, inputs };
+  const parts: RatingComponents = {
+    solve: inRatingPoints(components.solve),
+    points: inRatingPoints(components.points),
+    perfect: inRatingPoints(components.perfect),
+    botch: inRatingPoints(components.botch),
+  };
+  const rating = parts.solve + parts.points + parts.perfect + parts.botch;
+  return { rating, components, parts, inputs };
 }
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { BEST_RATING, puzzlerRating } from "./rating";
+import { BEST_RATING, RATING_PART_MAX, puzzlerRating } from "./rating";
 
 const result = (points: number, { solved = true, perfect = false } = {}) => ({
   points,
@@ -32,6 +32,15 @@ describe("puzzlerRating", () => {
     expect(rated?.components.perfect).toBeCloseTo(1.25, 2);
     expect(rated?.components.botch).toBe(2.375);
     expect(rated?.rating).toBeCloseTo(110.8, 1);
+  });
+
+  test("each part is what it adds to the rating, and the four add up to it", () => {
+    const rated = puzzlerRating([result(90), result(30), result(100, { perfect: true })]);
+    const parts = Object.values(rated?.parts ?? {});
+
+    // Every result solved: that part is at its most.
+    expect(rated?.parts.solve).toBeCloseTo(RATING_PART_MAX);
+    expect(parts.reduce((sum, part) => sum + part, 0)).toBeCloseTo(rated?.rating ?? -1);
   });
 
   test("gives what the parts were worked out from", () => {

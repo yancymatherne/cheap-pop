@@ -5,7 +5,7 @@ export { averagePoints, coreMetrics } from "./metrics";
 export type { PlayerMetrics } from "./metrics";
 export { streaks } from "./streaks";
 export type { Streaks } from "./streaks";
-export { BEST_RATING, MOST_PER_PART, puzzlerRating, RATING_VERSION } from "./rating";
+export { BEST_RATING, puzzlerRating, RATING_PART_MAX, RATING_VERSION } from "./rating";
 export type { PuzzlerRating, RatingComponents, RatingInputs } from "./rating";
 export {
   WEEKDAYS,
