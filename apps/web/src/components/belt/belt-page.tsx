@@ -80,11 +80,6 @@ function BeltContent() {
         latest={latest}
       />
 
-      <AvatarMarks
-        champion={reign && players.get(reign.player)}
-        contender={contender ? players.get(contender) : undefined}
-      />
-
       <Section id="belt-records-heading" title="Belt records">
         <div className="grid grid-cols-2 gap-3">
           {BELT_RECORDS.flatMap((id) => {
@@ -213,43 +208,6 @@ function ChampionCard({
         </p>
       )}
     </section>
-  );
-}
-
-/**
- * What the marks on the champion's and the contender's avatars mean, shown on the players who
- * wear them now. The contender's "#1" is their place in line for the belt, not on a leaderboard.
- */
-function AvatarMarks({
-  champion,
-  contender,
-}: {
-  champion: Player | undefined;
-  contender: Player | undefined;
-}) {
-  const marks = [
-    champion && { player: champion, about: "The gold strap: the current champion." },
-    contender && {
-      player: contender,
-      about: "#1: the number one contender, next in line for the belt. Not first on a leaderboard.",
-    },
-  ].filter((mark) => mark !== undefined);
-  if (marks.length === 0) return null;
-  return (
-    <Section
-      id="avatar-marks-heading"
-      title="Avatar marks"
-      about="Wherever a player shows on the site, their avatar says where they stand."
-    >
-      <ul className="flex flex-col gap-3 text-sm">
-        {marks.map(({ player, about }) => (
-          <li key={player.id} className="flex items-center gap-3">
-            <Avatar player={player} size={32} />
-            <span>{about}</span>
-          </li>
-        ))}
-      </ul>
-    </Section>
   );
 }
 

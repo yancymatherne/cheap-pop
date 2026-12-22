@@ -7,7 +7,7 @@ import { useLoadedSiteData } from "@/lib/site-data";
  * hidden from screen readers, since the name is right there; the champion's belt and the
  * number one contender's mark are not, so "current champion" or "number one contender" is
  * read out, and shown on hover. Both come from the site data, so they show wherever the player
- * does; the belt page explains them.
+ * does; the belt page's champion card labels both.
  */
 export function Avatar({
   player,
