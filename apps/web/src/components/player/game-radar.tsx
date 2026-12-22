@@ -92,29 +92,32 @@ export function GameRadar({ results, player }: { results: readonly Result[]; pla
           Everyone else
         </span>
       </p>
-      <table className="sr-only">
-        <caption>Average points per game</caption>
-        <thead>
-          <tr>
-            <th scope="col">Game</th>
-            <th scope="col">{player.name}</th>
-            <th scope="col">Everyone else</th>
-          </tr>
-        </thead>
-        <tbody>
-          {spokes.map((spoke) => (
-            <tr key={spoke.game}>
-              <th scope="row">{gameName(spoke.game)}</th>
-              <td>
-                {spoke.playerAverage === undefined
-                  ? "–"
-                  : `${rounded(spoke.playerAverage)}, ${count(spoke.playerResultCount, "result")}`}
-              </td>
-              <td>{rounded(spoke.othersAverage)}</td>
+      {/* In a box: a table keeps its content's width, so `sr-only` on it would widen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>Average points per game</caption>
+          <thead>
+            <tr>
+              <th scope="col">Game</th>
+              <th scope="col">{player.name}</th>
+              <th scope="col">Everyone else</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {spokes.map((spoke) => (
+              <tr key={spoke.game}>
+                <th scope="row">{gameName(spoke.game)}</th>
+                <td>
+                  {spoke.playerAverage === undefined
+                    ? "–"
+                    : `${rounded(spoke.playerAverage)}, ${count(spoke.playerResultCount, "result")}`}
+                </td>
+                <td>{rounded(spoke.othersAverage)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

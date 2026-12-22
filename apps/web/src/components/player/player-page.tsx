@@ -5,9 +5,10 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { findPlayer } from "@/lib/players";
-import { MOST_PER_PART, earliestDate, type Matchup } from "@cheap-pop/stats";
+import { earliestDate, type Matchup } from "@cheap-pop/stats";
 import { POINTS_MEASURE, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
+import { oneDecimal } from "@/lib/format";
 import { playerStyle } from "@/lib/player-color";
 import { usePageTitle } from "@/lib/use-page-title";
 import { bestGames, profileWeek, ratingTrend, rivals } from "@/lib/profile";
@@ -17,7 +18,7 @@ import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
 import { useReadySiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
-import { RatingParts } from "./rating-parts";
+import { MOST_PART_ADDS, RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { LatestBadges } from "../latest-badges";
@@ -121,7 +122,8 @@ function PlayerContent() {
         />
         <StatTile
           label="Results this week"
-          value={`${week.played} · ${count(week.games, "game")}`}
+          value={String(week.played)}
+          detail={`in ${count(week.games, "game")}`}
         />
         <TitleBeltTile player={player.id} />
         <FinisherTile player={player.id} />
@@ -132,7 +134,7 @@ function PlayerContent() {
           boxed
           id="parts-heading"
           title="Rating parts · this week"
-          about={`From ${count(week.played, "result")} · each part 0–${MOST_PER_PART} · (sum ÷ 6) × 100`}
+          about={`From ${count(week.played, "result")}. Each part adds up to ${oneDecimal(MOST_PART_ADDS)}, and the four add up to the rating.`}
         >
           <div className="player" style={playerStyle(player.color)}>
             <RatingParts rating={week.rating} />

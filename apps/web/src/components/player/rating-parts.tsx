@@ -1,9 +1,12 @@
-import { MOST_PER_PART, type PuzzlerRating } from "@cheap-pop/stats";
-import { percent } from "@/lib/format";
+import { BEST_RATING, MOST_PER_PART, type PuzzlerRating } from "@cheap-pop/stats";
+import { oneDecimal, percent } from "@/lib/format";
+
+/** The most one part adds to the rating: a quarter of the best rating, 39.6. */
+export const MOST_PART_ADDS = BEST_RATING / 4;
 
 /**
- * A Puzzler Rating's four parts (ADR-005), each from 0 to 2.375: what it measured and what it
- * scored, as text and as a bar in the player's color.
+ * A Puzzler Rating's four parts (ADR-005): what each measured, and how many of the rating's
+ * points it adds, as text and as a bar in the player's color. The four add up to the rating.
  */
 export function RatingParts({ rating }: { rating: PuzzlerRating }) {
   const { components, inputs } = rating;
@@ -27,8 +30,8 @@ export function RatingParts({ rating }: { rating: PuzzlerRating }) {
         <li key={part.name} className="text-sm">
           <div className="flex justify-between gap-3">
             <span>{part.name}</span>
-            <span className="text-muted-foreground tabular-nums">
-              {part.value} · {part.score.toFixed(2)}
+            <span className="shrink-0 text-muted-foreground tabular-nums">
+              {part.value} · adds {oneDecimal((part.score / MOST_PER_PART) * MOST_PART_ADDS)}
             </span>
           </div>
           <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-muted">
