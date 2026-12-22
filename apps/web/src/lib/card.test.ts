@@ -25,6 +25,7 @@ describe("theCard", () => {
   ];
   const card = theCard(
     ["framed", "strands", "wordle", "worldle", "costcodle"].map((id) => ({ id })),
+    ["p_mel0001", "p_dave001", "p_otter01"].map((id) => ({ id })),
     results,
     "2026-12-08",
   );
@@ -37,9 +38,12 @@ describe("theCard", () => {
     ]);
   });
 
-  test("marks who played on the data's last day", () => {
-    expect([...card.active[0]!.played]).toEqual(["p_dave001", "p_mel0001"]);
-    expect(card.active[1]!.played.size).toBe(0);
+  test("lists who played on the data's last day, in the players' order", () => {
+    expect(card.active.map(({ played }) => played.map((player) => player.id))).toEqual([
+      ["p_mel0001", "p_dave001"],
+      [],
+      [],
+    ]);
   });
 
   test("retires games not played in 30 days, most recently played first", () => {

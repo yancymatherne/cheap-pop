@@ -4,11 +4,11 @@ import { count, formatDay, type IsoDate, type Player } from "@cheap-pop/core";
 import { championTime, currentReign, daysHeld, reignDays, type Reign } from "@cheap-pop/stats";
 import { RECENT_WEEKS } from "@/lib/activity";
 import { recordValue } from "@/lib/records";
-import { useSiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/site-data";
 import { playerStyle } from "@/lib/player-color";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";
-import { pendingView } from "../data-view";
+import { WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
@@ -47,11 +47,17 @@ function championDays(
  * days as champion, then the title history with every reign, last because it only grows.
  */
 export function BeltPage() {
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
+  return (
+    <Shell back={PAGES.boards}>
+      <WhenReady>
+        <BeltContent />
+      </WhenReady>
+    </Shell>
+  );
+}
 
-  const { manifest, players, latest, reigns, contender, records } = state.data;
+function BeltContent() {
+  const { manifest, players, latest, reigns, contender, records } = useReadySiteData();
   const name = (id: string) => players.get(id)?.name ?? "Unknown";
   const reign = currentReign(reigns);
   const longest = Math.max(1, ...reigns.map((one) => reignDays(one, latest)));
@@ -61,7 +67,7 @@ export function BeltPage() {
   const changes = reigns.filter((one) => one.lostTo).length;
 
   return (
-    <Shell back={PAGES.boards}>
+    <>
       <PageHeader title={PAGES.belt.title} />
 
       <ChampionCard
@@ -155,7 +161,7 @@ export function BeltPage() {
             })}
         </ol>
       </Section>
-    </Shell>
+    </>
   );
 }
 

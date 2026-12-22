@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { count, formatDay, formatMonth } from "@cheap-pop/core";
+import { count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { Avatar } from "../avatar";
-import { useReadySiteData, useSiteData } from "@/lib/site-data";
-import { pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { WhenReady } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
@@ -22,15 +22,21 @@ const lastPlayedMonth = (date: string) => formatMonth(date, { year: true });
  * played on the latest day. Games nobody has played in a while fold away at the bottom.
  */
 export function CardPage() {
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
-
-  const { results, latest, games } = state.data;
-  const { active, retired } = theCard([...games.values()], results, latest);
-
   return (
     <Shell>
+      <WhenReady>
+        <CardContent />
+      </WhenReady>
+    </Shell>
+  );
+}
+
+function CardContent() {
+  const { results, latest, games, manifest } = useReadySiteData();
+  const { active, retired } = theCard([...games.values()], manifest.players, results, latest);
+
+  return (
+    <>
       <PageHeader
         title={PAGES.card.title}
         subtitle={`${formatDay(latest, latest)} · ${count(active.length, "game")} on the card`}
@@ -38,8 +44,8 @@ export function CardPage() {
 
       {active.length > 0 && (
         <ul className="flex flex-col gap-2">
-          {active.map((entry) => (
-            <CardRow key={entry.game.id} entry={entry} />
+          {active.map((onCard) => (
+            <CardRow key={onCard.game.id} {...onCard} />
           ))}
         </ul>
       )}
@@ -65,15 +71,12 @@ export function CardPage() {
           </ul>
         </details>
       )}
-    </Shell>
+    </>
   );
 }
 
 /** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({ entry }: { entry: CardGame<Game> }) {
-  const { game } = entry;
-  const players = useReadySiteData().manifest.players;
-  const played = players.filter((player) => entry.played.has(player.id));
+function CardRow({ game, recent, played }: CardGame<Game, Player>) {
   return (
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">
       <div className="min-w-0 flex-1">
@@ -89,7 +92,7 @@ function CardRow({ entry }: { entry: CardGame<Game> }) {
           <span className="sr-only">
             {played.length > 0 && `Played: ${played.map((player) => player.name).join(", ")}. `}
           </span>
-          {count(entry.recent, "result")} in {RECENT_DAYS} days
+          {count(recent, "result")} in {RECENT_DAYS} days
         </p>
       </div>
       <PlayLink game={game} className="relative" />

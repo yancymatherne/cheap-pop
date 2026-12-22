@@ -4,8 +4,8 @@ import { count, formatDay } from "@cheap-pop/core";
 import Link from "next/link";
 import { groupFails, worstOffenders, type GroupFail } from "@/lib/fails";
 import { puzzleNumber } from "@/lib/games";
-import { useReadySiteData, useSiteData } from "@/lib/site-data";
-import { Notice, pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { Notice, WhenReady } from "../data-view";
 import { ResultRow } from "../game/puzzle-results";
 import { PageHeader } from "../page-header";
 import { Shell } from "../shell";
@@ -17,17 +17,23 @@ import { PAGES, gameHref } from "@/lib/pages";
  * game did it most, then each one, newest first, with everyone's result.
  */
 export function FailsPage() {
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
+  return (
+    <Shell back={PAGES.boards}>
+      <WhenReady>
+        <FailsContent />
+      </WhenReady>
+    </Shell>
+  );
+}
 
-  const { results, gameName } = state.data;
+function FailsContent() {
+  const { results, gameName } = useReadySiteData();
   const fails = groupFails(results);
   const worst = worstOffenders(fails);
   const [onlyWorst] = worst.games;
 
   return (
-    <Shell back={PAGES.boards}>
+    <>
       <PageHeader
         title={PAGES.fails.title}
         subtitle="Puzzles that beat everyone who played them, when two or more did."
@@ -55,7 +61,7 @@ export function FailsPage() {
           </ul>
         </>
       )}
-    </Shell>
+    </>
   );
 }
 

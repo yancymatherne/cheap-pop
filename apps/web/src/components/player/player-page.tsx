@@ -15,8 +15,8 @@ import { Avatar } from "../avatar";
 import { PlayerName } from "../player-name";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
-import { useSiteData } from "@/lib/site-data";
-import { Notice, pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { Notice, WhenReady } from "../data-view";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
@@ -39,11 +39,20 @@ import { PAGES, gameHref, playerHref } from "@/lib/pages";
  * best games and badges.
  */
 export function PlayerPage() {
+  return (
+    <Shell back={PAGES.players}>
+      <WhenReady>
+        <PlayerContent />
+      </WhenReady>
+    </Shell>
+  );
+}
+
+function PlayerContent() {
   const slug = useSearchParams().get("p") ?? "";
   const router = useRouter();
-  const state = useSiteData();
-  const player =
-    state.status === "ready" ? findPlayer(state.data.manifest.players, slug) : undefined;
+  const { results, manifest, latest, players, gameName, awards: allAwards } = useReadySiteData();
+  const player = findPlayer(manifest.players, slug);
   const current = player?.slugs[0];
   usePageTitle(player?.name);
 
@@ -51,33 +60,28 @@ export function PlayerPage() {
     if (player && current !== slug) router.replace(playerHref(player));
   }, [player, current, slug, router]);
 
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.players}>{pending}</Shell>;
   if (!player) {
     return (
-      <Shell back={PAGES.players}>
-        <Notice title={slug ? "Player not found" : "No player chosen"}>
-          {slug && `There is no player called “${slug}”. `}
-          <Link href={PAGES.players.href} className="underline underline-offset-2">
-            See everyone
-          </Link>
-          .
-        </Notice>
-      </Shell>
+      <Notice title={slug ? "Player not found" : "No player chosen"}>
+        {slug && `There is no player called “${slug}”. `}
+        <Link href={PAGES.players.href} className="underline underline-offset-2">
+          See everyone
+        </Link>
+        .
+      </Notice>
     );
   }
 
-  const { results, manifest, latest, players, gameName } = state.data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = earliestDate(theirs);
   const week = profileWeek(results, player.id, latest);
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
-  const awards = state.data.awards.filter((award) => award.player === player.id);
+  const awards = allAwards.filter((award) => award.player === player.id);
 
   return (
-    <Shell back={PAGES.players}>
+    <>
       <PageHeader
         title={player.name}
         avatar={<Avatar player={player} size={64} />}
@@ -252,7 +256,7 @@ export function PlayerPage() {
       )}
 
       <LatestResults results={theirs} />
-    </Shell>
+    </>
   );
 }
 

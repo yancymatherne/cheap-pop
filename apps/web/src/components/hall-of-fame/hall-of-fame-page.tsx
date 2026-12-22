@@ -3,8 +3,8 @@
 import { Temporal, compareText, count, formatDay, formatMonth } from "@cheap-pop/core";
 import { earliestDate, type Holder } from "@cheap-pop/stats";
 import { recordValue } from "@/lib/records";
-import { useSiteData } from "@/lib/site-data";
-import { pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
@@ -25,11 +25,17 @@ const brokenAt = (row: { holder: Holder; previous?: Holder | undefined }) =>
  * that stood.
  */
 export function HallOfFamePage() {
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
+  return (
+    <Shell back={PAGES.boards}>
+      <WhenReady>
+        <HallOfFameContent />
+      </WhenReady>
+    </Shell>
+  );
+}
 
-  const { players, gameName, latest, records, results } = state.data;
+function HallOfFameContent() {
+  const { players, gameName, latest, records, results } = useReadySiteData();
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
   // The game, for a record within one, then when: "Connections · Sep 26", "week of Sep 14".
   const when = (holder: Holder) =>
@@ -46,7 +52,7 @@ export function HallOfFamePage() {
     .toSorted((a, b) => compareText(brokenAt(b), brokenAt(a)));
 
   return (
-    <Shell back={PAGES.boards}>
+    <>
       <PageHeader
         title={PAGES.hallOfFame.title}
         subtitle={`All-time records since ${formatMonth(earliestDate(results), { year: true })}, the most recently broken first.`}
@@ -75,6 +81,6 @@ export function HallOfFamePage() {
           ))}
         </ul>
       </Section>
-    </Shell>
+    </>
   );
 }
