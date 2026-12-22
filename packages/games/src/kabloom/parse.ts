@@ -73,7 +73,9 @@ export function parse(text: string): Share<KabloomMeta>[] {
       end,
       puzzle: { number: Number(match[1]) },
       raw: `${score}/8`,
-      solved: true,
+      // Reaching the top is the game's goal: a climb the lava stops short of it is a fail.
+      // Wrong answers don't end a climb, so the top is also 8/8, a perfect.
+      solved: score === QUESTIONS,
       perfect: score === QUESTIONS,
       ...(time && { timeSec: Number(time[1]) * 60 + Number(time[2]) }),
       ...(marks?.length === QUESTIONS && { rounds: marks.map((tier) => ({ tier })) }),

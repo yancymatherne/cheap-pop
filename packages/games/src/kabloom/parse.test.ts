@@ -43,14 +43,18 @@ describe("kabloom", () => {
     expect(text.slice(share?.start, share?.end).endsWith("https://kabloom.io/b/57-8")).toBe(true);
   });
 
-  test("a short climb: 🌋 is the miss, ☁️ is left out of its question's chart", () => {
+  test("a short climb is a fail, so a botch: 🌋 is the miss, ☁️ left out of the chart", () => {
     const [share] = parseFixture("short-climb.txt").shares;
     const [, , , , , , missed, unreached] = share?.rounds ?? [];
 
-    expect(share).toMatchObject({ perfect: false, meta: { score: 6, category: "Video games" } });
+    expect(share).toMatchObject({
+      solved: false,
+      perfect: false,
+      meta: { score: 6, category: "Video games" },
+    });
     expect(share?.meta).not.toHaveProperty("title");
     expect(share && game.points.of(share)).toBe(75);
-    expect(share && botch(share)).toBe(false);
+    expect(share && botch(share)).toBe(true);
     expect(missed && game.rounds?.of(missed)).toBe(0);
     expect(unreached && game.rounds?.of(unreached)).toBeUndefined();
   });

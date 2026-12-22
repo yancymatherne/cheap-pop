@@ -8,7 +8,8 @@ const MARK_POINTS: Record<string, number> = { "⭐": 100, "🔥": 100, "🧗": 1
 
 /**
  * Higher is better: questions answered before time ran out, out of 8. Points are the score
- * out of 8 (ADR-004). Perfect is 8/8, the top. A question not reached (☁️) is left out of
+ * out of 8 (ADR-004). Reaching the top, 8/8, is solved and perfect at once; a climb short of
+ * it is a fail, and so a botch, whatever its score. A question not reached (☁️) is left out of
  * its question's chart, not counted as wrong.
  */
 export default defineGame<KabloomMeta>({
@@ -19,7 +20,6 @@ export default defineGame<KabloomMeta>({
   tags: ["trivia", "score", "rounds"],
   puzzle: { kind: "numbered", epoch: "2026-10-26", epochNumber: 1 },
   better: "higher",
-  cannotFail: true,
   parse,
   points: { version: 1, of: (share) => outOf(share.meta?.score ?? 0, QUESTIONS) },
   score: { label: "score", max: QUESTIONS, of: (result) => result.meta?.score },
