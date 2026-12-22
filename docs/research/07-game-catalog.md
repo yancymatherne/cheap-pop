@@ -312,8 +312,31 @@ catfishing.net
 
 - **Puzzle identity:** numbered (`#889`).
 - **Score:** out of 10, higher is better. Two rows of five, one per question: 🐈 right, 🐟 wrong (the 🐈 count equals the score in every share).
+- **Half right:** 🥚 is worth half a question: `#902 - 3.5/10` has three 🐈 and one 🥚.
 - **Play link:** https://catfishing.net.
-- **In the chat:** 5 shares, 2 players, Nov 30 – Dec 1, 2026. Planned last (CH-102).
+- **In the chat:** 18 shares, 4 players, Nov 29 – Dec 18, 2026. Brought into M6 (CH-102).
+
+### Kabloom
+
+```
+Kabloom #53 · TV shows 🌋 8/8 · Golden Summit
+🧗🧗🧗🧗🧗🧗🧗🧗👑
+https://kabloom.io/b/53-8
+```
+
+```
+Kabloom #54 · Video games 🌋 6/8
+🧗🧗🧗🧗🧗🧗🌋☁️
+https://kabloom.io/b/54-6
+```
+
+- **Puzzle identity:** numbered (`#53`).
+- **Score:** out of 8, higher is better: a climb of 8 trivia questions in the day's category, ending at the first wrong answer. The climb line has one 🧗 per answer right, then 🌋 where it ended and ☁️ for each question not reached, or 👑 after all 8. A full climb adds the title reached to the header (`Golden Summit`). The share's link ends in the puzzle and the score (`/b/53-8`).
+- **Category:** the day's topic, between the number and the 🌋 (`TV shows`, `Video games`, `Countries`, `General knowledge`): for `meta`.
+- **Lines after the climb:** a sentence of the game's own (how many reached the top) and the link. Not needed.
+- **Early format:** #48 had no category and a row of 🟩 in place of the climbers.
+- **Play link:** https://kabloom.io.
+- **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
 ## Reset times
 

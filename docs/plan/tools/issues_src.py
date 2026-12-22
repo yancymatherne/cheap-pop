@@ -371,7 +371,7 @@ issue("CH-116", "Remove the /overall redirect", "M7", ["area:web", "type:chore"]
       ["CH-052"], ["ux"])
 
 # ---------------- M6 Fun features
-epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083"])
+epic("CH-071", "M6", ["CH-045", "CH-131", "CH-046", "CH-109", "CH-133", "CH-072", "CH-073", "CH-135", "CH-134", "CH-074", "CH-117", "CH-075", "CH-136", "CH-138", "CH-137", "CH-132", "CH-077", "CH-078", "CH-141", "CH-079", "CH-080", "CH-081", "CH-082", "CH-083", "CH-102", "CH-142"])
 issue("CH-045", "Badges engine", "M6", ["area:stats", "type:feature"],
       "Awards with a deterministic `earnedOn` that new data never revokes; once, per-period and tiered kinds; a registry of generic and per-game badges (games contribute definitions without importing stats).",
       ["Check: `pnpm dev` lists a player's awards with the day each was earned, and a re-run gives the same days", "New data never revokes an old award (test)", "Tiered thresholds supported"],
@@ -458,8 +458,17 @@ issue("CH-083", "Game-specific badges", "M6", ["area:games", "type:feature"],
       "Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope), zero-reveal Revealed, and similar, living in each game's folder.",
       ["Check: `pnpm dev` shows a game-specific badge, such as Purple-first on Connections, on a player who earned it in the data", "Each defined in its game folder with tests"], ["CH-045", "CH-061", "CH-063", "CH-064"], ["score", "cat"])
 
+# Games the group took up late in 2026 (the unknown-score report, Dec 2026): brought forward
+# from M7 because they are being played.
+issue("CH-102", "catfishing.net", "M6", ["area:games", "type:feature"],
+      "Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, one per question: 🐈 right, 🐟 wrong and 🥚 half right (`3.5/10` has three 🐈 and one 🥚). 18 shares from 4 players, Nov 29 – Dec 18, 2026. Samples in the catalog.",
+      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
+issue("CH-142", "Kabloom", "M6", ["area:games", "type:feature"],
+      "Numbered (`Kabloom #53`); a climb of 8 trivia questions in the day's category, out of 8, higher is better. The header gives the category, the score and, for a full climb, the title reached (`Kabloom #53 · TV shows 🌋 8/8 · Golden Summit`); the next line is the climb, one 🧗 per answer right, then 🌋 where it ended and ☁️ for the rest, or 👑 at the top. The category goes in `meta`. An early share (#48) has no category and a row of 🟩 instead of climbers. 8 shares, #48 to #55, Dec 2026. Play link https://kabloom.io. Samples in the catalog.",
+      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
+
 # ---------------- M7 Year in review and later
-epic("CH-084", "M7", ["CH-140", "CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-102", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
+epic("CH-084", "M7", ["CH-140", "CH-115", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
 issue("CH-085", "Story engine and interest scoring", "M7", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
       ["Deterministic selection", "New stories compete without code changes elsewhere"],
@@ -481,9 +490,6 @@ issue("CH-090", "Map: reset wave and rivalry arcs", "M7", ["area:web", "type:fea
 # in the plan, and worth doing only if they are still being played by then.
 issue("CH-101", "Time Machine", "M7", ["area:games", "type:feature"],
       "Dated (ISO date in the header); guesses out of 6, lower is better; one row per guess (🟥 with ⬆ or ⬇, then 🟩). Rarely played: 10 shares from 2 players, Sep-Oct 2026. Confirm the arrows' meaning and the play link first; samples in the catalog.",
-      PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
-issue("CH-102", "catfishing.net", "M7", ["area:games", "type:feature"],
-      "Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, 🐈 right and 🐟 wrong. Rarely played: 5 shares from 2 players, Nov-Dec 2026. Samples in the catalog.",
       PARSER_DONE, ["CH-070", "CH-099"], ["cat"])
 issue("CH-103", "Stat Sharks", "M7", ["area:games", "type:feature"],
       "Dated (ISO date in the header); the day's statistic on the next line; out of 10, higher is better, with a run of 🟢 ending at the first 🔴. Rarely played: 3 shares from 2 players, Sep 2026. Samples in the catalog.",
