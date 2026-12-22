@@ -39,14 +39,14 @@ function PlayersContent() {
       />
       <ul className="divide-y text-sm">
         {players.map((player) => {
-          const theirs = results.filter((result) => result.player === player.id);
-          const rating = puzzlerRating(inPeriod(theirs, "week", latest));
+          const playerResults = results.filter((result) => result.player === player.id);
+          const playerRating = puzzlerRating(inPeriod(playerResults, "week", latest));
           // Awards are newest first.
-          const newest = awards.find((award) => award.player === player.id);
+          const newestAward = awards.find((award) => award.player === player.id);
           const detail = [
             // A no-break space keeps the icon with the name.
-            newest && `${newest.definition.icon}\u00A0${newest.title}`,
-            count(theirs.length, "result"),
+            newestAward && `${newestAward.definition.icon}\u00A0${newestAward.title}`,
+            count(playerResults.length, "result"),
           ]
             .filter(Boolean)
             .join(" · ");
@@ -65,7 +65,7 @@ function PlayersContent() {
                 />
                 <span className="shrink-0 text-right">
                   <span className="block font-heading text-lg font-bold tabular-nums">
-                    {rating ? formatRating(rating.rating) : "–"}
+                    {playerRating ? formatRating(playerRating.rating) : "–"}
                   </span>
                   <span className="block text-xs text-muted-foreground">this week</span>
                 </span>
