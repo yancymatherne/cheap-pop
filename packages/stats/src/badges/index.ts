@@ -44,6 +44,7 @@ import { runIn } from "./run-in";
 import { squashMatch } from "./squash-match";
 import { surpriseReturn } from "./surprise-return";
 import { undisputed } from "./undisputed";
+import { perfectBadges } from "./perfect";
 
 export const badges: readonly Badge[] = [
   workhorse,
@@ -83,6 +84,7 @@ export const badges: readonly Badge[] = [
   ringTheBell,
   countOut,
   smallPackage,
+  ...perfectBadges,
   ...games.flatMap((game) => game.badges ?? []),
 ];
 

@@ -10,6 +10,7 @@ import { ATTEMPTS, parse, type TheLoopMeta } from "./parse";
 export default defineGame<TheLoopMeta>({
   id: "the-loop",
   name: "The Loop",
+  icon: "🌀",
   url: "https://www.britannica.com/games/loop",
   tags: ["trivia", "attempts"],
   puzzle: { kind: "dated" },

@@ -91,6 +91,8 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   /** Permanent slug, the same as the game's folder name. */
   id: GameId;
   name: string;
+  /** An emoji for the game, unlike any badge's, shown on its Perfect badge. */
+  icon: string;
   /** Where to play it. Must be `https`. */
   url: string;
   /** Traits used to group games, such as `timed`, `guesses` or `hints`. */
@@ -119,7 +121,7 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
   lastTry?: number;
   /** How its page breaks results down by round. Games without rounds leave it out. */
   rounds?: RoundsView;
-  /** Badges that only make sense for this game. None yet: the first arrive with #224. */
+  /** Badges that only make sense for this game, defined in its folder. */
   badges?: Badge[];
   /** Records that only make sense for this game. None yet. */
   records?: RecordDef[];

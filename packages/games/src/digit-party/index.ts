@@ -9,6 +9,7 @@ import { parse, type DigitPartyMeta } from "./parse";
 export default defineGame<DigitPartyMeta>({
   id: "digit-party",
   name: "digit.party",
+  icon: "🔢",
   url: "https://digit.party/",
   tags: ["numbers", "logic"],
   puzzle: { kind: "numbered", epoch: "2023-04-04", epochNumber: 1 },

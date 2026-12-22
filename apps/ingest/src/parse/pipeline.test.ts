@@ -116,6 +116,7 @@ describe("parseMessages", () => {
     const broken = defineGame({
       id: "broken",
       name: "Broken",
+      icon: "🎲",
       url: "https://example.com",
       tags: [],
       puzzle: { kind: "dated" },
@@ -138,6 +139,7 @@ describe("parseMessages", () => {
     const greedy = defineGame({
       id: "greedy",
       name: "Greedy",
+      icon: "🎲",
       url: "https://example.com",
       tags: [],
       puzzle: { kind: "dated" },

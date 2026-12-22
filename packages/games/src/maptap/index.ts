@@ -1,3 +1,4 @@
+import { bullseye } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type MapTapMeta } from "./parse";
@@ -11,6 +12,7 @@ const MAX = 1000;
 export default defineGame<MapTapMeta>({
   id: "maptap",
   name: "MapTap",
+  icon: "🌍",
   url: "https://www.maptap.gg",
   tags: ["geography", "score", "rounds"],
   puzzle: { kind: "dated" },
@@ -24,4 +26,5 @@ export default defineGame<MapTapMeta>({
     of: (round) =>
       round.value === undefined || !round.max ? undefined : (100 * round.value) / round.max,
   },
+  badges: [bullseye],
 });

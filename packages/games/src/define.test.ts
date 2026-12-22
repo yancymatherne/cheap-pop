@@ -5,6 +5,7 @@ import { defineGame, type GameDef, type GameFamily, type Share } from "./define"
 const shared = {
   id: "example-game",
   name: "Example Game",
+  icon: "🎲",
   url: "https://example.com/play",
   tags: ["guesses"],
   puzzle: { kind: "numbered", epoch: "2026-01-01", epochNumber: 1 },
@@ -21,6 +22,7 @@ const scoreOutOf: GameFamily<{ id: string; name: string; url: string; max: numbe
   defineGame({
     id: config.id,
     name: config.name,
+    icon: "🧭",
     url: config.url,
     tags: ["score"],
     puzzle: { kind: "dated" },

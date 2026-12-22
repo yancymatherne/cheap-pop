@@ -1,3 +1,4 @@
+import { cardInReverse, purpleFirst } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type ConnectionsMeta } from "./parse";
@@ -11,6 +12,7 @@ import { parse, type ConnectionsMeta } from "./parse";
 export default defineGame<ConnectionsMeta>({
   id: "connections",
   name: "Connections",
+  icon: "🔗",
   url: "https://www.nytimes.com/games/connections",
   tags: ["words", "groups", "mistakes"],
   puzzle: { kind: "numbered", epoch: "2023-06-12", epochNumber: 1 },
@@ -26,4 +28,5 @@ export default defineGame<ConnectionsMeta>({
     },
   },
   score: { label: "mistakes", of: (result) => result.meta?.mistakes },
+  badges: [purpleFirst, cardInReverse],
 });

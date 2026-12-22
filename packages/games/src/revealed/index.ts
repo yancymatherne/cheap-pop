@@ -1,3 +1,4 @@
+import { grandSlam } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type RevealedMeta } from "./parse";
@@ -18,6 +19,7 @@ const MAX_COST = cost(7, 4);
 export default defineGame<RevealedMeta>({
   id: "revealed",
   name: "Revealed",
+  icon: "🔍",
   url: "https://www.britannica.com/games/revealed",
   tags: ["picture", "clues"],
   puzzle: { kind: "dated" },
@@ -33,4 +35,5 @@ export default defineGame<RevealedMeta>({
     failsLeftOut: true,
     of: (result) => (result.solved ? cost(result.meta?.reveals, result.hints) : undefined),
   },
+  badges: [grandSlam],
 });

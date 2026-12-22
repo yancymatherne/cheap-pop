@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { normalizeText } from "../_text";
 import { isBotch } from "../points";
 import game from ".";
+import { TIER_POINTS, parse } from "./parse";
 
 /** Whether a share is a botch once scored, as ingest and the rating see it. */
 const botch = (share: Parameters<typeof game.points.of>[0]) =>
@@ -58,4 +59,22 @@ test("reads the tiers when one is a look-alike emoji", () => {
   const [share] = game.parse("Krillion #126 🦐\n265\n\n◼🫧🦑🫧🫧🐟🦑");
 
   expect(share?.rounds?.map((round) => round.tier).join("")).toBe("⬛🫧🦑🫧🫧🐟🦑");
+});
+
+test("reads a 🌟, One in a Krillion, as a tier worth 100", () => {
+  const [share] = parse("Krillion #160 🦐\n405\n\n🌟🏮🦑🐟🦑🦑🫧");
+  expect(share?.rounds?.map((round) => round.tier)).toEqual([
+    "🌟",
+    "🏮",
+    "🦑",
+    "🐟",
+    "🦑",
+    "🦑",
+    "🫧",
+  ]);
+  const tierPoints = share?.rounds?.reduce(
+    (sum, round) => sum + (TIER_POINTS[round.tier ?? ""] ?? 0),
+    0,
+  );
+  expect(tierPoints).toBe(share?.meta?.score);
 });
