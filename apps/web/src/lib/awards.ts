@@ -9,10 +9,13 @@ export interface ShownAward extends EarnedAward {
   title: string;
 }
 
-/** A badge's name, with a tiered award's tier in roman numerals. */
+/**
+ * A badge's name, with a tiered award's tier in roman numerals, joined by a no-break space so
+ * the tier never wraps onto a line of its own.
+ */
 export const awardTitle = (definition: Badge, tier: number | undefined): string =>
   definition.kind === "tiered" && tier !== undefined
-    ? `${definition.name} ${roman(tier)}`
+    ? `${definition.name}\u00A0${roman(tier)}`
     : definition.name;
 
 /** Every player's awards, newest first. */
@@ -95,4 +98,25 @@ export function badgeHolders(awards: readonly ShownAward[]): Map<string, BadgeHo
       ),
     ]),
   );
+}
+
+/** One card: an award, and everyone who earned the same badge and tier that day. */
+export interface BadgeCard {
+  award: ShownAward;
+  earners: PlayerId[];
+}
+
+/**
+ * The newest awards as at most `shown` cards: a badge and tier earned by several players on one
+ * day is one card, naming them all.
+ */
+export function badgeCards(awards: readonly ShownAward[], shown: number): BadgeCard[] {
+  const cards = new Map<string, BadgeCard>();
+  for (const award of awards) {
+    const key = `${award.badge}|${award.tier ?? 0}|${award.earnedOn}`;
+    const card = cards.get(key);
+    if (card) card.earners.push(award.player);
+    else if (cards.size < shown) cards.set(key, { award, earners: [award.player] });
+  }
+  return [...cards.values()];
 }

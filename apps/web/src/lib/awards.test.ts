@@ -1,6 +1,13 @@
 import { defineBadge } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { awardTitle, badgeGroups, badgeHolders, shownAwards, type ShownAward } from "./awards";
+import {
+  awardTitle,
+  badgeCards,
+  badgeGroups,
+  badgeHolders,
+  shownAwards,
+  type ShownAward,
+} from "./awards";
 
 const badge = (kind: "once" | "tiered" | "perPeriod") =>
   defineBadge({
@@ -13,8 +20,8 @@ const badge = (kind: "once" | "tiered" | "perPeriod") =>
   });
 
 test("a tiered badge carries its tier in roman numerals; others keep their name", () => {
-  expect(awardTitle(badge("tiered"), 1)).toBe("Workhorse I");
-  expect(awardTitle(badge("tiered"), 2)).toBe("Workhorse II");
+  expect(awardTitle(badge("tiered"), 1)).toBe("Workhorse\u00A0I");
+  expect(awardTitle(badge("tiered"), 2)).toBe("Workhorse\u00A0II");
   expect(awardTitle(badge("once"), undefined)).toBe("Workhorse");
   expect(awardTitle(badge("perPeriod"), 3)).toBe("Workhorse");
 });
@@ -33,12 +40,12 @@ test("every player's awards, newest first, each titled", () => {
   const facts = { results, chatDays: [], context: { players: [], games: [] } };
 
   expect(shownAwards(facts).map((award) => `${award.title} ${award.earnedOn}`)).toEqual([
-    "Workhorse II 2026-11-30",
+    "Workhorse\u00A0II 2026-11-30",
     "Monster Heel 2026-11-30",
-    "Cream of the Crop II 2026-11-29",
-    "Workhorse I 2026-11-07",
-    "Main Eventer I 2026-11-01",
-    "Cream of the Crop I 2026-11-01",
+    "Cream of the Crop\u00A0II 2026-11-29",
+    "Workhorse\u00A0I 2026-11-07",
+    "Main Eventer\u00A0I 2026-11-01",
+    "Cream of the Crop\u00A0I 2026-11-01",
   ]);
 });
 
@@ -75,7 +82,7 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
   ];
 
   expect(badgeGroups(awards).map((group) => group.awards.map((award) => award.title))).toEqual([
-    ["Belt I", "Belt II"],
+    ["Belt\u00A0I", "Belt\u00A0II"],
     ["Bell"],
   ]);
 });
@@ -132,4 +139,23 @@ test("a badge's holders: each player once, highest tier first, then most awards,
     { definition: repeated, player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
   ]);
   expect(holders.has("nobody")).toBe(false);
+});
+
+test("a badge and tier earned by several players on one day is one card", () => {
+  const perfect = badge("tiered");
+  const cards = badgeCards(
+    [
+      awardOf(perfect, "p_a", "2026-12-18", 1),
+      awardOf(perfect, "p_b", "2026-12-18", 1),
+      awardOf(perfect, "p_c", "2026-12-18", 2),
+      awardOf(perfect, "p_c", "2026-12-17", 1),
+      awardOf(perfect, "p_d", "2026-12-18", 1),
+    ],
+    2,
+  );
+
+  expect(cards.map(({ award, earners }) => [award.title, award.earnedOn, earners])).toEqual([
+    ["Workhorse\u00A0I", "2026-12-18", ["p_a", "p_b", "p_d"]],
+    ["Workhorse\u00A0II", "2026-12-18", ["p_c"]],
+  ]);
 });

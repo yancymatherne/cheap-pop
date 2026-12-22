@@ -1,7 +1,7 @@
-import { formatDay, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
+import { formatDay, listed, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
-import type { ShownAward } from "@/lib/awards";
+import { badgeCards, type ShownAward } from "@/lib/awards";
 import { BadgeIcon } from "./badge-icon";
 import { Section } from "./section";
 import { PAGES, badgeHref } from "@/lib/pages";
@@ -11,8 +11,9 @@ const SHOWN = 8;
 
 /**
  * The newest badges earned, as a strip of cards to scroll sideways: each the badge, who earned
- * it and when, linking to the badge on the badges page. On Home they are anyone's; on a player's
- * page only theirs, so the cards leave out the name.
+ * it and when, linking to the badge on the badges page. Players who earned the same badge and
+ * tier on one day share a card. On Home they are anyone's; on a player's page only theirs, so
+ * the cards leave out the name.
  */
 export function LatestBadges({
   awards,
@@ -43,11 +44,13 @@ export function LatestBadges({
           "sm:mx-0 sm:scroll-px-0 sm:px-0 sm:pb-3 sm:[&::-webkit-scrollbar]:h-1.5 sm:[&::-webkit-scrollbar-thumb]:rounded-full sm:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/30",
         )}
       >
-        {awards.slice(0, SHOWN).map((award) => {
+        {badgeCards(awards, SHOWN).map(({ award, earners }) => {
           const earnedOn = formatDay(award.earnedOn, latest);
+          const names =
+            players && listed(earners.map((player) => players.get(player)?.name ?? "Unknown"));
           return (
             <li
-              key={`${award.player}|${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
+              key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
               className="w-40 flex-none snap-start"
             >
               <Link
@@ -57,11 +60,10 @@ export function LatestBadges({
                 <BadgeIcon icon={award.definition.icon} />
                 <p className="mt-2.5 text-sm font-semibold">{award.title}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {players
-                    ? `${players.get(award.player)?.name ?? "Unknown"} · ${earnedOn}`
-                    : earnedOn}
+                  {names ? `${names} · ${earnedOn}` : earnedOn}
                 </p>
-                {award.detail && (
+                {/* A detail is one player's, such as their count: shown only for one earner. */}
+                {award.detail && earners.length === 1 && (
                   <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
                     {award.detail}
                   </p>
