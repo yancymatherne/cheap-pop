@@ -13,7 +13,7 @@ import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { Shell } from "../shell";
-import { TitleNav } from "../title-nav";
+import { HonorLinks } from "../honor-links";
 import { StatTile } from "../stat-tile";
 import { PAGES } from "@/lib/pages";
 
@@ -50,7 +50,7 @@ function championDays(
 export function BeltPage() {
   return (
     <Shell>
-      <TitleNav />
+      <HonorLinks />
       <WhenReady>
         <BeltContent />
       </WhenReady>

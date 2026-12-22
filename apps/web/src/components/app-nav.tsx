@@ -4,7 +4,7 @@ import { Crown, ListChecks, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-provider";
-import { TITLE_PAGES } from "./title-nav";
+import { HONOR_PAGES } from "./honor-links";
 import { PAGES } from "@/lib/pages";
 
 // The Map joins with the map itself (M8). A game page belongs to the Card; a player's page and
@@ -12,7 +12,7 @@ import { PAGES } from "@/lib/pages";
 const TABS = [
   { page: PAGES.boards, label: PAGES.boards.title, Icon: Trophy, also: [] },
   { page: PAGES.card, label: PAGES.card.title, Icon: ListChecks, also: [PAGES.game] },
-  { page: PAGES.belt, label: "Title", Icon: Crown, also: TITLE_PAGES },
+  { page: PAGES.belt, label: "Title", Icon: Crown, also: HONOR_PAGES },
   {
     page: PAGES.players,
     label: PAGES.players.title,

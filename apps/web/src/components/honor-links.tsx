@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { PAGES } from "@/lib/pages";
 import { buttonVariants } from "./ui/button";
 
-/** The pages under the Title tab, in the order the row shows them. */
-export const TITLE_PAGES = [PAGES.belt, PAGES.hallOfFame, PAGES.badges, PAGES.fails];
+/** The honors: the pages under the Title tab, in the order the row shows them. */
+export const HONOR_PAGES = [PAGES.belt, PAGES.hallOfFame, PAGES.badges, PAGES.fails];
 
 /**
- * The links between the Title tab's pages, at the top of each: the belt, Hall of fame, Badges
+ * The links between the honors, at the top of each: the belt, Hall of fame, Badges
  * and Group fails, the current one filled. On a phone the row scrolls sideways if it must.
  */
-export function TitleNav() {
+export function HonorLinks() {
   const pathname = usePathname();
   return (
     <nav aria-label="Title">
@@ -26,7 +26,7 @@ export function TitleNav() {
           "-my-2.5 py-2.5",
         )}
       >
-        {TITLE_PAGES.map(({ href, title }) => {
+        {HONOR_PAGES.map(({ href, title }) => {
           const current = pathname === href;
           return (
             <li key={href} className="shrink-0">

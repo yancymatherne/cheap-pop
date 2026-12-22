@@ -9,7 +9,7 @@ import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { Shell } from "../shell";
-import { TitleNav } from "../title-nav";
+import { HonorLinks } from "../honor-links";
 import { PAGES } from "@/lib/pages";
 
 /** How long a record stood: from when `previous` took it to when `holder` beat it. */
@@ -28,7 +28,7 @@ const brokenAt = (row: { holder: Holder; previous?: Holder | undefined }) =>
 export function HallOfFamePage() {
   return (
     <Shell>
-      <TitleNav />
+      <HonorLinks />
       <WhenReady>
         <HallOfFameContent />
       </WhenReady>
