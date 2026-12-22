@@ -1,9 +1,9 @@
 import type { Player } from "@cheap-pop/core";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { playerHref } from "@/lib/players";
 import { cn } from "cn";
 import { Avatar } from "./avatar";
+import { playerHref } from "@/lib/pages";
 
 interface Common {
   player: Player | undefined;

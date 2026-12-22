@@ -1,10 +1,10 @@
 import { formatDay, type Result } from "@cheap-pop/core";
 import Link from "next/link";
-import { gameHref, puzzleNumber } from "@/lib/games";
+import { puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
-import { playerHref } from "@/lib/players";
 import { Section } from "./section";
 import { useReadySiteData } from "@/lib/site-data";
+import { gameHref, playerHref } from "@/lib/pages";
 
 const LATEST = 6;
 

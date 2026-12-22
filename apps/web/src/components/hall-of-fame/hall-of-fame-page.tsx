@@ -9,8 +9,7 @@ import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { Shell } from "../shell";
-
-const TO_BOARDS = { href: "/", label: "Boards" };
+import { PAGES } from "@/lib/pages";
 
 /** How long a record stood: from when `previous` took it to when `holder` beat it. */
 const stood = (previous: Holder, holder: Holder) =>
@@ -28,7 +27,7 @@ const brokenAt = (row: { holder: Holder; previous?: Holder | undefined }) =>
 export function HallOfFamePage() {
   const state = useSiteData();
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
 
   const { players, gameName, latest, records, results } = state.data;
   const name = (holder: Holder) => players.get(holder.player)?.name ?? "Unknown";
@@ -47,9 +46,9 @@ export function HallOfFamePage() {
     .toSorted((a, b) => compareText(brokenAt(b), brokenAt(a)));
 
   return (
-    <Shell back={TO_BOARDS}>
+    <Shell back={PAGES.boards}>
       <PageHeader
-        title="Hall of fame"
+        title={PAGES.hallOfFame.title}
         subtitle={`All-time records since ${formatMonth(earliestDate(results), { year: true })}, the most recently broken first.`}
       />
 

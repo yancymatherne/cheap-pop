@@ -1,8 +1,8 @@
 import { formatDay, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
 import Link from "next/link";
 import type { ShownAward } from "@/lib/awards";
-import { playerHref } from "@/lib/players";
 import { Section } from "../section";
+import { playerHref } from "@/lib/pages";
 
 /** Cards in the strip. */
 const SHOWN = 8;

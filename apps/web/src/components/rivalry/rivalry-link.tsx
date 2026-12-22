@@ -1,7 +1,7 @@
 import type { Player } from "@cheap-pop/core";
 import type { Period } from "@cheap-pop/stats";
 import Link from "next/link";
-import { rivalryHref } from "@/lib/players";
+import { rivalryHref } from "@/lib/pages";
 
 /**
  * A chevron to two players' rivalry that stretches over the nearest positioned ancestor, so the

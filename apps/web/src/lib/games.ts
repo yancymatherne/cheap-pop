@@ -14,9 +14,6 @@ export const mostPlayed = (results: readonly Result[], limit: number): GameId[] 
     .slice(0, limit)
     .map(([game]) => game);
 
-/** A game's page. */
-export const gameHref = (game: GameId) => `/game?id=${encodeURIComponent(game)}`;
-
 /** Whether a puzzle date is the visitor's today, so a result for it may still be posted. */
 export const isToday = (date: string): boolean => Temporal.Now.plainDateISO().toString() === date;
 
