@@ -14,6 +14,7 @@ import { PlayerName } from "../player-name";
 import { BadgeIcon } from "../badge-icon";
 import { Section } from "../section";
 import { Shell } from "../shell";
+import { TitleNav } from "../title-nav";
 
 /**
  * Every badge: its icon, name and rule, and who holds it, with their highest tier and when they
@@ -22,7 +23,8 @@ import { Shell } from "../shell";
  */
 export function BadgesPage() {
   return (
-    <Shell back={PAGES.boards}>
+    <Shell>
+      <TitleNav />
       <WhenReady>
         <BadgesContent />
       </WhenReady>

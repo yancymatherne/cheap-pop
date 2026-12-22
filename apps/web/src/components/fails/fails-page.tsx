@@ -9,6 +9,7 @@ import { Notice, WhenReady } from "../data-view";
 import { ResultRow } from "../game/puzzle-results";
 import { PageHeader } from "../page-header";
 import { Shell } from "../shell";
+import { TitleNav } from "../title-nav";
 import { StatTile } from "../stat-tile";
 import { PAGES, gameHref } from "@/lib/pages";
 
@@ -18,7 +19,8 @@ import { PAGES, gameHref } from "@/lib/pages";
  */
 export function FailsPage() {
   return (
-    <Shell back={PAGES.boards}>
+    <Shell>
+      <TitleNav />
       <WhenReady>
         <FailsContent />
       </WhenReady>
