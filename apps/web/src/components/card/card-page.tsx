@@ -4,13 +4,13 @@ import Link from "next/link";
 import { count, formatDay, formatMonth } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
-import { gameHref } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { useReadySiteData, useSiteData } from "@/lib/site-data";
 import { pendingView } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
+import { PAGES, gameHref } from "@/lib/pages";
 
 type Game = Manifest["games"][number];
 
@@ -32,7 +32,7 @@ export function CardPage() {
   return (
     <Shell>
       <PageHeader
-        title="The Card"
+        title={PAGES.card.title}
         subtitle={`${formatDay(latest, latest)} · ${count(active.length, "game")} on the card`}
       />
 

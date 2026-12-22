@@ -14,8 +14,7 @@ import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
-
-const TO_BOARDS = { href: "/", label: "Boards" };
+import { PAGES } from "@/lib/pages";
 
 /** The belt records, in the order they appear on the page. */
 const BELT_RECORDS = ["longest-reign", "most-reigns", "most-days-as-champion"];
@@ -50,7 +49,7 @@ function championDays(
 export function BeltPage() {
   const state = useSiteData();
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
 
   const { manifest, players, latest, reigns, contender, records } = state.data;
   const name = (id: string) => players.get(id)?.name ?? "Unknown";
@@ -62,8 +61,8 @@ export function BeltPage() {
   const changes = reigns.filter((one) => one.lostTo).length;
 
   return (
-    <Shell back={TO_BOARDS}>
-      <PageHeader title="The Cheap Pop Championship" />
+    <Shell back={PAGES.boards}>
+      <PageHeader title={PAGES.belt.title} />
 
       <ChampionCard
         reign={reign}

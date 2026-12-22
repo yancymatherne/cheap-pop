@@ -29,6 +29,7 @@ import { Section } from "../section";
 import { PageHeader } from "../page-header";
 import { PeriodPicker } from "../period-picker";
 import { RivalryLink } from "../rivalry/rivalry-link";
+import { PAGES } from "@/lib/pages";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
@@ -225,9 +226,9 @@ export function HomePage() {
 
       <LatestResults results={results} />
 
-      <LinkCard href="/belt" title="Title belt" detail="Champion and title history" />
-      <LinkCard href="/hall-of-fame" title="Hall of fame" detail="All-time records" />
-      <LinkCard href="/fails" title="Group fails" detail="Puzzles that beat everyone" />
+      <LinkCard page={PAGES.belt} detail="Champion and title history" />
+      <LinkCard page={PAGES.hallOfFame} detail="All-time records" />
+      <LinkCard page={PAGES.fails} detail="Puzzles that beat everyone" />
     </Shell>
   );
 }

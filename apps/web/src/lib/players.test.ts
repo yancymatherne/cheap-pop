@@ -1,6 +1,6 @@
 import type { Player } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { findPlayer, playerHref } from "./players";
+import { findPlayer } from "./players";
 
 const player = (id: string, slugs: string[]): Player => ({
   id,
@@ -21,8 +21,4 @@ describe("findPlayer", () => {
   test("finds no one for an unknown slug", () => {
     expect(findPlayer(players, "nobody")).toBeUndefined();
   });
-});
-
-test("playerHref links by the current slug", () => {
-  expect(playerHref(dave)).toBe("/player?p=dave");
 });

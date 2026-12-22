@@ -24,7 +24,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { puzzleNumber } from "@/lib/games";
 import { atMostOneDecimal, oneDecimal } from "@/lib/format";
 import { playerStyle } from "@/lib/player-color";
-import { findPlayer, rivalryHref } from "@/lib/players";
+import { findPlayer } from "@/lib/players";
 import {
   periodDays,
   rivalry,
@@ -48,8 +48,7 @@ import { PeriodPicker, PeriodStepper } from "../period-picker";
 import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
-
-const TO_PLAYERS = { href: "/players", label: "Players" };
+import { PAGES, rivalryHref } from "@/lib/pages";
 
 /** The periods the address can name; with none, the page shows all time. */
 const STEPPED: readonly Period[] = ["day", "week", "month"];
@@ -125,11 +124,11 @@ export function RivalryPage() {
   usePageTitle(pair && `${pair[0].name} vs ${pair[1].name}`);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_PLAYERS}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.players}>{pending}</Shell>;
   if (!pair) {
     return (
-      <Shell back={TO_PLAYERS}>
-        <PageHeader title="Rivalry" />
+      <Shell back={PAGES.players}>
+        <PageHeader title={PAGES.rivalry.title} />
         <Notice title="No rivalries yet">No two players have done the same puzzle.</Notice>
       </Shell>
     );
@@ -181,8 +180,8 @@ export function RivalryPage() {
   const met = record.won + record.lost + record.tied > 0;
 
   return (
-    <Shell back={TO_PLAYERS}>
-      <PageHeader title="Rivalry" />
+    <Shell back={PAGES.players}>
+      <PageHeader title={PAGES.rivalry.title} />
 
       <div className="flex items-center gap-3">
         <PlayerSelect

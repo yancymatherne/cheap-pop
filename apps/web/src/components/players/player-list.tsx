@@ -2,10 +2,10 @@
 
 import { count } from "@cheap-pop/core";
 import Link from "next/link";
-import { playerHref } from "@/lib/players";
 import { PlayerName } from "../player-name";
 import { useSiteData } from "@/lib/site-data";
 import { pendingView } from "../data-view";
+import { playerHref } from "@/lib/pages";
 
 /** Everyone in the published data, by name, each linking to their page. */
 export function PlayerList() {

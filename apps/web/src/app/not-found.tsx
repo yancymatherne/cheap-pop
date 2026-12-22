@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { PageHeader } from "@/components/page-header";
+import { PAGES } from "@/lib/pages";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -14,7 +15,7 @@ export default function NotFound() {
         subtitle={
           <>
             Nothing lives at this address.{" "}
-            <Link href="/" className="underline underline-offset-2">
+            <Link href={PAGES.boards.href} className="underline underline-offset-2">
               Go to the boards
             </Link>
             .

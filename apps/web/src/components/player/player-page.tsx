@@ -4,8 +4,7 @@ import { count, formatDay } from "@cheap-pop/core";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { gameHref } from "@/lib/games";
-import { findPlayer, playerHref } from "@/lib/players";
+import { findPlayer } from "@/lib/players";
 import { MOST_PER_PART, earliestDate, type Matchup } from "@cheap-pop/stats";
 import { POINTS_MEASURE, RECENT_WEEKS, perDay } from "@/lib/activity";
 import { formatRating } from "@/lib/boards";
@@ -31,8 +30,7 @@ import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
-
-const TO_PLAYERS = { href: "/players", label: "Players" };
+import { PAGES, gameHref, playerHref } from "@/lib/pages";
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -54,13 +52,13 @@ export function PlayerPage() {
   }, [player, current, slug, router]);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_PLAYERS}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.players}>{pending}</Shell>;
   if (!player) {
     return (
-      <Shell back={TO_PLAYERS}>
+      <Shell back={PAGES.players}>
         <Notice title={slug ? "Player not found" : "No player chosen"}>
           {slug && `There is no player called “${slug}”. `}
-          <Link href="/players" className="underline underline-offset-2">
+          <Link href={PAGES.players.href} className="underline underline-offset-2">
             See everyone
           </Link>
           .
@@ -79,7 +77,7 @@ export function PlayerPage() {
   const awards = state.data.awards.filter((award) => award.player === player.id);
 
   return (
-    <Shell back={TO_PLAYERS}>
+    <Shell back={PAGES.players}>
       <PageHeader
         title={player.name}
         avatar={<Avatar player={player} size={64} />}

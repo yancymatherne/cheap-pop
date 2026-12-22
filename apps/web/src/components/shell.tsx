@@ -1,18 +1,13 @@
 import { cn } from "cn";
 import Link from "next/link";
+import type { Page } from "@/lib/pages";
 import { ThemeSwitch } from "./theme-provider";
 
 /**
  * A screen's main column, the same width as the top bar so their edges line up. `back` links
  * to the screen above it, for a visitor who arrived from a shared link.
  */
-export function Shell({
-  back,
-  children,
-}: {
-  back?: { href: string; label: string };
-  children: React.ReactNode;
-}) {
+export function Shell({ back, children }: { back?: Page; children: React.ReactNode }) {
   return (
     <main
       id="content"
@@ -30,7 +25,7 @@ export function Shell({
               "after:absolute after:-inset-x-2 after:-inset-y-3.5",
             )}
           >
-            ← {back.label}
+            ← {back.title}
           </Link>
         </nav>
       )}

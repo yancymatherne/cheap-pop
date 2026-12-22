@@ -3,15 +3,14 @@
 import { count, formatDay } from "@cheap-pop/core";
 import Link from "next/link";
 import { groupFails, worstOffenders, type GroupFail } from "@/lib/fails";
-import { gameHref, puzzleNumber } from "@/lib/games";
+import { puzzleNumber } from "@/lib/games";
 import { useReadySiteData, useSiteData } from "@/lib/site-data";
 import { Notice, pendingView } from "../data-view";
 import { ResultRow } from "../game/puzzle-results";
 import { PageHeader } from "../page-header";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
-
-const TO_BOARDS = { href: "/", label: "Boards" };
+import { PAGES, gameHref } from "@/lib/pages";
 
 /**
  * Group fails (the Fails mockup): how many puzzles beat everyone who played them and which
@@ -20,7 +19,7 @@ const TO_BOARDS = { href: "/", label: "Boards" };
 export function FailsPage() {
   const state = useSiteData();
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.boards}>{pending}</Shell>;
 
   const { results, gameName } = state.data;
   const fails = groupFails(results);
@@ -28,9 +27,9 @@ export function FailsPage() {
   const [onlyWorst] = worst.games;
 
   return (
-    <Shell back={TO_BOARDS}>
+    <Shell back={PAGES.boards}>
       <PageHeader
-        title="Group fails"
+        title={PAGES.fails.title}
         subtitle="Puzzles that beat everyone who played them, when two or more did."
       />
       {fails.length === 0 ? (

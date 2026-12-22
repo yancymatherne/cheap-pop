@@ -30,8 +30,7 @@ import { SortHeader } from "../sort-header";
 import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
-
-const TO_CARD = { href: "/card", label: "The Card" };
+import { PAGES } from "@/lib/pages";
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
 
@@ -50,15 +49,15 @@ export function GamePage() {
   usePageTitle(game?.name);
 
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_CARD}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={PAGES.card}>{pending}</Shell>;
 
   const { manifest, latest } = state.data;
   if (!game) {
     return (
-      <Shell back={TO_CARD}>
+      <Shell back={PAGES.card}>
         <Notice title={id ? "Game not found" : "No game chosen"}>
           {id && `There is no game called “${id}”. `}
-          <Link href="/card" className="underline underline-offset-2">
+          <Link href={PAGES.card.href} className="underline underline-offset-2">
             See all games
           </Link>
           .
@@ -85,7 +84,7 @@ export function GamePage() {
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
 
   return (
-    <Shell back={TO_CARD}>
+    <Shell back={PAGES.card}>
       <PageHeader
         title={game.name}
         action={<PlayLink game={game} />}
