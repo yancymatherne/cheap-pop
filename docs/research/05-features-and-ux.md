@@ -36,7 +36,7 @@ At least one player has red-green color vision deficiency. Rule: **color is neve
 
 | Screen | Contents |
 |--------|----------|
-| Home / Boards | Today card (who leads, who has posted), period tabs (Day/Week/Month/All), category chips, leaderboard with deltas and min-games note, badges this week, latest results feed, bottom nav |
+| Home / Boards | Today card (who leads, who has posted), period tabs (Day/Week/Month/All), category chips, leaderboard with deltas and min-games note, latest badges, head-to-head, group activity, bottom nav. No latest results feed: each game and player page has its own (CH-154) |
 | Player profile | Stat tiles, Puzzler Rating breakdown, rating over time vs group, calendar heatmap, head-to-head records, best games, a spider chart of average points per game vs the group |
 | Game detail | Play button (links to the game), today's results with result shapes, every result by score and day with each player's last-10 average as a line, and points beside the score (CH-143), round breakdown (each round position for the group and one player, for games with rounds), game stats, other games |
 | The Card | Quick links to play every game, sorted by recent popularity, then by when last played, so games nobody plays any more sink to the bottom rather than being hidden; a play button each (from the game's `url`), initials of who has played today, an optional "I'm…" picker saved in the browser that highlights games you haven't played today. Replaces the Games tab in the bottom nav (Boards, Card, Players, Map); tapping a game opens its detail page. Good to save to a phone home screen |

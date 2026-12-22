@@ -10,8 +10,7 @@ const LATEST = 6;
 
 /**
  * The newest of `results`, as shared: an audit trail of what the numbers above were built
- * from, at the bottom of Home, a player's page (their results) and a game's page (its
- * results). Each opens its game's page, or on a game's page its player's.
+ * from, at the bottom of a player's page (their results) and a game's page (its results). Each opens its game's page, or on a game's page its player's.
  */
 export function LatestResults({
   results,

@@ -1,7 +1,6 @@
 "use client";
 
 import { Temporal } from "@cheap-pop/core";
-import { LinkCard } from "../link-card";
 import {
   headToHead,
   inPeriod,
@@ -19,7 +18,6 @@ import { nextSort, type Sort } from "@/lib/sort";
 import { useReadySiteData, type SiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { GroupActivity } from "./group-activity";
-import { LatestResults } from "../latest-results";
 import { LatestBadges } from "../latest-badges";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
@@ -28,7 +26,6 @@ import { Section } from "../section";
 import { PageHeader } from "../page-header";
 import { PeriodPicker } from "../period-picker";
 import { RivalryLink } from "../rivalry/rivalry-link";
-import { PAGES } from "@/lib/pages";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
 
@@ -61,7 +58,8 @@ const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "b
 
 /**
  * Home, the Boards tab: the latest day, the leaderboard by category and period (research/03), the
- * newest results and head-to-head.
+ * newest badges, head-to-head and the group's activity. The honors have their own tab, and each
+ * game's and player's page has its latest results, so Home links to neither.
  * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
 export function HomePage() {
@@ -221,13 +219,6 @@ function HomeContent() {
       </Section>
 
       <GroupActivity results={results} period={period} />
-
-      <LatestResults results={results} />
-
-      <LinkCard page={PAGES.belt} detail="Champion and title history" />
-      <LinkCard page={PAGES.hallOfFame} detail="All-time records" />
-      <LinkCard page={PAGES.fails} detail="Puzzles that beat everyone" />
-      <LinkCard page={PAGES.badges} detail="Every badge and who has it" />
     </>
   );
 }
