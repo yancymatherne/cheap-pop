@@ -18,7 +18,7 @@ import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
 import { useReadySiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
-import { MOST_PART_ADDS, RatingParts } from "./rating-parts";
+import { RATING_PART_MAX, RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { LatestBadges } from "../latest-badges";
@@ -134,7 +134,7 @@ function PlayerContent() {
           boxed
           id="parts-heading"
           title="Rating parts · this week"
-          about={`From ${count(week.played, "result")}. Each part adds up to ${oneDecimal(MOST_PART_ADDS)}, and the four add up to the rating.`}
+          about={`From ${count(week.played, "result")}. Each part adds up to ${oneDecimal(RATING_PART_MAX)}, and the four add up to the rating.`}
         >
           <div className="player" style={playerStyle(player.color)}>
             <RatingParts rating={week.rating} />
