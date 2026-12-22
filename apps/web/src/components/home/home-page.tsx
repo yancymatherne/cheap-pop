@@ -17,8 +17,8 @@ import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { Leaderboard } from "./leaderboard";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
-import { useSiteData, type SiteData } from "@/lib/site-data";
-import { Notice, pendingView } from "../data-view";
+import { useReadySiteData, type SiteData } from "@/lib/site-data";
+import { Notice, WhenReady } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { LatestResults } from "../latest-results";
 import { LatestBadges } from "./latest-badges";
@@ -66,18 +66,24 @@ const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "b
  * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
 export function HomePage() {
-  const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  return (
+    <Shell>
+      <WhenReady>
+        <HomeContent />
+      </WhenReady>
+    </Shell>
+  );
+}
 
+function HomeContent() {
+  const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
+  const { results, manifest, latest, players, awards } = useReadySiteData();
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
   // A saved category this build no longer has falls back to the first.
   const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0];
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
-  const { results, manifest, latest, players, awards } = state.data;
   const inThisPeriod = inPeriod(results, period, latest);
   const key = periodKey(period, latest);
   const label = periodLabel(period, key, latest);
@@ -98,7 +104,7 @@ export function HomePage() {
   };
 
   return (
-    <Shell>
+    <>
       <PageHeader
         title="Cheap Pop"
         titleClassName="md:sr-only"
@@ -229,7 +235,7 @@ export function HomePage() {
       <LinkCard page={PAGES.belt} detail="Champion and title history" />
       <LinkCard page={PAGES.hallOfFame} detail="All-time records" />
       <LinkCard page={PAGES.fails} detail="Puzzles that beat everyone" />
-    </Shell>
+    </>
   );
 }
 

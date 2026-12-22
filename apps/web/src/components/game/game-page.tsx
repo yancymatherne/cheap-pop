@@ -17,8 +17,8 @@ import {
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
-import { useSiteData } from "@/lib/site-data";
-import { Notice, pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { Notice, WhenReady } from "../data-view";
 import { GameStats } from "./game-stats";
 import { LatestPuzzleCard } from "./puzzle-results";
 import { LatestResults } from "../latest-results";
@@ -39,34 +39,36 @@ const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" 
  * it has them, how each player's scores spread, and its points table.
  */
 export function GamePage() {
+  return (
+    <Shell back={PAGES.card}>
+      <WhenReady>
+        <GameContent />
+      </WhenReady>
+    </Shell>
+  );
+}
+
+function GameContent() {
   const id = useSearchParams().get("id") ?? "";
-  const state = useSiteData();
+  const data = useReadySiteData();
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
-  const game =
-    state.status === "ready"
-      ? state.data.manifest.games.find((candidate) => candidate.id === id)
-      : undefined;
+  const game = data.manifest.games.find((candidate) => candidate.id === id);
   usePageTitle(game?.name);
 
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.card}>{pending}</Shell>;
-
-  const { manifest, latest } = state.data;
+  const { manifest, latest } = data;
   if (!game) {
     return (
-      <Shell back={PAGES.card}>
-        <Notice title={id ? "Game not found" : "No game chosen"}>
-          {id && `There is no game called “${id}”. `}
-          <Link href={PAGES.card.href} className="underline underline-offset-2">
-            See all games
-          </Link>
-          .
-        </Notice>
-      </Shell>
+      <Notice title={id ? "Game not found" : "No game chosen"}>
+        {id && `There is no game called “${id}”. `}
+        <Link href={PAGES.card.href} className="underline underline-offset-2">
+          See all games
+        </Link>
+        .
+      </Notice>
     );
   }
 
-  const results = state.data.results.filter((result) => result.game === game.id);
+  const results = data.results.filter((result) => result.game === game.id);
   const { scale, label, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
@@ -84,7 +86,7 @@ export function GamePage() {
   const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
 
   return (
-    <Shell back={PAGES.card}>
+    <>
       <PageHeader
         title={game.name}
         action={<PlayLink game={game} />}
@@ -173,6 +175,6 @@ export function GamePage() {
           <LatestResults results={results} opens="player" />
         </>
       )}
-    </Shell>
+    </>
   );
 }

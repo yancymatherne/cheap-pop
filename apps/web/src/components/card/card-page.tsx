@@ -5,8 +5,8 @@ import { count, formatDay, formatMonth } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { Avatar } from "../avatar";
-import { useReadySiteData, useSiteData } from "@/lib/site-data";
-import { pendingView } from "../data-view";
+import { useReadySiteData } from "@/lib/site-data";
+import { WhenReady } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
@@ -22,15 +22,21 @@ const lastPlayedMonth = (date: string) => formatMonth(date, { year: true });
  * played on the latest day. Games nobody has played in a while fold away at the bottom.
  */
 export function CardPage() {
-  const state = useSiteData();
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell>{pending}</Shell>;
+  return (
+    <Shell>
+      <WhenReady>
+        <CardContent />
+      </WhenReady>
+    </Shell>
+  );
+}
 
-  const { results, latest, games } = state.data;
+function CardContent() {
+  const { results, latest, games } = useReadySiteData();
   const { active, retired } = theCard([...games.values()], results, latest);
 
   return (
-    <Shell>
+    <>
       <PageHeader
         title={PAGES.card.title}
         subtitle={`${formatDay(latest, latest)} · ${count(active.length, "game")} on the card`}
@@ -65,7 +71,7 @@ export function CardPage() {
           </ul>
         </details>
       )}
-    </Shell>
+    </>
   );
 }
 

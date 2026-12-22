@@ -37,9 +37,9 @@ import {
   type Run,
   type Tally,
 } from "@/lib/rivalry";
-import { useSiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/site-data";
 import { usePageTitle } from "@/lib/use-page-title";
-import { Notice, pendingView } from "../data-view";
+import { Notice, WhenReady } from "../data-view";
 import { HeadToHeadBar } from "../head-to-head-bar";
 import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
@@ -109,32 +109,37 @@ function periodAt(period: Period, at: string | null, latest: IsoDate): string {
  * period, all time without them. Every choice is kept in the address, so a view can be shared.
  */
 export function RivalryPage() {
+  return (
+    <Shell back={PAGES.players}>
+      <WhenReady>
+        <RivalryContent />
+      </WhenReady>
+    </Shell>
+  );
+}
+
+function RivalryContent() {
   const params = useSearchParams();
   const router = useRouter();
-  const state = useSiteData();
-  const pair =
-    state.status === "ready"
-      ? pick(
-          state.data.manifest.players,
-          state.data.results,
-          params.get("a") ?? "",
-          params.get("b") ?? "",
-        )
-      : undefined;
+  const data = useReadySiteData();
+  const pair = pick(
+    data.manifest.players,
+    data.results,
+    params.get("a") ?? "",
+    params.get("b") ?? "",
+  );
   usePageTitle(pair && `${pair[0].name} vs ${pair[1].name}`);
 
-  const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={PAGES.players}>{pending}</Shell>;
   if (!pair) {
     return (
-      <Shell back={PAGES.players}>
+      <>
         <PageHeader title={PAGES.rivalry.title} />
         <Notice title="No rivalries yet">No two players have done the same puzzle.</Notice>
-      </Shell>
+      </>
     );
   }
 
-  const { results, latest, gameName, manifest } = state.data;
+  const { results, latest, gameName, manifest } = data;
   const { players } = manifest;
   const [one, other] = pair;
   const period = STEPPED.find((option) => option === params.get("period")) ?? "all";
@@ -180,7 +185,7 @@ export function RivalryPage() {
   const met = record.won + record.lost + record.tied > 0;
 
   return (
-    <Shell back={PAGES.players}>
+    <>
       <PageHeader title={PAGES.rivalry.title} />
 
       <div className="flex items-center gap-3">
@@ -315,7 +320,7 @@ export function RivalryPage() {
           )}
         </>
       )}
-    </Shell>
+    </>
   );
 }
 

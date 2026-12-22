@@ -3,6 +3,7 @@
 import type { Result } from "@cheap-pop/core";
 import { MANIFEST_FILE } from "@cheap-pop/schema";
 import type { Loaded } from "@/lib/data/use-data";
+import { useSiteData } from "@/lib/site-data";
 
 export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -38,4 +39,13 @@ export function pendingView<T extends { results: readonly Result[] }>(
     return <Notice title="No scores yet">Nobody has posted a result so far.</Notice>;
   }
   return null;
+}
+
+/**
+ * Its children once the site's data is ready, and the pending view until then. The children
+ * read the data with `useReadySiteData`, so their hooks run only once it is there and no page
+ * checks the state itself.
+ */
+export function WhenReady({ children }: { children: React.ReactNode }) {
+  return pendingView(useSiteData()) ?? children;
 }
