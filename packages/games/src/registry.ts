@@ -7,6 +7,7 @@
  */
 import type { GameId } from "@cheap-pop/core";
 import type { GameDef } from "./define";
+import catfishing from "./catfishing";
 import connections from "./connections";
 import digitParty from "./digit-party";
 import geohistory from "./geohistory";
@@ -20,6 +21,7 @@ import tightrope from "./tightrope";
 
 /** All registered games, sorted by import name (the scaffold keeps them sorted). */
 export const games: readonly GameDef[] = [
+  catfishing,
   connections,
   digitParty,
   geohistory,

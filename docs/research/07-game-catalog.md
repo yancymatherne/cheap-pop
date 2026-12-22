@@ -310,9 +310,12 @@ catfishing.net
 🐈🐟🐟🐟🐈
 ```
 
-- **Puzzle identity:** numbered (`#889`).
-- **Score:** out of 10, higher is better. Two rows of five, one per question: 🐈 right, 🐟 wrong (the 🐈 count equals the score in every share).
-- **Half right:** 🥚 is worth half a question: `#902 - 3.5/10` has three 🐈 and one 🥚.
+- **Puzzle identity:** numbered (`#889`); #1 was 2024-06-24, which the chat's post dates confirm.
+- **Score:** out of 10, higher is better (`meta.score`). Two rows of five, one per question: 🐈 right, 🐟 wrong. Points: the score out of 10, so 3/10 is 30: average 38.
+- **Half right:** 🥚 is worth half a question: `#902 - 3.5/10` has three 🐈 and one 🥚. The score equals 🐈 plus half the 🥚 in all 18 shares. The site's distribution counts a 3.5 in the 3 bar.
+- **Rounds:** the ten answers, in order, as tiers (🐈 100, 🥚 50, 🐟 0), charted by question.
+- **Perfect:** 10/10. **Botch:** under 40 points, a score under 4: 8 of 18, as the group's average is just under the line (the lowest is 0, the highest 7).
+- **Ends:** at the second row of answers; a comment on the score line ends the share there, without the rows.
 - **Play link:** https://catfishing.net.
 - **In the chat:** 18 shares, 4 players, Nov 29 – Dec 18, 2026. Brought into M6 (CH-102).
 

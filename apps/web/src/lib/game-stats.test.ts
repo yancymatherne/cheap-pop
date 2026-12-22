@@ -30,6 +30,10 @@ describe("buckets", () => {
     expect(labels([result(1), result(4)], HIGHER)).toEqual(["4", "3", "2", "1"]);
   });
 
+  test("a score out of 10 keeps a bar per value", () => {
+    expect(labels([result(0), result(10)], HIGHER)).toHaveLength(11);
+  });
+
   test("results with no score go last as X", () => {
     expect(labels([result(0), result(1), result(undefined)], LOWER)).toEqual(["0", "1", "X"]);
   });
@@ -55,6 +59,15 @@ describe("counts", () => {
     const tally = counts(results, LOWER, buckets(results, LOWER));
     expect(tally.map((bar) => bar.resultCount)).toEqual([2, 0, 1, 1]);
   });
+
+  test("a half score counts in the bar below it", () => {
+    const results = [result(3), result(3.5), result(4)];
+    const tally = counts(results, HIGHER, buckets(results, HIGHER));
+    expect(tally.map((bar) => [bar.bucket.label, bar.resultCount])).toEqual([
+      ["4", 1],
+      ["3", 2],
+    ]);
+  });
 });
 
 describe("pointsTable", () => {
@@ -66,6 +79,13 @@ describe("pointsTable", () => {
       { label: "2", points: "67" },
       { label: "3", points: "–" },
       { label: "4", points: "0–43" },
+    ]);
+  });
+
+  test("a bar holding a half score gives the range of both", () => {
+    const results = [result(3, 30), result(3.5, 35)];
+    expect(pointsTable(results, HIGHER, buckets(results, HIGHER))).toEqual([
+      { label: "3", points: "30–35" },
     ]);
   });
 });
