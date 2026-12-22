@@ -6,6 +6,7 @@ export const smallPackage = defineBadge({
   id: "small-package",
   name: "Small Package",
   icon: "🌯",
+  rule: "The upset: win a match against the day's best.",
   kind: "once",
   evaluate(facts) {
     const names = new Map(facts.context.players.map((player) => [player.id, player.name]));

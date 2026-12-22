@@ -235,6 +235,7 @@ function HomeContent() {
       <LinkCard page={PAGES.belt} detail="Champion and title history" />
       <LinkCard page={PAGES.hallOfFame} detail="All-time records" />
       <LinkCard page={PAGES.fails} detail="Puzzles that beat everyone" />
+      <LinkCard page={PAGES.badges} detail="Every badge and who has it" />
     </>
   );
 }

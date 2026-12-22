@@ -9,6 +9,7 @@ export const championAdvantage = defineBadge({
   id: "champion-advantage",
   name: "Champion Advantage",
   icon: "🛡️",
+  rule: "Keep the title belt in a tied title match: a tie goes to the champion.",
   kind: "once",
   evaluate: (facts) =>
     titleDefenses(facts.results).flatMap(({ date, champion, matches }) => {

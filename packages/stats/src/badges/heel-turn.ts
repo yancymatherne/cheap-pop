@@ -10,6 +10,7 @@ export const heelTurn = defineBadge({
   id: "heel-turn",
   name: "Heel Turn",
   icon: "😈",
+  rule: "Take the title belt from your tag team partner.",
   kind: "once",
   evaluate(facts) {
     const names = new Map(facts.context.players.map((player) => [player.id, player.name]));

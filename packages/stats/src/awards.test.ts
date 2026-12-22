@@ -28,6 +28,7 @@ const each = (kind: "once" | "tiered" | "perPeriod") =>
     id: kind.toLowerCase(),
     name: kind,
     icon: "⭐",
+    rule: "A test badge.",
     kind,
     evaluate: ({ results }) =>
       results

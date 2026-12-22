@@ -28,6 +28,7 @@ export const enhancementTalent = defineBadge({
   id: "enhancement-talent",
   name: "Enhancement Talent",
   icon: "🎁",
+  rule: "Last on every puzzle you shared in a day, at least 3: you made everyone look good.",
   kind: "once",
   evaluate(facts) {
     const awards: Award[] = [];

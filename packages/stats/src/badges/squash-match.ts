@@ -9,6 +9,7 @@ export const squashMatch = defineBadge({
   id: "squash-match",
   name: "Squash Match",
   icon: "💥",
+  rule: "The day's best without losing a shared puzzle, against at least 2 players.",
   kind: "once",
   evaluate: (facts) =>
     standingsByDay(facts.results).flatMap(({ date, standings, best }) => {

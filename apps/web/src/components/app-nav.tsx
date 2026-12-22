@@ -9,7 +9,11 @@ import { PAGES } from "@/lib/pages";
 // The Map joins with the map itself (M7). A game page belongs to the Card; a player's page and
 // a rivalry to Players.
 const TABS = [
-  { page: PAGES.boards, Icon: Trophy, also: [PAGES.belt, PAGES.hallOfFame, PAGES.fails] },
+  {
+    page: PAGES.boards,
+    Icon: Trophy,
+    also: [PAGES.belt, PAGES.hallOfFame, PAGES.fails, PAGES.badges],
+  },
   { page: PAGES.card, Icon: ListChecks, also: [PAGES.game] },
   { page: PAGES.players, Icon: Users, also: [PAGES.player, PAGES.rivalry] },
 ];

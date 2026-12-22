@@ -1,9 +1,16 @@
 import { defineBadge } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { awardTitle, badgeGroups, shownAwards } from "./awards";
+import { awardTitle, badgeGroups, badgeHolders, shownAwards, type ShownAward } from "./awards";
 
 const badge = (kind: "once" | "tiered" | "perPeriod") =>
-  defineBadge({ id: "streak", name: "Workhorse", icon: "🐴", kind, evaluate: () => [] });
+  defineBadge({
+    id: "streak",
+    name: "Workhorse",
+    icon: "🐴",
+    rule: "A test badge.",
+    kind,
+    evaluate: () => [],
+  });
 
 test("a tiered badge carries its tier in roman numerals; others keep their name", () => {
   expect(awardTitle(badge("tiered"), 1)).toBe("Workhorse I");
@@ -40,6 +47,7 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
     id: "belt",
     name: "Belt",
     icon: "🏆",
+    rule: "A test badge.",
     kind: "tiered",
     evaluate: () => [],
   });
@@ -47,6 +55,7 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
     id: "bell",
     name: "Bell",
     icon: "🔔",
+    rule: "A test badge.",
     kind: "once",
     evaluate: () => [],
   });
@@ -69,4 +78,58 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
     ["Belt I", "Belt II"],
     ["Bell"],
   ]);
+});
+
+/** An award of `definition` to `player`, shaped as `shownAwards` gives it. */
+const awardOf = (
+  definition: ShownAward["definition"],
+  player: string,
+  earnedOn: string,
+  tier?: number,
+): ShownAward => ({
+  badge: definition.id,
+  player,
+  earnedOn,
+  ...(tier && { tier }),
+  definition,
+  title: awardTitle(definition, tier),
+});
+
+test("a badge's holders: each player once, highest tier first, then most awards, then earliest", () => {
+  const tiered = defineBadge({
+    id: "belt",
+    name: "Belt",
+    icon: "🏆",
+    rule: "A test badge.",
+    kind: "tiered",
+    evaluate: () => [],
+  });
+  const repeated = defineBadge({
+    id: "week",
+    name: "Week",
+    icon: "📅",
+    rule: "A test badge.",
+    kind: "perPeriod",
+    evaluate: () => [],
+  });
+  const holders = badgeHolders([
+    awardOf(tiered, "p_a", "2026-12-04", 2),
+    awardOf(tiered, "p_b", "2026-10-01", 1),
+    awardOf(tiered, "p_a", "2026-09-11", 1),
+    awardOf(tiered, "p_c", "2026-09-30", 1),
+    awardOf(repeated, "p_b", "2026-10-05"),
+    awardOf(repeated, "p_a", "2026-10-12"),
+    awardOf(repeated, "p_a", "2026-10-19"),
+  ]);
+
+  expect(holders.get("belt")).toEqual([
+    { definition: tiered, player: "p_a", tier: 2, awardCount: 2, since: "2026-12-04" },
+    { definition: tiered, player: "p_c", tier: 1, awardCount: 1, since: "2026-09-30" },
+    { definition: tiered, player: "p_b", tier: 1, awardCount: 1, since: "2026-10-01" },
+  ]);
+  expect(holders.get("week")).toEqual([
+    { definition: repeated, player: "p_a", tier: undefined, awardCount: 2, since: "2026-10-19" },
+    { definition: repeated, player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
+  ]);
+  expect(holders.has("nobody")).toBe(false);
 });

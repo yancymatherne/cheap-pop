@@ -7,7 +7,7 @@ import { defineBadge, type Badge, type Facts, type Result } from "@cheap-pop/cor
 import { describe, expect, test } from "vitest";
 import { earnAwards, type EarnedAward } from "../awards";
 import { season } from "../fixtures/season";
-import { badges } from "./index";
+import { allBadges } from "./index";
 
 /** An award as one comparable string. */
 const key = (award: EarnedAward) => JSON.stringify(award);
@@ -35,14 +35,14 @@ function revokedAwards(facts: Facts, badge: Badge): EarnedAward[] {
 describe("every registered badge", () => {
   const facts = season();
 
-  test.each(badges.map((badge) => [badge.id, badge] as const))(
+  test.each(allBadges.map((badge) => [badge.id, badge] as const))(
     "%s: new data never revokes an award or moves its day",
     (_id, badge) => {
       expect(revokedAwards(facts, badge)).toEqual([]);
     },
   );
 
-  test.each(badges.map((badge) => [badge.id, badge] as const))(
+  test.each(allBadges.map((badge) => [badge.id, badge] as const))(
     "%s: the season earns it, so the check above is not vacuous",
     (_id, badge) => {
       expect(earnAwards(facts, [badge]).length).toBeGreaterThan(0);
@@ -51,8 +51,15 @@ describe("every registered badge", () => {
 });
 
 test("no two badges share an icon, so a badge row tells them apart", () => {
-  const icons = badges.map((badge) => badge.icon);
+  const icons = allBadges.map((badge) => badge.icon);
   expect(icons.filter((icon, index) => icons.indexOf(icon) !== index)).toEqual([]);
+});
+
+test("every badge's rule is one sentence, for the badges page", () => {
+  const unruly = allBadges.filter(
+    ({ rule }) => !/^[A-Z0-9].*\.$/u.test(rule) || /\. [A-Z]/u.test(rule) || rule.length > 120,
+  );
+  expect(unruly.map(({ id, rule }) => `${id}: ${rule}`)).toEqual([]);
 });
 
 test("the check catches a badge judged by the latest day", () => {
@@ -61,6 +68,7 @@ test("the check catches a badge judged by the latest day", () => {
     id: "leader",
     name: "Leader",
     icon: "👑",
+    rule: "A test badge.",
     kind: "once",
     evaluate({ results }) {
       const totals = Map.groupBy(results, (r) => r.player);

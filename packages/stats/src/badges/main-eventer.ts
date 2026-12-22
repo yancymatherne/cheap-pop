@@ -1,4 +1,4 @@
-import { count, defineBadge, type PlayerId } from "@cheap-pop/core";
+import { count, defineBadge, type PlayerId, listed } from "@cheap-pop/core";
 import { titleHistory } from "../belt";
 
 /** Reigns as champion for each tier. */
@@ -9,6 +9,7 @@ export const mainEventer = defineBadge({
   id: "main-eventer",
   name: "Main Eventer",
   icon: "🤼",
+  rule: `Hold the title belt, tiers at ${listed(MAIN_EVENTER_TIERS)} reigns.`,
   kind: "tiered",
   evaluate(facts) {
     const reigns = new Map<PlayerId, number>();

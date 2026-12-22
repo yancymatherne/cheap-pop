@@ -18,6 +18,7 @@ export const ironMan = defineBadge({
   id: "iron-man",
   name: "Iron Man",
   icon: "🦾",
+  rule: "A result in every game played lately, all on one day, at least 5 games.",
   kind: "once",
   evaluate(facts) {
     const lastSeen = new Map<GameId, IsoDate>();

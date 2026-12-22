@@ -41,6 +41,7 @@ describe("define helpers", () => {
       id: "kick-out",
       name: "Kick Out",
       icon: "😅",
+      rule: "A test badge.",
       kind: "once",
       evaluate: () => [{ player: "p_abc123", earnedOn: "2026-12-07" }],
     });
@@ -83,6 +84,7 @@ describe("define helpers", () => {
           id: "false_finish",
           name: "",
           icon: "",
+          rule: "A test badge.",
           kind: "once",
           evaluate: () => [],
         }),

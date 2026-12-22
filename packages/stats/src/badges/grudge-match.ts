@@ -11,6 +11,7 @@ export const grudgeMatch = defineBadge({
   id: "grudge-match",
   name: "Grudge Match",
   icon: "😤",
+  rule: "Beat the player who beat you most last month, at least 3 times.",
   kind: "once",
   evaluate(facts) {
     const names = new Map(facts.context.players.map((player) => [player.id, player.name]));

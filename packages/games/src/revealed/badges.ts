@@ -6,6 +6,7 @@ export const grandSlam = defineBadge({
   id: "grand-slam",
   name: "Grand Slam",
   icon: "🎖️",
+  rule: "Solve Revealed in every category.",
   kind: "once",
   evaluate({ results }) {
     const solved = new Map<PlayerId, Set<string>>();

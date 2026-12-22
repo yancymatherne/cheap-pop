@@ -10,6 +10,7 @@ export const undisputed = defineBadge({
   id: "undisputed",
   name: "Undisputed",
   icon: "👑",
+  rule: "Hold the title belt 90 days in one reign.",
   kind: "once",
   evaluate(facts) {
     const latest = latestDate(facts.results);

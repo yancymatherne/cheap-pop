@@ -6,6 +6,7 @@ export const oneFall = defineBadge({
   id: "one-fall",
   name: "One Fall",
   icon: "☝️",
+  rule: "Take the title belt by a single puzzle.",
   kind: "once",
   evaluate(facts) {
     const defenses = new Map(titleDefenses(facts.results).map((day) => [day.date, day]));

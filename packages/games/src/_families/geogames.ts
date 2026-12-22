@@ -16,7 +16,14 @@
  *
  * @see docs/research/07-game-catalog.md
  */
-import { defineBadge, tallyAwards, type Badge, type Result } from "@cheap-pop/core";
+import {
+  defineBadge,
+  tallyAwards,
+  type Badge,
+  type Result,
+  listed,
+  TALLY_TIERS,
+} from "@cheap-pop/core";
 import { defineGame, type GameFamily, type Share } from "../define";
 import { outOf } from "../points";
 import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
@@ -125,6 +132,7 @@ function pinpoint(config: GeoGamesConfig): Badge {
     id: `${config.id}-pinpoint`,
     name: "Pinpoint",
     icon: config.theme,
+    rule: `${PINPOINT_ROUNDS} or more perfect rounds in one ${config.name}, tiers at ${listed(TALLY_TIERS)}.`,
     kind: "tiered",
     evaluate: ({ results }) =>
       tallyAwards(

@@ -49,6 +49,12 @@ export interface Badge {
   name: string;
   /** An emoji shown with the badge. */
   icon: string;
+  /**
+   * How to earn it, in a sentence, for the badges page: "A result on days in a row, tiers at 7,
+   * 30, 100 and 200 days." Built from the badge's own thresholds where it has them, so the two
+   * cannot drift apart.
+   */
+  rule: string;
   /** `once` is earned a single time, `perPeriod` once per period, `tiered` once per tier, at rising thresholds. */
   kind: "once" | "perPeriod" | "tiered";
   /**

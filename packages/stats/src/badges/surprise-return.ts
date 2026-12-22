@@ -40,6 +40,7 @@ export const surpriseReturn = defineBadge({
   id: "surprise-return",
   name: "Surprise Return",
   icon: "👋",
+  rule: "Your first result after 30 days or more without one.",
   kind: "once",
   evaluate: (facts) =>
     returns(facts.results).map(({ player, date, away }) => ({

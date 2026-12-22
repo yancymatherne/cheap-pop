@@ -9,6 +9,7 @@ export const runIn = defineBadge({
   id: "run-in",
   name: "Run-In",
   icon: "🏃",
+  rule: "The best score on a puzzle with your first result in a game others already play.",
   kind: "once",
   evaluate(facts) {
     const { games, pastWarmUp } = debuts(facts.results);

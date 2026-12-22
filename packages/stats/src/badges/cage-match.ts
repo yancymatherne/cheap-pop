@@ -6,6 +6,7 @@ export const cageMatch = defineBadge({
   id: "cage-match",
   name: "Cage Match",
   icon: "🔒",
+  rule: "Win a title match by one puzzle on a day only the champion and the challenger played.",
   kind: "once",
   evaluate(facts) {
     const players = new Map<IsoDate, Set<PlayerId>>();

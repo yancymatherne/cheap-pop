@@ -46,7 +46,14 @@ import { surpriseReturn } from "./surprise-return";
 import { undisputed } from "./undisputed";
 import { perfectBadges } from "./perfect";
 
-export const badges: readonly Badge[] = [
+/** Badges about one game: its Perfect badge and its own, game by game. */
+export const gameBadges: readonly Badge[] = [
+  ...perfectBadges,
+  ...games.flatMap((game) => game.badges ?? []),
+];
+
+/** Badges earned in any game: the wrestling badges. */
+export const wrestlingBadges: readonly Badge[] = [
   workhorse,
   mainEventer,
   undisputed,
@@ -84,8 +91,9 @@ export const badges: readonly Badge[] = [
   ringTheBell,
   countOut,
   smallPackage,
-  ...perfectBadges,
-  ...games.flatMap((game) => game.badges ?? []),
 ];
+
+/** Every badge, wrestling then game. */
+export const allBadges: readonly Badge[] = [...wrestlingBadges, ...gameBadges];
 
 export { WORKHORSE_TIERS } from "./workhorse";

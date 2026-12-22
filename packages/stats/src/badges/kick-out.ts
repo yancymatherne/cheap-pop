@@ -6,6 +6,7 @@ export const kickOut = defineBadge({
   id: "kick-out",
   name: "Kick Out",
   icon: "😮‍💨",
+  rule: "Solve on the last possible try.",
   kind: "once",
   evaluate: (facts) =>
     facts.results.flatMap((result) => {

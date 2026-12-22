@@ -1,5 +1,5 @@
-import { byId, type Badge, type Facts } from "@cheap-pop/core";
-import { badges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
+import { byId, type Badge, type Facts, type IsoDate, type PlayerId } from "@cheap-pop/core";
+import { allBadges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
 import { roman } from "./format";
 
 /** An award with the badge it is for, ready to show. */
@@ -17,10 +17,10 @@ export const awardTitle = (definition: Badge, tier: number | undefined): string 
 
 /** Every player's awards, newest first. */
 export function shownAwards(facts: Facts): ShownAward[] {
-  const definitions = byId(badges);
+  const definitions = byId(allBadges);
   const shown: ShownAward[] = [];
-  for (const award of earnAwards(facts, badges)) {
-    // Every award comes from one of `badges`, so each has its definition.
+  for (const award of earnAwards(facts, allBadges)) {
+    // Every award comes from one of `allBadges`, so each has its definition.
     const definition = definitions.get(award.badge);
     if (definition) {
       shown.push(Object.assign(award, { definition, title: awardTitle(definition, award.tier) }));
@@ -49,4 +49,50 @@ export function badgeGroups(awards: readonly ShownAward[]): BadgeGroup[] {
     else groups.set(award.badge, { definition: award.definition, awards: [award] });
   }
   return [...groups.values()];
+}
+
+/** A player's hold on a badge: their highest tier, how many awards, and the day of the newest. */
+export interface BadgeHolder {
+  definition: Badge;
+  player: PlayerId;
+  /** The highest tier reached, for a tiered badge. */
+  tier: number | undefined;
+  awardCount: number;
+  /** When they earned their highest tier, or their latest award of any other badge. */
+  since: IsoDate;
+}
+
+/**
+ * Who holds each badge, by badge ID: each player once, the highest tier first, then the most
+ * awards, then whoever earned it first.
+ *
+ * @param awards - Every award, in any order.
+ */
+export function badgeHolders(awards: readonly ShownAward[]): Map<string, BadgeHolder[]> {
+  const holders = new Map<string, Map<PlayerId, BadgeHolder>>();
+  for (const award of awards) {
+    const byPlayer = holders.get(award.badge) ?? new Map<PlayerId, BadgeHolder>();
+    holders.set(award.badge, byPlayer);
+    const held = byPlayer.get(award.player);
+    const higher = (award.tier ?? 0) > (held?.tier ?? 0);
+    const later = !held || (award.tier === held.tier && award.earnedOn > held.since);
+    byPlayer.set(award.player, {
+      definition: award.definition,
+      player: award.player,
+      tier: higher ? award.tier : held?.tier,
+      awardCount: (held?.awardCount ?? 0) + 1,
+      since: higher || later ? award.earnedOn : held.since,
+    });
+  }
+  return new Map(
+    [...holders].map(([badge, byPlayer]) => [
+      badge,
+      [...byPlayer.values()].toSorted(
+        (a, b) =>
+          (b.tier ?? 0) - (a.tier ?? 0) ||
+          b.awardCount - a.awardCount ||
+          a.since.localeCompare(b.since),
+      ),
+    ]),
+  );
 }

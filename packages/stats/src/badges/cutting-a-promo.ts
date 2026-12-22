@@ -1,4 +1,11 @@
-import { compareText, count, defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
+import {
+  compareText,
+  count,
+  defineBadge,
+  type Award,
+  type PlayerId,
+  listed,
+} from "@cheap-pop/core";
 import { clearLeader } from "../leader";
 import { latestDate, periodKey, weekEnded } from "../periods";
 
@@ -13,6 +20,7 @@ export const cuttingAPromo = defineBadge({
   id: "cutting-a-promo",
   name: "Cutting a Promo",
   icon: "🎤",
+  rule: `The most chat messages in a week, tiers at ${listed(CUTTING_A_PROMO_TIERS)} weeks.`,
   kind: "tiered",
   evaluate(facts) {
     const lastResult = latestDate(facts.results);

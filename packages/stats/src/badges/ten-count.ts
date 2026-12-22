@@ -9,6 +9,7 @@ export const tenCount = defineBadge({
   id: "ten-count",
   name: "Ten Count",
   icon: "🔟",
+  rule: "10 results in one day.",
   kind: "once",
   evaluate(facts) {
     const awards: Award[] = [];

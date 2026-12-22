@@ -9,6 +9,7 @@ export const lastOneStanding = defineBadge({
   id: "last-one-standing",
   name: "Last One Standing",
   icon: "🧍",
+  rule: "The day's best on a day every player posted a result, at least 5 of them.",
   kind: "once",
   evaluate(facts) {
     const everyone = new Set<PlayerId>();
