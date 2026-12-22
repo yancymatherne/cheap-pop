@@ -5,24 +5,22 @@ import Link from "next/link";
 import { groupFails, worstOffenders, type GroupFail } from "@/lib/fails";
 import { gameHref, puzzleNumber } from "@/lib/games";
 import { useReadySiteData, useSiteData } from "@/lib/site-data";
-import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, pendingView } from "../data-view";
 import { ResultRow } from "../game/puzzle-results";
 import { PageHeader } from "../page-header";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
 
-const TO_HALL_OF_FAME = { href: "/hall-of-fame", label: "Hall of fame" };
+const TO_BOARDS = { href: "/", label: "Boards" };
 
 /**
  * Group fails (the Fails mockup): how many puzzles beat everyone who played them and which
  * game did it most, then each one, newest first, with everyone's result.
  */
 export function FailsPage() {
-  usePageTitle("Group fails");
   const state = useSiteData();
   const pending = pendingView(state);
-  if (pending || state.status !== "ready") return <Shell back={TO_HALL_OF_FAME}>{pending}</Shell>;
+  if (pending || state.status !== "ready") return <Shell back={TO_BOARDS}>{pending}</Shell>;
 
   const { results, gameName } = state.data;
   const fails = groupFails(results);
@@ -30,7 +28,7 @@ export function FailsPage() {
   const [onlyWorst] = worst.games;
 
   return (
-    <Shell back={TO_HALL_OF_FAME}>
+    <Shell back={TO_BOARDS}>
       <PageHeader
         title="Group fails"
         subtitle="Puzzles that beat everyone who played them, when two or more did."
@@ -40,7 +38,7 @@ export function FailsPage() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3">
-            <StatTile label="Group fails" value={fails.length.toLocaleString("en-US")} />
+            <StatTile label="Puzzles" value={fails.length.toLocaleString("en-US")} />
             <StatTile
               label="Worst offender"
               value={worst.games.length === 1 && onlyWorst ? gameName(onlyWorst) : "A tie"}

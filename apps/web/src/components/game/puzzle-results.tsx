@@ -58,10 +58,11 @@ export function PuzzleRows({ puzzle }: { puzzle: PuzzleResults }) {
 export function ResultRow({
   player,
   result,
-  missing = "no result",
+  missing,
 }: {
   player: PlayerId;
   result: Result | undefined;
+  /** What to say for a player with no result, such as "not yet". */
   missing?: string;
 }) {
   const { players } = useReadySiteData();

@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Temporal } from "@cheap-pop/core";
-import Link from "next/link";
+import { LinkCard } from "../link-card";
 import {
   headToHead,
   inPeriod,
@@ -225,21 +225,9 @@ export function HomePage() {
 
       <LatestResults results={results} />
 
-      <Link
-        href="/belt"
-        className="flex items-center justify-between rounded-2xl border bg-card px-4 py-3 text-sm font-medium hover:bg-muted/50"
-      >
-        Title belt
-        <span className="text-muted-foreground">Champion and title history →</span>
-      </Link>
-
-      <Link
-        href="/hall-of-fame"
-        className="flex items-center justify-between rounded-2xl border bg-card px-4 py-3 text-sm font-medium hover:bg-muted/50"
-      >
-        Hall of fame
-        <span className="text-muted-foreground">All-time records →</span>
-      </Link>
+      <LinkCard href="/belt" title="Title belt" detail="Champion and title history" />
+      <LinkCard href="/hall-of-fame" title="Hall of fame" detail="All-time records" />
+      <LinkCard href="/fails" title="Group fails" detail="Puzzles that beat everyone" />
     </Shell>
   );
 }
