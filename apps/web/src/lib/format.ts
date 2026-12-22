@@ -12,6 +12,17 @@ export const atMostOneDecimal = (value: number) =>
   value.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
 /**
+ * A count that can end in a half, such as head-to-head wins with a tie: 37.5 reads "37½", 0.5
+ * reads "½", so the half doesn't look like a rounding slip. Rounds to the nearest half.
+ */
+export function withHalf(value: number): string {
+  const halves = Math.round(value * 2);
+  if (halves % 2 === 0) return whole(halves / 2);
+  const wholes = Math.trunc(halves / 2);
+  return `${halves < 0 ? "-" : ""}${wholes === 0 ? "" : whole(Math.abs(wholes))}½`;
+}
+
+/**
  * A share as a whole percent: 0.875 reads "88%". Only exactly none or all reads "0%" or
  * "100%": 0.996 reads "99%", so a solve rate with fails never shows as 100%.
  */

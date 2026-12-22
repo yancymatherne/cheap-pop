@@ -7,7 +7,7 @@ import {
   type PlayerMetrics,
 } from "@cheap-pop/stats";
 import type { Direction } from "./sort";
-import { atMostOneDecimal, oneDecimal, percent, whole } from "./format";
+import { oneDecimal, percent, whole, withHalf } from "./format";
 
 /** One player's row on the boards: their core metrics and Puzzler Rating. */
 export interface BoardRow extends PlayerMetrics {
@@ -62,8 +62,8 @@ export const CATEGORIES: readonly [Category, ...Category[]] = [
     column: "Wins",
     about: "Head-to-head: a win for every friend beaten on the same puzzle, half for a tie.",
     of: (row) => row.headToHeadWins,
-    // Head-to-head wins are whole or end in a half: the half shows only when there is one.
-    format: atMostOneDecimal,
+    // Head-to-head wins are whole or end in a half for a tie: "37½", not "37.5".
+    format: withHalf,
   },
   {
     id: "played",
