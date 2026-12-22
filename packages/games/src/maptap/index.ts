@@ -1,4 +1,4 @@
-import { bullseye } from "./badges";
+import { sharpshooter } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type MapTapMeta } from "./parse";
@@ -27,5 +27,5 @@ export default defineGame<MapTapMeta>({
     of: (round) =>
       round.value === undefined || !round.max ? undefined : (100 * round.value) / round.max,
   },
-  badges: [bullseye],
+  badges: [sharpshooter],
 });

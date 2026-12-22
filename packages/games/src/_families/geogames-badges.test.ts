@@ -6,11 +6,11 @@ import { splitEmoji } from "../_text";
 const played = (game: string, date: string, tiers: string) =>
   result(game, date, { rounds: splitEmoji(tiers).map((tier) => ({ tier })) });
 
-describe("Pinpoint", () => {
-  const [pinpoint] = geosports.badges ?? [];
+describe("Pinfall", () => {
+  const [pinfall] = geosports.badges ?? [];
 
   test("is each GeoGame's own, with its emoji", () => {
-    expect(pinpoint).toMatchObject({ id: "geosports-pinpoint", name: "Pinpoint", icon: "🏆" });
+    expect(pinfall).toMatchObject({ id: "geosports-pinpoint", name: "Pinfall", icon: "🏆" });
   });
 
   test("counts results with 3 or more of the game's own perfect rounds, with tiers at the 1st and 10th", () => {
@@ -21,7 +21,7 @@ describe("Pinpoint", () => {
       played("geohistory", first, "📜📜📜📜📜"),
       ...rest.map((day, i) => played("geosports", day, i % 2 ? "🏆🏆🏆🟡🟢" : "🏆🏆🏆🏆🟢")),
     ];
-    expect(pinpoint?.evaluate(factsOf(results))).toEqual([
+    expect(pinfall?.evaluate(factsOf(results))).toEqual([
       {
         player: "p_ann",
         earnedOn: "2026-12-02",

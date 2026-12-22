@@ -36,7 +36,7 @@ import { ladderMatch } from "./ladder-match";
 import { lastOneStanding } from "./last-one-standing";
 import { mainEventer } from "./main-eventer";
 import { monsterHeel } from "./monster-heel";
-import { midCarder } from "./mid-carder";
+import { topContender } from "./top-contender";
 import { workhorse } from "./workhorse";
 import { ringTheBell } from "./ring-the-bell";
 import { oneFall } from "./one-fall";
@@ -62,7 +62,7 @@ export const wrestlingBadges: readonly Badge[] = [
   workhorse,
   mainEventer,
   undisputed,
-  midCarder,
+  topContender,
   lastOneStanding,
   squashMatch,
   enhancementTalent,

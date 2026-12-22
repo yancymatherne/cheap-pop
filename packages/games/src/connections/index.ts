@@ -1,4 +1,4 @@
-import { cardInReverse, purpleFirst } from "./badges";
+import { reversal, purpleFirst } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type ConnectionsMeta } from "./parse";
@@ -28,5 +28,5 @@ export default defineGame<ConnectionsMeta>({
     },
   },
   score: { label: "mistakes", of: (result) => result.meta?.mistakes },
-  badges: [purpleFirst, cardInReverse],
+  badges: [purpleFirst, reversal],
 });

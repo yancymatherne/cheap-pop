@@ -79,7 +79,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 | Workhorse | Works every night: a result on days in a row, tiers at 7, 30, 100 and 200 days | good |
 | Main Eventer | Hold the belt: tiers at 1, 5, 20 and 50 reigns | good |
 | Undisputed | Hold the belt 3 straight months (90 days) | good |
-| Mid-Carder | Days as number one contender: tiers at 3, 30, 100 and 200 | good |
+| Top Contender | Days as number one contender: tiers at 3, 30, 100 and 200 | good |
 | Cream of the Crop | First on a week's leaderboard (the Puzzler Rating, no minimum): tiers at 1, 5, 20 and 50 weeks | good |
 | Cutting a Promo | Most chat messages in a week, Monday to Sunday: tiers at 1, 5, 20 and 50 weeks | good |
 | Squash Match | The day's best without losing a single shared puzzle, against at least 2 opponents | good |
@@ -119,19 +119,21 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 
 Each lives in its game's folder (in the family's, for GeoGames), except Perfect, which every game gets from the stats package so a new game has one from its first day. Every tiered one counts results, with tiers at the 1st, 10th and 50th (`TALLY_TIERS`).
 
+The owner gave them wrestling names in December 2026 (CH-162): Bullseye became Sharpshooter, Pinpoint Pinfall, Card in Reverse Reversal, Speed Climber Quick Count and One Percenter Generational Talent; Mid-Carder, above, became Top Contender. Each keeps the ID of its first name, so awards already earned stay. Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire keep the games' own references.
+
 | Badge | Game | Rule | Kind |
 |-------|------|------|------|
 | Perfect in *game* | every game | Perfect by the game's own rule, under the game's own emoji | tiered |
 | Purple First | Connections | Solve after finding purple, the hardest group, first | tiered |
-| Card in Reverse | Connections | Find the groups hardest to easiest: purple, blue, green, yellow | once |
-| Pinpoint | each GeoGame | 3 or more rounds of 100 (the game's own emoji) in one result. All five is that game's Perfect | tiered |
+| Reversal | Connections | Find the groups hardest to easiest: purple, blue, green, yellow | once |
+| Pinfall | each GeoGame | 3 or more rounds of 100 (the game's own emoji) in one result. All five is that game's Perfect | tiered |
 | Fastest on the Wire | Tightrope | All nine right, averaging 250 or more points a question out of 300: a question's points fall as its timer runs | tiered |
 | Grand Slam | Revealed | Solve one in every category | once |
-| Bullseye | MapTap | A 100 on a round that counts triple | once |
+| Sharpshooter | MapTap | A 100 on a round that counts triple | once |
 | Two Lanterns | Krillion | Two 🏮, the best tier seen, in one puzzle | once |
 | One in a Krillion | Krillion | A 🌟, the gem: a prompt scoring 100, the most it can. Nobody has one yet | tiered |
-| Speed Climber | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
-| One Percenter | Kabloom | The top faster than 99% of everyone who reached it that day, by the share's own `faster than` figure, so against all of Kabloom's players | tiered |
+| Quick Count | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
+| Generational Talent | Kabloom | The top faster than 99% of everyone who reached it that day, by the share's own `faster than` figure, so against all of Kabloom's players | tiered |
 
 Revealed's zero-reveal solve is its Perfect. Left out: a last-life Tightrope finish (a quarter of all games), and badges for a perfect score alone, which Perfect covers.
 
