@@ -5,7 +5,7 @@ describe("count", () => {
   test("adds an s unless the count is one", () => {
     expect(count(0, "result")).toBe("0 results");
     expect(count(1, "result")).toBe("1 result");
-    expect(count(2, "retired game")).toBe("2 retired games");
+    expect(count(2, "game")).toBe("2 games");
   });
 
   test("groups thousands", () => {

@@ -30,26 +30,23 @@ describe("theCard", () => {
     "2026-12-08",
   );
 
-  test("puts games played in the last 30 days on, most results first, new games last", () => {
-    expect(card.active.map(({ game, recent }) => [game.id, recent])).toEqual([
-      ["wordle", 3],
-      ["strands", 2],
-      ["costcodle", 0],
+  test("lists every game, the most recent results first, then the most recently played", () => {
+    expect(card.map(({ game, recent, last }) => [game.id, recent, last])).toEqual([
+      ["wordle", 3, "2026-12-08"],
+      ["strands", 2, "2026-12-01"],
+      ["framed", 0, "2026-11-08"],
+      ["worldle", 0, "2026-10-01"],
+      ["costcodle", 0, undefined],
     ]);
   });
 
   test("lists who played on the data's last day, in the players' order", () => {
-    expect(card.active.map(({ played }) => played.map((player) => player.id))).toEqual([
+    expect(card.map(({ played }) => played.map((player) => player.id))).toEqual([
       ["p_mel0001", "p_dave001"],
       [],
       [],
-    ]);
-  });
-
-  test("retires games not played in 30 days, most recently played first", () => {
-    expect(card.retired.map(({ game, last }) => ({ game: game.id, last }))).toEqual([
-      { game: "framed", last: "2026-11-08" },
-      { game: "worldle", last: "2026-10-01" },
+      [],
+      [],
     ]);
   });
 });

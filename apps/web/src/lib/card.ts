@@ -1,7 +1,7 @@
 import { Temporal, type GameId, type IsoDate, type PlayerId, type Result } from "@cheap-pop/core";
 import { resultCounts } from "./games";
 
-/** How far back "recent" reaches: a game with no result in this many days is retired. */
+/** How far back "recent" reaches, for the count of a game's recent results. */
 export const RECENT_DAYS = 30;
 
 /** A game on the card. `G` is the game and `P` a player, anything with an ID. */
@@ -9,52 +9,42 @@ export interface CardGame<G, P> {
   game: G;
   /** Results in the last `RECENT_DAYS` days, the data's last day included. */
   recent: number;
+  /** The last day anyone played it; undefined for a game nobody has played yet. */
+  last: IsoDate | undefined;
   /** Who has a result on the data's last day, in the order of the players given. */
   played: P[];
 }
 
-export interface RetiredGame<G> {
-  game: G;
-  /** The last day anyone played it. */
-  last: IsoDate;
-}
-
 /**
- * The games on the card: those played in the last `RECENT_DAYS` days and those never played
- * yet, most recent results first; and the retired ones, played before but not since, most
- * recently played first.
+ * Every game on the card, nothing hidden: the most results in the last `RECENT_DAYS` days
+ * first, then the most recently played, so a game nobody plays any more sinks to the bottom on
+ * its own. Games nobody has played yet come last.
  */
 export function theCard<G extends { id: GameId }, P extends { id: PlayerId }>(
   games: readonly G[],
   players: readonly P[],
   results: readonly Result[],
   latest: IsoDate,
-): { active: CardGame<G, P>[]; retired: RetiredGame<G>[] } {
+): CardGame<G, P>[] {
   const since = Temporal.PlainDate.from(latest)
     .subtract({ days: RECENT_DAYS - 1 })
     .toString();
   const recent = resultCounts(results.filter((result) => result.date >= since));
   const last = new Map<GameId, IsoDate>();
+  const playedLatest = new Map<GameId, Set<PlayerId>>();
   for (const result of results) {
     if (result.date > (last.get(result.game) ?? "")) last.set(result.game, result.date);
-  }
-  const active: CardGame<G, P>[] = [];
-  const retired: RetiredGame<G>[] = [];
-  for (const game of games) {
-    const lastPlayed = last.get(game.id);
-    if (lastPlayed && !recent.has(game.id)) {
-      retired.push({ game, last: lastPlayed });
-      continue;
+    if (result.date === latest) {
+      const ids = playedLatest.get(result.game) ?? new Set<PlayerId>();
+      playedLatest.set(result.game, ids.add(result.player));
     }
-    const playedIds = new Set<PlayerId>();
-    for (const result of results) {
-      if (result.game === game.id && result.date === latest) playedIds.add(result.player);
-    }
-    const played = players.filter((player) => playedIds.has(player.id));
-    active.push({ game, recent: recent.get(game.id) ?? 0, played });
   }
-  return {
-    active: active.toSorted((a, b) => b.recent - a.recent),
-    retired: retired.toSorted((a, b) => b.last.localeCompare(a.last)),
-  };
+  return games
+    .map((game) => ({
+      game,
+      recent: recent.get(game.id) ?? 0,
+      last: last.get(game.id),
+      played: players.filter((player) => playedLatest.get(game.id)?.has(player.id)),
+    }))
+    .toSorted((a, b) => b.recent - a.recent || (b.last ?? "").localeCompare(a.last ?? ""));
 }
