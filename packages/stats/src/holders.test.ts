@@ -8,7 +8,9 @@ const record = (id: string, entries: Entry[], better: "higher" | "lower" = "high
 const e = (player: string, value: number, date: string): Entry => ({ player, value, date });
 const holders = (...entries: Entry[]) =>
   recordHolders(FACTS, [record("r", entries)])[0]!.holders.map(
-    (h) => `${h.player} holds ${h.value}, took it ${h.since}, raised ${h.date}`,
+    (h) =>
+      `${h.player} holds ${h.value}, took it ${h.since}, raised ${h.date}` +
+      (h.tiedWith ? `, tied with ${h.tiedWith.join(" and ")}` : ""),
   );
 
 describe("recordHolders", () => {
@@ -19,6 +21,20 @@ describe("recordHolders", () => {
       "ann holds 5, took it 2026-01-02, raised 2026-01-02",
       "ben holds 6, took it 2026-01-04, raised 2026-01-04",
     ]);
+  });
+
+  test("an equal entry the same day shares the record, until it is raised", () => {
+    expect(
+      holders(
+        e("ann", 5, "2026-01-02"),
+        e("ben", 5, "2026-01-02"),
+        e("cat", 5, "2026-01-02"),
+        e("dan", 5, "2026-01-03"),
+      ),
+    ).toEqual(["ann holds 5, took it 2026-01-02, raised 2026-01-02, tied with ben and cat"]);
+    expect(
+      holders(e("ann", 5, "2026-01-02"), e("ben", 5, "2026-01-02"), e("ann", 6, "2026-01-04")),
+    ).toEqual(["ann holds 6, took it 2026-01-02, raised 2026-01-04"]);
   });
 
   test("beating your own record raises it and keeps when you took it", () => {

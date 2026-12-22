@@ -42,6 +42,12 @@ describe("scoreAxis", () => {
     expect(values(scoreAxis([0, 7].map(outOf(10)), higher(10)))).toEqual([10, 8, 6, 4, 2, 0]);
   });
 
+  test("an odd best possible stepping by 2 stops at 0, not below it", () => {
+    const axis = scoreAxis([0, 7].map(outOf(7)), higher(7));
+    expect(values(axis)).toEqual([7, 5, 3, 1, 0]);
+    expect(points(axis)).toEqual(["100", "71", "43", "14", "0"]);
+  });
+
   test("one score seen still makes an axis of two ticks", () => {
     expect(values(scoreAxis([8, 8].map(outOf(8)), higher(8)))).toEqual([8, 7]);
   });

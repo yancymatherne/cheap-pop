@@ -1,7 +1,8 @@
 "use client";
 
-import { Temporal, count, formatDay } from "@cheap-pop/core";
+import { Temporal, count, formatDay, listed, type PlayerId } from "@cheap-pop/core";
 import type { Holder, RecordHolders } from "@cheap-pop/stats";
+import { Fragment } from "react";
 import { recordValue } from "@/lib/records";
 import { useReadySiteData } from "@/lib/site-data";
 import { PlayerName } from "./player-name";
@@ -11,8 +12,8 @@ const stood = (previous: Holder, holder: Holder) =>
   count(Temporal.PlainDate.from(previous.since).until(holder.since).days, "day");
 
 /**
- * A record's row: its name, its holder and `when` they set it, and its value. A broken one
- * says whose record it beat, when, and how long that stood.
+ * A record's row: its name, its holder, with anyone who tied it the same day, `when` they set
+ * it, and its value. A broken one says whose record it beat, when, and how long that stood.
  */
 export function RecordItem({
   record,
@@ -28,18 +29,31 @@ export function RecordItem({
   when: string;
 }) {
   const { players, latest } = useReadySiteData();
-  const name = (held: Holder) => players.get(held.player)?.name ?? "Unknown";
+  const name = (player: PlayerId) => players.get(player)?.name ?? "Unknown";
+  // Whoever held it before, with anyone who shared it, but not its new holder.
+  const beaten =
+    previous &&
+    listed(
+      [previous.player, ...(previous.tiedWith ?? [])]
+        .filter((player) => player !== holder.player)
+        .map(name),
+    );
   return (
     <li className="flex items-center gap-3 px-4 py-3 text-sm">
       <div className="min-w-0 flex-1">
         <p className="font-medium">{record.label}</p>
         <div className="flex flex-wrap items-center gap-x-1 text-muted-foreground">
-          <PlayerName player={players.get(holder.player)} />
+          {[holder.player, ...(holder.tiedWith ?? [])].map((player, index) => (
+            <Fragment key={player}>
+              {index > 0 && <span>and</span>}
+              <PlayerName player={players.get(player)} />
+            </Fragment>
+          ))}
           <span>· {when}</span>
         </div>
         {previous && (
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {`Beat ${name(previous)}'s ${recordValue(record, previous.value)} on ${formatDay(holder.since, latest)}, which stood ${stood(previous, holder)}`}
+            {`Beat ${beaten}'s ${recordValue(record, previous.value)} on ${formatDay(holder.since, latest)}, which stood ${stood(previous, holder)}`}
           </p>
         )}
       </div>
