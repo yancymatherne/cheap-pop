@@ -6,27 +6,31 @@
 
 **Live site: <https://yancymatherne.github.io/cheap-pop/>**
 
-Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsApp chat into leaderboards, player and game stats, and a daily scorecard. It is a hobby project, published as a free static site on GitHub Pages.
+Cheap Pop turns the daily puzzle results a group of friends paste into a WhatsApp chat into leaderboards, player and game stats, a title belt and badges. It is a hobby project, published as a free static site on GitHub Pages.
 
-|           | Home                                                                                                                                  | Player                                                                                                                                    | Game                                                                                                                                                 |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Light** | <img src="docs/screenshots/home-light.png" alt="Home in light mode: the latest day's results and the weekly leaderboard" width="240"> | <img src="docs/screenshots/player-light.png" alt="A player's page in light mode: rating, streak and the parts of the rating" width="240"> | <img src="docs/screenshots/game-light.png" alt="The Connections page in light mode: hardest day, the latest puzzle and the leaderboard" width="240"> |
-| **Dark**  | <img src="docs/screenshots/home-dark.png" alt="Home in dark mode" width="240">                                                        | <img src="docs/screenshots/player-dark.png" alt="A player's page in dark mode" width="240">                                               | <img src="docs/screenshots/game-dark.png" alt="The Connections page in dark mode" width="240">                                                       |
+|           | Home                                                                                                                                  | Player                                                                                                                                | Game                                                                                                                                                 | Title belt                                                                                                                                               |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Light** | <img src="docs/screenshots/home-light.png" alt="Home in light mode: the latest day's results and the weekly leaderboard" width="180"> | <img src="docs/screenshots/player-light.png" alt="A player's page in light mode: badges, rating, streak and belt status" width="180"> | <img src="docs/screenshots/game-light.png" alt="The Connections page in light mode: hardest day, the latest puzzle and the leaderboard" width="180"> | <img src="docs/screenshots/belt-light.png" alt="The title belt page in light mode: the champion, the number one contender and belt records" width="180"> |
+| **Dark**  | <img src="docs/screenshots/home-dark.png" alt="Home in dark mode" width="180">                                                        | <img src="docs/screenshots/player-dark.png" alt="A player's page in dark mode" width="180">                                           | <img src="docs/screenshots/game-dark.png" alt="The Connections page in dark mode" width="180">                                                       | <img src="docs/screenshots/belt-dark.png" alt="The title belt page in dark mode" width="180">                                                            |
 
 The names in the screenshots are the random nicknames the site publishes, not real names.
 
 ## Status
 
-Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop and Krillion. Each result's points are its score out of the best possible.
+Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTap, Connections, Tightrope, Revealed, digit.party, The Loop, Krillion, catfishing.net and Kabloom. Each result's points are its score out of the best possible.
 
 The site has:
 
 - **Home**: the latest day, and a leaderboard by day, week, month or all time.
 - **The Card**: today's games, and who has played each.
-- **Players**: each player's rating, streaks, results and a calendar of when they played.
-- **Games**: each game's latest puzzle, hardest days and leaderboard.
+- **Players**: each player's rating, streaks, badges, head-to-heads and a calendar of when they played.
+- **Games**: each game's latest puzzle, hardest days, leaderboard, and every result by day with each player's form.
+- **Title belt**: a champion decided by head-to-head on shared puzzles, with its history and records.
+- **Badges**: wrestling-named badges for feats, streaks, upsets and botches, and game badges for each game.
+- **Rivalry**: any two players head to head, game by game.
+- **Hall of fame** and **Group fails**: all-time records, and the puzzles that beat everyone.
 
-The title belt, badges and a year in review come later; see the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+Next is a round of UX fixes from a review of the whole site ([research/08](docs/research/08-ux-product-review.md)); a year in review comes later. See the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
 
 ## How it works
 
@@ -132,14 +136,14 @@ Dependencies flow one way, `core ← schema ← games ← stats ← apps`, and l
 
 ## Documentation
 
-| Where                                      | What is in it                                                                                              |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | Setup, workflow, the privacy rule, tests, adding a game                                                    |
-| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring, architecture, features, open questions, the game catalog |
-| [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Open `docs/design/static/index.html` in a browser  |
-| [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                       |
-| [`docs/adr`](docs/adr/README.md)           | Decision records, and when to write one                                                                    |
-| [`docs/vocabulary.md`](docs/vocabulary.md) | One word per idea: the terms used in code, docs, issues and on the site                                    |
+| Where                                      | What is in it                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | Setup, workflow, the privacy rule, tests, adding a game                                                                              |
+| [`docs/research`](docs/research/README.md) | Requirements, data pipeline and privacy, scoring and badges, architecture, features, open questions, the game catalog, the UX review |
+| [`docs/design`](docs/design/README.md)     | Mobile-first mockups of every screen, with sample data. Open `docs/design/static/index.html` in a browser                            |
+| [`docs/plan`](docs/plan/README.md)         | The work broken into milestones and issues, with dependency diagrams                                                                 |
+| [`docs/adr`](docs/adr/README.md)           | Decision records, and when to write one                                                                                              |
+| [`docs/vocabulary.md`](docs/vocabulary.md) | One word per idea: the terms used in code, docs, issues and on the site                                                              |
 
 ## License
 

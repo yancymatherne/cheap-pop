@@ -11,7 +11,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
 | M6 · Fun features | 27 |
-| M7 · UX review | 21 |
+| M7 · UX review | 22 |
 | M8 · Year in review and later | 18 |
 
 ## M0 · Foundations
@@ -1736,7 +1736,7 @@ The walk through every screen was done in December 2026 and written up in resear
 ### CH-144 — Epic: UX review
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-145, CH-146, CH-165, CH-155, CH-147, CH-148, CH-149, CH-150, CH-151, CH-152, CH-153, CH-154, CH-156, CH-158, CH-159, CH-160, CH-161, CH-162, CH-163, CH-115
+**Sub-issues:** CH-145, CH-146, CH-165, CH-155, CH-147, CH-148, CH-149, CH-150, CH-151, CH-152, CH-153, CH-154, CH-156, CH-158, CH-159, CH-160, CH-161, CH-162, CH-163, CH-166, CH-115
 
 The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone. Parent of this milestone's issues (sub-issues).
 
@@ -1992,6 +1992,19 @@ Suggestions from research/08: Players → Roster, Rivalry → Feud, Group fails 
 - [ ] Vocabulary updated
 
 **Refs:** [08-ux-product-review.md](../research/08-ux-product-review.md)
+
+### CH-166 — Leftovers from the M6 review
+
+**Labels:** `area:web`, `area:games`, `area:stats`, `type:chore`
+**Epic:** CH-144
+
+Small findings from the review of everything M6 built, none of which blocked its release. (1) `apps/web/src/lib/score-axis.ts`: a game whose best possible is an odd number of 10 or less gets step-2 ticks that run past 0 (a best possible of 7 gives 7, 5, 3, 1, −1), so the chart shows a −1 tick. No game has one today (Kabloom is 8, catfishing.net 10). Clamp the bottom at 0, or step from the bottom when the best possible is odd. (2) `packages/games/src/kabloom/parse.ts`: Kabloom writes a sentence of its own before its link ("Not one answer wasted.", "My Q2 answer was the one I needed at Q4 🤦"). Nothing from it is recorded or published: it sits inside the share only so a plain Kabloom post is not counted as chat (and towards Cutting a Promo). But the parser takes any one line straight before the link, so a comment a person typed there would be taken too and not counted as chat. The parser should make a best effort to leave human commentary out: tighten the rule if a sentence Kabloom writes can be told from a person's, or decline in the PR with the reason. (3) `packages/stats/src/holders.ts`: when two players set the same record value on the same day, the first player ID holds it, which is arbitrary; share the record or say it is tied. Also check after the first ingest with catfishing.net and Kabloom that their Perfect badges, Speed Climber and One Percenter show up on the site.
+
+**Done when:**
+- [ ] Check: `scoreAxis` with a best possible of 7 gives no tick below 0, in a test
+- [ ] Kabloom's sentence rule tightened, with a fixture of a typed comment before the link, or declined with a reason
+- [ ] A tied record is shared or marked tied, or declined in the PR with a reason
+- [ ] After an ingest, catfishing.net's and Kabloom's badges seen on the site
 
 ## M8 · Year in review and later
 

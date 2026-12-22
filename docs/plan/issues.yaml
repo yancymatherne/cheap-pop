@@ -1154,7 +1154,7 @@ issues:
     labels: ["type:epic"]
     epic: null
     blocked_by: []
-    sub_issues: ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-115"]
+    sub_issues: ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-166", "CH-115"]
     refs: []
     body: "The findings of the December 2026 UX and product review (research/08), each to accept or decline as it comes up: a badge page and the belt in the navigation first, then one list on The Card, shorter pages, clearer numbers and wrestling names; last, someone from the group on their phone. Parent of this milestone's issues (sub-issues)."
     done: ["All sub-issues closed"]
@@ -1368,6 +1368,16 @@ issues:
     refs: ["docs/research/08-ux-product-review.md"]
     body: "Suggestions from research/08: Players \u2192 Roster, Rivalry \u2192 Feud, Group fails \u2192 Botchamania (the wrestling blooper series). The owner picks; the old paths keep working, and the vocabulary changes with the names."
     done: ["Owner has chosen each name, or kept it", "Check: the old paths still open the page", "Vocabulary updated"]
+  - id: CH-166
+    title: "Leftovers from the M6 review"
+    milestone: M7
+    labels: ["area:web", "area:games", "area:stats", "type:chore"]
+    epic: "CH-144"
+    blocked_by: []
+    sub_issues: []
+    refs: []
+    body: "Small findings from the review of everything M6 built, none of which blocked its release. (1) `apps/web/src/lib/score-axis.ts`: a game whose best possible is an odd number of 10 or less gets step-2 ticks that run past 0 (a best possible of 7 gives 7, 5, 3, 1, \u22121), so the chart shows a \u22121 tick. No game has one today (Kabloom is 8, catfishing.net 10). Clamp the bottom at 0, or step from the bottom when the best possible is odd. (2) `packages/games/src/kabloom/parse.ts`: Kabloom writes a sentence of its own before its link (\"Not one answer wasted.\", \"My Q2 answer was the one I needed at Q4 \ud83e\udd26\"). Nothing from it is recorded or published: it sits inside the share only so a plain Kabloom post is not counted as chat (and towards Cutting a Promo). But the parser takes any one line straight before the link, so a comment a person typed there would be taken too and not counted as chat. The parser should make a best effort to leave human commentary out: tighten the rule if a sentence Kabloom writes can be told from a person's, or decline in the PR with the reason. (3) `packages/stats/src/holders.ts`: when two players set the same record value on the same day, the first player ID holds it, which is arbitrary; share the record or say it is tied. Also check after the first ingest with catfishing.net and Kabloom that their Perfect badges, Speed Climber and One Percenter show up on the site."
+    done: ["Check: `scoreAxis` with a best possible of 7 gives no tick below 0, in a test", "Kabloom's sentence rule tightened, with a fixture of a typed comment before the link, or declined with a reason", "A tied record is shared or marked tied, or declined in the PR with a reason", "After an ingest, catfishing.net's and Kabloom's badges seen on the site"]
   - id: CH-084
     title: "Epic: Year in review and later"
     milestone: M8
