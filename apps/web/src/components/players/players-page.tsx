@@ -14,8 +14,8 @@ import { Shell } from "../shell";
 
 /**
  * Everyone in the published data, by name, each linking to their page, then rivalries. Each
- * says where they stand on the belt, their newest badge and their results, with this week's
- * Puzzler Rating on the right.
+ * says their newest badge and their results, with this week's Puzzler Rating on the right. The
+ * avatar marks the champion and number one contender, so the line doesn't name them.
  */
 export function PlayersPage() {
   return (
@@ -28,7 +28,7 @@ export function PlayersPage() {
 }
 
 function PlayersContent() {
-  const { manifest, results, latest, awards, champion, contender } = useReadySiteData();
+  const { manifest, results, latest, awards } = useReadySiteData();
   const players = manifest.players.toSorted((a, b) => a.name.localeCompare(b.name));
 
   return (
@@ -44,8 +44,6 @@ function PlayersContent() {
           // Awards are newest first.
           const newest = awards.find((award) => award.player === player.id);
           const detail = [
-            player.id === champion && "Champion",
-            player.id === contender && "Number one contender",
             // A no-break space keeps the icon with the name.
             newest && `${newest.definition.icon}\u00A0${newest.title}`,
             count(theirs.length, "result"),
