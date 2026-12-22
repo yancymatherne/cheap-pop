@@ -16,6 +16,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Puzzle** and **puzzle date:** a game's daily puzzle and the day it belongs to. A result counts on its puzzle date, whenever it was posted.
 - **Score:** a result in the game's own terms (`693 / 1,000`, `3/6`, a time). A game's page ranks by score.
 - **Points:** a result as 0–100, its score out of the best possible. Everything across games uses points.
+- **Form:** a player's average score in one game over their last 10 results, once they have 10. The game page's Last 10 column, and each player's line on its score chart.
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
 - **Group fail:** a puzzle two or more played that none of them solved, listed on the Group fails page.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.

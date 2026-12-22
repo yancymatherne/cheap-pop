@@ -58,6 +58,20 @@ describe("leaderboard", () => {
     expect(row?.best.raw).toBe("800 / 1,000");
   });
 
+  test("gives each player's form once they have 10 results: the average of their last 10", () => {
+    // 11 results, 10 points then ten of 60: the first drops out of the last 10.
+    const eleven = Array.from({ length: 11 }, (_, i) => ({
+      ...result("a", 1, i === 0 ? 10 : 60),
+      date: `2026-11-${String(i + 10)}`,
+    }));
+    const table = leaderboard([...eleven, result("b", 1, 90)], [player("a"), player("b")]);
+
+    expect(table.map((row) => [row.player.id, row.form])).toEqual([
+      ["b", undefined],
+      ["a", 60],
+    ]);
+  });
+
   test("tied averages share a place, listed by who played more, then by name", () => {
     const table = leaderboard(
       [
