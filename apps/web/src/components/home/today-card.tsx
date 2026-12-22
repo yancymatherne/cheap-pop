@@ -60,7 +60,14 @@ export function TodayCard({ results, date }: { results: readonly Result[]; date:
     >
       {leader && leading && (
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
-          <span className="font-heading text-2xl font-bold">{leading.name} leads</span>
+          <span className="font-heading text-2xl font-bold">
+            {/* Leading means ahead of someone: alone, they have only posted. */}
+            {byPlayer.size > 1
+              ? `${leading.name} leads`
+              : today
+                ? `Only ${leading.name} has posted so far`
+                : `Only ${leading.name} posted`}
+          </span>
           <span className="text-sm opacity-70">
             avg {Math.round(averagePoints(leader[1]))} points · {count(leader[1].length, "result")}
           </span>
