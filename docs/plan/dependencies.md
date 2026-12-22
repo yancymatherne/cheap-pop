@@ -436,6 +436,7 @@ flowchart TD
   CH161["CH-161<br/>Rivalry: only shared games, and the period once"]
   CH162["CH-162<br/>Wrestling names for the game badges"]
   CH163["CH-163<br/>Wrestling names for pages"]
+  CH166["CH-166<br/>Leftovers from the M6 review"]
   CH145 --> CH146
   CH145 --> CH155
   CH146 --> CH154

@@ -475,7 +475,7 @@ issue("CH-143", "Score by day on the game page", "M6", ["area:web", "type:featur
       ["CH-055"], ["ux"])
 
 # ---------------- M7 UX review
-epic("CH-144", "M7", ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-115"])
+epic("CH-144", "M7", ["CH-145", "CH-146", "CH-165", "CH-155", "CH-147", "CH-148", "CH-149", "CH-150", "CH-151", "CH-152", "CH-153", "CH-154", "CH-156", "CH-158", "CH-159", "CH-160", "CH-161", "CH-162", "CH-163", "CH-166", "CH-115"])
 issue("CH-145", "Badge page", "M7", ["area:web", "area:stats", "type:feature"],
       "A page listing every badge, the way the Hall of fame lists records: its icon, name and a one-line rule, who holds it and since when, each tier, and the badges nobody has earned yet, greyed. Tapping a badge anywhere (Latest badges, a player's wall and list) goes to it. It is where the wrestling puns get explained: about 60 badges are named things like Small Package and Catering, and today nothing says what they mean; `/badges` is a 404. The rule text comes from each badge's definition, so a new badge appears without page changes.",
       ["Check: `pnpm dev`, open Badges and see every badge with its rule and holders, unearned ones included", "A badge on Home or a player page links to it", "A new badge needs no change to the page"],
@@ -561,6 +561,10 @@ issue("CH-163", "Wrestling names for pages", "M7", ["area:web", "type:chore"],
       ["Owner has chosen each name, or kept it", "Check: the old paths still open the page", "Vocabulary updated"],
       [], ["review"])
 
+issue("CH-166", "Leftovers from the M6 review", "M7", ["area:web", "area:games", "area:stats", "type:chore"],
+      "Small findings from the review of everything M6 built, none of which blocked its release. (1) `apps/web/src/lib/score-axis.ts`: a game whose best possible is an odd number of 10 or less gets step-2 ticks that run past 0 (a best possible of 7 gives 7, 5, 3, 1, −1), so the chart shows a −1 tick. No game has one today (Kabloom is 8, catfishing.net 10). Clamp the bottom at 0, or step from the bottom when the best possible is odd. (2) `packages/games/src/kabloom/parse.ts`: the optional line before the link matches any text, so a comment typed between the climb and the link becomes part of the share and drops out of the chat stats. Nothing published changes. (3) `packages/stats/src/holders.ts`: when two players set the same record value on the same day, the first player ID holds it, which is arbitrary; share the record or say it is tied. Also check after the first ingest with catfishing.net and Kabloom that their Perfect badges, Speed Climber and One Percenter show up on the site.",
+      ["Check: `scoreAxis` with a best possible of 7 gives no tick below 0, in a test", "Check: a Kabloom fixture with a comment before the link parses the share without it", "A tied record is shared or marked tied, or declined in the PR with a reason", "After an ingest, catfishing.net's and Kabloom's badges seen on the site"],
+      [], [])
 # ---------------- M8 Year in review and later
 epic("CH-084", "M8", ["CH-081", "CH-164", "CH-157", "CH-140", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
 issue("CH-085", "Story engine and interest scoring", "M8", ["area:stats", "type:feature"],
