@@ -6,6 +6,7 @@ export const ladderMatch = defineBadge({
   id: "ladder-match",
   name: "Ladder Match",
   icon: "🪜",
+  rule: "Last on one day, the day's best the next.",
   kind: "once",
   evaluate(facts) {
     const days = standingsByDay(facts.results);

@@ -1,4 +1,4 @@
-import { defineBadge, tallyAwards, type Result } from "@cheap-pop/core";
+import { defineBadge, tallyAwards, type Result, listed, TALLY_TIERS } from "@cheap-pop/core";
 import { QUESTIONS } from "./parse";
 
 /** The most seconds a climb to the top can take and still count as fast. */
@@ -20,6 +20,7 @@ export const speedClimber = defineBadge({
   id: "speed-climber",
   name: "Speed Climber",
   icon: "⏱️",
+  rule: `The top of Kabloom in ${SPEED_CLIMB_SEC} seconds or less, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
   evaluate: ({ results }) =>
     tallyAwards(
@@ -50,6 +51,7 @@ export const onePercenter = defineBadge({
   id: "one-percenter",
   name: "One Percenter",
   icon: "🚀",
+  rule: `The top of Kabloom faster than ${ONE_PERCENT_FASTER_THAN}% of that day's climbers, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
   evaluate: ({ results }) =>
     tallyAwards(

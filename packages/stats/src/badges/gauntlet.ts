@@ -13,6 +13,7 @@ export const gauntlet = defineBadge({
   id: "gauntlet",
   name: "Gauntlet",
   icon: "🧤",
+  rule: "On days in a row, beat a new player each day without losing to one already beaten, until 4 are beaten.",
   kind: "once",
   evaluate(facts) {
     // Each player's matches, day by day.

@@ -9,6 +9,7 @@ export const bullseye = defineBadge({
   id: "bullseye",
   name: "Bullseye",
   icon: "🎯",
+  rule: "100 on one of MapTap's last two rounds, which count triple.",
   kind: "once",
   evaluate: ({ results }) =>
     results.flatMap((result) => {

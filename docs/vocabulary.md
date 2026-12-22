@@ -31,7 +31,8 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 ## Badges
 
 - **Badge:** something a player can earn, defined once (Workhorse, Last One Standing). Not "achievement".
-- **Game badge:** a badge for one game only, defined in the game's folder (`badges` on its definition). Every game also has a **Perfect** badge, under the game's own emoji (`icon`).
+- **Game badge:** a badge for one game only, defined in the game's folder (`badges` on its definition). Every game also has a **Perfect** badge, under the game's own emoji (`icon`). The rest are **wrestling badges**, earned in any game; the Badges page lists the two apart.
+- **Rule:** how a badge is earned, in one sentence (`rule`), shown on the Badges page: "A result on days in a row, tiers at 7, 30, 100 and 200 days." Not "description".
 - **Award:** one player earning one badge, on the day it was earned (`earnedOn`).
 - **Kind:** how often a badge can be earned: `once`, `perPeriod` (once per period) or `tiered`.
 - **Tier:** a tiered badge's level, shown as a roman numeral ("Workhorse II"). Not "rank" or "level".

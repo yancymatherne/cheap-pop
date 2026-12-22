@@ -1,4 +1,4 @@
-import { defineBadge, tallyAwards, type Result } from "@cheap-pop/core";
+import { defineBadge, tallyAwards, type Result, listed, TALLY_TIERS } from "@cheap-pop/core";
 import { QUESTIONS } from "./parse";
 
 /** Points a question, on average, out of the most a question can score (300). */
@@ -27,6 +27,7 @@ export const fastestOnTheWire = defineBadge({
   id: "fastest-on-the-wire",
   name: "Fastest on the Wire",
   icon: "⚡",
+  rule: `All nine right in Tightrope at ${FASTEST_PER_QUESTION} points or more a question, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
   evaluate: ({ results }) =>
     tallyAwards(

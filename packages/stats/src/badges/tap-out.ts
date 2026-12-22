@@ -6,6 +6,7 @@ export const tapOut = defineBadge({
   id: "tap-out",
   name: "Tap Out",
   icon: "🏳️",
+  rule: "Your first failed puzzle.",
   kind: "once",
   evaluate(facts) {
     const tapped = new Set<PlayerId>();

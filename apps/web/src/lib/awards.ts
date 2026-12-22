@@ -1,4 +1,4 @@
-import { byId, type Badge, type Facts } from "@cheap-pop/core";
+import { byId, type Badge, type Facts, type IsoDate, type PlayerId } from "@cheap-pop/core";
 import { badges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
 import { roman } from "./format";
 
@@ -49,4 +49,48 @@ export function badgeGroups(awards: readonly ShownAward[]): BadgeGroup[] {
     else groups.set(award.badge, { definition: award.definition, awards: [award] });
   }
   return [...groups.values()];
+}
+
+/** A player's hold on a badge: their highest tier, how many awards, and the day of the newest. */
+export interface BadgeHolder {
+  player: PlayerId;
+  /** The highest tier reached, for a tiered badge. */
+  tier: number | undefined;
+  awardCount: number;
+  /** When they earned their highest tier, or their latest award of any other badge. */
+  since: IsoDate;
+}
+
+/**
+ * Who holds each badge, by badge ID: each player once, the highest tier first, then the most
+ * awards, then whoever earned it first.
+ *
+ * @param awards - Every award, in any order.
+ */
+export function badgeHolders(awards: readonly ShownAward[]): Map<string, BadgeHolder[]> {
+  const holders = new Map<string, Map<PlayerId, BadgeHolder>>();
+  for (const award of awards) {
+    const byPlayer = holders.get(award.badge) ?? new Map<PlayerId, BadgeHolder>();
+    holders.set(award.badge, byPlayer);
+    const held = byPlayer.get(award.player);
+    const higher = (award.tier ?? 0) > (held?.tier ?? 0);
+    const later = !held || (award.tier === held.tier && award.earnedOn > held.since);
+    byPlayer.set(award.player, {
+      player: award.player,
+      tier: higher ? award.tier : held?.tier,
+      awardCount: (held?.awardCount ?? 0) + 1,
+      since: higher || later ? award.earnedOn : held.since,
+    });
+  }
+  return new Map(
+    [...holders].map(([badge, byPlayer]) => [
+      badge,
+      [...byPlayer.values()].toSorted(
+        (a, b) =>
+          (b.tier ?? 0) - (a.tier ?? 0) ||
+          b.awardCount - a.awardCount ||
+          a.since.localeCompare(b.since),
+      ),
+    ]),
+  );
 }

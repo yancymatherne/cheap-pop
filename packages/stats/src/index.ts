@@ -21,7 +21,7 @@ export type { Period } from "./periods";
 export { placesOf } from "./places";
 export { earnAwards } from "./awards";
 export type { EarnedAward } from "./awards";
-export { badges, WORKHORSE_TIERS } from "./badges";
+export { badges, gameBadges, WORKHORSE_TIERS } from "./badges";
 export {
   DAYS_AWAY_TO_VACATE,
   TITLE_MATCH_MINIMUM,

@@ -19,6 +19,7 @@ export const PAGES = {
   players: { href: "/players", title: "Players" },
   belt: { href: "/belt", title: "Title belt" },
   hallOfFame: { href: "/hall-of-fame", title: "Hall of fame" },
+  badges: { href: "/badges", title: "Badges" },
   fails: { href: "/fails", title: "Group fails" },
   game: { href: "/game", title: "Game" },
   player: { href: "/player", title: "Player" },
@@ -29,6 +30,9 @@ export const PAGES = {
 export const gameHref = (game: GameId) => `${PAGES.game.href}?id=${encodeURIComponent(game)}`;
 
 /** A player's page, by their current slug. */
+/** A badge on the badges page: its row, by the badge's ID. */
+export const badgeHref = (badge: string) => `${PAGES.badges.href}#${badge}`;
+
 export const playerHref = (player: Player) => `${PAGES.player.href}?p=${player.slugs[0]}`;
 
 /**

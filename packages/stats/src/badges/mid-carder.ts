@@ -1,4 +1,4 @@
-import { count, defineBadge, type PlayerId } from "@cheap-pop/core";
+import { count, defineBadge, type PlayerId, listed } from "@cheap-pop/core";
 import { contenderHistory } from "../contender";
 
 /** Days as number one contender for each tier. */
@@ -9,6 +9,7 @@ export const midCarder = defineBadge({
   id: "mid-carder",
   name: "Mid-Carder",
   icon: "🥈",
+  rule: `Days as number one contender, tiers at ${listed(MID_CARDER_TIERS)} days.`,
   kind: "tiered",
   evaluate(facts) {
     const days = new Map<PlayerId, number>();

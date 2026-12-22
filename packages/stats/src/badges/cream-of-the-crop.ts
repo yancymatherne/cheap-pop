@@ -1,4 +1,11 @@
-import { compareText, count, defineBadge, type Award, type PlayerId } from "@cheap-pop/core";
+import {
+  compareText,
+  count,
+  defineBadge,
+  type Award,
+  type PlayerId,
+  listed,
+} from "@cheap-pop/core";
 import { clearLeader } from "../leader";
 import { latestDate, periodKey, weekEnded } from "../periods";
 import { puzzlerRating } from "../rating";
@@ -15,6 +22,7 @@ export const creamOfTheCrop = defineBadge({
   id: "cream-of-the-crop",
   name: "Cream of the Crop",
   icon: "🥇",
+  rule: `First on a week's leaderboard, tiers at ${listed(CREAM_OF_THE_CROP_TIERS)} weeks.`,
   kind: "tiered",
   evaluate(facts) {
     const latest = latestDate(facts.results);

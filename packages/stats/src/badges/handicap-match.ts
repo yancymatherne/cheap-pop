@@ -6,6 +6,7 @@ export const handicapMatch = defineBadge({
   id: "handicap-match",
   name: "Handicap Match",
   icon: "🦿",
+  rule: "The day's best on fewer puzzles than everyone you beat.",
   kind: "once",
   evaluate: (facts) =>
     standingsByDay(facts.results).flatMap(({ date, standings, best }) => {

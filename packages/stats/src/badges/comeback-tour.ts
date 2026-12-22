@@ -13,6 +13,7 @@ export const comebackTour = defineBadge({
   id: "comeback-tour",
   name: "Comeback Tour",
   icon: "🚌",
+  rule: "After a Surprise Return, 3 or more results a day on 5 of your first 7 days back.",
   kind: "once",
   evaluate(facts) {
     const perDay = Map.groupBy(facts.results, (result) => `${result.player}|${result.date}`);

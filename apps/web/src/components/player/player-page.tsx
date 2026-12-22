@@ -30,7 +30,7 @@ import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
-import { PAGES, gameHref, playerHref } from "@/lib/pages";
+import { PAGES, badgeHref, gameHref, playerHref } from "@/lib/pages";
 
 /**
  * A player's page, found by any slug they have had. An old slug, or a merged player's, is
@@ -243,7 +243,9 @@ function PlayerContent() {
               >
                 <span aria-hidden="true">{award.definition.icon}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-medium">{award.title}</span>
+                  <Link href={badgeHref(award.badge)} className="font-medium hover:underline">
+                    {award.title}
+                  </Link>
                   {award.detail && <span className="text-muted-foreground"> · {award.detail}</span>}
                 </span>
                 <span className="text-muted-foreground tabular-nums">

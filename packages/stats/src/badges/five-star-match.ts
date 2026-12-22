@@ -9,6 +9,7 @@ export const fiveStarMatch = defineBadge({
   id: "five-star-match",
   name: "Five-Star Match",
   icon: "⭐",
+  rule: "5 perfect results in one day.",
   kind: "once",
   evaluate(facts) {
     const awards: Award[] = [];

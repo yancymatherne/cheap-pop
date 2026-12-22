@@ -9,6 +9,7 @@ export const monsterHeel = defineBadge({
   id: "monster-heel",
   name: "Monster Heel",
   icon: "👹",
+  rule: "The day's best 30 days in a row.",
   kind: "once",
   evaluate(facts) {
     const awards: Award[] = [];

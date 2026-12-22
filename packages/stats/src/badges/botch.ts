@@ -10,6 +10,7 @@ export const botch = defineBadge({
   id: "botch",
   name: "Botch",
   icon: "🤦",
+  rule: "Botch a puzzle others didn't, at least 2 of them.",
   kind: "once",
   evaluate: (facts) =>
     [...byPuzzle(facts.results).values()].flatMap((puzzle) => {

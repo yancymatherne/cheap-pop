@@ -12,6 +12,7 @@ export const catering = defineBadge({
   id: "catering",
   name: "Catering",
   icon: "🍱",
+  rule: "7 days in a row without a result: around for the food.",
   kind: "once",
   evaluate(facts) {
     const latest = latestDate(facts.results);

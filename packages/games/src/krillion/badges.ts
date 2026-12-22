@@ -1,4 +1,4 @@
-import { defineBadge, tallyAwards } from "@cheap-pop/core";
+import { defineBadge, tallyAwards, listed, TALLY_TIERS } from "@cheap-pop/core";
 import { ONE_IN_A_KRILLION } from "./parse";
 
 /** The best tier seen so far: 85 of a prompt's 100. */
@@ -9,6 +9,7 @@ export const twoLanterns = defineBadge({
   id: "two-lanterns",
   name: "Two Lanterns",
   icon: LANTERN,
+  rule: "Two lanterns, the best answers, in one Krillion.",
   kind: "once",
   evaluate: ({ results }) =>
     results.flatMap((result) => {
@@ -25,6 +26,7 @@ export const oneInAKrillion = defineBadge({
   id: "one-in-a-krillion",
   name: "One in a Krillion",
   icon: "💎",
+  rule: `A Krillion prompt scoring 100, the gem, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
   evaluate: ({ results }) =>
     tallyAwards(

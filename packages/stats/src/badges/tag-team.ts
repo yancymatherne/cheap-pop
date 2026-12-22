@@ -9,6 +9,7 @@ export const tagTeam = defineBadge({
   id: "tag-team",
   name: "Tag Team",
   icon: "🤝",
+  rule: "Finish first and second on the same day as one other player, 5 times; both earn it.",
   kind: "once",
   evaluate(facts) {
     const names = new Map(facts.context.players.map((player) => [player.id, player.name]));

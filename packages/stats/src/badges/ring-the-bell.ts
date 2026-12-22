@@ -10,6 +10,7 @@ export const ringTheBell = defineBadge({
   id: "ring-the-bell",
   name: "Ring the Bell",
   icon: "🔔",
+  rule: "The first result ever posted for a game.",
   kind: "once",
   evaluate(facts) {
     const { pastWarmUp } = debuts(facts.results);

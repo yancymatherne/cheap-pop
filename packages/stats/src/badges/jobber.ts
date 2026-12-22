@@ -12,6 +12,7 @@ export const jobber = defineBadge({
   id: "jobber",
   name: "Jobber",
   icon: "🤕",
+  rule: "Lose more puzzles than you win, 7 days in a row that you played.",
   kind: "once",
   evaluate(facts) {
     const runs = new Map<PlayerId, number>();

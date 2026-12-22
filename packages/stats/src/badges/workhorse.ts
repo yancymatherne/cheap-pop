@@ -1,4 +1,4 @@
-import { defineBadge } from "@cheap-pop/core";
+import { defineBadge, listed } from "@cheap-pop/core";
 import { streakDays } from "../streaks";
 
 /** Streak lengths, in days, for each tier. */
@@ -9,6 +9,7 @@ export const workhorse = defineBadge({
   id: "workhorse",
   name: "Workhorse",
   icon: "🐴",
+  rule: `A result on days in a row, tiers at ${listed(WORKHORSE_TIERS)} days.`,
   kind: "tiered",
   evaluate: (facts) =>
     streakDays(facts.results).flatMap(({ player, date, days }) => {

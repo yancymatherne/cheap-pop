@@ -9,6 +9,7 @@ export const shootingStarPress = defineBadge({
   id: "shooting-star-press",
   name: "Shooting Star Press",
   icon: "🌠",
+  rule: "The only perfect on a puzzle at least 3 players did.",
   kind: "once",
   evaluate: (facts) =>
     [...byPuzzle(facts.results).values()].flatMap((puzzle) => {

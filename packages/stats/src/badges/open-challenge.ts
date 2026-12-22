@@ -10,6 +10,7 @@ export const openChallenge = defineBadge({
   id: "open-challenge",
   name: "Open Challenge",
   icon: "📣",
+  rule: "Win matches against 3 different players in a month.",
   kind: "once",
   evaluate(facts) {
     const beaten = new Map<string, Set<PlayerId>>();

@@ -1,4 +1,4 @@
-import { defineBadge, tallyAwards, type Result } from "@cheap-pop/core";
+import { defineBadge, tallyAwards, type Result, listed, TALLY_TIERS } from "@cheap-pop/core";
 
 /** The colours of the groups a result found, in the order found. */
 const groupOrder = (result: Result): string[] => {
@@ -14,6 +14,7 @@ export const purpleFirst = defineBadge({
   id: "purple-first",
   name: "Purple First",
   icon: "🟪",
+  rule: `Find purple first in Connections and solve, tiers at ${listed(TALLY_TIERS)}.`,
   kind: "tiered",
   evaluate: ({ results }) =>
     tallyAwards(
@@ -30,6 +31,7 @@ export const cardInReverse = defineBadge({
   id: "card-in-reverse",
   name: "Card in Reverse",
   icon: "🔄",
+  rule: "Solve Connections purple, blue, green, then yellow.",
   kind: "once",
   evaluate: ({ results }) =>
     solvedConnections(results).flatMap((result) =>

@@ -12,6 +12,7 @@ export const offTheTopRope = defineBadge({
   id: "off-the-top-rope",
   name: "Off the Top Rope",
   icon: "🪂",
+  rule: "A perfect on the week's hardest puzzle.",
   kind: "once",
   evaluate(facts) {
     const latest = latestDate(facts.results);

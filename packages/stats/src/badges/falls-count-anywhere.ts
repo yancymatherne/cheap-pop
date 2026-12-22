@@ -6,6 +6,7 @@ export const fallsCountAnywhere = defineBadge({
   id: "falls-count-anywhere",
   name: "Falls Count Anywhere",
   icon: "🗺️",
+  rule: "The best score on a puzzle the day a new game first appears.",
   kind: "once",
   evaluate(facts) {
     const { games, pastWarmUp } = debuts(facts.results);
