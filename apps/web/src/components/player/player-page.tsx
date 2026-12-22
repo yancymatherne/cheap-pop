@@ -51,8 +51,8 @@ export function PlayerPage() {
 function PlayerContent() {
   const slug = useSearchParams().get("p") ?? "";
   const router = useRouter();
-  const data = useReadySiteData();
-  const player = findPlayer(data.manifest.players, slug);
+  const { results, manifest, latest, players, gameName, awards: allAwards } = useReadySiteData();
+  const player = findPlayer(manifest.players, slug);
   const current = player?.slugs[0];
   usePageTitle(player?.name);
 
@@ -72,14 +72,13 @@ function PlayerContent() {
     );
   }
 
-  const { results, manifest, latest, players, gameName } = data;
   const theirs = results.filter((result) => result.player === player.id);
   const gamesPlayed = new Set(theirs.map((result) => result.game)).size;
   const first = earliestDate(theirs);
   const week = profileWeek(results, player.id, latest);
   const best = bestGames(results, player.id, manifest.players).slice(0, 3);
   const matchups = rivals(results, player.id);
-  const awards = data.awards.filter((award) => award.player === player.id);
+  const awards = allAwards.filter((award) => award.player === player.id);
 
   return (
     <>

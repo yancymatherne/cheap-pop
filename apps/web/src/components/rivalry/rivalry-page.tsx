@@ -121,13 +121,8 @@ export function RivalryPage() {
 function RivalryContent() {
   const params = useSearchParams();
   const router = useRouter();
-  const data = useReadySiteData();
-  const pair = pick(
-    data.manifest.players,
-    data.results,
-    params.get("a") ?? "",
-    params.get("b") ?? "",
-  );
+  const { results, latest, gameName, manifest } = useReadySiteData();
+  const pair = pick(manifest.players, results, params.get("a") ?? "", params.get("b") ?? "");
   usePageTitle(pair && `${pair[0].name} vs ${pair[1].name}`);
 
   if (!pair) {
@@ -139,7 +134,6 @@ function RivalryContent() {
     );
   }
 
-  const { results, latest, gameName, manifest } = data;
   const { players } = manifest;
   const [one, other] = pair;
   const period = STEPPED.find((option) => option === params.get("period")) ?? "all";

@@ -50,12 +50,11 @@ export function GamePage() {
 
 function GameContent() {
   const id = useSearchParams().get("id") ?? "";
-  const data = useReadySiteData();
+  const { manifest, latest, results: allResults } = useReadySiteData();
   const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
-  const game = data.manifest.games.find((candidate) => candidate.id === id);
+  const game = manifest.games.find((candidate) => candidate.id === id);
   usePageTitle(game?.name);
 
-  const { manifest, latest } = data;
   if (!game) {
     return (
       <Notice title={id ? "Game not found" : "No game chosen"}>
@@ -68,7 +67,7 @@ function GameContent() {
     );
   }
 
-  const results = data.results.filter((result) => result.game === game.id);
+  const results = allResults.filter((result) => result.game === game.id);
   const { scale, label, caption } = gameScale(game.id);
   const roundsView = getGame(game.id)?.rounds;
   const withRounds = results.filter((result) => (result.rounds?.length ?? 0) > 0);
