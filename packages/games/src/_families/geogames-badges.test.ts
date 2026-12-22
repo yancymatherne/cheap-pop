@@ -10,7 +10,7 @@ describe("Pinfall", () => {
   const [pinfall] = geosports.badges ?? [];
 
   test("is each GeoGame's own, with its emoji", () => {
-    expect(pinfall).toMatchObject({ id: "geosports-pinpoint", name: "Pinfall", icon: "🏆" });
+    expect(pinfall).toMatchObject({ id: "geosports-pinfall", name: "Pinfall", icon: "🏆" });
   });
 
   test("counts results with 3 or more of the game's own perfect rounds, with tiers at the 1st and 10th", () => {

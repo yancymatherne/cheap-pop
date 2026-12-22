@@ -5,7 +5,7 @@ import { sharpshooter } from "./badges";
 const played = (date: string, values: number[]) =>
   result("maptap", date, { rounds: values.map((value) => ({ value, max: 100 })) });
 
-describe("bullseye", () => {
+describe("sharpshooter", () => {
   test("is a 100 on a round that counts triple, not on the others", () => {
     const results = [
       played("2026-12-01", [100, 100, 100, 90, 90]),

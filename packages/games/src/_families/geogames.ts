@@ -129,8 +129,7 @@ function pinfall(config: GeoGamesConfig): Badge {
   const perfectRounds = (result: Result) =>
     result.rounds?.filter((round) => round.tier === config.theme).length ?? 0;
   return defineBadge({
-    // The ID is from the badge's first name, Pinpoint, kept so awards already earned stay.
-    id: `${config.id}-pinpoint`,
+    id: `${config.id}-pinfall`,
     name: "Pinfall",
     icon: config.theme,
     rule: `${PINFALL_ROUNDS} or more perfect rounds in one ${config.name}, tiers at ${listed(TALLY_TIERS)}.`,

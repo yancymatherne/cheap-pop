@@ -6,8 +6,7 @@ const HEAVIEST = Math.max(...ROUND_WEIGHTS);
 
 /** A perfect 100 on a round that counts triple. */
 export const sharpshooter = defineBadge({
-  // The ID is from the badge's first name, Bullseye, kept so awards already earned stay.
-  id: "bullseye",
+  id: "sharpshooter",
   name: "Sharpshooter",
   icon: "🎯",
   rule: "100 on one of MapTap's last two rounds, which count triple.",

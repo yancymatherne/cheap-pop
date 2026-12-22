@@ -119,7 +119,7 @@ Kinds: **once** (Wordle in 1), **per-period** (most wins this week), **tiered** 
 
 Each lives in its game's folder (in the family's, for GeoGames), except Perfect, which every game gets from the stats package so a new game has one from its first day. Every tiered one counts results, with tiers at the 1st, 10th and 50th (`TALLY_TIERS`).
 
-The owner gave them wrestling names in December 2026 (CH-162): Bullseye became Sharpshooter, Pinpoint Pinfall, Card in Reverse Reversal, Speed Climber Quick Count and One Percenter Generational Talent; Mid-Carder, above, became Top Contender. Each keeps the ID of its first name, so awards already earned stay. Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire keep the games' own references.
+The owner gave them wrestling names in December 2026 (CH-162): Bullseye became Sharpshooter, Pinpoint Pinfall, Card in Reverse Reversal, Speed Climber Quick Count and One Percenter Generational Talent; Mid-Carder, above, became Top Contender. Their IDs changed with them: awards are worked out from the results each time, so none is stored under an old ID. Purple First, Two Lanterns, One in a Krillion and Fastest on the Wire keep the games' own references.
 
 | Badge | Game | Rule | Kind |
 |-------|------|------|------|

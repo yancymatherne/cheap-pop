@@ -6,8 +6,7 @@ export const TOP_CONTENDER_TIERS: readonly number[] = [3, 30, 100, 200];
 
 /** One step below the main event: days as number one contender, earned the day each tier is reached. */
 export const topContender = defineBadge({
-  // The ID is from the badge's first name, Mid-Carder, kept so awards already earned stay.
-  id: "mid-carder",
+  id: "top-contender",
   name: "Top Contender",
   icon: "🥈",
   rule: `Days as number one contender, tiers at ${listed(TOP_CONTENDER_TIERS)} days.`,
