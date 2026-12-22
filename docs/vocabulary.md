@@ -19,6 +19,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Form:** a player's average score in one game over their last 10 results, once they have 10. The game page's Last 10 column, and each player's line on its score chart.
 - **Solved**, **perfect**, **botch:** whether a result solved the puzzle, was the best possible, or was a fail or under 40 points.
 - **Group fail:** a puzzle two or more played that none of them solved, listed on the Group fails page.
+- **Hardest day** and **easiest day:** the puzzle of a game two or more played with the group's worst or best average, on its page. A game that **can't be failed** (every share counts as solved) shows its easiest day where others show the group's solve rate.
 - **Puzzler Rating** (the rating): one number per player for a period, from four parts.
 - **Place:** a position on a leaderboard ("#1 of 4"), from `placesOf()` in stats. Not "rank".
 - **Place share:** a player's place on one puzzle as a share, (players − place + 1) ÷ players: 1 for first, 0.5 for last of two (ADR-008). Only for puzzles two or more played.

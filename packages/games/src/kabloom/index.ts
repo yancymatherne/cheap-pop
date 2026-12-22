@@ -19,6 +19,7 @@ export default defineGame<KabloomMeta>({
   tags: ["trivia", "score", "rounds"],
   puzzle: { kind: "numbered", epoch: "2026-10-26", epochNumber: 1 },
   better: "higher",
+  cannotFail: true,
   parse,
   points: { version: 1, of: (share) => outOf(share.meta?.score ?? 0, QUESTIONS) },
   score: { label: "score", max: QUESTIONS, of: (result) => result.meta?.score },

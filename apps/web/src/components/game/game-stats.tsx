@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { count, formatDay, type Result } from "@cheap-pop/core";
-import { hardestDay } from "@/lib/game-stats";
+import { groupDays, type GroupDay } from "@/lib/game-stats";
 import { puzzleNumber, puzzleResults } from "@/lib/games";
 import { formatAverage, type Scale } from "@/lib/leaderboard";
 import { PuzzleRows, postedLine, puzzleName } from "./puzzle-results";
@@ -18,48 +18,77 @@ import { useReadySiteData } from "@/lib/site-data";
 
 /**
  * Two tiles: the puzzle the group found hardest, which opens that puzzle's results, and how
- * often the group solves the game.
+ * often the group solves the game. A game that can't be failed has no solve rate to show, so
+ * its second tile is the puzzle the group found easiest instead.
  */
-export function GameStats({ results, scale }: { results: readonly Result[]; scale: Scale }) {
-  const { latest } = useReadySiteData();
-  const hardest = hardestDay(results, scale);
-  const puzzle = hardest && puzzleResults(results, hardest.puzzle);
+export function GameStats({
+  results,
+  scale,
+  cannotFail,
+}: {
+  results: readonly Result[];
+  scale: Scale;
+  cannotFail: boolean;
+}) {
+  const days = groupDays(results, scale);
   const failed = results.filter((result) => !result.solved).length;
   const rate = (results.length - failed) / results.length;
   return (
     <section aria-label="Game stats" className="grid grid-cols-2 gap-3">
-      {hardest && puzzle && (
-        <Dialog>
-          <DialogTrigger className={statTile(false, "relative hover:bg-muted/50")}>
-            <ChevronRight
-              aria-hidden="true"
-              className="absolute top-3 right-2 size-4 text-muted-foreground"
-            />
-            <StatTileText
-              label="Hardest day"
-              value={puzzleNumber(hardest.puzzle) ?? formatDay(hardest.date, latest)}
-              detail={
-                `group avg ${formatAverage(hardest.average)}` +
-                (hardest.fails > 0 ? ` · ${count(hardest.fails, "fail")}` : "")
-              }
-            />
-          </DialogTrigger>
-          <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle className="font-heading text-lg font-bold">
-                {puzzleName(puzzle, `${formatDay(puzzle.date, latest)} puzzle`)}
-              </DialogTitle>
-              <DialogDescription>Hardest day · {postedLine(puzzle, latest)}</DialogDescription>
-            </DialogHeader>
-            <PuzzleRows puzzle={puzzle} />
-          </DialogContent>
-        </Dialog>
+      {days && <DayTile label="Hardest day" day={days.hardest} results={results} />}
+      {cannotFail ? (
+        days && <DayTile label="Easiest day" day={days.easiest} results={results} />
+      ) : (
+        <StatTile
+          label="Group solve rate"
+          value={percent(rate)}
+          detail={`${count(failed, "fail")} all time`}
+        />
       )}
-      <StatTile
-        label="Group solve rate"
-        value={percent(rate)}
-        detail={`${count(failed, "fail")} all time`}
-      />
     </section>
+  );
+}
+
+/** A tile for one puzzle and the group's average on it, which opens that puzzle's results. */
+function DayTile({
+  label,
+  day,
+  results,
+}: {
+  label: string;
+  day: GroupDay;
+  results: readonly Result[];
+}) {
+  const { latest } = useReadySiteData();
+  const puzzle = puzzleResults(results, day.puzzle);
+  if (!puzzle) return null;
+  return (
+    <Dialog>
+      <DialogTrigger className={statTile(false, "relative hover:bg-muted/50")}>
+        <ChevronRight
+          aria-hidden="true"
+          className="absolute top-3 right-2 size-4 text-muted-foreground"
+        />
+        <StatTileText
+          label={label}
+          value={puzzleNumber(day.puzzle) ?? formatDay(day.date, latest)}
+          detail={
+            `group avg ${formatAverage(day.average)}` +
+            (day.fails > 0 ? ` · ${count(day.fails, "fail")}` : "")
+          }
+        />
+      </DialogTrigger>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="font-heading text-lg font-bold">
+            {puzzleName(puzzle, `${formatDay(puzzle.date, latest)} puzzle`)}
+          </DialogTitle>
+          <DialogDescription>
+            {label} · {postedLine(puzzle, latest)}
+          </DialogDescription>
+        </DialogHeader>
+        <PuzzleRows puzzle={puzzle} />
+      </DialogContent>
+    </Dialog>
   );
 }

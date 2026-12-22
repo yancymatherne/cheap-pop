@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { hardestDay } from "./game-stats";
+import { groupDays } from "./game-stats";
 import type { Scale } from "./leaderboard";
 
 const result = (
@@ -21,8 +21,8 @@ const result = (
 });
 const LOWER: Scale = { of: (r) => r.attempts, better: "lower" };
 
-describe("hardestDay", () => {
-  test("finds the worst group average among puzzles at least two played", () => {
+describe("groupDays", () => {
+  test("finds the worst and best group averages among puzzles at least two played", () => {
     const results = [
       result(2, 90, "1"),
       result(3, 75, "1", "p_mel0001"),
@@ -30,11 +30,13 @@ describe("hardestDay", () => {
       result(undefined, 0, "2", "p_mel0001"),
       result(6, 20, "3"),
     ];
-    expect(hardestDay(results, LOWER)).toEqual({
-      puzzle: "2",
-      date: "2026-12-08",
-      average: 5,
-      fails: 1,
+    expect(groupDays(results, LOWER)).toEqual({
+      hardest: { puzzle: "2", date: "2026-12-08", average: 5, fails: 1 },
+      easiest: { puzzle: "1", date: "2026-12-08", average: 2.5, fails: 0 },
     });
+  });
+
+  test("finds none when no puzzle had two players", () => {
+    expect(groupDays([result(2, 90, "1"), result(3, 75, "2")], LOWER)).toBeUndefined();
   });
 });

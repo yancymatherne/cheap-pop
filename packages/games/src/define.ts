@@ -119,6 +119,11 @@ export interface GameDef<Meta extends ResultMeta = ResultMeta> {
    * came on the last try (Kick Out). Games without a limit leave it out.
    */
   lastTry?: number;
+  /**
+   * Set when the game can't be failed: every share counts as solved, so a solve rate says
+   * nothing, and its page shows the group's easiest day instead.
+   */
+  cannotFail?: true;
   /** How its page breaks results down by round. Games without rounds leave it out. */
   rounds?: RoundsView;
   /** Badges that only make sense for this game, defined in its folder. */

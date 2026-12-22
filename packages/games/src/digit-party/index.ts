@@ -14,6 +14,7 @@ export default defineGame<DigitPartyMeta>({
   tags: ["numbers", "logic"],
   puzzle: { kind: "numbered", epoch: "2023-04-04", epochNumber: 1 },
   better: "higher",
+  cannotFail: true,
   parse,
   points: { version: 3, of: (share) => outOf(share.meta?.percent ?? 0, 100) },
   score: { label: "percent of the day's best", of: (result) => result.meta?.percent },

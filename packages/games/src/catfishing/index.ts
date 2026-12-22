@@ -17,6 +17,7 @@ export default defineGame<CatfishingMeta>({
   tags: ["trivia", "score", "rounds"],
   puzzle: { kind: "numbered", epoch: "2024-06-24", epochNumber: 1 },
   better: "higher",
+  cannotFail: true,
   parse,
   points: { version: 1, of: (share) => outOf(share.meta?.score ?? 0, QUESTIONS) },
   score: { label: "score", max: QUESTIONS, of: (result) => result.meta?.score },

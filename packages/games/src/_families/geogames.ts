@@ -162,6 +162,7 @@ export const geoGames: GameFamily<GeoGamesConfig, GeoMeta> = (config) =>
     tags: ["score", "rounds"],
     puzzle: { kind: "dated" },
     better: "higher",
+    cannotFail: true,
     parse: (text) => parseGeoGames(config, text),
     points: { version: 3, of: (share) => outOf(share.meta?.score ?? 0, MAX) },
     score: { label: "score", max: MAX, of: (result) => result.meta?.score },
