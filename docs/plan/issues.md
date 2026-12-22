@@ -10,8 +10,8 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M3 · Scoring and stats engine | 10 |
 | M4 · Core screens | 27 |
 | M5 · Ingest done properly | 6 |
-| M6 · Fun features | 25 |
-| M7 · Year in review and later | 17 |
+| M6 · Fun features | 27 |
+| M7 · Year in review and later | 16 |
 
 ## M0 · Foundations
 
@@ -389,7 +389,7 @@ A basic page for any game first, then the game checks, leak hardening and the un
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-058
 **Blocked by:** CH-023 (web: data client and first GeoSports page), CH-025 (First real data publish)
-**Blocks:** CH-039, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-101, CH-102, CH-103
+**Blocks:** CH-039, CH-055, CH-100, CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-102, CH-142, CH-101, CH-103
 
 The page every game pull request is checked on. `/game?id=<id>` for any game in the manifest, through the data client: the game's leaderboard (players by average points, games played, best result as shared) and its latest results with each share's raw text. The home page lists the games with their result counts and links to each; the GeoSports board moves to its game page. Plain styling: CH-055 grows this into the full game screen instead of replacing it.
 
@@ -452,7 +452,7 @@ Leftover text that looks like a score (emoji grids, `#123`, `x/6`, `/ 1,000`, ti
 **Labels:** `area:games`, `type:chore`
 **Epic:** CH-058
 **Blocked by:** CH-013 (games: defineGame, registry and puzzle identity), CH-008 (Repo hygiene, ADRs and ADR-001), CH-097 (Game definition checks before more games), CH-095 (Leak check hardening), CH-029 (Unknown-score report (Falls Count Anywhere))
-**Blocks:** CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-069, CH-101, CH-102, CH-103
+**Blocks:** CH-059, CH-063, CH-062, CH-061, CH-066, CH-067, CH-069, CH-102, CH-142, CH-101, CH-103
 
 `pnpm new:game <id>` creates the folder, `defineGame` stub, test file and fixtures folder, and adds the registry line.
 
@@ -1309,7 +1309,7 @@ The badges and records engines, then title belt, badge set, rivalry, hall of fam
 ### CH-071 — Epic: Fun features
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083
+**Sub-issues:** CH-045, CH-131, CH-046, CH-109, CH-133, CH-072, CH-073, CH-135, CH-134, CH-074, CH-117, CH-075, CH-136, CH-138, CH-137, CH-132, CH-077, CH-078, CH-141, CH-079, CH-080, CH-081, CH-082, CH-083, CH-102, CH-142
 
 The badges and records engines, then title belt, badge set, rivalry, hall of fame, group fails, trends, streak at risk. Parent of this milestone's issues (sub-issues).
 
@@ -1678,6 +1678,40 @@ Purple-first (Connections), perfect geo rounds, Fastest on the Wire (Tightrope),
 
 **Refs:** [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md), [07-game-catalog.md](../research/07-game-catalog.md)
 
+### CH-102 — catfishing.net
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, one per question: 🐈 right, 🐟 wrong and 🥚 half right (`3.5/10` has three 🐈 and one 🥚). 18 shares from 4 players, Nov 29 – Dec 18, 2026. Samples in the catalog.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-142 — Kabloom
+
+**Labels:** `area:games`, `type:feature`
+**Epic:** CH-071
+**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
+
+Numbered (`Kabloom #53`); a climb of 8 trivia questions in the day's category, out of 8, higher is better. The header gives the category, the score and, for a full climb, the title reached (`Kabloom #53 · TV shows 🌋 8/8 · Golden Summit`); the next line is the climb, one 🧗 per answer right, then 🌋 where it ended and ☁️ for the rest, or 👑 at the top. The category goes in `meta`. An early share (#48) has no category and a row of 🟩 instead of climbers. 8 shares, #48 to #55, Dec 2026. Play link https://kabloom.io. Samples in the catalog.
+
+**Done when:**
+- [ ] Real samples added as fixtures (anonymized), including edge cases
+- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
+- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
+- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
+- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
+
+**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
+
 ## M7 · Year in review and later
 
 The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats.
@@ -1730,7 +1764,7 @@ Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-140, CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-102, CH-103, CH-113, CH-091, CH-130, CH-139
+**Sub-issues:** CH-140, CH-115, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-103, CH-113, CH-091, CH-130, CH-139
 
 The UX review's last step (someone from the group on their phone), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
@@ -1815,23 +1849,6 @@ d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rival
 **Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
 
 Dated (ISO date in the header); guesses out of 6, lower is better; one row per guess (🟥 with ⬆ or ⬇, then 🟩). Rarely played: 10 shares from 2 players, Sep-Oct 2026. Confirm the arrows' meaning and the play link first; samples in the catalog.
-
-**Done when:**
-- [ ] Real samples added as fixtures (anonymized), including edge cases
-- [ ] `defineGame` with puzzle identity, direction, points mapping, perfect and botch rules
-- [ ] Parser fills shared fields (`solved`, `perfect`, `rounds`, `attempts`/`timeSec` where relevant) and typed `meta`
-- [ ] Snapshot tests pass; catalog entry in docs/research/07 updated
-- [ ] Check: `pbpaste | pnpm parse-share` reads a pasted share; `pnpm ingest <export> --dry-run` lists the game with its results across the whole history; `pnpm dev` shows the game's page with that history
-
-**Refs:** [07-game-catalog.md](../research/07-game-catalog.md)
-
-### CH-102 — catfishing.net
-
-**Labels:** `area:games`, `type:feature`
-**Epic:** CH-084
-**Blocked by:** CH-070 (Scaffold command for new games), CH-099 (Basic page for any game)
-
-Numbered (`#889 - 3/10`); out of 10, higher is better; two rows of five, 🐈 right and 🐟 wrong. Rarely played: 5 shares from 2 players, Nov-Dec 2026. Samples in the catalog.
 
 **Done when:**
 - [ ] Real samples added as fixtures (anonymized), including edge cases

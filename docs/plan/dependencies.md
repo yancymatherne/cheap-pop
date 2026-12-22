@@ -345,6 +345,8 @@ flowchart TD
   CH081["CH-081<br/>Game rise and fall page"]
   CH082["CH-082<br/>Streak at risk banner"]
   CH083["CH-083<br/>Game-specific badges"]
+  CH102["CH-102<br/>catfishing.net"]
+  CH142["CH-142<br/>Kabloom"]
   CH044 --> CH045
   CH045 --> CH131
   CH044 --> CH046
@@ -387,6 +389,10 @@ flowchart TD
   CH061 --> CH083
   CH063 --> CH083
   CH064 --> CH083
+  CH070 --> CH102
+  CH099 --> CH102
+  CH070 --> CH142
+  CH099 --> CH142
   CH008["CH-008<br/>Repo hygiene, ADRs and ADR-001"]:::ext
   CH031["CH-031<br/>Chat stats"]:::ext
   CH039["CH-039<br/>Same-day head-to-head"]:::ext
@@ -398,6 +404,8 @@ flowchart TD
   CH061["CH-061<br/>NYT family helper and Connections"]:::ext
   CH063["CH-063<br/>Britannica family helper and Tightrope"]:::ext
   CH064["CH-064<br/>Revealed"]:::ext
+  CH070["CH-070<br/>Scaffold command for new games"]:::ext
+  CH099["CH-099<br/>Basic page for any game"]:::ext
   CH108["CH-108<br/>Total points on the Overall page"]:::ext
   CH111["CH-111<br/>Group activity: calendar and day of week"]:::ext
   classDef ext fill:#eee,stroke:#999,color:#555,stroke-dasharray: 4 3
@@ -416,7 +424,6 @@ flowchart TD
   CH088["CH-088<br/>Sunday recap image, paste text and link preview"]
   CH090["CH-090<br/>Map: reset wave and rivalry arcs"]
   CH101["CH-101<br/>Time Machine"]
-  CH102["CH-102<br/>catfishing.net"]
   CH103["CH-103<br/>Stat Sharks"]
   CH113["CH-113<br/>Player colors by name, pinned per player"]
   CH091["CH-091<br/>Post-time stats, local only"]
@@ -449,8 +456,6 @@ flowchart TD
   CH051 --> CH090
   CH070 --> CH101
   CH099 --> CH101
-  CH070 --> CH102
-  CH099 --> CH102
   CH070 --> CH103
   CH099 --> CH103
   CH048 --> CH113
