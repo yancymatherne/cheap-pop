@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { PlayersPage } from "@/components/players/players-page";
+import { Moved } from "@/components/moved";
 import { PAGES } from "@/lib/pages";
 
-export const metadata: Metadata = { title: PAGES.players.title };
+export const metadata: Metadata = { title: PAGES.roster.title };
 
-export default function Players() {
-  return <PlayersPage />;
+/** The page's old path, from before its wrestling name (CH-163). */
+export default function PlayersMoved() {
+  return <Moved to={PAGES.roster} />;
 }

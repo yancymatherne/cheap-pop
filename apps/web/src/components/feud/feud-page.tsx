@@ -27,16 +27,16 @@ import { playerStyle } from "@/lib/player-color";
 import { findPlayer } from "@/lib/players";
 import {
   periodDays,
-  rivalry,
-  rivalryPuzzles,
+  feud,
+  feudPuzzles,
   RECENT_DAYS,
   type Race,
-  type RivalryDay,
-  type RivalryGame,
-  type RivalryPuzzle,
+  type FeudDay,
+  type FeudGame,
+  type FeudPuzzle,
   type Run,
   type Tally,
-} from "@/lib/rivalry";
+} from "@/lib/feud";
 import { useReadySiteData } from "@/lib/site-data";
 import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, WhenReady } from "../data-view";
@@ -48,7 +48,7 @@ import { PeriodPicker, PeriodStepper } from "../period-picker";
 import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
-import { PAGES, rivalryHref } from "@/lib/pages";
+import { PAGES, feudHref } from "@/lib/pages";
 
 /** The periods the address can name; with none, the page shows all time. */
 const STEPPED: readonly Period[] = ["day", "week", "month"];
@@ -102,23 +102,23 @@ function periodAt(period: Period, at: string | null, latest: IsoDate): string {
 }
 
 /**
- * Two players' rivalry (research/05, the Rivalry mockup): their head-to-head over a period, its
+ * Two players' feud (research/05, the Feud mockup): their head-to-head over a period, its
  * days one by one, who owns which game and how often each played it, each one's best run and
  * their closest races; a single day shows each game's own scores instead. `?a=` and `?b=` choose
  * the two, a missing or unknown one filled with the likeliest rival; `?period=` and `?at=` the
  * period, all time without them. Every choice is kept in the address, so a view can be shared.
  */
-export function RivalryPage() {
+export function FeudPage() {
   return (
-    <Shell back={PAGES.players}>
+    <Shell back={PAGES.roster}>
       <WhenReady>
-        <RivalryContent />
+        <FeudContent />
       </WhenReady>
     </Shell>
   );
 }
 
-function RivalryContent() {
+function FeudContent() {
   const params = useSearchParams();
   const router = useRouter();
   const { results, latest, gameName, manifest } = useReadySiteData();
@@ -128,8 +128,8 @@ function RivalryContent() {
   if (!pair) {
     return (
       <>
-        <PageHeader title={PAGES.rivalry.title} />
-        <Notice title="No rivalries yet">No two players have done the same puzzle.</Notice>
+        <PageHeader title={PAGES.feud.title} />
+        <Notice title="No feuds yet">No two players have done the same puzzle.</Notice>
       </>
     );
   }
@@ -150,7 +150,7 @@ function RivalryContent() {
   const show = (shown: [Player, Player], chosen: Period, at = key) => {
     // The latest period goes without `at`, so the link stays on the latest as days pass.
     const current = at === periodKey(chosen, latest);
-    const href = rivalryHref(...shown, { period: chosen, at: current ? undefined : at });
+    const href = feudHref(...shown, { period: chosen, at: current ? undefined : at });
     router.replace(href, { scroll: false });
   };
   const choose = (side: 0 | 1, id: PlayerId) => {
@@ -172,7 +172,7 @@ function RivalryContent() {
   const after = nextPeriod(period, key);
 
   const inThisPeriod = period === "all" ? results : inPeriod(results, period, key);
-  const view = rivalry(inThisPeriod, one.id, other.id, periodDays(period, key, latest));
+  const view = feud(inThisPeriod, one.id, other.id, periodDays(period, key, latest));
   const { record, days, games: owned, runs, closest, closestWeek } = view;
   const label = periodLabel(period, key, latest);
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
@@ -182,7 +182,7 @@ function RivalryContent() {
 
   return (
     <>
-      <PageHeader title={PAGES.rivalry.title} />
+      <PageHeader title={PAGES.feud.title} />
 
       <div className="flex items-center gap-3">
         <PlayerSelect
@@ -243,7 +243,7 @@ function RivalryContent() {
           {period === "day" ? (
             <Section id="day-heading" title="The day's games">
               <ul className="divide-y rounded-2xl border bg-card">
-                {rivalryPuzzles(inThisPeriod, one.id, other.id)
+                {feudPuzzles(inThisPeriod, one.id, other.id)
                   .toSorted(
                     (a, b) =>
                       Number(b.results.every(Boolean)) - Number(a.results.every(Boolean)) ||
@@ -336,7 +336,7 @@ function RecordCard({
 }: {
   record: Tally;
   /** None for a single day. */
-  days: RivalryDay[] | undefined;
+  days: FeudDay[] | undefined;
   daysTitle: string;
   /** Start the first day under its weekday, as a calendar does, for a week or month. */
   alignDays: boolean;
@@ -403,7 +403,7 @@ function GameRow({
   name,
   pair: [one, other],
 }: {
-  game: RivalryGame;
+  game: FeudGame;
   name: string;
   pair: [Player, Player];
 }) {
@@ -447,7 +447,7 @@ function PuzzleRow({
   game,
   pair,
 }: {
-  puzzle: RivalryPuzzle;
+  puzzle: FeudPuzzle;
   game: string;
   pair: [Player, Player];
 }) {
@@ -550,7 +550,7 @@ function RecentDay({
   latest,
   column,
 }: {
-  day: RivalryDay;
+  day: FeudDay;
   one: Player;
   other: Player;
   latest: IsoDate;

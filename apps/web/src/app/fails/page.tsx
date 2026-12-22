@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { FailsPage } from "@/components/fails/fails-page";
+import { Moved } from "@/components/moved";
 import { PAGES } from "@/lib/pages";
 
-export const metadata: Metadata = { title: PAGES.fails.title };
+export const metadata: Metadata = { title: PAGES.botchamania.title };
 
-export default function Fails() {
-  return <FailsPage />;
+/** The page's old path, from before its wrestling name (CH-163). */
+export default function FailsMoved() {
+  return <Moved to={PAGES.botchamania} />;
 }

@@ -1,12 +1,10 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import type { Metadata } from "next";
+import { Moved } from "@/components/moved";
 import { PAGES } from "@/lib/pages";
 
-// The Overall page became Home: old links land there.
-export default function Overall() {
-  const router = useRouter();
-  useEffect(() => router.replace(PAGES.boards.href), [router]);
-  return null;
+export const metadata: Metadata = { title: PAGES.boards.title };
+
+/** The Overall page became Home: old links land there. */
+export default function OverallMoved() {
+  return <Moved to={PAGES.boards} />;
 }

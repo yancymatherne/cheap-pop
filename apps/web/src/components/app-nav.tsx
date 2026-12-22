@@ -8,16 +8,16 @@ import { HONOR_PAGES } from "./honor-links";
 import { PAGES } from "@/lib/pages";
 
 // The Map joins with the map itself (M8). A game page belongs to the Card; a player's page and
-// a rivalry to Players; the Hall of fame, Badges and Group fails to the Title, with the belt.
+// a feud to the Roster; the Hall of fame, Badges and Botchamania to the Title, with the belt.
 const TABS = [
   { page: PAGES.boards, label: PAGES.boards.title, Icon: Trophy, also: [] },
   { page: PAGES.card, label: PAGES.card.title, Icon: ListChecks, also: [PAGES.game] },
   { page: PAGES.belt, label: "Title", Icon: Crown, also: HONOR_PAGES },
   {
-    page: PAGES.players,
-    label: PAGES.players.title,
+    page: PAGES.roster,
+    label: PAGES.roster.title,
     Icon: Users,
-    also: [PAGES.player, PAGES.rivalry],
+    also: [PAGES.player, PAGES.feud],
   },
 ];
 

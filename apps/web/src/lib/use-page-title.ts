@@ -5,7 +5,7 @@ import { useEffect } from "react";
  * page's static title ("Player · Cheap Pop") only says what kind of page it is.
  *
  * Next puts the static title back after a navigation within the site (from one player to
- * another, or a new pair on the rivalry page), after this has run, so while the page is open
+ * another, or a new pair on the feud page), after this has run, so while the page is open
  * the name is set again whenever the title changes away from it.
  */
 export function usePageTitle(name: string | undefined) {

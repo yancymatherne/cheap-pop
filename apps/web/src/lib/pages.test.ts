@@ -1,7 +1,7 @@
 import { globSync } from "node:fs";
 import type { Player } from "@cheap-pop/core";
 import { expect, test } from "vitest";
-import { PAGES, gameHref, playerHref, rivalryHref } from "./pages";
+import { PAGES, gameHref, playerHref, feudHref } from "./pages";
 
 const player = (id: string, slugs: string[]): Player => ({
   id,
@@ -21,19 +21,17 @@ test("playerHref links by the current slug", () => {
   expect(playerHref(dave)).toBe("/player?p=dave");
 });
 
-test("rivalryHref links a pair, all time unless a period is given", () => {
-  expect(rivalryHref(dave, otter)).toBe("/rivalry?a=dave&b=sleepy-otter");
-  expect(rivalryHref(dave, otter, { period: "all" })).toBe("/rivalry?a=dave&b=sleepy-otter");
-  expect(rivalryHref(dave, otter, { period: "week" })).toBe(
-    "/rivalry?a=dave&b=sleepy-otter&period=week",
-  );
-  expect(rivalryHref(dave, otter, { period: "month", at: "2026-11" })).toBe(
-    "/rivalry?a=dave&b=sleepy-otter&period=month&at=2026-11",
+test("feudHref links a pair, all time unless a period is given", () => {
+  expect(feudHref(dave, otter)).toBe("/feud?a=dave&b=sleepy-otter");
+  expect(feudHref(dave, otter, { period: "all" })).toBe("/feud?a=dave&b=sleepy-otter");
+  expect(feudHref(dave, otter, { period: "week" })).toBe("/feud?a=dave&b=sleepy-otter&period=week");
+  expect(feudHref(dave, otter, { period: "month", at: "2026-11" })).toBe(
+    "/feud?a=dave&b=sleepy-otter&period=month&at=2026-11",
   );
 });
 
-// `/overall` only sends old links to Home, so it isn't a page of its own.
-const REDIRECTS = new Set(["/overall"]);
+// Old paths that only send old links on to a renamed page, so they aren't pages of their own.
+const REDIRECTS = new Set(["/overall", "/players", "/rivalry", "/fails"]);
 
 test("every page in the app is in the list, and the list has no others", () => {
   const routes = globSync("**/page.tsx", { cwd: new URL("../app", import.meta.url) })

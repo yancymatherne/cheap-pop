@@ -13,28 +13,28 @@ import { PlayerName } from "../player-name";
 import { Shell } from "../shell";
 
 /**
- * Everyone in the published data, by name, each linking to their page, then rivalries. Each
+ * Everyone in the published data, by name, each linking to their page, then feuds. Each
  * says their newest badge and their results, with this week's Puzzler Rating on the right. The
  * avatar marks the champion and number one contender, so the line doesn't name them.
  */
-export function PlayersPage() {
+export function RosterPage() {
   return (
     <Shell>
       <WhenReady>
-        <PlayersContent />
+        <RosterContent />
       </WhenReady>
     </Shell>
   );
 }
 
-function PlayersContent() {
+function RosterContent() {
   const { manifest, results, latest, awards } = useReadySiteData();
   const players = manifest.players.toSorted((a, b) => a.name.localeCompare(b.name));
 
   return (
     <>
       <PageHeader
-        title={PAGES.players.title}
+        title={PAGES.roster.title}
         subtitle="Everyone in the group, with this week's Puzzler Rating."
       />
       <ul className="divide-y text-sm">
@@ -74,7 +74,7 @@ function PlayersContent() {
           );
         })}
       </ul>
-      <LinkCard page={PAGES.rivalry} detail="Any two players, head to head" />
+      <LinkCard page={PAGES.feud} detail="Any two players, head to head" />
     </>
   );
 }

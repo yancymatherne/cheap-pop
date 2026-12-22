@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { RivalryPage } from "@/components/rivalry/rivalry-page";
+import { Moved } from "@/components/moved";
 import { PAGES } from "@/lib/pages";
 
-export const metadata: Metadata = { title: PAGES.rivalry.title };
+export const metadata: Metadata = { title: PAGES.feud.title };
 
-// One static page for every pair; `?a=` and `?b=` pick the two players in the browser, by slug.
-export default function Rivalry() {
-  return (
-    <Suspense>
-      <RivalryPage />
-    </Suspense>
-  );
+/** The page's old path, from before its wrestling name (CH-163). */
+export default function RivalryMoved() {
+  return <Moved to={PAGES.feud} />;
 }
