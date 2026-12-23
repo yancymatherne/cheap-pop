@@ -92,6 +92,36 @@ https://qbdimes.io/",
 }
 `;
 
+exports[`qb-dimes > fixture played-like-lines.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 133,
+      "meta": {
+        "dimes": 1,
+        "picks": 1,
+        "rating": 65.9,
+        "title": "Backup QB",
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 16,
+      },
+      "raw": "65.9",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 16
+⚫🪙⚪🔴🟢
+65.9 passer rating, 1 dime. Backup QB.
+Played like Sam Darnold.
+Throwback: 2010 Jay Cutler. https://qbdimes.io/",
+  ],
+}
+`;
+
 exports[`qb-dimes > fixture pro-bowl.txt 1`] = `
 {
   "shares": [
