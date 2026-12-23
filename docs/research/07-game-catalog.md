@@ -294,12 +294,15 @@ Statistic: Home Runs
 
 4/10
 🟢🟢🟢🟢🔴
+
+https://boxscore.email/games/statsharks
 ```
 
-- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) would go in `meta`.
-- **Score:** out of 10, higher is better. The circles are a run of 🟢 ending at the first 🔴, so the score looks like a streak (`0/10` is a lone 🔴). Perfect is presumably 10/10 with no 🔴.
-- **Play link:** unknown.
-- **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Planned last (CH-103), if still played.
+- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) is kept in `meta.statistic`.
+- **Score:** right answers in a row out of 10, higher is better (`meta.score`). The circles are a run of 🟢 ending at the first 🔴, so `0/10` is a lone 🔴. Points: the score out of 10.
+- **Can't be failed:** every share is a finished game; a low score is a botch. **Perfect:** 10/10, presumably ten 🟢 and no 🔴 (not seen).
+- **Play link:** https://boxscore.email/games/statsharks (Box Score; the link ends some shares).
+- **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Parsed since M8 (CH-103).
 
 ### catfishing.net
 
