@@ -20,7 +20,6 @@ import { nextSort, type Sort } from "@/lib/sort";
 import { useReadySiteData, type SiteData } from "@/lib/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { GroupActivity } from "./group-activity";
-import { LatestBadges } from "../latest-badges";
 import { PlayerName } from "../player-name";
 import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
@@ -61,9 +60,9 @@ interface Choice extends Sort {
 const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "best" };
 
 /**
- * Home, the Boards tab: the latest day and the newest badges, then the leaderboard by category
- * and period (research/03), head-to-head and the group's activity, which all follow the period
- * chosen on the leaderboard. The honors have their own tab, and each
+ * Home, the Boards tab: the latest day, then the leaderboard by category and period
+ * (research/03), head-to-head and the group's activity, which all follow the period chosen on
+ * the leaderboard. The newest badges are on the badges page. The honors have their own tab, and each
  * game's and player's page has its latest results, so Home links to neither.
  * Everyone is ranked: there is no minimum to qualify (ADR-005).
  */
@@ -79,7 +78,7 @@ export function HomePage() {
 
 function HomeContent() {
   const [choice, setChoice] = useSessionState("boards", DEFAULT_CHOICE);
-  const { results, manifest, latest, players, awards } = useReadySiteData();
+  const { results, manifest, latest, players } = useReadySiteData();
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
   const latestKey = periodKey(period, latest);
@@ -130,9 +129,6 @@ function HomeContent() {
       />
 
       <TodayCard results={results} date={latest} />
-
-      {/* Above the leaderboard: everything from it down follows the period chosen there. */}
-      <LatestBadges awards={awards} players={players} latest={latest} />
 
       <Section id="leaderboard-heading" title="Leaderboard">
         <PeriodChooser

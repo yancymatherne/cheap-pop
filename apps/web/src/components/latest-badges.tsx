@@ -1,6 +1,9 @@
+"use client";
+
 import { formatDay, listed, type IsoDate, type Player, type PlayerId } from "@cheap-pop/core";
 import { cn } from "cn";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { badgeCards, type ShownAward } from "@/lib/awards";
 import { BadgeIcon } from "./badge-icon";
 import { Section } from "./section";
@@ -12,8 +15,8 @@ const SHOWN = 8;
 /**
  * The newest badges earned, as a strip of cards to scroll sideways: each the badge, who earned
  * it and when, linking to the badge on the badges page. Players who earned the same badge and
- * tier on one day share a card. On Home they are anyone's; on a player's page only theirs, so
- * the cards leave out the name.
+ * tier on one day share a card. On the badges page they are anyone's, and the link to all
+ * badges is left out there; on a player's page only theirs, so the cards leave out the name.
  */
 export function LatestBadges({
   awards,
@@ -25,15 +28,19 @@ export function LatestBadges({
   players?: ReadonlyMap<PlayerId, Player>;
   latest: IsoDate;
 }) {
+  const onBadgesPage = usePathname() === PAGES.badges.href;
+  const Card = onBadgesPage ? "a" : Link;
   if (awards.length === 0) return null;
   return (
     <Section
       id="badges-heading"
       title="Latest badges"
       aside={
-        <Link href={PAGES.badges.href} className="hover:text-foreground">
-          All badges →
-        </Link>
+        !onBadgesPage && (
+          <Link href={PAGES.badges.href} className="hover:text-foreground">
+            All badges →
+          </Link>
+        )
       }
     >
       <ul
@@ -53,8 +60,9 @@ export function LatestBadges({
               key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
               className="w-40 flex-none snap-start"
             >
-              <Link
-                href={badgeHref(award.badge)}
+              {/* On the badges page, a plain anchor to the row, so the page sees the hash change. */}
+              <Card
+                href={onBadgesPage ? `#${award.badge}` : badgeHref(award.badge)}
                 className="block h-full rounded-2xl border bg-card p-3.5 hover:bg-muted/50"
               >
                 <BadgeIcon icon={award.definition.icon} />
@@ -68,7 +76,7 @@ export function LatestBadges({
                     {award.detail}
                   </p>
                 )}
-              </Link>
+              </Card>
             </li>
           );
         })}
