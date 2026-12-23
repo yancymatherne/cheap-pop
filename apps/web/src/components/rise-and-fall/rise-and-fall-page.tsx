@@ -1,6 +1,13 @@
 "use client";
 
-import { formatDay, formatMonth, Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
+import {
+  count,
+  formatDay,
+  formatMonth,
+  Temporal,
+  type GameId,
+  type IsoDate,
+} from "@cheap-pop/core";
 import { periodLabel } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
@@ -9,7 +16,13 @@ import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts"
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { oneDecimal } from "@/lib/format";
 import { gameHref, PAGES } from "@/lib/pages";
-import { lifespans, weeklyResults, type Lifespan, type WeekRates } from "@/lib/rise-and-fall";
+import {
+  lifespans,
+  weeklyResults,
+  type Lifespan,
+  type PlayedRun,
+  type WeekRates,
+} from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
 import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
@@ -36,6 +49,9 @@ const monthLabel = (week: IsoDate, first: boolean) => {
 /** Days from one date to another. */
 const daysBetween = (from: IsoDate, to: IsoDate) =>
   Temporal.PlainDate.from(from).until(Temporal.PlainDate.from(to)).days;
+
+/** The days a run covers, both ends counted. */
+const daysIn = ({ from, to }: PlayedRun) => daysBetween(from, to) + 1;
 
 /**
  * Rise and fall (the Trends mockup, without its rising and fading cards): how much each game is
@@ -197,8 +213,8 @@ function WeekChart({
 }
 
 /**
- * Each game's first to last result, on one time line from the first result to the latest day, the
- * earliest start first, the game the chart shows standing out. Each name opens the game's page.
+ * Each game's runs of days played, on one time line from the first result to the latest day, the
+ * earliest start first, so a game played now and then shows its gaps; the game the chart shows standing out. Each name opens the game's page.
  */
 function Lifespans({
   spans,
@@ -212,42 +228,50 @@ function Lifespans({
 }) {
   const { gameName } = useReadySiteData();
   const start = spans[0]?.first ?? latest;
-  const length = Math.max(1, daysBetween(start, latest));
-  const at = (date: IsoDate) => (daysBetween(start, date) / length) * 100;
+  // Each day a slice of the track, the first result's to the latest's.
+  const days = daysBetween(start, latest) + 1;
+  const at = (date: IsoDate) => (daysBetween(start, date) / days) * 100;
 
   return (
     <Section
       id="lifespans-heading"
       title="Lifespans"
-      about="First to last result in the chat."
+      about="Each run of days a game was played, from its first result to its last."
       boxed
     >
       <ul className="flex flex-col gap-2">
-        {spans.map(({ game, first, last }) => (
-          <li key={game} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm">
-            <Link href={gameHref(game)} className="truncate font-medium hover:underline">
-              {gameName(game)}
-            </Link>
-            <div className="relative h-3 rounded-full bg-muted">
-              <div
-                className={cn(
-                  "absolute inset-y-0 min-w-3 rounded-full",
-                  game === shown ? "bg-primary" : "bg-muted-foreground",
-                )}
-                style={{
-                  // A one-day span is a dot as wide as the track is tall; at the latest day it ends at the track's end.
-                  left: `min(${at(first)}%, calc(100% - 0.75rem))`,
-                  width: `${at(last) - at(first)}%`,
-                }}
-              />
-              <span className="sr-only">
-                {first === last
-                  ? `Played on ${formatDay(first, latest)}`
-                  : `${formatDay(first, latest)} to ${formatDay(last, latest)}`}
-              </span>
-            </div>
-          </li>
-        ))}
+        {spans.map(({ game, first, last, runs }) => {
+          const played = runs.reduce((total, run) => total + daysIn(run), 0);
+          return (
+            <li key={game} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm">
+              <Link href={gameHref(game)} className="truncate font-medium hover:underline">
+                {gameName(game)}
+              </Link>
+              <div className="relative h-3 rounded-full bg-muted">
+                {runs.map((run) => (
+                  <div
+                    key={run.from}
+                    className={cn(
+                      // A day is under 2 px on a phone, so a lone one is drawn 4 px wide.
+                      "absolute inset-y-0 min-w-1 rounded-full",
+                      game === shown ? "bg-primary" : "bg-muted-foreground",
+                    )}
+                    style={{
+                      // At the latest day, a lone day ends at the track's end.
+                      left: `min(${at(run.from)}%, calc(100% - 0.25rem))`,
+                      width: `${(daysIn(run) / days) * 100}%`,
+                    }}
+                  />
+                ))}
+                <span className="sr-only">
+                  {first === last
+                    ? `Played on ${formatDay(first, latest)}`
+                    : `Played on ${count(played, "day")}, ${formatDay(first, latest)} to ${formatDay(last, latest)}`}
+                </span>
+              </div>
+            </li>
+          );
+        })}
       </ul>
       <div
         aria-hidden="true"

@@ -51,25 +51,39 @@ export function weeklyResults(results: readonly Result[], latest: IsoDate): Week
   return weeks;
 }
 
-/** A game's first and last result in the chat. */
+/** Days in a row a game was played: one day when `from` and `to` are the same. */
+export interface PlayedRun {
+  from: IsoDate;
+  to: IsoDate;
+}
+
+/** A game's life in the chat: its first and last result, and the runs of days it was played. */
 export interface Lifespan {
   game: GameId;
   first: IsoDate;
   last: IsoDate;
+  /** Each run of days in a row with a result, oldest first: the gaps between are days without. */
+  runs: PlayedRun[];
 }
 
-/** Every game's first and last result, the earliest start first, then by name. */
+/** Every game's lifespan, the earliest start first, then by name. */
 export function lifespans(results: readonly Result[]): Lifespan[] {
-  const spans = new Map<GameId, Lifespan>();
+  const days = new Map<GameId, Set<IsoDate>>();
   for (const { game, date } of results) {
-    const span = spans.get(game);
-    if (!span) spans.set(game, { game, first: date, last: date });
-    else {
-      if (date < span.first) span.first = date;
-      if (date > span.last) span.last = date;
-    }
+    const played = days.get(game) ?? new Set<IsoDate>();
+    played.add(date);
+    days.set(game, played);
   }
-  return [...spans.values()].toSorted(
-    (a, b) => a.first.localeCompare(b.first) || a.game.localeCompare(b.game),
-  );
+  return [...days]
+    .map(([game, played]): Lifespan => {
+      const runs: PlayedRun[] = [];
+      for (const date of [...played].toSorted()) {
+        const run = runs.at(-1);
+        const next = run && Temporal.PlainDate.from(run.to).add({ days: 1 }).toString();
+        if (run && next === date) run.to = date;
+        else runs.push({ from: date, to: date });
+      }
+      return { game, first: runs[0]?.from ?? "", last: runs.at(-1)?.to ?? "", runs };
+    })
+    .toSorted((a, b) => a.first.localeCompare(b.first) || a.game.localeCompare(b.game));
 }
