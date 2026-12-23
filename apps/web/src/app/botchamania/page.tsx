@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BotchamaniaPage } from "@/components/botchamania/botchamania-page";
-import { PAGES } from "@/lib/pages";
+import { previewMetadata } from "@/lib/page-preview";
 
-export const metadata: Metadata = { title: PAGES.botchamania.title };
+export const metadata: Metadata = previewMetadata("botchamania");
 
 export default function Fails() {
   return <BotchamaniaPage />;

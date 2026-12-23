@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BadgesPage } from "@/components/badges/badges-page";
-import { PAGES } from "@/lib/pages";
+import { previewMetadata } from "@/lib/page-preview";
 
-export const metadata: Metadata = { title: PAGES.badges.title };
+export const metadata: Metadata = previewMetadata("badges");
 
 export default function Badges() {
   return <BadgesPage />;

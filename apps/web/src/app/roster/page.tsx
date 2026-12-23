@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { RosterPage } from "@/components/roster/roster-page";
-import { PAGES } from "@/lib/pages";
+import { previewMetadata } from "@/lib/page-preview";
 
-export const metadata: Metadata = { title: PAGES.roster.title };
+export const metadata: Metadata = previewMetadata("roster");
 
 export default function Players() {
   return <RosterPage />;
