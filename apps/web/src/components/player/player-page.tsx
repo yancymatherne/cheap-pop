@@ -187,8 +187,8 @@ function PlayerContent() {
                     <span className="font-semibold tabular-nums">
                       <Tally pair={pair} />
                     </span>
-                    {opponent && <FeudLink one={player} other={opponent} />}
                   </div>
+                  {opponent && <FeudLink one={player} other={opponent} />}
                   <HeadToHeadBar
                     won={pair.wins}
                     lost={pair.losses}
