@@ -1,0 +1,131 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`stat-sharks > fixture link-then-comment.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 96,
+      "meta": {
+        "score": 1,
+        "statistic": "Home Runs",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Stat Sharks (2026-09-22)
+Statistic: Home Runs
+
+1/10
+🟢🔴
+https://boxscore.email/games/statsharks",
+  ],
+}
+`;
+
+exports[`stat-sharks > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`stat-sharks > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 70,
+      "meta": {
+        "score": 10,
+        "statistic": "Hits",
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 25,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "10/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Stat Sharks (2026-09-25)
+Statistic: Hits
+
+10/10 ✨
+🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢",
+  ],
+}
+`;
+
+exports[`stat-sharks > fixture typical.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 103,
+      "meta": {
+        "score": 4,
+        "statistic": "Home Runs",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "4/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Stat Sharks (2026-09-22)
+Statistic: Home Runs
+
+4/10
+🟢🟢🟢🟢🔴
+
+https://boxscore.email/games/statsharks",
+  ],
+}
+`;
+
+exports[`stat-sharks > fixture zero.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 55,
+      "meta": {
+        "score": 0,
+        "statistic": "Strikeouts",
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "0/10",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Stat Sharks (2026-09-23)
+Statistic: Strikeouts
+
+0/10
+🔴",
+  ],
+}
+`;

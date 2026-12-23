@@ -37,13 +37,13 @@ export function GameStats({
   return (
     <section
       aria-label="Game stats"
-      className={cn("grid grid-cols-2 gap-3", !cannotFail && "sm:grid-cols-3")}
+      className={cn("grid grid-cols-2 gap-3", !cannotFail && days?.easiest && "sm:grid-cols-3")}
     >
       {days && <DayTile label="Hardest day" day={days.hardest} results={results} />}
-      {days && <DayTile label="Easiest day" day={days.easiest} results={results} />}
-      {/* Under the two days on a phone; beside them where there is room. */}
+      {days?.easiest && <DayTile label="Easiest day" day={days.easiest} results={results} />}
+      {/* Under the two days on a phone; beside them where there is room, or beside a lone hardest day. */}
       {!cannotFail && (
-        <div className="col-span-2 grid sm:col-span-1">
+        <div className={cn("grid", days?.easiest ? "col-span-2 sm:col-span-1" : "col-span-1")}>
           <StatTile
             label="Group solve rate"
             value={percent(rate)}
