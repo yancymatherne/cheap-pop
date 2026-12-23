@@ -1,0 +1,128 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`wordle > fixture bonus.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`wordle > fixture fail.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 6,
+      "end": 71,
+      "meta": {
+        "hardMode": false,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1935,
+      },
+      "raw": "X/6",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Wordle 1,935 X/6
+
+⬛🟨⬛⬛⬛
+⬛⬛🟩🟨⬛
+🟩⬛🟩⬛🟩
+🟩🟩🟩⬛🟩
+🟩🟩🟩⬛🟩
+🟩🟩🟩⬛🟩",
+  ],
+}
+`;
+
+exports[`wordle > fixture first-guess.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 1,
+      "end": 28,
+      "meta": {
+        "hardMode": false,
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 1936,
+      },
+      "raw": "1/6",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Wordle 1,936 1/6
+
+🟩🟩🟩🟩🟩",
+  ],
+}
+`;
+
+exports[`wordle > fixture hard-mode.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 37,
+      "meta": {
+        "hardMode": true,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1933,
+      },
+      "raw": "2/6*",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Wordle 1,933 2/6*
+
+⬜⬜🟧🟧⬜
+🟧🟧🟧🟧🟧",
+  ],
+}
+`;
+
+exports[`wordle > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`wordle > fixture typical.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 52,
+      "meta": {
+        "hardMode": false,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 1934,
+      },
+      "raw": "4/6",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Wordle 1,934 4/6
+
+⬛🟨⬛⬛⬛
+⬛⬛🟩🟨⬛
+🟩⬛🟩⬛🟩
+🟩🟩🟩🟩🟩",
+  ],
+}
+`;

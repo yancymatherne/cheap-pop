@@ -2031,7 +2031,7 @@ Slug collisions already stop ingest, and a merged player's old links already wor
 **Epic:** CH-084
 **Blocked by:** CH-052 (Home / Boards screen)
 
-Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.
+Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it. Done early, in #335, with the other renamed pages' old addresses.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open `/overall` and see the 404 page
@@ -2075,7 +2075,7 @@ Pick yourself once, kept on the device and never published. The site then marks 
 **Epic:** CH-084
 **Blocked by:** CH-164 ("I'm…" picker)
 
-The Card is the natural "what's left to play" page, but it leads with results in 30 days; who posted on the latest day is a row of small avatars with no label, which reads as the game's leader (Connections had none on Dec 19). Make today the point: for each game, who has posted today, said in words, or "nobody yet"; with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's "today" is only as fresh as the last ingest.
+The Card is the natural "what's left to play" page, and each row now says who has posted today, or "Nobody yet today", before its results in 30 days (#340). Left: make today the point, with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's "today" is only as fresh as the last ingest.
 
 **Done when:**
 - [ ] Check: `pnpm dev`, open The Card and read who has posted each game today, or that nobody has
@@ -2103,6 +2103,7 @@ The game rise and fall page, the "I'm…" picker and today on The Card (worth it
 Story plugins returning an interest score; top cards per player and for the group.
 
 **Done when:**
+- [ ] Check: `pnpm test` runs the story engine on the fixtures and picks the same top cards on every run
 - [ ] Deterministic selection
 - [ ] New stories compete without code changes elsewhere
 
@@ -2118,6 +2119,7 @@ Story plugins returning an interest score; top cards per player and for the grou
 Swipeable cards per player (rarest feat, nemesis, night-owl rating, biggest week…), shareable.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open a player's year in review and swipe through their cards
 - [ ] Matches the Wrapped mockup
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
@@ -2131,6 +2133,7 @@ Swipeable cards per player (rarest feat, nemesis, night-owl rating, biggest week
 Totals, game of the year, champion, busiest day, chat stats, shared losses.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the group year in review and swipe through its cards
 - [ ] Matches the Group Wrapped mockup
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
@@ -2144,21 +2147,23 @@ Totals, game of the year, champion, busiest day, chat stats, shared losses.
 Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG link-preview image (same rendering pipeline) so shared links show the current leader.
 
 **Done when:**
+- [ ] Check: `pnpm ingest <export>` writes the recap image and paste text, and a site link pasted in WhatsApp shows the preview
 - [ ] Recap image matches the mockup
 - [ ] Text under WhatsApp limits
 - [ ] Link preview renders in WhatsApp
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md)
 
-### CH-090 — Map: reset wave and rivalry arcs
+### CH-090 — Map: reset wave and feud arcs
 
 **Labels:** `area:web`, `type:feature`
 **Epic:** CH-084
 **Blocked by:** CH-039 (Same-day head-to-head), CH-051 (App shell, navigation and routing)
 
-d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.
+d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, feud arcs, local clocks.
 
 **Done when:**
+- [ ] Check: `pnpm dev`, open the Map page and replay a day's reset wave
 - [ ] Matches the Map mockup, without its posting-hour strips
 - [ ] No tiles or API keys
 
@@ -2263,6 +2268,7 @@ ADR-007 keeps badges in the browser, one pass per badge, until they outgrow it: 
 A review of the whole system, not one change at a time, across the usual concerns: package boundaries and where code lives, the data model and how its schema evolves, performance, privacy and security, error handling, testing, accessibility, build, deploy and dependencies, and maintainability. Known items to start from: `apps/web/src/lib/site-data.tsx` sits outside `lib/data`, and the shared data (`SiteData`, the views memoized per results array) is read-only one level deep only, since `core` and `schema` types are mutable. The calendar heatmap's tooltip data is an inline type in a `tip` variable, while the badge row's is `TooltipPayload`: one name for both. The player and game pages each read `state.data` twice, where Home destructures it once. The award shapes in `apps/web/src/lib/awards.ts`: `badge` is the badge's ID on `EarnedAward` but `definition` is the badge itself on `ShownAward` and `BadgeHolder`, and `badgeHolders` keys its map by the ID while every holder also carries the whole badge. Write the findings, ranked by severity, as a review document in `docs/`; then fix the small ones in the pull request and add plan issues for the rest.
 
 **Done when:**
+- [ ] Check: the review document lists every finding with its severity and what became of it
 - [ ] Review document in `docs/`, every finding ranked by severity
 - [ ] Each finding fixed, planned as an issue, or declined with a reason
 

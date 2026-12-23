@@ -20,6 +20,7 @@ import revealed from "./revealed";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
 import timeMachine from "./time-machine";
+import wordle from "./wordle";
 
 /** All registered games, sorted by import name (the scaffold keeps them sorted). */
 export const games: readonly GameDef[] = [
@@ -36,6 +37,7 @@ export const games: readonly GameDef[] = [
   theLoop,
   tightrope,
   timeMachine,
+  wordle,
 ];
 
 /** The game with this ID, or `undefined` when there is none. */
