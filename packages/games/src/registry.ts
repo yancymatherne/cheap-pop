@@ -25,6 +25,7 @@ import statSharks from "./stat-sharks";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
 import timeMachine from "./time-machine";
+import twoMinuteDrill from "./two-minute-drill";
 import wordle from "./wordle";
 
 /** All registered games, sorted by import name (the scaffold keeps them sorted). */
@@ -47,6 +48,7 @@ export const games: readonly GameDef[] = [
   theLoop,
   tightrope,
   timeMachine,
+  twoMinuteDrill,
   wordle,
 ];
 

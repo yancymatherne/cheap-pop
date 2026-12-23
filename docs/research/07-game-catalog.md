@@ -355,6 +355,25 @@ https://kabloom.io/b/54-6
 - **Play link:** https://kabloom.io.
 - **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
+### Two-Minute Drill
+
+```
+Two-Minute Drill #6
+Better than 65% of NFL play-callers
+Coached like Jonathan Gannon
+Beat Nick Saban
+ALA W 🟩🟧🟨🟥🟨🟨🟨🟩
+Can you beat me? nfl2mindrill.com/?ch=6-65
+```
+
+- **Puzzle identity:** numbered (`#6`); #1 was 2026-10-12, the NFL daily's launch in the game's code, and the site's No. 73 on Dec 23 agrees. The College edition (`Two-Minute Drill College #N`, from 2026-11-16) is a separate daily, not read.
+- **Rules (nfl2mindrill.com):** each day is a real game's last drive, and you call the plays. #6 was Alabama at Tennessee, 2022, as Nick Saban.
+- **Score:** `Better than N% of NFL play-callers` (`meta.betterThan`), against simulated play-callers, so it doesn't move as more people play. Higher is better; points are the percentage. **Solved:** no drive lost (`W`, or `OT` and `HT`); a loss is a **fail**. **Perfect:** every call 🟩 in a drive not lost.
+- **Rows:** one per drive: the team, the result (`W`, `L`, `OT`, `HT`) and a square per call, from the game's share code: 🟩 "the best call, or within half a point of win chance", 🟨 close, 🟧 costly, 🟥 a big miss. Past 12 calls, the squares are averaged into 12 and `(N snaps)` follows. Not stored.
+- **Badge:** Outcoached, a `Beat <coach>` line, kept as `meta.beatCoach`.
+- **Other lines,** all optional, and not stored but for `Beat`: `Outcalled N% of today's players`; `Coached like <coach>`, the nearest head coach by tendencies; against the real coach, `Beat`, `Matched`, `<coach> did better`, `Won, as <coach> did` or `Lost, as <coach> did`, or `Vs the real coaches: W-L` over several drives; `🔥 N-day streak`.
+- **Play link:** https://nfl2mindrill.com. The share's link carries the number and the percentage (`?ch=6-65`).
+- **In the chat:** 2 shares, 2 players, Oct 17, 2026.
 ### Minute Cryptic
 
 ```

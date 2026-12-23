@@ -173,6 +173,7 @@ export function season(): Facts {
     }),
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "two-minute-drill", { meta: { betterThan: 100, beatCoach: true } }),
     shown(122, "minute-cryptic", { hints: 0, meta: { slots: 11 } }),
     shown(123, "minute-cryptic", { hints: 11, perfect: false, points: 0, meta: { slots: 11 } }),
     shown(122, "qb-dimes", { meta: { rating: 158.3, dimes: 5, picks: 0, title: "Hall of Fame" } }),

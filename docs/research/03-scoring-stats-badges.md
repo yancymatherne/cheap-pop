@@ -133,6 +133,7 @@ The owner gave them wrestling names in December 2026 (CH-162): Bullseye became S
 | Two Lanterns | Krillion | Two 🏮, the best tier seen, in one puzzle | once |
 | One in a Krillion | Krillion | A 🌟, the gem: a prompt scoring 100, the most it can. Nobody has one yet | tiered |
 | Quick Count | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
+| Outcoached | Two-Minute Drill | A result better than the real coach's on that drive (`Beat <coach>`) | tiered |
 | Spelled Out | Minute Cryptic | Solved with every hint and every letter taken (bad) | once |
 | Gold Jacket | QB Dimes | A day the game titles Hall of Fame, a 150.4 rating or better, named for the jacket Hall of Famers get | tiered |
 | Picked Apart | QB Dimes | Two or more picks (🔴) in one day (bad) | once |
