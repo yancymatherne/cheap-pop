@@ -1,6 +1,6 @@
 # No-Huddle fixtures
 
-One message per file. The header, result line and squares are real shares from the group chat. The result links are invented, so they lead to no one's result, and so is comment text. `lost-yards.txt` is invented: no one has lost yards yet, and its `-5` is a guess at the format. The leak check scans these files.
+One message per file. The header, result line and squares are real shares from the group chat. The result links are invented, so they lead to no one's result, and so is comment text. `lost-yards.txt` and `tie.txt` are invented, in the form the game's share code writes. The leak check scans these files.
 
 | File              | Case                                                           |
 | ----------------- | -------------------------------------------------------------- |

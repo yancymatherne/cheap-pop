@@ -27,7 +27,7 @@ describe("no-huddle", () => {
 
     expect(share).toMatchObject({
       puzzle: { year: 2026, month: 12, day: 20 },
-      raw: "27 yards",
+      raw: "Lost, 27 yards",
       solved: false,
       perfect: false,
       meta: { yards: 27 },
@@ -50,6 +50,13 @@ describe("no-huddle", () => {
     expect(share && game.points.of(share)).toBe(100);
     expect(share && game.score.of(share)).toBe(65);
     expect(share && text.slice(share.end)).toBe("");
+  });
+
+  test("a tie is a solve, not perfect, scored on its yards", () => {
+    const [share] = parseFixture("tie.txt").shares;
+
+    expect(share).toMatchObject({ raw: "Tied, 31 yards", solved: true, perfect: false });
+    expect(share && game.score.of(share)).toBe(31);
   });
 
   test("a loss of yards is 0 points and a botch, and keeps its yards as the score", () => {

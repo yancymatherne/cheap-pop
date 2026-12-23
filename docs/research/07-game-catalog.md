@@ -364,9 +364,11 @@ https://playnohuddle.com/r/Kq8mWz2p
 
 - **Puzzle identity:** dated, with the year (`Dec 20, 2026`).
 - **Rules (playnohuddle.com):** one drive a day, six snaps from your own 35. Each snap names an NFL player who fits a prompt, and the less obvious the answer, the more yards it gains. A throwaway gains nothing; running out the 30-second clock is a 5-yard penalty and uses the snap. A touchdown (65 yards) wins. After five snaps in field-goal range you may kick instead, and a field goal ties.
-- **Score:** net yards, higher is better (`meta.yards`). A win shows its snaps, not its yards, so it counts as the touchdown's 65 and its snaps go in `attempts`. Points: the yards out of 65, so a win is 100 and the 27-yard loss 42. **Solved** and **perfect:** a win. A loss is a **fail**, so a **botch**.
-- **Squares:** one per snap. The site gives no legend: ⬜ looks like a throwaway, ❌ the clock, and the colours how rare the answer was. Not stored until they are known.
-- **Not seen yet:** a tie from a field goal (not parsed), and a loss of yards, read as a negative number.
+- **Result:** `Won in N snaps`, `Tied · N net yards` or `Lost · N net yards`, from the game's share code.
+- **Score:** net yards, higher is better (`meta.yards`). A win shows its snaps, not its yards, so it counts as the touchdown's 65 and its snaps go in `attempts`. Points: the yards out of 65, so a win is 100 and the 27-yard loss 42. **Perfect:** a win. **Solved:** a win or a tie. A loss is a **fail**, so a **botch**.
+- **Squares:** one per snap. From the game's share code (`src/core.js`): the answer's rarity tier, 🟫 Household Name, 🟩 Starter, 🟦 Sleeper, 🟪 Ball Knower, 🟨 Deep Cut; 🏈 a House Call, a touchdown from wherever the ball is; ⬜ a miss or a throwaway; 🟥 out of time; 🥅 a field goal made, ❌ one missed. The tiers are "provisional editorial estimates". Not stored.
+- **Not seen yet:** a tie, and a loss of yards, read as a negative number.
+- **Old format:** early rounds shared `No-Huddle No. N · date` / `N net yds · N TD`. None in the chat; not read.
 - **Then** "ahead of N%", today's percentile, which moves as more people play: not stored. The link is the player's own result.
 - **Play link:** https://playnohuddle.com.
 - **In the chat:** 3 shares, 3 players, Dec 20, 2026.
