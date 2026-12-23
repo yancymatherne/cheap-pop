@@ -14,7 +14,8 @@
  * snap, ⚪ a miss, 🔴 a pick, ⚫ a sack. The rating line ends with the day's title, by its
  * points out of 1,000: Hall of Fame, MVP, Pro Bowl, Starter, Backup QB or Scout team, kept as
  * `meta.title`. Then may
- * come `Played like <quarterback>.` and `Throwback: <quarterback>.`
+ * come `Played like <quarterback>.` and `Throwback: <quarterback>.`, each after a space or on a
+ * line of its own.
  *
  * The header, the circles and the rating line are required. The link is part of the share on
  * the rating line or the next. Primetime, five more plays after Dimes, shares as
@@ -45,7 +46,7 @@ export const PLAYS = 5;
 export const PERFECT_RATING = 158.3;
 
 const SHARE = new RegExp(
-  String.raw`^Dimes No\. (\d{1,4})\n([🪙🟡🟢⚪🔴⚫]{${PLAYS}})\n(\d{1,3}\.\d) passer rating, ([0-${PLAYS}]) dimes?\. (Hall of Fame|MVP|Pro Bowl|Starter|Backup QB|Scout team)\.(?: Played like [^\n]{1,40}?\.)?(?: Throwback: [^\n]{1,40}?\.)?(?=$| (?:https?:\/\/)?(?:www\.)?qbdimes\.io)`,
+  String.raw`^Dimes No\. (\d{1,4})\n([🪙🟡🟢⚪🔴⚫]{${PLAYS}})\n(\d{1,3}\.\d) passer rating, ([0-${PLAYS}]) dimes?\. (Hall of Fame|MVP|Pro Bowl|Starter|Backup QB|Scout team)\.(?:[ \n]Played like [^\n]{1,40}?\.)?(?:[ \n]Throwback: [^\n]{1,40}?\.)?(?=$| (?:https?:\/\/)?(?:www\.)?qbdimes\.io)`,
   "gmu",
 );
 /** The link, on the rating line or the next (sticky). */
