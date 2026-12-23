@@ -1,15 +1,36 @@
 "use client";
 
-import { formatDay, formatMonth, Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
+import {
+  count,
+  formatDay,
+  formatMonth,
+  Temporal,
+  type GameId,
+  type IsoDate,
+} from "@cheap-pop/core";
 import { periodLabel } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
-import { useState } from "react";
-import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
+import { useId, useState, type PointerEvent } from "react";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  DefaultTooltipContent,
+  Tooltip as ChartTooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { oneDecimal } from "@/lib/format";
 import { gameHref, PAGES } from "@/lib/pages";
-import { lifespans, weeklyResults, type Lifespan, type WeekRates } from "@/lib/rise-and-fall";
+import {
+  lifespans,
+  weeklyResults,
+  type Lifespan,
+  type PlayedRun,
+  type WeekRates,
+} from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
 import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
@@ -17,6 +38,13 @@ import { PageHeader } from "../page-header";
 import { SelectBox } from "../select-box";
 import { Section } from "../section";
 import { Shell } from "../shell";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  createTooltipHandle,
+} from "../ui/tooltip";
 
 /** The chart's choice that shows every game's results together: no game has it as its id. */
 const ALL_GAMES = "all";
@@ -36,6 +64,15 @@ const monthLabel = (week: IsoDate, first: boolean) => {
 /** Days from one date to another. */
 const daysBetween = (from: IsoDate, to: IsoDate) =>
   Temporal.PlainDate.from(from).until(Temporal.PlainDate.from(to)).days;
+
+/** The days a run covers, both ends counted. */
+const daysIn = ({ from, to }: PlayedRun) => daysBetween(from, to) + 1;
+
+/** A run's dates, for its tooltip: "Oct 3 – Oct 17 · 15 days", or one day's date. */
+const runDates = (run: PlayedRun, latest: IsoDate) =>
+  run.from === run.to
+    ? formatDay(run.from, latest)
+    : `${formatDay(run.from, latest)} – ${formatDay(run.to, latest)} · ${count(daysIn(run), "day")}`;
 
 /**
  * Rise and fall (the Trends mockup, without its rising and fading cards): how much each game is
@@ -152,7 +189,7 @@ function WeekChart({
             allowDecimals={false}
             tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
           />
-          <Tooltip
+          <ChartTooltip
             labelFormatter={(week) =>
               typeof week === "string" ? periodLabel("week", week, latest) : ""
             }
@@ -197,8 +234,8 @@ function WeekChart({
 }
 
 /**
- * Each game's first to last result, on one time line from the first result to the latest day, the
- * earliest start first, the game the chart shows standing out. Each name opens the game's page.
+ * Each game's runs of days played, on one time line from the first result to the latest day, the
+ * earliest start first, so a game played now and then shows its gaps; the game the chart shows standing out. Each name opens the game's page.
  */
 function Lifespans({
   spans,
@@ -211,44 +248,90 @@ function Lifespans({
   shown: Shown;
 }) {
   const { gameName } = useReadySiteData();
+  // One tooltip for every run, so a tap on another moves it there.
+  const [tooltip] = useState(() => createTooltipHandle<{ game: string; dates: string }>());
+  const ids = useId();
+  // Base UI's tooltip ignores touch, so a tap opens it; a drag that scrolls ends in
+  // pointercancel and opens nothing. As the calendar's days do.
+  const tap = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") tooltip.open(event.currentTarget.id);
+  };
   const start = spans[0]?.first ?? latest;
-  const length = Math.max(1, daysBetween(start, latest));
-  const at = (date: IsoDate) => (daysBetween(start, date) / length) * 100;
+  // Each day a slice of the track, the first result's to the latest's.
+  const days = daysBetween(start, latest) + 1;
+  const at = (date: IsoDate) => (daysBetween(start, date) / days) * 100;
 
   return (
     <Section
       id="lifespans-heading"
       title="Lifespans"
-      about="First to last result in the chat."
+      about="Each run of days a game was played, from its first result to its last."
       boxed
     >
-      <ul className="flex flex-col gap-2">
-        {spans.map(({ game, first, last }) => (
-          <li key={game} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm">
-            <Link href={gameHref(game)} className="truncate font-medium hover:underline">
-              {gameName(game)}
-            </Link>
-            <div className="relative h-3 rounded-full bg-muted">
-              <div
-                className={cn(
-                  "absolute inset-y-0 min-w-3 rounded-full",
-                  game === shown ? "bg-primary" : "bg-muted-foreground",
-                )}
-                style={{
-                  // A one-day span is a dot as wide as the track is tall; at the latest day it ends at the track's end.
-                  left: `min(${at(first)}%, calc(100% - 0.75rem))`,
-                  width: `${at(last) - at(first)}%`,
-                }}
+      <TooltipProvider>
+        <ul className="flex flex-col gap-2">
+          {spans.map(({ game, first, last, runs }) => {
+            const played = runs.reduce((total, run) => total + daysIn(run), 0);
+            return (
+              <li key={game} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm">
+                <Link href={gameHref(game)} className="truncate font-medium hover:underline">
+                  {gameName(game)}
+                </Link>
+                <div className="relative h-3 rounded-full bg-muted">
+                  {runs.map((run) => (
+                    <TooltipTrigger
+                      key={run.from}
+                      handle={tooltip}
+                      payload={{ game: gameName(game), dates: runDates(run, latest) }}
+                      id={`${ids}-${game}-${run.from}`}
+                      // For pointing and tapping; screen readers hear the game's runs in words.
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      onPointerUp={tap}
+                      // Or the tap's own click would close what the tap opened.
+                      closeOnClick={false}
+                      className={cn(
+                        // A day is under 2 px on a phone, so a lone one is drawn 4 px wide, and
+                        // taps land a little above and below it.
+                        "absolute inset-y-0 min-w-1 rounded-full after:absolute after:inset-x-0 after:-inset-y-1.5",
+                        game === shown ? "bg-primary" : "bg-muted-foreground",
+                      )}
+                      style={{
+                        // At the latest day, a lone day ends at the track's end.
+                        left: `min(${at(run.from)}%, calc(100% - 0.25rem))`,
+                        width: `${(daysIn(run) / days) * 100}%`,
+                      }}
+                    />
+                  ))}
+                  <span className="sr-only">
+                    {first === last
+                      ? `Played on ${formatDay(first, latest)}`
+                      : `Played on ${count(played, "day")}, ${formatDay(first, latest)} to ${formatDay(last, latest)}`}
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <Tooltip handle={tooltip}>
+          {({ payload }) => (
+            <TooltipContent>
+              <DefaultTooltipContent
+                label={payload?.game}
+                payload={[
+                  {
+                    value: payload?.dates,
+                    graphicalItemId: "run",
+                    // Text, not a series: recharts would draw it in its own grey.
+                    color: "var(--foreground)",
+                  },
+                ]}
+                contentStyle={TOOLTIP_STYLE}
               />
-              <span className="sr-only">
-                {first === last
-                  ? `Played on ${formatDay(first, latest)}`
-                  : `${formatDay(first, latest)} to ${formatDay(last, latest)}`}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
+            </TooltipContent>
+          )}
+        </Tooltip>
+      </TooltipProvider>
       <div
         aria-hidden="true"
         className="grid grid-cols-[8rem_1fr] gap-3 pt-1 text-xs text-muted-foreground"

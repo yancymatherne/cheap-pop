@@ -52,6 +52,22 @@ describe("weeklyResults", () => {
 });
 
 describe("lifespans", () => {
+  test("splits a game's days into runs, a gap of a day or more between them", () => {
+    const results = [
+      played("wordle", "2026-12-01"),
+      played("wordle", "2026-12-02"),
+      played("wordle", "2026-12-02"),
+      played("wordle", "2026-12-04"),
+      played("wordle", "2026-12-30"),
+      played("wordle", "2026-12-31"),
+    ];
+    expect(lifespans(results)[0]?.runs).toEqual([
+      { from: "2026-12-01", to: "2026-12-02" },
+      { from: "2026-12-04", to: "2026-12-04" },
+      { from: "2026-12-30", to: "2026-12-31" },
+    ]);
+  });
+
   test("is each game's first and last result, the earliest start first", () => {
     const results = [
       played("moolbak", "2026-12-18"),
@@ -61,9 +77,27 @@ describe("lifespans", () => {
       played("time-machine", "2026-10-23"),
     ];
     expect(lifespans(results)).toEqual([
-      { game: "time-machine", first: "2026-09-22", last: "2026-10-23" },
-      { game: "wordle", first: "2026-10-04", last: "2026-10-04" },
-      { game: "moolbak", first: "2026-12-18", last: "2026-12-19" },
+      {
+        game: "time-machine",
+        first: "2026-09-22",
+        last: "2026-10-23",
+        runs: [
+          { from: "2026-09-22", to: "2026-09-22" },
+          { from: "2026-10-23", to: "2026-10-23" },
+        ],
+      },
+      {
+        game: "wordle",
+        first: "2026-10-04",
+        last: "2026-10-04",
+        runs: [{ from: "2026-10-04", to: "2026-10-04" }],
+      },
+      {
+        game: "moolbak",
+        first: "2026-12-18",
+        last: "2026-12-19",
+        runs: [{ from: "2026-12-18", to: "2026-12-19" }],
+      },
     ]);
   });
 });
