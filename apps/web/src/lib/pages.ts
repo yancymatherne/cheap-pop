@@ -38,10 +38,17 @@ export const playerHref = (player: Player) => `${PAGES.player.href}?p=${player.s
 
 /**
  * Two players' feud page, by their current slugs: all time, or a period, the latest unless
- * `at` (the period's key) says otherwise.
+ * `at` (the period's key) says otherwise; `day`, one of its days chosen to show that day's games.
  */
-export function feudHref(one: Player, other: Player, view?: { period: Period; at?: string }) {
+export function feudHref(
+  one: Player,
+  other: Player,
+  view?: { period: Period; at?: string | undefined; day?: string | undefined },
+) {
   const pair = `${PAGES.feud.href}?a=${one.slugs[0]}&b=${other.slugs[0]}`;
-  if (!view || view.period === "all") return pair;
-  return `${pair}&period=${view.period}${view.at ? `&at=${view.at}` : ""}`;
+  if (!view) return pair;
+  const period = view.period === "all" ? "" : `&period=${view.period}`;
+  const at = view.period !== "all" && view.at ? `&at=${view.at}` : "";
+  const day = view.day ? `&day=${view.day}` : "";
+  return `${pair}${period}${at}${day}`;
 }

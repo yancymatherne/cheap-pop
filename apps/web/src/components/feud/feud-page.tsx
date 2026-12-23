@@ -149,6 +149,17 @@ function FeudContent() {
   const inThisPeriod = period === "all" ? results : inPeriod(results, period, key);
   const view = feud(inThisPeriod, one.id, other.id, periodDays(period, key, latest));
   const { record, days, games: owned, runs, closest, closestWeek } = view;
+  // One of the period's days, chosen on the record card to show that day's games below.
+  const chosenDay =
+    period === "day" ? undefined : days.find((day) => day.date === params.get("day"))?.date;
+  // Choosing the chosen day again goes back to the whole period.
+  const chooseDay = (date: IsoDate) => {
+    const current = key === periodKey(period, latest);
+    const day = date === chosenDay ? undefined : date;
+    router.replace(feudHref(...pair, { period, at: current ? undefined : key, day }), {
+      scroll: false,
+    });
+  };
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
   const met = faced(record);
   // Only the games they both did a puzzle of: a game only one of them plays has no owner.
@@ -195,6 +206,8 @@ function FeudContent() {
               days={period === "day" ? undefined : days}
               daysTitle={period === "all" ? `Last ${RECENT_DAYS} days` : "Each day"}
               alignDays={period !== "all"}
+              chosenDay={chosenDay}
+              onChooseDay={chooseDay}
               one={one}
               other={other}
               latest={latest}
@@ -206,25 +219,12 @@ function FeudContent() {
             </Notice>
           )}
 
-          {period === "day" ? (
-            <Section id="day-heading" title="The day's games">
-              <ul className="divide-y rounded-2xl border bg-card">
-                {feudPuzzles(inThisPeriod, one.id, other.id)
-                  .toSorted(
-                    (a, b) =>
-                      Number(b.results.every(Boolean)) - Number(a.results.every(Boolean)) ||
-                      gameName(a.game).localeCompare(gameName(b.game)),
-                  )
-                  .map((puzzle) => (
-                    <PuzzleRow
-                      key={`${puzzle.game}|${puzzle.puzzle}`}
-                      puzzle={puzzle}
-                      game={gameName(puzzle.game)}
-                      pair={pair}
-                    />
-                  ))}
-              </ul>
-            </Section>
+          {period === "day" || chosenDay ? (
+            <DayGames
+              results={chosenDay ? inThisPeriod.filter((r) => r.date === chosenDay) : inThisPeriod}
+              day={chosenDay}
+              pair={pair}
+            />
           ) : (
             sharedGames.length > 0 && (
               <Section boxed id="games-heading" title="Who owns which game">
@@ -296,6 +296,8 @@ function RecordCard({
   days,
   daysTitle,
   alignDays,
+  chosenDay,
+  onChooseDay,
   one,
   other,
   latest,
@@ -306,6 +308,9 @@ function RecordCard({
   daysTitle: string;
   /** Start the first day under its weekday, as a calendar does, for a week or month. */
   alignDays: boolean;
+  /** The day whose games show below, if one is chosen. */
+  chosenDay: IsoDate | undefined;
+  onChooseDay: (date: IsoDate) => void;
   one: Player;
   other: Player;
   latest: IsoDate;
@@ -334,7 +339,9 @@ function RecordCard({
       />
       {days && (
         <>
-          <h3 className="mt-1 text-xs">{daysTitle}</h3>
+          <h3 className="mt-1 text-xs">
+            {daysTitle} <span className="opacity-70">· tap a day for its games</span>
+          </h3>
           {alignDays && (
             <p
               aria-hidden="true"
@@ -353,6 +360,8 @@ function RecordCard({
                 one={one}
                 other={other}
                 latest={latest}
+                chosen={day.date === chosenDay}
+                onChoose={() => onChooseDay(day.date)}
                 column={alignDays && index === 0 ? firstColumn : undefined}
               />
             ))}
@@ -360,6 +369,48 @@ function RecordCard({
         </>
       )}
     </HeadlineCard>
+  );
+}
+
+/**
+ * A day's games, each puzzle with both players' scores: the single day's view, or a day chosen
+ * on the record card, which says its date.
+ */
+function DayGames({
+  results,
+  day,
+  pair,
+}: {
+  results: readonly Result[];
+  /** The chosen day, if the view is a longer period. */
+  day: IsoDate | undefined;
+  pair: [Player, Player];
+}) {
+  const { gameName, latest } = useReadySiteData();
+  const puzzles = feudPuzzles(results, pair[0].id, pair[1].id);
+  return (
+    <Section id="day-heading" title="The day's games" aside={day && formatDay(day, latest)}>
+      {puzzles.length === 0 ? (
+        <Notice title="No games">Neither played that day.</Notice>
+      ) : (
+        <ul className="divide-y rounded-2xl border bg-card">
+          {puzzles
+            .toSorted(
+              (a, b) =>
+                Number(b.results.every(Boolean)) - Number(a.results.every(Boolean)) ||
+                gameName(a.game).localeCompare(gameName(b.game)),
+            )
+            .map((puzzle) => (
+              <PuzzleRow
+                key={`${puzzle.game}|${puzzle.puzzle}`}
+                puzzle={puzzle}
+                game={gameName(puzzle.game)}
+                pair={pair}
+              />
+            ))}
+        </ul>
+      )}
+    </Section>
   );
 }
 
@@ -502,12 +553,17 @@ function RecentDay({
   one,
   other,
   latest,
+  chosen,
+  onChoose,
   column,
 }: {
   day: FeudDay;
   one: Player;
   other: Player;
   latest: IsoDate;
+  /** Whether its games show below; choosing it again shows the whole period. */
+  chosen: boolean;
+  onChoose: () => void;
   /** The grid column to start in, 1 to 7: the first day's weekday. */
   column?: number;
 }) {
@@ -520,19 +576,27 @@ function RecentDay({
     : `${formatDay(day.date, latest)}: ${winner ? `${winner.name} won` : "even"}, ${won}–${lost}${day.tied ? `–${day.tied}` : ""}`;
   return (
     <li
-      aria-label={label}
-      title={label}
-      className={cn(
-        "player grid aspect-square place-items-center rounded-md text-[10px] font-semibold",
-        winner
-          ? "bg-(--player) text-(--player-ink)"
-          : met
-            ? "bg-current/25"
-            : "border border-current/25",
-      )}
+      // The chosen day ringed in the card's own text color: the day's ink can be as dark as the card.
+      className={cn("player rounded-md", chosen && "outline-2 outline-offset-2 outline-current")}
       style={{ ...(winner && playerStyle(winner.color)), gridColumnStart: column }}
     >
-      <span aria-hidden="true">{winner?.initials ?? (met ? "=" : "")}</span>
+      <button
+        type="button"
+        aria-label={label}
+        aria-pressed={chosen}
+        title={label}
+        onClick={onChoose}
+        className={cn(
+          "grid aspect-square w-full place-items-center rounded-md text-[10px] font-semibold",
+          winner
+            ? "bg-(--player) text-(--player-ink)"
+            : met
+              ? "bg-current/25"
+              : "border border-current/25",
+        )}
+      >
+        <span aria-hidden="true">{winner?.initials ?? (met ? "=" : "")}</span>
+      </button>
     </li>
   );
 }
