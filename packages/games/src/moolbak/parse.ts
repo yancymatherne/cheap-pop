@@ -14,11 +14,14 @@
  *
  * One question and five hints a day. An answer digs through the question and every hint it
  * also fits; where it stops, that hint is the next question. One answer through them all
- * reaches the diamonds at 100 m, two gold at 90 m, three silver at 80 m, more just rock (70 m
- * at four). The header has the day and month and the day's category, with no year.
+ * reaches the diamonds at 100 m, two gold at 90 m, three silver at 80 m, more just rock: 10 m
+ * less for each answer, down to 50 m at six. The header has the day and month and the day's
+ * category, with no year.
  *
- * The header and the result line are required. One row per answer follows, then a line of the
- * game's own and its link: both are part of the share when the link ends them. Moolbak
+ * The header and the result line are required. One row per answer follows, from the game's
+ * share code: a 🟫 for each layer it dug through, ⏰ when its time ran out, and the tier's emoji
+ * (💎 🥇 🥈 🪨) at the bottom. Short of the diamonds, a line of the game's own comes next, then
+ * the link: all part of the share when the link ends them. Moolbak
  * Unlimited, the paid mines from the archive, reads `Moolbak Unlimited · Geography` and is not
  * a daily puzzle, so it is not read.
  *
@@ -41,7 +44,7 @@ const SHARE =
   /^Moolbak (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) ([A-Z][a-z]{2}) · ([A-Z][^\n·]{0,30}?)\n\p{Extended_Pictographic} [A-Z][a-z]+ · (\d{1,3}) m · (\d{1,2}) answers?$/gmu;
 /** One row per answer (sticky), then the game's line and its link. */
 const TAIL =
-  /(?:\n[🟫🪨🥉🥈🥇💎⬛⬜🟥🟧🟨🟩🟦🟪]{1,8})+(?:\n[^\n]{1,80})?\n(?:https?:\/\/)?(?:www\.)?moolbak\.com\/?(?=\n|$)/iuy;
+  /(?:\n[🟫⏰💎🥇🥈🪨]{1,8})+(?:\nThe diamonds are always a little deeper down\.)?\n(?:https?:\/\/)?(?:www\.)?moolbak\.com\/?(?=\n|$)/iuy;
 
 /** Finds every daily Moolbak share in normalized message text. */
 export function parse(text: string): Share<MoolbakMeta>[] {

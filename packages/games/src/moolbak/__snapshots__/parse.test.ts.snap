@@ -67,6 +67,40 @@ exports[`moolbak > fixture not-a-share.txt 1`] = `
 }
 `;
 
+exports[`moolbak > fixture out-of-time.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 133,
+      "meta": {
+        "category": "Geography",
+        "depth": 60,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+      },
+      "raw": "60 m",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Moolbak Sun 20 Dec · Geography
+🪨 Rock · 60 m · 5 answers
+🟫
+⏰
+🟫🟫
+🟫
+🟫🪨
+The diamonds are always a little deeper down.
+moolbak.com",
+  ],
+}
+`;
+
 exports[`moolbak > fixture rock.txt 1`] = `
 {
   "shares": [

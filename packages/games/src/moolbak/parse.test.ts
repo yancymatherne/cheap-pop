@@ -43,6 +43,13 @@ describe("moolbak", () => {
     expect(shares[0] && text.slice(shares[0].end)).toBe("\n\nso close");
   });
 
+  test("takes a row where time ran out", () => {
+    const { text, shares } = parseFixture("out-of-time.txt");
+
+    expect(shares[0]).toMatchObject({ attempts: 5, meta: { depth: 60 } });
+    expect(shares[0] && text.slice(shares[0].end)).toBe("");
+  });
+
   test("the diamonds are perfect and 100 points", () => {
     const [share] = parseFixture("diamonds.txt").shares;
 

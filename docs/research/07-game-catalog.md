@@ -361,9 +361,9 @@ moolbak.com
 
 - **Puzzle identity:** dated, day and month with no year (`Fri 18 Dec`), then the day's category (`Geography`, in `meta.category`).
 - **Rules (moolbak.com):** "One question, five hints. You see them all before you type." An answer digs through the question and every hint it also fits; where it stops, that hint is the next question. "One answer, the diamonds at 100 m; two, gold at 90 m; three, silver at 80 m; more, just rock. A wrong answer is free, and there's no clock."
-- **Score:** the depth in metres (`meta.depth`), higher is better; the answers go in `attempts`. Points: the depth out of 100, so gold is 90 and four answers' rock 70. **Perfect:** the diamonds, one answer. It can't be failed.
-- **Rows:** one per answer, the walls it dug through, ending at the tier's emoji. Not stored.
-- **Then** a line of the game's own (`The diamonds are always a little deeper down.`, the same in every share so far) and the link.
+- **Score:** the depth in metres (`meta.depth`), higher is better; the answers go in `attempts`. From the game's code, the depth is 110 − 10 × answers: 💎 Diamonds 100, 🥇 Gold 90, 🥈 Silver 80, 🪨 Rock 70, 60 or 50 (six answers, the most, as each digs at least one of the six layers). Points: the depth out of 100. **Perfect:** the diamonds, one answer. It can't be failed.
+- **Rows:** one per answer, from the game's share code: a 🟫 for each layer it dug through, or ⏰ when its time ran out (digging one layer), and the tier's emoji at the end of the last. Not stored.
+- **Then,** short of the diamonds, `The diamonds are always a little deeper down.`, and the link.
 - **Moolbak Unlimited:** the paid archive, `Moolbak Unlimited · Geography` with no date: not a daily puzzle, not read.
 - **Play link:** https://moolbak.com.
 - **In the chat:** 3 daily shares and 1 Unlimited, 3 players, Dec 18–19, 2026.

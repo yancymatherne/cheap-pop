@@ -4,8 +4,8 @@ import { DIAMONDS, type MoolbakMeta, parse } from "./parse";
 
 /**
  * Higher is better: the game's number is the depth reached, in metres. Points are the depth out
- * of 100 (ADR-004): one answer 100, two 90, three 80, four 70. Perfect is the diamonds. A wrong
- * answer is free and there's no clock, so it can't be failed.
+ * of 100 (ADR-004): one answer 100, two 90, three 80, and 10 less for each answer after. Perfect is the diamonds. Every
+ * dig reaches the bottom in the end, so it can't be failed.
  */
 export default defineGame<MoolbakMeta>({
   id: "moolbak",
