@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { lifespans, monthlyResults, NAMED_GAMES, OTHER } from "./rise-and-fall";
+import { lifespans, NAMED_GAMES, OTHER, weeklyResults } from "./rise-and-fall";
 
 const played = (game: string, date: string): Result => ({
   date,
@@ -13,20 +13,21 @@ const played = (game: string, date: string): Result => ({
   perfect: false,
 });
 
-describe("monthlyResults", () => {
-  test("is results a day, over the days each month covers", () => {
+describe("weeklyResults", () => {
+  test("is results a day, Monday to Sunday, over the days each week covers", () => {
+    // Thu Dec 3 starts the data; Wed Dec 16 ends it.
     const results = [
-      played("wordle", "2026-09-21"),
-      played("wordle", "2026-09-30"),
-      played("wordle", "2026-10-15"),
-      played("wordle", "2026-11-02"),
+      played("wordle", "2026-12-03"),
+      played("wordle", "2026-12-06"),
+      played("wordle", "2026-12-08"),
+      played("wordle", "2026-12-15"),
     ];
-    const { months } = monthlyResults(results, "2026-11-05");
+    const { weeks } = weeklyResults(results, "2026-12-16");
 
-    expect(months.map((month) => [month.month, month.perDay.wordle])).toEqual([
-      ["2026-09", 2 / 10],
-      ["2026-10", 1 / 31],
-      ["2026-11", 1 / 5],
+    expect(weeks.map((week) => [week.week, week.perDay.wordle])).toEqual([
+      ["2026-11-30", 2 / 4],
+      ["2026-12-07", 1 / 7],
+      ["2026-12-14", 1 / 3],
     ]);
   });
 
@@ -35,19 +36,19 @@ describe("monthlyResults", () => {
     const results = games.flatMap((game, index) =>
       Array.from({ length: games.length - index }, () => played(game, "2026-12-01")),
     );
-    const chart = monthlyResults(results, "2026-12-01");
+    const chart = weeklyResults(results, "2026-12-01");
 
     expect(chart.named).toEqual(games.slice(0, NAMED_GAMES));
     expect(chart.other).toBe(true);
-    expect(chart.months[0]?.perDay[OTHER]).toBe(2 + 1);
+    expect(chart.weeks[0]?.perDay[OTHER]).toBe(2 + 1);
   });
 
   test("has no Other band when every game is named", () => {
-    expect(monthlyResults([played("wordle", "2026-12-01")], "2026-12-01").other).toBe(false);
+    expect(weeklyResults([played("wordle", "2026-12-01")], "2026-12-01").other).toBe(false);
   });
 
   test("is empty with no results", () => {
-    expect(monthlyResults([], "2026-12-01").months).toEqual([]);
+    expect(weeklyResults([], "2026-12-01").weeks).toEqual([]);
   });
 });
 

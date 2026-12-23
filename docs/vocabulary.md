@@ -51,7 +51,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 - **Roster:** the page and tab listing every player.
 - **Honors:** the belt, Hall of fame, Badges and Botchamania, the pages under the **Title** tab. "Title" is the tab's label only; in code it would read as a page's title.
 - **The card:** today's games and who has played each.
-- **Rise and fall:** the page of how much each game is played, as **results a day** in each month, and each game's **lifespan**, its first to last result. Under The Card tab, in a row of links with The Card at the top of both, as the honors have under the Title.
+- **Rise and fall:** the page of how much each game is played, as **results a day** in each week, and each game's **lifespan**, its first to last result. Under The Card tab, in a row of links with The Card at the top of both, as the honors have under the Title.
 - **The belt:** the championship, won and defended head-to-head; its holder is the **champion** (the champ), a run holding it a **reign** (ADR-008).
 - **Match:** two players on a day they shared at least 3 puzzles; whoever won more of those puzzles wins it.
 - **Title match:** the champ against one **challenger** on a day they shared at least 3 puzzles. The latest day's matches, shown live, are **tonight's title defense**. Defenses are not counted.

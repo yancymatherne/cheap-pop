@@ -2,9 +2,10 @@
 
 import { formatDay, formatMonth, PLAYER_PALETTE, Temporal, type IsoDate } from "@cheap-pop/core";
 import Link from "next/link";
+import { periodLabel } from "@cheap-pop/stats";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { gameHref, PAGES } from "@/lib/pages";
-import { lifespans, monthlyResults, OTHER, type Lifespan } from "@/lib/rise-and-fall";
+import { lifespans, OTHER, weeklyResults, type Lifespan } from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
 import { CardLinks } from "../card/card-links";
@@ -16,9 +17,14 @@ import { Shell } from "../shell";
 /** Other's color, the page's grey, in both themes. */
 const OTHER_COLOR = "var(--muted-foreground)";
 
-/** A month on the time axis, with its year on the first month and on each January. */
-const monthLabel = (month: string, firstMonth: string | undefined) =>
-  formatMonth(`${month}-01`, { year: month === firstMonth || month.endsWith("-01") });
+/** The month a week counts in: its Thursday's, so a week is in the month with most of its days. */
+const monthOf = (week: IsoDate) => Temporal.PlainDate.from(week).add({ days: 3 }).toString();
+
+/** A week on the time axis, by its month: the year shows on the first and on each January. */
+const monthLabel = (week: IsoDate, first: boolean) => {
+  const month = monthOf(week);
+  return formatMonth(month, { year: first || month.slice(5, 7) === "01" });
+};
 
 /** Days from one date to another. */
 const daysBetween = (from: IsoDate, to: IsoDate) =>
@@ -26,7 +32,7 @@ const daysBetween = (from: IsoDate, to: IsoDate) =>
 
 /**
  * Rise and fall (the Trends mockup, without its rising and fading cards): how much each game is
- * played month by month, then when each game was first and last played.
+ * played week by week, then when each game was first and last played.
  */
 export function RiseAndFallPage() {
   return (
@@ -42,7 +48,7 @@ export function RiseAndFallPage() {
 function RiseAndFallContent() {
   const { results, latest } = useReadySiteData();
   const shade = usePlayerShade();
-  const chart = monthlyResults(results, latest);
+  const chart = weeklyResults(results, latest);
   // The named games take the palette in order; every other game is Other's grey.
   const colorOf = (game: string) => {
     const index = chart.named.indexOf(game);
@@ -56,11 +62,11 @@ function RiseAndFallContent() {
         title={PAGES.riseAndFall.title}
         subtitle="How much each game is played, and for how long."
       />
-      {chart.months.length === 0 ? (
+      {chart.weeks.length === 0 ? (
         <Notice title="No results yet">The charts fill in once results are posted.</Notice>
       ) : (
         <>
-          <MonthChart chart={chart} colorOf={colorOf} />
+          <WeekChart chart={chart} colorOf={colorOf} />
           <Lifespans spans={lifespans(results)} latest={latest} colorOf={colorOf} />
         </>
       )}
@@ -69,27 +75,34 @@ function RiseAndFallContent() {
 }
 
 /**
- * Results a day in each month, stacked by game: the games with the most results in color, the
- * rest together as Other. The table under it says the same for screen readers.
+ * Results a day in each week, stacked by game: the games with the most results in color, the
+ * rest together as Other. The axis names each month at its first week. The table under it says
+ * the same for screen readers.
  */
-function MonthChart({
+function WeekChart({
   chart,
   colorOf,
 }: {
-  chart: ReturnType<typeof monthlyResults>;
+  chart: ReturnType<typeof weeklyResults>;
   colorOf: (game: string) => string;
 }) {
-  const { gameName } = useReadySiteData();
+  const { gameName, latest } = useReadySiteData();
   const keys = chart.other ? [...chart.named, OTHER] : chart.named;
   const nameOf = (key: string) => (key === OTHER ? "Other" : gameName(key));
-  const data = chart.months.map(({ month, perDay }) => ({ month, ...perDay }));
-  const firstMonth = data[0]?.month;
+  const data = chart.weeks.map(({ week, perDay }) => ({ week, ...perDay }));
+  // A tick at the first week shown and at each week that starts a month.
+  const ticks = data
+    .map((row) => row.week)
+    .filter(
+      (week, index, weeks) =>
+        index === 0 || monthOf(week).slice(0, 7) !== monthOf(weeks[index - 1] ?? week).slice(0, 7),
+    );
 
   return (
     <Section
-      id="month-chart-heading"
+      id="week-chart-heading"
       title="Results a day"
-      about="Each month's results by game, a day on average, so a month under way compares with a full one."
+      about="The average day's results in each week, by game, so a week under way compares with a full one."
       boxed
     >
       <div aria-hidden="true">
@@ -102,11 +115,12 @@ function MonthChart({
         >
           <CartesianGrid vertical={false} stroke="var(--border)" />
           <XAxis
-            dataKey="month"
-            tickFormatter={(month: string) => monthLabel(month, firstMonth)}
+            dataKey="week"
+            ticks={ticks}
+            interval={0}
+            tickFormatter={(week: string) => monthLabel(week, week === ticks[0])}
             tickLine={false}
             axisLine={false}
-            interval="preserveStartEnd"
             tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
           />
           <YAxis
@@ -145,7 +159,7 @@ function MonthChart({
       {/* In a box of its own: a table keeps its width under sr-only, and would widen the page. */}
       <div className="sr-only">
         <table>
-          <caption>Results a day, by month</caption>
+          <caption>Results a day, by week</caption>
           <thead>
             <tr>
               <th scope="col">Month</th>
@@ -157,9 +171,9 @@ function MonthChart({
             </tr>
           </thead>
           <tbody>
-            {chart.months.map(({ month, perDay }) => (
-              <tr key={month}>
-                <th scope="row">{monthLabel(month, firstMonth)}</th>
+            {chart.weeks.map(({ week, perDay }) => (
+              <tr key={week}>
+                <th scope="row">{periodLabel("week", week, latest)}</th>
                 {keys.map((key) => (
                   <td key={key}>{(perDay[key] ?? 0).toFixed(1)}</td>
                 ))}

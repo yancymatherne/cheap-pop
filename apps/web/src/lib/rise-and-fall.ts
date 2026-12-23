@@ -1,74 +1,72 @@
 import { Temporal, type GameId, type IsoDate, type Result } from "@cheap-pop/core";
+import { earliestDate, periodKey } from "@cheap-pop/stats";
 
 /** How many games get a color of their own in the chart; the rest share Other. */
 export const NAMED_GAMES = 5;
 
-/** A month's results for one game, or for Other, a day on average. */
-export interface MonthRates {
-  /** The month, as `2026-12`. */
-  month: string;
+/** A week's results, a day on average, by game. */
+export interface WeekRates {
+  /** The week's Monday, as `2026-12-14`. */
+  week: IsoDate;
   /** Results a day, by game, with the games past {@link NAMED_GAMES} summed as `other`. */
   perDay: Record<string, number>;
 }
 
-/** Results by month, for the chart: the games with the most results, then the rest as Other. */
-export interface MonthlyResults {
+/** Results by week, for the chart: the games with the most results, then the rest as Other. */
+export interface WeeklyResults {
   /** The games named in the chart, most results first. */
   named: GameId[];
   /** Whether any other game has results, so the chart has an Other band. */
   other: boolean;
-  months: MonthRates[];
+  weeks: WeekRates[];
 }
 
-/** The key Other's results go under in {@link MonthRates.perDay}. */
+/** The key Other's results go under in {@link WeekRates.perDay}. */
 export const OTHER = "other";
 
 /**
- * Each month's results a day by game, from the month of the first result to the latest day's.
- * A day on average rather than a total, so the first and current months, which are only partly
- * covered, read the same as a full one: each is divided by the days it covers.
+ * Each week's results a day by game, Monday to Sunday, from the week of the first result to the
+ * latest day's. A day on average rather than a week's total, so the first and current weeks,
+ * which are only partly covered, read the same as a full one: each is divided by the days it
+ * covers.
  */
-export function monthlyResults(results: readonly Result[], latest: IsoDate): MonthlyResults {
+export function weeklyResults(results: readonly Result[], latest: IsoDate): WeeklyResults {
   const totals = new Map<GameId, number>();
   for (const result of results) totals.set(result.game, (totals.get(result.game) ?? 0) + 1);
   const named = [...totals]
     .toSorted(([a, one], [b, other]) => other - one || a.localeCompare(b))
     .slice(0, NAMED_GAMES)
     .map(([game]) => game);
-  const first = results.reduce<IsoDate | undefined>(
-    (earliest, result) =>
-      earliest === undefined || result.date < earliest ? result.date : earliest,
-    undefined,
-  );
-  if (first === undefined) return { named, other: false, months: [] };
+  const first = earliestDate(results);
+  if (first === "") return { named, other: false, weeks: [] };
 
   const counts = new Map<string, Map<string, number>>();
   for (const result of results) {
-    const month = result.date.slice(0, 7);
+    const week = periodKey("week", result.date);
     const key = named.includes(result.game) ? result.game : OTHER;
-    const byGame = counts.get(month) ?? new Map<string, number>();
+    const byGame = counts.get(week) ?? new Map<string, number>();
     byGame.set(key, (byGame.get(key) ?? 0) + 1);
-    counts.set(month, byGame);
+    counts.set(week, byGame);
   }
 
   const start = Temporal.PlainDate.from(first);
   const end = Temporal.PlainDate.from(latest);
-  const months: MonthRates[] = [];
+  const weeks: WeekRates[] = [];
   for (
-    let month = start.toPlainYearMonth();
-    Temporal.PlainYearMonth.compare(month, end.toPlainYearMonth()) <= 0;
-    month = month.add({ months: 1 })
+    let monday = Temporal.PlainDate.from(periodKey("week", first));
+    Temporal.PlainDate.compare(monday, end) <= 0;
+    monday = monday.add({ weeks: 1 })
   ) {
-    const from =
-      Temporal.PlainDate.compare(month.toPlainDate({ day: 1 }), start) < 0 ? start.day : 1;
-    const to = month.equals(end.toPlainYearMonth()) ? end.day : month.daysInMonth;
-    const days = to - from + 1;
-    const byGame = counts.get(month.toString()) ?? new Map<string, number>();
+    const from = Temporal.PlainDate.compare(monday, start) < 0 ? start : monday;
+    const sunday = monday.add({ days: 6 });
+    const to = Temporal.PlainDate.compare(sunday, end) > 0 ? end : sunday;
+    const days = from.until(to).days + 1;
+    const byGame = counts.get(monday.toString()) ?? new Map<string, number>();
     const perDay: Record<string, number> = {};
     for (const key of [...named, OTHER]) perDay[key] = (byGame.get(key) ?? 0) / days;
-    months.push({ month: month.toString(), perDay });
+    weeks.push({ week: monday.toString(), perDay });
   }
-  return { named, other: totals.size > named.length, months };
+  return { named, other: totals.size > named.length, weeks };
 }
 
 /** A game's first and last result in the chat. */
