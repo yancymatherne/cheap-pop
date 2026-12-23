@@ -6,6 +6,7 @@ import {
   periodKey,
   periodLabel,
   nextPeriod,
+  periodEnd,
   previousPeriod,
 } from "./periods";
 
@@ -102,5 +103,16 @@ describe("nextPeriod", () => {
     expect(nextPeriod("week", "2026-12-28")).toBe("2027-01-04");
     expect(nextPeriod("month", "2026-01-01")).toBe("2026-02-01");
     expect(nextPeriod("all", "all")).toBeUndefined();
+  });
+});
+
+describe("periodEnd", () => {
+  test("is the period's last day, or the latest date while it is still going", () => {
+    expect(periodEnd("week", "2026-12-07", "2026-12-19")).toBe("2026-12-13");
+    expect(periodEnd("week", "2026-12-14", "2026-12-19")).toBe("2026-12-19");
+    expect(periodEnd("month", "2026-11-01", "2026-12-19")).toBe("2026-11-30");
+    expect(periodEnd("month", "2026-12-01", "2026-12-19")).toBe("2026-12-19");
+    expect(periodEnd("day", "2026-12-10", "2026-12-19")).toBe("2026-12-10");
+    expect(periodEnd("all", "all", "2026-12-19")).toBe("2026-12-19");
   });
 });
