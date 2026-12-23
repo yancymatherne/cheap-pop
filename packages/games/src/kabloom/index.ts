@@ -3,7 +3,10 @@ import { outOf } from "../points";
 import { generationalTalent, quickCount } from "./badges";
 import { QUESTIONS, parse, type KabloomMeta } from "./parse";
 
-/** Each question by its climb mark: right (⭐, 🔥, 🧗, or 🟩 in the early shares), or where time ran out. */
+/**
+ * Each question by its climb mark: right (⭐ a rare answer, 🔥, 🧗, or 🟩 in the early shares),
+ * or where time ran out.
+ */
 const MARK_POINTS: Record<string, number> = { "⭐": 100, "🔥": 100, "🧗": 100, "🟩": 100, "🌋": 0 };
 
 /**

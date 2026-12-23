@@ -14,7 +14,7 @@
  * Then, each taken only straight after the one before:
  *
  * - The climb: one emoji per question. ⭐, 🔥 and 🧗 are all answers right (they add up to
- *   the score), 🌋 is where time ran out, ☁️ each question not reached, and 👑 marks the top. The
+ *   the score): ⭐ a rare answer, 🔥 not known. 🌋 is where time ran out, ☁️ each question not reached, and 👑 marks the top. The
  *   early shares had a 🟩 per answer right instead.
  * - The time to the top (`⏱️ Top in 0:45 · faster than 91%`), since #57.
  * - The game's own sentence and its link: the sentence is taken only when the link follows it.
