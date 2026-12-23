@@ -135,6 +135,8 @@ The owner gave them wrestling names in December 2026 (CH-162): Bullseye became S
 | Quick Count | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
 | House Call | No-Huddle | A snap the game itself calls a House Call (🏈): a touchdown from wherever the ball is | tiered |
 | Goose Egg | No-Huddle | A drive for 0 net yards or fewer (bad) | once |
+| Shark Bait | Stat Sharks | 0/10, wrong on the very first pick (bad) | once |
+| Rock Bottom | Moolbak | A mine that ends at 50 m, six answers, the shallowest a mine can end (bad) | once |
 | Generational Talent | Kabloom | The top faster than 99% of everyone who reached it that day, by the share's own `faster than` figure, so against all of Kabloom's players | tiered |
 
 Revealed's zero-reveal solve is its Perfect. Left out: a last-life Tightrope finish (a quarter of all games), and badges for a perfect score alone, which Perfect covers.
