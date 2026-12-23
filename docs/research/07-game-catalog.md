@@ -302,6 +302,7 @@ https://boxscore.email/games/statsharks
 - **Rules (boxscore.email):** "Pick the player. Build the longest streak you can": each round, pick the player with more of the day's statistic.
 - **Score:** right picks in a row out of 10, higher is better (`meta.score`). From the game's share code, the circles are 🟢 a right pick and 🔴 a wrong one, and the run ends at the first 🔴, so `0/10` is a lone 🔴. Points: the score out of 10.
 - **Can't be failed:** every share is a finished game; a low score is a botch. **Perfect:** 10/10, which the share code marks `10/10 ✨` (not seen yet).
+- **Badge:** Shark Bait, a 0/10.
 - **Endless mode:** `Stat Sharks endless (date)` with `Streak: N`. Not read.
 - **Play link:** https://boxscore.email/games/statsharks (Box Score; the link ends some shares).
 - **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Parsed since M8 (CH-103).
