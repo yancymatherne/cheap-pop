@@ -74,8 +74,8 @@ function RiseAndFallContent() {
 }
 
 /**
- * Results a day in each week, for all games or the one chosen. The axes stay put whichever is
- * shown, up to the busiest week of all games, so a game reads as its part of the whole. The axis
+ * Results a day in each week, for all games or the one chosen. Every game is on one scale, up to a
+ * result a day from every player, so games compare with each other; all games have their own. The axis
  * names each month at its first week. The table under it says the same for screen readers.
  */
 function WeekChart({
@@ -87,12 +87,17 @@ function WeekChart({
   shown: Shown;
   onShow: (shown: Shown) => void;
 }) {
-  const { games, gameName, latest } = useReadySiteData();
+  const { games, gameName, latest, players } = useReadySiteData();
   const rateOf = (week: WeekRates) =>
     shown === ALL_GAMES ? week.total : (week.byGame[shown] ?? 0);
   const data = weeks.map((week) => ({ week: week.week, perDay: rateOf(week) }));
-  // Rounded up to a multiple of 4, so the top tick is a round number.
-  const top = Math.ceil(Math.max(...weeks.map((week) => week.total)) / 4) * 4;
+  // Two scales, each fixed. A game's tops out at one result a day from every player, so games
+  // compare with each other on axes that stay put as the choice moves between them. All games'
+  // goes to their busiest week, rounded up to a multiple of 4 for a round top tick.
+  const top =
+    shown === ALL_GAMES
+      ? Math.ceil(Math.max(...weeks.map((week) => week.total)) / 4) * 4
+      : players.size;
   // A tick at the first week shown and at each week that starts a month.
   const ticks = weeks
     .map((week) => week.week)
@@ -137,6 +142,8 @@ function WeekChart({
           <YAxis
             width={32}
             domain={[0, top]}
+            // A game's scale is short, so a tick at every result a day; all games' get five.
+            ticks={shown === ALL_GAMES ? undefined : Array.from({ length: top + 1 }, (_, n) => n)}
             tickCount={5}
             tickLine={false}
             axisLine={false}
@@ -145,7 +152,8 @@ function WeekChart({
           />
           <Area
             dataKey="perDay"
-            type="monotone"
+            // Straight from week to week: a curve would round off the peaks and dips.
+            type="linear"
             stroke="var(--primary)"
             strokeWidth={2}
             fill="var(--primary)"

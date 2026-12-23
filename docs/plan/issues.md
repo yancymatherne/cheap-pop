@@ -2045,10 +2045,10 @@ Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect
 **Epic:** CH-084
 **Blocked by:** CH-044 (Core metrics), CH-051 (App shell, navigation and routing)
 
-A chart of results a day in each week (Recharts), for all games or one chosen, on fixed axes, and lifespans. The mockup's rising and fading cards are left out: the owner judged them not interesting (Dec 2026).
+A chart of results a day in each week (Recharts), for all games or one chosen, games on one fixed scale, to a result a day from every player, and all games on their own, and lifespans. The mockup's rising and fading cards are left out: the owner judged them not interesting (Dec 2026).
 
 **Done when:**
-- [ ] Check: `pnpm dev`, open Rise and fall from the row at the top of The Card and see results a day by week for all games, switch to one game on the same axes, and see each game's lifespan
+- [ ] Check: `pnpm dev`, open Rise and fall from the row at the top of The Card and see results a day by week for all games, switch between games on one fixed scale, and see each game's lifespan
 - [ ] Matches the Trends mockup, less the rising and fading cards
 - [ ] The chart and lifespans use the theme's colors, not a default chart palette
 
