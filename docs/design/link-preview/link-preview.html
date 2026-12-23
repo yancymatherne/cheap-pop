@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  The site's link preview: the picture WhatsApp, Slack and the like show for a link to the site.
+  Screenshot at 1200 × 630 into apps/web/src/app/opengraph-image.png (see README.md here).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Space+Grotesk:wght@700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #f6f5f1;
+        color: #16181d;
+        font-family: Inter, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 72px;
+        padding: 0 96px;
+      }
+      .words { flex: 1; }
+      h1 { font-family: "Space Grotesk", sans-serif; font-size: 128px; line-height: 0.95; letter-spacing: -3px; }
+      p { margin-top: 28px; font-size: 34px; color: #5e6168; line-height: 1.3; }
+      .card {
+        background: #fff;
+        border: 2px solid #e4e2dc;
+        border-radius: 32px;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: repeat(5, 64px);
+        gap: 12px;
+      }
+      .card span { height: 64px; border-radius: 14px; background: #ecebe6; }
+      /* The players' palette: a share grid filling in, row by row. */
+      .b { background: #0072b2 !important; }
+      .o { background: #e69f00 !important; }
+      .p { background: #d57fac !important; }
+      .g { background: #0b9d6c !important; }
+      .s { background: #52b5ef !important; }
+    </style>
+  </head>
+  <body>
+    <div class="words">
+      <h1>Cheap<br />Pop</h1>
+      <p>Daily puzzle scores, boards and bragging rights for the group chat.</p>
+    </div>
+    <div class="card" aria-hidden="true">
+      <span></span><span class="o"></span><span></span><span></span><span class="s"></span>
+      <span class="b"></span><span class="o"></span><span></span><span class="p"></span><span class="s"></span>
+      <span class="b"></span><span class="g"></span><span class="o"></span><span class="p"></span><span></span>
+      <span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span>
+      <span class="b"></span><span class="b"></span><span class="s"></span><span class="b"></span><span class="b"></span>
+      <span class="o"></span><span class="p"></span><span class="o"></span><span class="o"></span><span class="o"></span>
+    </div>
+  </body>
+</html>
