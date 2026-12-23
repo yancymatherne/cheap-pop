@@ -173,6 +173,7 @@ export function season(): Facts {
     }),
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "qb-dimes", { meta: { rating: 158.3, dimes: 5 } }),
     shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
     shown(122, "catfishing", { rounds: rounds(Array(10).fill("🐈")), meta: { score: 10 } }),
     shown(122, "kabloom", {

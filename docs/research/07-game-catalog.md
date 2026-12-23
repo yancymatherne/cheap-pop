@@ -346,6 +346,24 @@ https://kabloom.io/b/54-6
 - **Play link:** https://kabloom.io.
 - **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
+### QB Dimes
+
+```
+Dimes No. 6
+🪙🟢⚪🟢🟢
+119.8 passer rating, 1 dime. Pro Bowl.
+https://qbdimes.io/
+```
+
+- **Puzzle identity:** numbered (`No. 6`); No. 1 was 2026-12-08 (the site's No. 16 on Dec 23, and the chat's post dates agree).
+- **Rules (qbdimes.io):** five plays a day, the same for everyone: read the coverage, snap, and throw to the open man on time. Each play is graded out of 200 (read 80, timing 40, ball 20, eyes 20, first down 40), less 40 for a pick, 20 for a sack, 50 for the hint. "Five plays make your day, shown as an NFL passer rating where 158.3 is perfect."
+- **Score:** the passer rating (`meta.rating`), higher is better. Points: the rating out of 158.3, so 119.8 is 76 and 53.0 is 33. **Perfect:** 158.3. It can't be failed. **Botch:** under 40 points, a rating under 63.3.
+- **Dimes:** "A perfect 200 thrown 12 or more yards downfield is a dime" (`meta.dimes`), shown as 🪙. The other circles (🟢, ⚪, 🔴) have no legend on the site and are not stored.
+- **Then** the day's title (`Scout team.`, `Pro Bowl.`), not stored, and the link, on the same line or the next.
+- **Not parsed:** Primetime, five more plays after Dimes, and Keys, a second game on the site: no shares seen.
+- **Play link:** https://qbdimes.io.
+- **In the chat:** 3 shares, 2 players, No. 3 to No. 6, Dec 2026.
+
 ## Reset times
 
 When each game's new puzzle appears. Results never depend on it, since every share names its puzzle; it matters later for countdowns ("streak at risk", the map's reset wave, and time after reset in the local post-time script), which is when it becomes a game setting. Checked December 2026.
@@ -353,7 +371,7 @@ When each game's new puzzle appears. Results never depend on it, since every sha
 | Reset | Games | Source |
 | --- | --- | --- |
 | Midnight, the player's local time | Wordle, Connections, Strands, Quordle | NYT guides; Quordle from secondary sources |
-| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion | [GeoSports](https://geosports.app/how-it-works) states it; Krillion from a guide |
+| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion, QB Dimes (or the player's own midnight, if earlier) | [GeoSports](https://geosports.app/how-it-works) and [QB Dimes](https://qbdimes.io) state it; Krillion from a guide |
 | 3am Eastern | Spelling Bee (and Letter Boxed) | NYT guides |
 | 10pm Eastern the evening before; 6pm on weekends | The Mini | NYT guides, which disagree on the exact days |
 | Not published | Tightrope, Revealed, The Loop, MapTap, digit.party | One unofficial source says midnight for Tightrope |
