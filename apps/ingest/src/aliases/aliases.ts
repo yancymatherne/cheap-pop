@@ -26,6 +26,9 @@ export class AliasesError extends Error {
   override name = "AliasesError";
 }
 
+/** The most slugs a player can have, as the manifest's schema allows. */
+const MAX_SLUGS = 20;
+
 const locationSchema = z.strictObject({
   city: z.string().min(1).max(60).optional(),
   tz: timeZoneSchema,
@@ -37,7 +40,7 @@ const playerSchema = z.strictObject({
   /** The public display name. */
   name: z.string().min(1).max(40),
   /** Link-facing slugs: the current one first, then past ones. */
-  slugs: z.array(slugSchema).min(1).max(20),
+  slugs: z.array(slugSchema).min(1).max(MAX_SLUGS),
   /** Avatar initials; worked out from the name when absent. */
   initials: z.string().min(1).max(3).optional(),
   /** Phone numbers and contact names this player has posted as. */
@@ -127,6 +130,46 @@ export class Aliases {
       });
     }
     this.#check();
+    this.#followRenames();
+  }
+
+  /**
+   * Gives a renamed player the slug of their new name: when a player's name no longer makes
+   * their first slug, that slug goes first and the old ones follow it as past slugs, so old
+   * links keep working. Saved to the file with {@link save}, so the old slug is kept for good.
+   *
+   * @throws {AliasesError} If the new slug is another player's, or the player would have more
+   *   slugs than a manifest holds.
+   */
+  #followRenames(): void {
+    const owner = new Map(
+      this.players().flatMap((player) => player.slugs.map((slug) => [slug, player.id])),
+    );
+    for (const player of this.#players.values()) {
+      const slug = slugOf(player.name);
+      if (slug === "" || slug === player.slugs[0]) continue;
+      const other = owner.get(slug);
+      if (other !== undefined && other !== player.id) {
+        throw new AliasesError(
+          `${this.path}: ${player.id} is now named "${player.name}", whose slug "${slug}" is ` +
+            `already ${other}'s. Pick another name, or merge the two players.`,
+        );
+      }
+      const slugs = [slug, ...player.slugs.filter((past) => past !== slug)];
+      if (slugs.length > MAX_SLUGS) {
+        throw new AliasesError(
+          `${this.path}: ${player.id} would have ${slugs.length} slugs after the rename to ` +
+            `"${player.name}", more than the ${MAX_SLUGS} a manifest holds. Drop an old one.`,
+        );
+      }
+      player.slugs = slugs;
+      owner.set(slug, player.id);
+      this.#document.setIn(
+        ["players", player.id, "slugs"],
+        this.#document.createNode(slugs, { flow: true }),
+      );
+      this.#changed = true;
+    }
   }
 
   /** Cross-checks that a schema cannot express. */
@@ -238,14 +281,14 @@ export class Aliases {
     );
   }
 
-  /** Whether there are new players that {@link save} would write. */
+  /** Whether there are new players or a renamed player's slugs that {@link save} would write. */
   get changed(): boolean {
     return this.#changed;
   }
 
   /**
    * Writes the file back, keeping its comments and layout. Does nothing if no player
-   * was added. The file is readable only by its owner.
+   * was added or renamed. The file is readable only by its owner.
    */
   save(): void {
     if (!this.#changed) return;

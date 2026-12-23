@@ -59,11 +59,11 @@ describe("the unknown-score report", () => {
   });
 
   test("two unparsed shares in one message count as two", () => {
-    const both = "Wordle 1,234 4/6\n⬛🟩🟨⬛⬛\n\nStrands #276\n🔵🔵🟡🔵";
+    const both = "Quordle 1,234 4/6\n⬛🟩🟨⬛⬛\n\nStrands #276\n🔵🔵🟡🔵";
 
     expect(unknownScores(posts(both)).map((group) => group.label)).toEqual([
+      "Quordle N N/N",
       "Strands #N",
-      "Wordle N N/N",
     ]);
   });
 
@@ -111,14 +111,14 @@ describe("the unknown-score report", () => {
   });
 
   test("needs three posts", () => {
-    expect(unknownScores(posts("Wordle 1,234 4/6", [5, 6]))).toEqual([]);
-    expect(unknownScores(posts("Wordle 1,234 4/6"))[0]?.label).toBe("Wordle N N/N");
+    expect(unknownScores(posts("Quordle 1,234 4/6", [5, 6]))).toEqual([]);
+    expect(unknownScores(posts("Quordle 1,234 4/6"))[0]?.label).toBe("Quordle N N/N");
   });
 
   test.each([
     ["an emoji grid", "Squares\n🟩🟨⬛🟩🟩"],
     ["a puzzle number", "Strands #276"],
-    ["a fraction", "Wordle 1,234 4/6"],
+    ["a fraction", "Quordle 1,234 4/6"],
     ["a score out of a total", "Krillion 693 / 1,000"],
     ["a time", "Mini solved in 1:05"],
     ["a score label", "Final score: 852"],

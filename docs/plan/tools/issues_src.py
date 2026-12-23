@@ -368,7 +368,7 @@ issue("CH-096", "Import robustness", "M5", ["area:ingest", "type:chore"],
       ["Check: the store and `aliases.yaml` are byte-identical before and after `pnpm ingest <export> --dry-run`", "Check: `pnpm ingest` on a fixture export with a line in an unknown timestamp layout stops and names the line", "Only known media placeholders count as media", "Each case above has a test"],
       ["CH-027"], ["pipe"])
 issue("CH-116", "Remove the /overall redirect", "M8", ["area:web", "type:chore"],
-      "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it.",
+      "Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect so old links still land somewhere. By M5 those links have had a milestone to age out: delete `app/overall/page.tsx`, so `/overall` falls to the 404 page like any other unknown address. Nothing else links to it. Done early, in #335, with the other renamed pages' old addresses.",
       ["Check: `pnpm dev`, open `/overall` and see the 404 page", "`overall` appears nowhere in `apps/web/src`"],
       ["CH-052"], ["ux"])
 
@@ -489,7 +489,7 @@ issue("CH-164", "\"I'm…\" picker", "M8", ["area:web", "type:feature"],
       ["Check: `pnpm dev`, pick a player, reload, and see them marked on Boards, a game and The Card", "Clearing the pick returns the site to how it is now", "Nothing about the pick leaves the device"],
       [], ["review"])
 issue("CH-157", "Today on The Card", "M8", ["area:web", "type:feature"],
-      "The Card is the natural \"what's left to play\" page, but it leads with results in 30 days; who posted on the latest day is a row of small avatars with no label, which reads as the game's leader (Connections had none on Dec 19). Make today the point: for each game, who has posted today, said in words, or \"nobody yet\"; with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's \"today\" is only as fresh as the last ingest.",
+      "The Card is the natural \"what's left to play\" page, and each row now says who has posted today, or \"Nobody yet today\", before its results in 30 days (#340). Left: make today the point, with a pick from CH-164, the games you have left today first. Left over from The Card (CH-056), which asked for who played today and the picker. In M8 with the picker, for the same reason: the site's \"today\" is only as fresh as the last ingest.",
       ["Check: `pnpm dev`, open The Card and read who has posted each game today, or that nobody has", "With a player picked, their games left today stand out"],
       ["CH-164"], ["review"])
 issue("CH-165", "No retired games on The Card", "M7", ["area:web", "type:chore"],
@@ -569,20 +569,20 @@ issue("CH-166", "Leftovers from the M6 review", "M7", ["area:web", "area:games",
 epic("CH-084", "M8", ["CH-081", "CH-164", "CH-157", "CH-140", "CH-030", "CH-116", "CH-085", "CH-086", "CH-087", "CH-088", "CH-090", "CH-101", "CH-103", "CH-113", "CH-091", "CH-130", "CH-139"])
 issue("CH-085", "Story engine and interest scoring", "M8", ["area:stats", "type:feature"],
       "Story plugins returning an interest score; top cards per player and for the group.",
-      ["Deterministic selection", "New stories compete without code changes elsewhere"],
+      ["Check: `pnpm test` runs the story engine on the fixtures and picks the same top cards on every run", "Deterministic selection", "New stories compete without code changes elsewhere"],
       ["CH-045", "CH-044", "CH-046"], ["score"])
 issue("CH-086", "Player year in review", "M8", ["area:web", "type:feature"],
       "Swipeable cards per player (rarest feat, nemesis, night-owl rating, biggest week…), shareable.",
-      ["Matches the Wrapped mockup"], ["CH-085", "CH-052", "CH-053", "CH-055", "CH-074", "CH-077"], ["ux", "design"])
+      ["Check: `pnpm dev`, open a player's year in review and swipe through their cards", "Matches the Wrapped mockup"], ["CH-085", "CH-052", "CH-053", "CH-055", "CH-074", "CH-077"], ["ux", "design"])
 issue("CH-087", "Group year in review", "M8", ["area:web", "type:feature"],
       "Totals, game of the year, champion, busiest day, chat stats, shared losses.",
-      ["Matches the Group Wrapped mockup"], ["CH-085", "CH-031", "CH-086"], ["ux", "design"])
+      ["Check: `pnpm dev`, open the group year in review and swipe through its cards", "Matches the Group Wrapped mockup"], ["CH-085", "CH-031", "CH-086"], ["ux", "design"])
 issue("CH-088", "Sunday recap image, paste text and link preview", "M8", ["area:ingest", "area:web", "type:feature"],
       "Ingest generates a 4:5 recap image and paste-ready text for WhatsApp, plus an OG link-preview image (same rendering pipeline) so shared links show the current leader.",
-      ["Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"], ["CH-043", "CH-022"], ["ux"])
-issue("CH-090", "Map: reset wave and rivalry arcs", "M8", ["area:web", "type:feature"],
-      "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, rivalry arcs, local clocks.",
-      ["Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"], ["CH-039", "CH-051"], ["ux", "design"])
+      ["Check: `pnpm ingest <export>` writes the recap image and paste text, and a site link pasted in WhatsApp shows the preview", "Recap image matches the mockup", "Text under WhatsApp limits", "Link preview renders in WhatsApp"], ["CH-043", "CH-022"], ["ux"])
+issue("CH-090", "Map: reset wave and feud arcs", "M8", ["area:web", "type:feature"],
+      "d3-geo + world-atlas SVG cropped to the North Atlantic; reset wave replay, feud arcs, local clocks.",
+      ["Check: `pnpm dev`, open the Map page and replay a day's reset wave", "Matches the Map mockup, without its posting-hour strips", "No tiles or API keys"], ["CH-039", "CH-051"], ["ux", "design"])
 
 # Games found by Discover (CH-069) that the group rarely plays (Sep-Dec 2026 export): last
 # in the plan, and worth doing only if they are still being played by then.
@@ -613,5 +613,5 @@ issue("CH-139", "Compute awards at ingest", "M8", ["area:ingest", "area:stats", 
       [], ["score", "arch"])
 issue("CH-140", "Architecture review", "M8", ["area:ingest", "area:web", "area:stats", "type:chore"],
       "A review of the whole system, not one change at a time, across the usual concerns: package boundaries and where code lives, the data model and how its schema evolves, performance, privacy and security, error handling, testing, accessibility, build, deploy and dependencies, and maintainability. Known items to start from: `apps/web/src/lib/site-data.tsx` sits outside `lib/data`, and the shared data (`SiteData`, the views memoized per results array) is read-only one level deep only, since `core` and `schema` types are mutable. The calendar heatmap's tooltip data is an inline type in a `tip` variable, while the badge row's is `TooltipPayload`: one name for both. The player and game pages each read `state.data` twice, where Home destructures it once. The award shapes in `apps/web/src/lib/awards.ts`: `badge` is the badge's ID on `EarnedAward` but `definition` is the badge itself on `ShownAward` and `BadgeHolder`, and `badgeHolders` keys its map by the ID while every holder also carries the whole badge. Write the findings, ranked by severity, as a review document in `docs/`; then fix the small ones in the pull request and add plan issues for the rest.",
-      ["Review document in `docs/`, every finding ranked by severity", "Each finding fixed, planned as an issue, or declined with a reason"],
+      ["Check: the review document lists every finding with its severity and what became of it", "Review document in `docs/`, every finding ranked by severity", "Each finding fixed, planned as an issue, or declined with a reason"],
       [], ["arch"])

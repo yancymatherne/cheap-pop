@@ -456,7 +456,7 @@ flowchart TD
   CH086["CH-086<br/>Player year in review"]
   CH087["CH-087<br/>Group year in review"]
   CH088["CH-088<br/>Sunday recap image, paste text and link preview"]
-  CH090["CH-090<br/>Map: reset wave and rivalry arcs"]
+  CH090["CH-090<br/>Map: reset wave and feud arcs"]
   CH101["CH-101<br/>Time Machine"]
   CH103["CH-103<br/>Stat Sharks"]
   CH113["CH-113<br/>Player colors by name, pinned per player"]

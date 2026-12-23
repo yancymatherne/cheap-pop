@@ -365,6 +365,21 @@ Can you beat me? nfl2mindrill.com/?ch=6-65
 - **Other lines,** all optional, and not stored but for `Beat`: `Outcalled N% of today's players`; `Coached like <coach>`, the nearest head coach by tendencies; against the real coach, `Beat`, `Matched`, `<coach> did better`, `Won, as <coach> did` or `Lost, as <coach> did`, or `Vs the real coaches: W-L` over several drives; `🔥 N-day streak`.
 - **Play link:** https://nfl2mindrill.com. The share's link carries the number and the percentage (`?ch=6-65`).
 - **In the chat:** 2 shares, 2 players, Oct 17, 2026.
+### Wordle (NYT)
+
+```
+Wordle 1,933 2/6*
+
+⬜⬜🟧🟧⬜
+🟧🟧🟧🟧🟧
+```
+
+- **Puzzle identity:** numbered, with a thousands comma (`1,933`); #0 was 2021-06-19, so #1,933 is 2026-10-04, which the chat's post date confirms.
+- **Score:** guesses out of 6, lower is better; `X/6` a fail, counted as 7. `*` is hard mode (`meta.hardMode`). Points: guesses left out of 6, as for Time Machine: 1/6 100, 2/6 83, down to 6/6 17; a fail 0. **Perfect:** 1/6.
+- **Rows:** one per guess: 🟩 right letter and place, 🟨 in the word elsewhere, ⬛ (dark) or ⬜ (light) not in it; high-contrast mode shows 🟧 for 🟩 and 🟦 for 🟨. Not stored.
+- **Another app:** `Wordle in 1` / `Bonus August 26, 2026` / `🟩🟩🟩🟩🟩 3:03` is not the NYT's share, and is not read.
+- **Play link:** https://www.nytimes.com/games/wordle/.
+- **In the chat:** 1 NYT share and 1 Bonus, Oct 2026.
 
 ## Reset times
 
