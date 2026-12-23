@@ -1,0 +1,183 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`no-huddle > fixture house-call.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 95,
+      "meta": {
+        "houseCalls": 1,
+        "yards": 65,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 23,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Won in 2 snaps",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 23, 2026
+Won in 2 snaps · ahead of 99%
+🟪🏈
+https://playnohuddle.com/r/Zp6nBq3d",
+  ],
+}
+`;
+
+exports[`no-huddle > fixture loss.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 105,
+      "meta": {
+        "houseCalls": 0,
+        "yards": 27,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Lost, 27 yards",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 20, 2026
+Lost · 27 net yards · ahead of 9%
+🟩🟫🟥🟩⬜❌
+https://playnohuddle.com/r/Ab3dEf7h",
+  ],
+}
+`;
+
+exports[`no-huddle > fixture lost-yards.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 66,
+      "meta": {
+        "houseCalls": 0,
+        "yards": -5,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 21,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Lost, -5 yards",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 21, 2026
+Lost · -5 net yards · ahead of 0%
+🟥⬜⬜⬜⬜⬜",
+  ],
+}
+`;
+
+exports[`no-huddle > fixture no-yards.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 100,
+      "meta": {
+        "houseCalls": 0,
+        "yards": 0,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Lost, 0 yards",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 20, 2026
+Lost · 0 net yards · ahead of 0%
+⬜⬜⬜⬜⬜⬜
+https://playnohuddle.com/r/Tn5vRx9c",
+  ],
+}
+`;
+
+exports[`no-huddle > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`no-huddle > fixture tie.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 107,
+      "meta": {
+        "houseCalls": 0,
+        "yards": 31,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Tied, 31 yards",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 22, 2026
+Tied · 31 net yards · ahead of 52%
+🟩🟫🟦⬜🟫🥅
+https://playnohuddle.com/r/Hw4kPq7s",
+  ],
+}
+`;
+
+exports[`no-huddle > fixture win.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 3,
+      "end": 97,
+      "meta": {
+        "houseCalls": 0,
+        "yards": 65,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Won in 3 snaps",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 20, 2026
+Won in 3 snaps · ahead of 97%
+🟩🟦🟪
+https://playnohuddle.com/r/Kq8mWz2p",
+  ],
+}
+`;

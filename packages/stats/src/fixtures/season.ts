@@ -173,6 +173,13 @@ export function season(): Facts {
     }),
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "no-huddle", { attempts: 2, meta: { yards: 65, houseCalls: 1 } }),
+    shown(123, "no-huddle", {
+      solved: false,
+      perfect: false,
+      points: 0,
+      meta: { yards: 0, houseCalls: 0 },
+    }),
     shown(122, "stat-sharks", { meta: { score: 10, statistic: "Hits" } }),
     shown(123, "stat-sharks", { perfect: false, points: 0, meta: { score: 0, statistic: "Hits" } }),
     shown(122, "time-machine", { attempts: 1 }),
