@@ -173,6 +173,12 @@ export function season(): Facts {
     }),
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "qb-dimes", { meta: { rating: 158.3, dimes: 5, picks: 0, title: "Hall of Fame" } }),
+    shown(123, "qb-dimes", {
+      perfect: false,
+      points: 30,
+      meta: { rating: 47.5, dimes: 0, picks: 2, title: "Scout team" },
+    }),
     shown(122, "no-huddle", { attempts: 2, meta: { yards: 65, houseCalls: 1 } }),
     shown(123, "no-huddle", {
       solved: false,

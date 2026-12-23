@@ -133,6 +133,8 @@ The owner gave them wrestling names in December 2026 (CH-162): Bullseye became S
 | Two Lanterns | Krillion | Two 🏮, the best tier seen, in one puzzle | once |
 | One in a Krillion | Krillion | A 🌟, the gem: a prompt scoring 100, the most it can. Nobody has one yet | tiered |
 | Quick Count | Kabloom | The top, 8/8, in 30 seconds or less (`⏱️ Top in 0:30`), out of the 25 seconds a question allows. Set hard on purpose: the first timed climb was 0:45, faster than 91%. Shares before #57 have no time | tiered |
+| Gold Jacket | QB Dimes | A day the game titles Hall of Fame, a 150.4 rating or better, named for the jacket Hall of Famers get | tiered |
+| Picked Apart | QB Dimes | Two or more picks (🔴) in one day (bad) | once |
 | House Call | No-Huddle | A snap the game itself calls a House Call (🏈): a touchdown from wherever the ball is | tiered |
 | Goose Egg | No-Huddle | A drive for 0 net yards or fewer (bad) | once |
 | Shark Bait | Stat Sharks | 0/10, wrong on the very first pick (bad) | once |
