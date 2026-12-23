@@ -20,6 +20,7 @@ import moolbak from "./moolbak";
 import revealed from "./revealed";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
+import timeMachine from "./time-machine";
 import wordle from "./wordle";
 
 /** All registered games, sorted by import name (the scaffold keeps them sorted). */
@@ -37,6 +38,7 @@ export const games: readonly GameDef[] = [
   revealed,
   theLoop,
   tightrope,
+  timeMachine,
   wordle,
 ];
 

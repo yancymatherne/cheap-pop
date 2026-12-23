@@ -173,6 +173,7 @@ export function season(): Facts {
     }),
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
+    shown(122, "time-machine", { attempts: 1 }),
     shown(122, "moolbak", { attempts: 1, meta: { depth: 100, category: "Geography" } }),
     shown(123, "moolbak", {
       attempts: 6,
