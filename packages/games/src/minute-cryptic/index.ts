@@ -1,3 +1,4 @@
+import { spelledOut } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { type MinuteCrypticMeta, parse } from "./parse";
@@ -25,4 +26,5 @@ export default defineGame<MinuteCrypticMeta>({
     },
   },
   score: { label: "hints", of: (result) => result.hints },
+  badges: [spelledOut],
 });

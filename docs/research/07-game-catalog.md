@@ -361,6 +361,7 @@ https://www.minutecryptic.com/?utm_source=share
 - **Circles:** one per piece of help the clue has: its written hints plus the answer's letters, so the count varies by clue (11 on Sep 16). From the game's share code: ⚪ a hint taken, 🟡 a letter revealed, 🟣 not taken. The count is kept in `meta.slots`.
 - **Score:** hints taken, letters included, lower is better (`hints`): the share counts both, and the count always matches the circles, so a share where they differ is not read. Points: the help left out of the circles, so of 11, one hint is 91 and six 45. **Perfect:** no hints.
 - **Par:** the line compares the hints with the community par, from the share code: 🏆 `k under`, 🤝 `matched the community par`, 🏋 `k over`; while few have solved, `🏁 Early solver! Just N people so far – I solved it with n hints.` Par moves as more people solve, so it is not stored.
+- **Badge:** Spelled Out, every hint and every letter taken.
 - **Archive:** a past clue shares `I scored: even par` (or `k under par`) instead. Not read.
 - **Fail:** the game has no give-up, only revealing letters; every share counts as solved.
 - **Play link:** https://www.minutecryptic.com.

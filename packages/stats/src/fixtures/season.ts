@@ -174,6 +174,7 @@ export function season(): Facts {
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
     shown(122, "minute-cryptic", { hints: 0, meta: { slots: 11 } }),
+    shown(123, "minute-cryptic", { hints: 11, perfect: false, points: 0, meta: { slots: 11 } }),
     shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
     shown(122, "catfishing", { rounds: rounds(Array(10).fill("🐈")), meta: { score: 10 } }),
     shown(122, "kabloom", {
