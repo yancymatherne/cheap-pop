@@ -11,15 +11,18 @@ export function FeudLink({
   one,
   other,
   period,
+  at,
 }: {
   one: Player;
   other: Player;
   /** The period to open on: all time by default. */
   period?: Period;
+  /** Which day, week or month, by its key: the latest by default. */
+  at?: string | undefined;
 }) {
   return (
     <Link
-      href={feudHref(one, other, period && { period })}
+      href={feudHref(one, other, period && { period, ...(at !== undefined && { at }) })}
       className="stretched text-muted-foreground after:absolute after:inset-0 after:content-['']"
     >
       <span aria-hidden="true">›</span>

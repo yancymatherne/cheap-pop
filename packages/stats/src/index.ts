@@ -15,6 +15,7 @@ export {
   periodKey,
   periodLabel,
   nextPeriod,
+  periodEnd,
   previousPeriod,
 } from "./periods";
 export type { Period } from "./periods";

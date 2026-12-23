@@ -12,10 +12,8 @@ import {
 import {
   headToHead,
   inPeriod,
-  nextPeriod,
   periodKey,
   periodLabel,
-  previousPeriod,
   type Matchup,
   type Period,
   WEEKDAYS,
@@ -44,7 +42,7 @@ import { HeadToHeadBar } from "../head-to-head-bar";
 import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
-import { PeriodPicker, PeriodStepper } from "../period-picker";
+import { PeriodChooser } from "../period-picker";
 import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
@@ -138,7 +136,6 @@ function FeudContent() {
   const [one, other] = pair;
   const period = STEPPED.find((option) => option === params.get("period")) ?? "all";
   const key = periodAt(period, params.get("at"), latest);
-  const latestKey = periodKey(period, latest);
   // The pair's first result, where stepping back ends.
   let first = latest;
   for (const result of results) {
@@ -161,20 +158,10 @@ function FeudContent() {
     const partner = kept.id === chosen.id ? pair[side] : kept;
     show(side === 0 ? [chosen, partner] : [partner, chosen], period);
   };
-  // A new period keeps the day on show in view: from a past week to its month, say.
-  const choosePeriod = (chosen: Period) =>
-    show(
-      pair,
-      chosen,
-      chosen === "all" ? undefined : periodKey(chosen, period === "all" ? latest : key),
-    );
-  const before = previousPeriod(period, key);
-  const after = nextPeriod(period, key);
 
   const inThisPeriod = period === "all" ? results : inPeriod(results, period, key);
   const view = feud(inThisPeriod, one.id, other.id, periodDays(period, key, latest));
   const { record, days, games: owned, runs, closest, closestWeek } = view;
-  const label = periodLabel(period, key, latest);
   const name = (id: PlayerId) => (id === one.id ? one : other).name;
   const met = faced(record);
   // Only the games they both did a puzzle of: a game only one of them plays has no owner.
@@ -200,21 +187,13 @@ function FeudContent() {
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <PeriodPicker period={period} onChoose={choosePeriod} />
-        {/* All time needs no stepper, and the picker already says it. */}
-        {period !== "all" && (
-          <PeriodStepper
-            label={label}
-            onPrevious={
-              before && before >= periodKey(period, first)
-                ? () => show(pair, period, before)
-                : undefined
-            }
-            onNext={after && after <= latestKey ? () => show(pair, period, after) : undefined}
-          />
-        )}
-      </div>
+      <PeriodChooser
+        period={period}
+        at={key}
+        first={first}
+        latest={latest}
+        onShow={(chosen, at) => show(pair, chosen, at)}
+      />
 
       {owned.length === 0 ? (
         <Notice title="No results">

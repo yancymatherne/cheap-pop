@@ -91,6 +91,22 @@ function shift(period: Period, key: string, by: 1 | -1): string | undefined {
   return day(key).add(length).toString();
 }
 
+/**
+ * The last day of the period keyed `key` that the data reaches: its own last day, or `latest`
+ * while it is still going. All time ends at `latest`.
+ */
+export function periodEnd(period: Period, key: string, latest: string): string {
+  if (period === "all") return latest;
+  const last =
+    period === "day"
+      ? key
+      : day(key)
+          .add(period === "week" ? { weeks: 1 } : { months: 1 })
+          .subtract({ days: 1 })
+          .toString();
+  return last < latest ? last : latest;
+}
+
 /** The results in the same period as `date`, such as the latest week. */
 export function inPeriod<T extends { date: string }>(
   results: readonly T[],

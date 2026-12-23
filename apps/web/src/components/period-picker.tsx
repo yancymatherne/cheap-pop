@@ -1,5 +1,58 @@
+import type { IsoDate } from "@cheap-pop/core";
+import {
+  nextPeriod,
+  periodEnd,
+  periodKey,
+  periodLabel,
+  previousPeriod,
+  type Period,
+} from "@cheap-pop/stats";
 import { cn } from "cn";
-import type { Period } from "@cheap-pop/stats";
+
+/**
+ * Which day, week, month or all time a page shows: the row of periods, and under it the one on
+ * show between buttons to the one before and after, from the period of `first` to the latest.
+ * A new period keeps the day on show in view, from a past week to its month, say. The page
+ * keeps the choice and shows what `onShow` names.
+ */
+export function PeriodChooser({
+  period,
+  at,
+  first,
+  latest,
+  onShow,
+}: {
+  period: Period;
+  /** The key of the period on show. */
+  at: string;
+  /** The earliest date to step back to. */
+  first: IsoDate;
+  latest: IsoDate;
+  onShow: (period: Period, at: string) => void;
+}) {
+  const earlier = previousPeriod(period, at);
+  const later = nextPeriod(period, at);
+  const end = periodEnd(period, at, latest);
+  return (
+    <div className="flex flex-col gap-1">
+      <PeriodPicker period={period} onChoose={(chosen) => onShow(chosen, periodKey(chosen, end))} />
+      {/* All time needs no stepper, and the picker already says it. */}
+      {period !== "all" && (
+        <PeriodStepper
+          label={periodLabel(period, at, latest)}
+          onPrevious={
+            earlier && earlier >= periodKey(period, first)
+              ? () => onShow(period, earlier)
+              : undefined
+          }
+          onNext={
+            later && later <= periodKey(period, latest) ? () => onShow(period, later) : undefined
+          }
+        />
+      )}
+    </div>
+  );
+}
 
 const PERIODS: { period: Period; name: string }[] = [
   { period: "day", name: "Day" },
@@ -9,7 +62,7 @@ const PERIODS: { period: Period; name: string }[] = [
 ];
 
 /** Day, week, month or all time, as one row of buttons (research/03, Leaderboards). */
-export function PeriodPicker({
+function PeriodPicker({
   period,
   onChoose,
 }: {
@@ -41,7 +94,7 @@ export function PeriodPicker({
  * The period on show, between buttons to the one before and the one after: a button with nowhere
  * to go is disabled, and all time has neither.
  */
-export function PeriodStepper({
+function PeriodStepper({
   label,
   onPrevious,
   onNext,

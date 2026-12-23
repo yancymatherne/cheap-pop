@@ -2,8 +2,10 @@
 
 import { Temporal } from "@cheap-pop/core";
 import {
+  earliestDate,
   headToHead,
   inPeriod,
+  periodEnd,
   periodKey,
   periodLabel,
   previousPeriod,
@@ -24,7 +26,7 @@ import { TodayCard } from "./today-card";
 import { Shell } from "../shell";
 import { Section } from "../section";
 import { PageHeader } from "../page-header";
-import { PeriodPicker } from "../period-picker";
+import { PeriodChooser } from "../period-picker";
 import { FeudLink } from "../feud/feud-link";
 
 const played = (pair: Matchup) => pair.wins + pair.losses + pair.ties;
@@ -52,6 +54,8 @@ const updated = (instant: string) =>
  */
 interface Choice extends Sort {
   period: Period;
+  /** The key of the day, week or month on show; the latest when absent, so it moves on with the data. */
+  at?: string | undefined;
 }
 
 const DEFAULT_CHOICE: Choice = { period: "week", column: "rating", direction: "best" };
@@ -77,24 +81,40 @@ function HomeContent() {
   const { results, manifest, latest, players, awards } = useReadySiteData();
   const choose = (change: Partial<Choice>) => setChoice({ ...choice, ...change });
   const { period } = choice;
+  const latestKey = periodKey(period, latest);
+  const firstKey = periodKey(period, earliestDate(results));
+  // A saved period the data doesn't reach, or of another length, falls back to the latest.
+  const key =
+    choice.at !== undefined &&
+    periodKey(period, choice.at) === choice.at &&
+    choice.at >= firstKey &&
+    choice.at <= latestKey
+      ? choice.at
+      : latestKey;
+  const end = periodEnd(period, key, latest);
+  // The latest period is kept as no key, so it moves on as days pass.
+  const show = (chosen: Period, at: string) =>
+    choose({ period: chosen, at: at === periodKey(chosen, latest) ? undefined : at });
   // A saved category this build no longer has falls back to the first.
   const category = CATEGORIES.find((option) => option.id === choice.column) ?? CATEGORIES[0];
   const sort: Sort = { column: category.id, direction: choice.direction };
   const sortBy = (id: string) => choose(nextSort(sort, id));
-  const inThisPeriod = inPeriod(results, period, latest);
-  const key = periodKey(period, latest);
+  const inThisPeriod = inPeriod(results, period, key);
   const label = periodLabel(period, key, latest);
   const pairs = headToHead(inThisPeriod)
     .filter(leading)
     .toSorted((a, b) => played(b) - played(a));
 
-  const rows = boardRows(inThisPeriod, latest);
+  // Streaks run to the period's last day, so a past week's are as they stood then.
+  const rows = boardRows(inThisPeriod, end);
   const placed = places(rows, category);
   const sorted = sortRows(rows, placed, sort.direction);
   // The day, week or month before, for each player's move; all time has none.
   const previous = previousPeriod(period, key);
   const rowsBefore =
-    previous === undefined ? undefined : boardRows(inPeriod(results, period, previous), latest);
+    previous === undefined
+      ? undefined
+      : boardRows(inPeriod(results, period, previous), periodEnd(period, previous, latest));
   const before = rowsBefore && {
     rows: new Map(rowsBefore.map((row) => [row.player, row])),
     placed: places(rowsBefore, category),
@@ -110,12 +130,14 @@ function HomeContent() {
 
       <TodayCard results={results} date={latest} />
 
-      <Section
-        id="leaderboard-heading"
-        title="Leaderboard"
-        aside={<span aria-live="polite">{label}</span>}
-      >
-        <PeriodPicker period={period} onChoose={(chosen) => choose({ period: chosen })} />
+      <Section id="leaderboard-heading" title="Leaderboard">
+        <PeriodChooser
+          period={period}
+          at={key}
+          first={earliestDate(results)}
+          latest={latest}
+          onShow={show}
+        />
 
         {/* The chips wrap, so every category shows even on a phone: a row that scrolled hid half of them. */}
         <fieldset className="flex flex-wrap gap-x-2 gap-y-4">
@@ -209,7 +231,12 @@ function HomeContent() {
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.losses}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.ties}</td>
                   <td className="py-2 pl-3 text-right">
-                    <FeudPairLink pair={pair} players={players} period={period} />
+                    <FeudPairLink
+                      pair={pair}
+                      players={players}
+                      period={period}
+                      at={key === latestKey ? undefined : key}
+                    />
                   </td>
                 </tr>
               ))}
@@ -218,7 +245,7 @@ function HomeContent() {
         )}
       </Section>
 
-      <GroupActivity results={results} period={period} />
+      <GroupActivity results={results} period={period} end={end} />
     </>
   );
 }
@@ -228,12 +255,15 @@ function FeudPairLink({
   pair,
   players,
   period,
+  at,
 }: {
   pair: Matchup;
   players: SiteData["players"];
   period: Period;
+  /** The period's key, for one before the latest. */
+  at: string | undefined;
 }) {
   const one = players.get(pair.player);
   const other = players.get(pair.opponent);
-  return one && other ? <FeudLink one={one} other={other} period={period} /> : null;
+  return one && other ? <FeudLink one={one} other={other} period={period} at={at} /> : null;
 }
