@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OPEN_GRAPH } from "@/lib/page-preview";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppNav } from "@/components/app-nav";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -14,9 +15,10 @@ export const metadata: Metadata = {
   title: { default: "Cheap Pop", template: "%s · Cheap Pop" },
   description: "Daily puzzle scores, boards and bragging rights for the group chat.",
   // Where the site lives, so a link preview's picture has a full address. Its picture is
-  // opengraph-image.png beside this file, drawn from docs/design/link-preview.
+  // opengraph-image.png beside this file, drawn from docs/design/link-preview. The main pages
+  // have their own (lib/page-preview).
   metadataBase: new URL("https://yancymatherne.github.io"),
-  openGraph: { siteName: "Cheap Pop", type: "website" },
+  openGraph: SITE_OPEN_GRAPH,
   twitter: { card: "summary_large_image" },
 };
 

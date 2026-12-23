@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BeltPage } from "@/components/belt/belt-page";
-import { PAGES } from "@/lib/pages";
+import { previewMetadata } from "@/lib/page-preview";
 
-export const metadata: Metadata = { title: PAGES.belt.title };
+export const metadata: Metadata = previewMetadata("belt");
 
 export default function Belt() {
   return <BeltPage />;
