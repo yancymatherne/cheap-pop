@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-provider";
 import { CARD_PAGES } from "./card/card-links";
 import { HONOR_PAGES } from "./honor-links";
+import { ROSTER_PAGES } from "./roster/roster-links";
 import { PAGES } from "@/lib/pages";
 
 // The Map joins with the map itself (M8). A game page and Rise and fall belong to the Card; a player's page and
@@ -23,7 +24,7 @@ const TABS = [
     page: PAGES.roster,
     label: PAGES.roster.title,
     Icon: Users,
-    also: [PAGES.player, PAGES.feud],
+    also: [PAGES.player, ...ROSTER_PAGES],
   },
 ];
 

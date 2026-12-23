@@ -43,6 +43,7 @@ import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
 import { PeriodChooser } from "../period-picker";
+import { RosterLinks } from "../roster/roster-links";
 import { SelectBox } from "../select-box";
 import { Section } from "../section";
 import { Shell } from "../shell";
@@ -109,7 +110,8 @@ function periodAt(period: Period, at: string | null, latest: IsoDate): string {
  */
 export function FeudPage() {
   return (
-    <Shell back={PAGES.roster}>
+    <Shell>
+      <RosterLinks />
       <WhenReady>
         <FeudContent />
       </WhenReady>
