@@ -21,16 +21,16 @@ Every game the group plays has a parser: GeoSports, GeoHistory, GeoScreen, MapTa
 
 The site has:
 
-- **Home**: the latest day, and a leaderboard by day, week, month or all time.
-- **The Card**: today's games, and who has played each.
-- **Players**: each player's rating, streaks, badges, head-to-heads and a calendar of when they played.
-- **Games**: each game's latest puzzle, hardest days, leaderboard, and every result by day with each player's form.
+- **Boards**: the latest day's leader and title matches, and a leaderboard and head-to-heads by day, week, month or all time, stepping back through earlier ones.
+- **The Card**: today's games, and who has played each today.
+- **Roster** and player pages: each player's rating, streaks, badges, head-to-heads and a calendar of when they played.
+- **Games**: each game's latest puzzle, hardest days, leaderboard, every result by day with each player's form, and its own badges and records.
 - **Title belt**: a champion decided by head-to-head on shared puzzles, with its history and records.
-- **Badges**: wrestling-named badges for feats, streaks, upsets and botches, and game badges for each game.
-- **Rivalry**: any two players head to head, game by game.
-- **Hall of fame** and **Group fails**: all-time records, and the puzzles that beat everyone.
+- **Badges**: wrestling-named badges for feats, streaks, upsets and botches, and game badges for each game, with the latest earned at the top.
+- **Feud**: any two players head to head, game by game, over any day, week, month or all time.
+- **Hall of fame** and **Botchamania**: all-time records, and the puzzles that beat everyone.
 
-Next is a round of UX fixes from a review of the whole site ([research/08](docs/research/08-ux-product-review.md)); a year in review comes later. See the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
+Next is a year in review, with the story engine behind it, and the rest of M8. See the [open milestones](https://github.com/yancymatherne/cheap-pop/milestones).
 
 ## How it works
 
