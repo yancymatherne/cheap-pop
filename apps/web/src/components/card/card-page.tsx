@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { count, formatDay, formatMonth, type Player } from "@cheap-pop/core";
+import { count, formatDay, formatMonth, type IsoDate, type Player } from "@cheap-pop/core";
 import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
+import { isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
 import { useReadySiteData } from "@/lib/site-data";
 import { WhenReady } from "../data-view";
@@ -41,30 +42,52 @@ function CardContent() {
 
       <ul className="flex flex-col gap-2">
         {cardGames.map((cardGame) => (
-          <CardRow key={cardGame.game.id} {...cardGame} />
+          <CardRow key={cardGame.game.id} {...cardGame} latest={latest} />
         ))}
       </ul>
     </>
   );
 }
 
-/** One game on the card. The whole row opens the game's page; Play opens the game itself. */
-function CardRow({ game, recent, last, played }: CardGame<Game, Player>) {
+/**
+ * One game on the card: who has played it on the latest day, then how much it has been played
+ * lately, each labelled, since they cover different spans. The whole row opens the game's page;
+ * Play opens the game itself.
+ */
+function CardRow({
+  game,
+  recent,
+  last,
+  played,
+  latest,
+}: CardGame<Game, Player> & {
+  /** The latest day in the data, which `played` is about. */
+  latest: IsoDate;
+}) {
+  // The visitor's today, or the date once that day has passed.
+  const today = isToday(latest);
+  const date = formatDay(latest, latest);
   return (
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">
       <div className="min-w-0 flex-1">
         <GameLink game={game} />
         <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-          {played.length > 0 && (
-            <span className="flex -space-x-1">
-              {played.map((player) => (
-                <Avatar key={player.id} player={player} />
-              ))}
-            </span>
+          {played.length > 0 ? (
+            <>
+              <span aria-hidden="true">{today ? "Today" : date}:</span>
+              <span className="flex -space-x-1">
+                {played.map((player) => (
+                  <Avatar key={player.id} player={player} />
+                ))}
+              </span>
+              <span className="sr-only">
+                {`Played ${today ? "today" : `on ${date}`}: ${played.map((player) => player.name).join(", ")}.`}
+              </span>
+            </>
+          ) : (
+            <span>{today ? "Nobody yet today" : `Nobody on ${date}`}</span>
           )}
-          <span className="sr-only">
-            {played.length > 0 && `Played: ${played.map((player) => player.name).join(", ")}. `}
-          </span>
+          <span aria-hidden="true">·</span>
           {recent > 0
             ? `${count(recent, "result")} in ${RECENT_DAYS} days`
             : last
