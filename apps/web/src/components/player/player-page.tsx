@@ -22,7 +22,6 @@ import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";
 import { Shell } from "../shell";
 import { LatestBadges } from "../latest-badges";
-import { LatestResults } from "../latest-results";
 import { Section } from "../section";
 import { StatTile } from "../stat-tile";
 import { HeadToHeadBar } from "../head-to-head-bar";
@@ -30,6 +29,7 @@ import { FeudLink } from "../feud/feud-link";
 import { BadgeRow } from "./badge-row";
 import { GameRadar } from "./game-radar";
 import { FinisherTile } from "./finisher-tile";
+import { PlayerScores } from "./player-scores";
 import { TitleBeltTile } from "./title-belt-tile";
 import { PageHeader } from "../page-header";
 import { PAGES, gameHref, playerHref } from "@/lib/pages";
@@ -234,7 +234,7 @@ function PlayerContent() {
 
       <LatestBadges awards={awards} latest={latest} />
 
-      <LatestResults results={theirs} />
+      <PlayerScores player={player} results={theirs} />
     </>
   );
 }

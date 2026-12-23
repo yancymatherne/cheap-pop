@@ -43,6 +43,7 @@ import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
 import { PeriodChooser } from "../period-picker";
+import { periodFromAddress } from "@/lib/period-address";
 import { RosterLinks } from "../roster/roster-links";
 import { SelectBox } from "../select-box";
 import { Section } from "../section";
@@ -51,7 +52,6 @@ import { StatTile } from "../stat-tile";
 import { PAGES, feudHref } from "@/lib/pages";
 
 /** The periods the address can name; with none, the page shows all time. */
-const STEPPED: readonly Period[] = ["day", "week", "month"];
 
 /** How a tally reads aloud: "98 won, 112 lost, 41 tied". */
 const said = ({ won, lost, tied }: Tally) => `${won} won, ${lost} lost, ${tied} tied`;
@@ -84,21 +84,6 @@ function pick(
   const first = known ?? players.find((player) => player.id === pair?.player);
   const second = players.find((player) => player.id === pair?.opponent);
   return first && second ? [first, second] : undefined;
-}
-
-/**
- * The period key the address's `at` names, or the latest period's when it names none, an
- * invalid date or one past the data.
- */
-function periodAt(period: Period, at: string | null, latest: IsoDate): string {
-  if (at && /^\d{4}-\d{2}-\d{2}$/.test(at) && at <= latest) {
-    try {
-      return periodKey(period, Temporal.PlainDate.from(at, { overflow: "reject" }).toString());
-    } catch {
-      // Not a real date, such as Feb 31: the latest period instead.
-    }
-  }
-  return periodKey(period, latest);
 }
 
 /**
@@ -137,8 +122,7 @@ function FeudContent() {
 
   const { players } = manifest;
   const [one, other] = pair;
-  const period = STEPPED.find((option) => option === params.get("period")) ?? "all";
-  const key = periodAt(period, params.get("at"), latest);
+  const { period, key } = periodFromAddress(params, latest, "all");
   // The pair's first result, where stepping back ends.
   let first = latest;
   for (const result of results) {
