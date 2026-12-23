@@ -355,6 +355,26 @@ https://kabloom.io/b/54-6
 - **Play link:** https://kabloom.io.
 - **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
+### Minute Cryptic
+
+```
+Minute Cryptic - 16 September, 2026
+"Vanilla? Ugh! Terrible ingredient for one's gag reflex?" (8)
+⚪️⚪️⚪️🟡🟡🟡🟣🟣🟣🟣🟣
+🏋 6 hints – 4 over the community par (147,623 solvers so far).
+https://www.minutecryptic.com/?utm_source=share
+```
+
+- **Puzzle identity:** dated, day first, with the year (`16 September, 2026`).
+- **Clue:** the day's cryptic clue and its answer's length. The game's text, not stored.
+- **Circles:** one per piece of help the clue has: its written hints plus the answer's letters, so the count varies by clue (11 on Sep 16). From the game's share code: ⚪ a hint taken, 🟡 a letter revealed, 🟣 not taken. The count is kept in `meta.slots`.
+- **Score:** hints taken, letters included, lower is better (`hints`): the share counts both, and the count always matches the circles, so a share where they differ is not read. Points: the help left out of the circles, so of 11, one hint is 91 and six 45. **Perfect:** no hints.
+- **Par:** the line compares the hints with the community par, from the share code: 🏆 `k under`, 🤝 `matched the community par`, 🏋 `k over`; while few have solved, `🏁 Early solver! Just N people so far – I solved it with n hints.` Par moves as more people solve, so it is not stored.
+- **Badge:** Spelled Out, every hint and every letter taken.
+- **Archive:** a past clue shares `I scored: even par` (or `k under par`) instead. Not read.
+- **Fail:** the game has no give-up, only revealing letters; every share counts as solved.
+- **Play link:** https://www.minutecryptic.com.
+- **In the chat:** 2 shares, 2 players, Sep 16, 2026.
 ### QB Dimes
 
 ```
