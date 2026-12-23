@@ -1,0 +1,121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`two-minute-drill > fixture loss.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 180,
+      "meta": {
+        "betterThan": 23,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 6,
+      },
+      "raw": "L · better than 23%",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Two-Minute Drill #6
+Better than 23% of NFL play-callers
+Coached like Todd Haley
+Matched Nick Saban
+🔥 2-day streak
+ALA L 🟧🟥🟧🟩🟥🟩🟩🟨
+Can you beat me? nfl2mindrill.com/?ch=6-23",
+  ],
+}
+`;
+
+exports[`two-minute-drill > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`two-minute-drill > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 220,
+      "meta": {
+        "betterThan": 99,
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 9,
+      },
+      "raw": "W · better than 99%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Two-Minute Drill #9
+Better than 99% of NFL play-callers
+Outcalled 97% of today's players
+Coached like Sean McVay
+Won, as Sean McVay did
+LAR W 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 (15 snaps)
+Can you beat me? nfl2mindrill.com/?ch=9-99",
+  ],
+}
+`;
+
+exports[`two-minute-drill > fixture two-drives.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 108,
+      "meta": {
+        "betterThan": 50,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 12,
+      },
+      "raw": "W L · better than 50%",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Two-Minute Drill #12
+Better than 50% of NFL play-callers
+Vs the real coaches: 1-1
+KC W 🟩🟨🟩
+BUF L 🟥🟧🟩🟩",
+  ],
+}
+`;
+
+exports[`two-minute-drill > fixture win.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 166,
+      "meta": {
+        "betterThan": 65,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 6,
+      },
+      "raw": "W · better than 65%",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Two-Minute Drill #6
+Better than 65% of NFL play-callers
+Coached like Jonathan Gannon
+Beat Nick Saban
+ALA W 🟩🟧🟨🟥🟨🟨🟨🟩
+Can you beat me? nfl2mindrill.com/?ch=6-65",
+  ],
+}
+`;
