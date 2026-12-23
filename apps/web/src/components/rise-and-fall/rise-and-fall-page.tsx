@@ -7,6 +7,7 @@ import { gameHref, PAGES } from "@/lib/pages";
 import { lifespans, monthlyResults, OTHER, type Lifespan } from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
+import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { Section } from "../section";
@@ -29,7 +30,8 @@ const daysBetween = (from: IsoDate, to: IsoDate) =>
  */
 export function RiseAndFallPage() {
   return (
-    <Shell back={PAGES.card}>
+    <Shell>
+      <CardLinks />
       <WhenReady>
         <RiseAndFallContent />
       </WhenReady>
@@ -205,7 +207,8 @@ function Lifespans({
               <div
                 className="absolute inset-y-0 min-w-3 rounded-full"
                 style={{
-                  left: `${at(first)}%`,
+                  // A one-day span is a dot as wide as the track is tall; at the latest day it ends at the track's end.
+                  left: `min(${at(first)}%, calc(100% - 0.75rem))`,
                   width: `${at(last) - at(first)}%`,
                   background: colorOf(game),
                 }}
