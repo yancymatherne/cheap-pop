@@ -283,8 +283,8 @@ https://boxscore.email/games/time-machine
 ```
 
 - **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`). Shares are sometimes posted the next day, so the header's date, not the post's, is the puzzle's.
-- **Score:** guesses out of 6, lower is better. Each row is a guess: 🟥 wrong with ⬆ or ⬇ (presumably later or earlier, still unconfirmed and not stored), 🟩 right. The blank line after the score is sometimes left out. Points are the guesses left out of 6: first guess 100, then 83, 67, 50, 33, 17.
-- **Fail:** not seen. Read as `X/6`, the usual form, scored 0 points and one past the last guess (7) on the game's page. ✨ follows every score seen; meaning unknown, not stored.
+- **Score:** guesses out of 6, lower is better. Each row is a guess, from the game's share code: 🟥⬆ wrong, "answer is higher" (a later year); 🟥⬇ wrong, earlier; 🟩 right. Not stored. The blank line after the score is sometimes left out. Points are the guesses left out of 6: first guess 100, then 83, 67, 50, 33, 17.
+- **Fail:** not seen. The share code writes `X/6`, scored 0 points and one past the last guess (7) on the game's page. ✨ marks a solve: the share code adds it only then. Not stored.
 - **Play link:** https://boxscore.email/games/time-machine (Box Score, the daily sports-games email; the link ends some shares).
 - **Perfect:** right first time.
 - **In the chat:** 10 shares, 2 players, Sep 22 – Oct 23, 2026. Parsed since M8 (CH-101).

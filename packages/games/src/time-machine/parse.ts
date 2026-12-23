@@ -14,9 +14,10 @@
  * ```
  *
  * The header, with the puzzle's ISO date, and the score line (guesses out of 6) are
- * required. One row per guess follows, sometimes after a blank line: 🟥 wrong with ⬆ or
- * ⬇, 🟩 right. A link to the game straight after the rows, or after one blank line, is
- * part of the share. An `X/6` score is read as a fail, though none has been posted yet.
+ * required; the game adds ✨ to a solve. One row per guess follows, sometimes after a blank
+ * line, from the game's share code: 🟥⬆ wrong, the answer is later; 🟥⬇ wrong, the answer is
+ * earlier; 🟩 right. A link to the game straight after the rows, or after one blank line, is
+ * part of the share. A miss is `X/6`, with no ✨; none has been posted yet.
  *
  * @see docs/research/07-game-catalog.md
  */
