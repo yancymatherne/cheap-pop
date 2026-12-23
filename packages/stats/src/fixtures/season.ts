@@ -180,6 +180,7 @@ export function season(): Facts {
       points: 50,
       meta: { depth: 50, category: "Geography" },
     }),
+    shown(122, "wordle", { attempts: 1, meta: { hardMode: false } }),
     shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
     shown(122, "catfishing", { rounds: rounds(Array(10).fill("🐈")), meta: { score: 10 } }),
     shown(122, "kabloom", {
