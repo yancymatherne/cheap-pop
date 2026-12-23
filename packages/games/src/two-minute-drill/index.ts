@@ -1,3 +1,4 @@
+import { outcoached } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { parse, type TwoMinuteDrillMeta } from "./parse";
@@ -19,4 +20,5 @@ export default defineGame<TwoMinuteDrillMeta>({
   parse,
   points: { version: 1, of: (share) => outOf(share.meta?.betterThan ?? 0, 100) },
   score: { label: "percentile", max: 100, of: (result) => result.meta?.betterThan },
+  badges: [outcoached],
 });

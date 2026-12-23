@@ -30,7 +30,7 @@ describe("two-minute-drill", () => {
       raw: "W · better than 65%",
       solved: true,
       perfect: false,
-      meta: { betterThan: 65 },
+      meta: { betterThan: 65, beatCoach: true },
     });
     expect(share && game.points.of(share)).toBe(65);
     expect(share && game.score.of(share)).toBe(65);
@@ -42,6 +42,7 @@ describe("two-minute-drill", () => {
     const [share] = shares;
 
     expect(share?.solved).toBe(false);
+    expect(share?.meta?.beatCoach).toBe(false);
     expect(share && isBotch({ solved: share.solved, points: game.points.of(share) })).toBe(true);
     expect(share && text.slice(share.end)).toBe("\n\nugh");
   });

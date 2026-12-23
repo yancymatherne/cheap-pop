@@ -31,7 +31,12 @@ import { splitEmoji } from "../_text";
 export type TwoMinuteDrillMeta = {
   /** The share of simulated NFL play-callers the day's calls beat, 0 to 100. */
   betterThan: number;
+  /** Whether the day's result beat the real coach's (`Beat <coach>`). */
+  beatCoach: boolean;
 };
+
+/** The line for a result better than the real coach's. */
+const BEAT_COACH = /^Beat [^\n]{1,40}$/u;
 
 const SHARE = /^Two-Minute Drill #(\d{1,4})\nBetter than (\d{1,3})% of NFL play-callers$/gmu;
 /** A drive: the team, the result and a square per call. */
@@ -59,6 +64,7 @@ export function parse(text: string): Share<TwoMinuteDrillMeta>[] {
     if (betterThan > 100) continue;
     let end = match.index + match[0].length;
     const results: string[] = [];
+    let beatCoach = false;
     const squares: string[] = [];
     for (const line of text.slice(end + 1).split("\n")) {
       const row = ROW.exec(line);
@@ -70,6 +76,7 @@ export function parse(text: string): Share<TwoMinuteDrillMeta>[] {
       ) {
         break;
       }
+      if (results.length === 0 && BEAT_COACH.test(line)) beatCoach = true;
       end += 1 + line.length;
       if (LINK.test(line)) break;
     }
@@ -82,7 +89,7 @@ export function parse(text: string): Share<TwoMinuteDrillMeta>[] {
       raw: `${results.join(" ")} · better than ${betterThan}%`,
       solved,
       perfect: solved && squares.every((square) => square === BEST),
-      meta: { betterThan },
+      meta: { betterThan, beatCoach },
     });
   }
   return shares;

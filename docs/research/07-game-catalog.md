@@ -361,7 +361,8 @@ Can you beat me? nfl2mindrill.com/?ch=6-65
 - **Rules (nfl2mindrill.com):** each day is a real game's last drive, and you call the plays. #6 was Alabama at Tennessee, 2022, as Nick Saban.
 - **Score:** `Better than N% of NFL play-callers` (`meta.betterThan`), against simulated play-callers, so it doesn't move as more people play. Higher is better; points are the percentage. **Solved:** no drive lost (`W`, or `OT` and `HT`); a loss is a **fail**. **Perfect:** every call 🟩 in a drive not lost.
 - **Rows:** one per drive: the team, the result (`W`, `L`, `OT`, `HT`) and a square per call, from the game's share code: 🟩 "the best call, or within half a point of win chance", 🟨 close, 🟧 costly, 🟥 a big miss. Past 12 calls, the squares are averaged into 12 and `(N snaps)` follows. Not stored.
-- **Other lines,** all optional and not stored: `Outcalled N% of today's players`; `Coached like <coach>`, the nearest head coach by tendencies; against the real coach, `Beat`, `Matched`, `<coach> did better`, `Won, as <coach> did` or `Lost, as <coach> did`, or `Vs the real coaches: W-L` over several drives; `🔥 N-day streak`.
+- **Badge:** Outcoached, a `Beat <coach>` line, kept as `meta.beatCoach`.
+- **Other lines,** all optional, and not stored but for `Beat`: `Outcalled N% of today's players`; `Coached like <coach>`, the nearest head coach by tendencies; against the real coach, `Beat`, `Matched`, `<coach> did better`, `Won, as <coach> did` or `Lost, as <coach> did`, or `Vs the real coaches: W-L` over several drives; `🔥 N-day streak`.
 - **Play link:** https://nfl2mindrill.com. The share's link carries the number and the percentage (`?ch=6-65`).
 - **In the chat:** 2 shares, 2 players, Oct 17, 2026.
 
