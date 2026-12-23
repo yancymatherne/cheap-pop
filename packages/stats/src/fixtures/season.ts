@@ -179,6 +179,7 @@ export function season(): Facts {
       perfect: false,
       points: 0,
       meta: { yards: 0, houseCalls: 0 },
+    }),
     shown(122, "stat-sharks", { meta: { score: 10, statistic: "Hits" } }),
     shown(123, "stat-sharks", { perfect: false, points: 0, meta: { score: 0, statistic: "Hits" } }),
     shown(122, "time-machine", { attempts: 1 }),
