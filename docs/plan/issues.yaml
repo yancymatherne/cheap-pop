@@ -1096,8 +1096,8 @@ issues:
     blocked_by: ["CH-044", "CH-051"]
     sub_issues: []
     refs: ["docs/research/05-features-and-ux.md", "docs/design/README.md"]
-    body: "Stacked area of results per month by game (Recharts), rising/fading cards, lifespans."
-    done: ["Check: `pnpm dev`, open the Trends page and see results per month stacked by game, with the rising and fading cards", "Matches the Trends mockup", "Game series use the theme's game colors, not a default chart palette"]
+    body: "Stacked area of results a day in each month by game (Recharts), and lifespans. The mockup's rising and fading cards are left out: the owner judged them not interesting (Dec 2026)."
+    done: ["Check: `pnpm dev`, open Rise and fall from The Card and see results a day by month, stacked by game, and each game's lifespan", "Matches the Trends mockup, less the rising and fading cards", "Game series use the site's palette, not a default chart palette"]
   - id: CH-082
     title: "Streak at risk banner"
     milestone: M6

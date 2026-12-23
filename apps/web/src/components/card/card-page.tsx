@@ -10,6 +10,7 @@ import { useReadySiteData } from "@/lib/site-data";
 import { WhenReady } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
+import { LinkCard } from "../link-card";
 import { PageHeader } from "../page-header";
 import { PAGES, gameHref } from "@/lib/pages";
 
@@ -45,6 +46,8 @@ function CardContent() {
           <CardRow key={cardGame.game.id} {...cardGame} latest={latest} />
         ))}
       </ul>
+
+      <LinkCard page={PAGES.riseAndFall} detail="Games over time" />
     </>
   );
 }

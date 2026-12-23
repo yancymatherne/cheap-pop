@@ -36,7 +36,8 @@ export function monthlyResults(results: readonly Result[], latest: IsoDate): Mon
     .slice(0, NAMED_GAMES)
     .map(([game]) => game);
   const first = results.reduce<IsoDate | undefined>(
-    (earliest, result) => (earliest === undefined || result.date < earliest ? result.date : earliest),
+    (earliest, result) =>
+      earliest === undefined || result.date < earliest ? result.date : earliest,
     undefined,
   );
   if (first === undefined) return { named, other: false, months: [] };
@@ -58,7 +59,8 @@ export function monthlyResults(results: readonly Result[], latest: IsoDate): Mon
     Temporal.PlainYearMonth.compare(month, end.toPlainYearMonth()) <= 0;
     month = month.add({ months: 1 })
   ) {
-    const from = Temporal.PlainDate.compare(month.toPlainDate({ day: 1 }), start) < 0 ? start.day : 1;
+    const from =
+      Temporal.PlainDate.compare(month.toPlainDate({ day: 1 }), start) < 0 ? start.day : 1;
     const to = month.equals(end.toPlainYearMonth()) ? end.day : month.daysInMonth;
     const days = to - from + 1;
     const byGame = counts.get(month.toString()) ?? new Map<string, number>();
