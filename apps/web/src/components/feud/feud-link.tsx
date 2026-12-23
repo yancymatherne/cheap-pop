@@ -23,7 +23,8 @@ export function FeudLink({
   return (
     <Link
       href={feudHref(one, other, period && { period, ...(at !== undefined && { at }) })}
-      className="stretched text-muted-foreground after:absolute after:inset-0 after:content-['']"
+      // Its surroundings' color, quieter, so it shows on the dark headline card as on a page.
+      className="stretched opacity-70 after:absolute after:inset-0 after:content-['']"
     >
       <span aria-hidden="true">›</span>
       <span className="sr-only">

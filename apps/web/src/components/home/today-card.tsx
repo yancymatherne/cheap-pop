@@ -11,6 +11,7 @@ import { withHalf } from "@/lib/format";
 import { isToday } from "@/lib/games";
 import { useReadySiteData } from "@/lib/site-data";
 import { Avatar } from "../avatar";
+import { FeudLink } from "../feud/feud-link";
 import { HeadlineCard } from "../headline-card";
 
 /**
@@ -219,7 +220,8 @@ function MainEventMatch({
   const state =
     match.won > match.lost ? "title in danger" : match.won === match.lost ? "level" : "champ ahead";
   return (
-    <li className="rounded-xl bg-background/10 p-3 dark:bg-foreground/10">
+    // The whole card opens the two's feud on this day, the newest, which the feud opens on.
+    <li className="relative rounded-xl bg-background/10 p-3 dark:bg-foreground/10">
       {/* Each side's name over their puzzles won, so neither name is cut short. */}
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-2">
         <div className="min-w-0">
@@ -238,8 +240,12 @@ function MainEventMatch({
           <p className="font-heading text-2xl font-bold tabular-nums">{match.won}</p>
         </div>
       </div>
-      <p className="mt-1 text-center text-xs opacity-70">
-        {`puzzles won of ${match.shared} shared · ${state}`}
+      <p className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 text-xs">
+        <span />
+        <span className="opacity-70">{`puzzles won of ${match.shared} shared · ${state}`}</span>
+        <span className="text-right">
+          {challenger && <FeudLink one={champion} other={challenger} period="day" />}
+        </span>
       </p>
     </li>
   );
