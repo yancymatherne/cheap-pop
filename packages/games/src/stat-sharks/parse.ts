@@ -12,9 +12,10 @@
  * ```
  *
  * The header, with the puzzle's ISO date, the day's statistic and the score out of 10 are
- * required, with or without a blank line before the score. The circles under it are a run of
- * 🟢, one per right answer, ending at the first 🔴: taken when present, and checked against
- * the score. A link to the game straight after them, or after one blank line, is part of
+ * required, with or without a blank line before the score; the game adds ✨ to a full 10/10.
+ * The circles under it, from the game's share code, are a run of 🟢, one per right pick,
+ * ending at the first 🔴, a wrong one: taken when present, and checked against the score.
+ * Endless mode shares as `Stat Sharks endless` and is not read. A link to the game straight after them, or after one blank line, is part of
  * the share.
  *
  * @see docs/research/07-game-catalog.md
@@ -33,7 +34,7 @@ export type StatSharksMeta = {
 export const QUESTIONS = 10;
 
 const SHARE =
-  /^Stat Sharks \((\d{4})-(\d{2})-(\d{2})\)\nStatistic: ([^\n]{1,40})\n\n?(\d{1,2})\/10$/gmu;
+  /^Stat Sharks \((\d{4})-(\d{2})-(\d{2})\)\nStatistic: ([^\n]{1,40})\n\n?(\d{1,2})\/10(?: ✨)?$/gmu;
 /** The run of circles, straight after the score line (sticky). */
 const CIRCLES = /\n(🟢{0,10}🔴?)(?=\n|$)/uy;
 /** The game's link, straight after the circles or after one blank line (sticky). */

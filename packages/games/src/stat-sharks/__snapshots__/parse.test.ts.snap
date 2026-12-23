@@ -42,7 +42,7 @@ exports[`stat-sharks > fixture perfect.txt 1`] = `
 {
   "shares": [
     {
-      "end": 68,
+      "end": 70,
       "meta": {
         "score": 10,
         "statistic": "Hits",
@@ -62,7 +62,7 @@ exports[`stat-sharks > fixture perfect.txt 1`] = `
     "Stat Sharks (2026-09-25)
 Statistic: Hits
 
-10/10
+10/10 ✨
 🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢",
   ],
 }

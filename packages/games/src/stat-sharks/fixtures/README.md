@@ -7,5 +7,5 @@ One message per file. The Stat Sharks lines (header, statistic, score, circles, 
 | `typical.txt`           | 4/10, a blank line before the link                                        |
 | `link-then-comment.txt` | 1/10, the link straight after the circles, then a comment                 |
 | `zero.txt`              | 0/10, a lone 🔴: a botch, then a comment                                  |
-| `perfect.txt`           | 10/10, ten 🟢 and no 🔴 (invented)                                        |
+| `perfect.txt`           | 10/10, ten 🟢 and no 🔴, with the ✨ the game adds (invented)             |
 | `not-a-share.txt`       | Chat with the header mid-line and no statistic, and a score over 10: none |
