@@ -274,17 +274,20 @@ Krillion #145 🦐
 Time Machine (2026-09-22)
 4/6 ✨
 
-🟥⬆
 🟥⬇
 🟥⬆
+🟥⬆
 🟩
+
+https://boxscore.email/games/time-machine
 ```
 
-- **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`).
-- **Score:** guesses out of 6, lower is better. Each row is a guess: 🟥 wrong with ⬆ or ⬇ (presumably later or earlier, **to confirm**), 🟩 right. The blank line after the score is sometimes left out.
-- **Fail:** not seen. ✨ follows every score seen; meaning unknown.
-- **Play link:** unknown. One link in the chat, `timequest.fun`, may be a different game.
-- **In the chat:** 10 shares, 2 players, Sep 22 – Oct 24, 2026. Planned last (CH-101).
+- **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`). Shares are sometimes posted the next day, so the header's date, not the post's, is the puzzle's.
+- **Score:** guesses out of 6, lower is better. Each row is a guess, from the game's share code: 🟥⬆ wrong, "answer is higher" (a later year); 🟥⬇ wrong, earlier; 🟩 right. Not stored. The blank line after the score is sometimes left out. Points are the guesses left out of 6: first guess 100, then 83, 67, 50, 33, 17.
+- **Fail:** not seen. The share code writes `X/6`, scored 0 points and one past the last guess (7) on the game's page. ✨ marks a solve: the share code adds it only then. Not stored.
+- **Play link:** https://boxscore.email/games/time-machine (Box Score, the daily sports-games email; the link ends some shares).
+- **Perfect:** right first time.
+- **In the chat:** 10 shares, 2 players, Sep 22 – Oct 23, 2026. Parsed since M8 (CH-101).
 
 ### Stat Sharks
 
@@ -294,12 +297,18 @@ Statistic: Home Runs
 
 4/10
 🟢🟢🟢🟢🔴
+
+https://boxscore.email/games/statsharks
 ```
 
-- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) would go in `meta`.
-- **Score:** out of 10, higher is better. The circles are a run of 🟢 ending at the first 🔴, so the score looks like a streak (`0/10` is a lone 🔴). Perfect is presumably 10/10 with no 🔴.
-- **Play link:** unknown.
-- **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Planned last (CH-103), if still played.
+- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) is kept in `meta.statistic`.
+- **Rules (boxscore.email):** "Pick the player. Build the longest streak you can": each round, pick the player with more of the day's statistic.
+- **Score:** right picks in a row out of 10, higher is better (`meta.score`). From the game's share code, the circles are 🟢 a right pick and 🔴 a wrong one, and the run ends at the first 🔴, so `0/10` is a lone 🔴. Points: the score out of 10.
+- **Can't be failed:** every share is a finished game; a low score is a botch. **Perfect:** 10/10, which the share code marks `10/10 ✨` (not seen yet).
+- **Badge:** Shark Bait, a 0/10.
+- **Endless mode:** `Stat Sharks endless (date)` with `Streak: N`. Not read.
+- **Play link:** https://boxscore.email/games/statsharks (Box Score; the link ends some shares).
+- **In the chat:** 3 shares, 2 players, Sep 22–23, 2026. Parsed since M8 (CH-103).
 
 ### catfishing.net
 
@@ -365,6 +374,55 @@ https://qbdimes.io/
 - **Not parsed:** Primetime, five more plays after Dimes (`Dimes No. N Primetime 🌙`, with 💰 when the last play is a laser, dime or good snap), and Keys, a second game on the site: no shares seen.
 - **Play link:** https://qbdimes.io.
 - **In the chat:** 3 shares, 2 players, No. 3 to No. 6, Dec 2026.
+### No-Huddle
+
+```
+No-Huddle · Dec 20, 2026
+Lost · 27 net yards · ahead of 9%
+🟩🟫🟥🟩⬜❌
+https://playnohuddle.com/r/Ab3dEf7h
+```
+
+```
+No-Huddle · Dec 20, 2026
+Won in 3 snaps · ahead of 97%
+🟩🟦🟪
+https://playnohuddle.com/r/Kq8mWz2p
+```
+
+- **Puzzle identity:** dated, with the year (`Dec 20, 2026`).
+- **Rules (playnohuddle.com):** one drive a day, six snaps from your own 35. Each snap names an NFL player who fits a prompt, and the less obvious the answer, the more yards it gains. A throwaway gains nothing; running out the 30-second clock is a 5-yard penalty and uses the snap. A touchdown (65 yards) wins. After five snaps in field-goal range you may kick instead, and a field goal ties.
+- **Result:** `Won in N snaps`, `Tied · N net yards` or `Lost · N net yards`, from the game's share code.
+- **Score:** net yards, higher is better (`meta.yards`). A win shows its snaps, not its yards, so it counts as the touchdown's 65 and its snaps go in `attempts`. Points: the yards out of 65, so a win is 100 and the 27-yard loss 42. **Perfect:** a win. **Solved:** a win or a tie. A loss is a **fail**, so a **botch**.
+- **Squares:** one per snap. From the game's share code (`src/core.js`): the answer's rarity tier, 🟫 Household Name, 🟩 Starter, 🟦 Sleeper, 🟪 Ball Knower, 🟨 Deep Cut; 🏈 a House Call, a touchdown from wherever the ball is; ⬜ a miss or a throwaway; 🟥 out of time; 🥅 a field goal made, ❌ one missed. The tiers are "provisional editorial estimates". Only House Calls are counted.
+- **Badges:** House Call, a 🏈 snap (`meta.houseCalls` counts them); Goose Egg, a drive for 0 net yards or fewer.
+- **Not seen yet:** a tie, and a loss of yards, read as a negative number.
+- **Old format:** early rounds shared `No-Huddle No. N · date` / `N net yds · N TD`. None in the chat; not read.
+- **Then** "ahead of N%", today's percentile, which moves as more people play: not stored. The link is the player's own result.
+- **Play link:** https://playnohuddle.com.
+- **In the chat:** 3 shares, 3 players, Dec 20, 2026.
+### Moolbak
+
+```
+Moolbak Fri 18 Dec · Geography
+🪨 Rock · 70 m · 4 answers
+🟫🟫
+🟫🟫
+🟫
+🟫🪨
+The diamonds are always a little deeper down.
+moolbak.com
+```
+
+- **Puzzle identity:** dated, day and month with no year (`Fri 18 Dec`), then the day's category (`Geography`, in `meta.category`).
+- **Rules (moolbak.com):** "One question, five hints. You see them all before you type." An answer digs through the question and every hint it also fits; where it stops, that hint is the next question. "One answer, the diamonds at 100 m; two, gold at 90 m; three, silver at 80 m; more, just rock. A wrong answer is free, and there's no clock."
+- **Score:** the depth in metres (`meta.depth`), higher is better; the answers go in `attempts`. From the game's code, the depth is 110 − 10 × answers: 💎 Diamonds 100, 🥇 Gold 90, 🥈 Silver 80, 🪨 Rock 70, 60 or 50 (six answers, the most, as each digs at least one of the six layers). Points: the depth out of 100. **Perfect:** the diamonds, one answer. It can't be failed.
+- **Rows:** one per answer, from the game's share code: a 🟫 for each layer it dug through, or ⏰ when its time ran out (digging one layer), and the tier's emoji at the end of the last. Not stored.
+- **Then,** short of the diamonds, `The diamonds are always a little deeper down.`, and the link.
+- **Badge:** Rock Bottom, a mine that ends at 50 m.
+- **Moolbak Unlimited:** the paid archive, `Moolbak Unlimited · Geography` with no date: not a daily puzzle, not read.
+- **Play link:** https://moolbak.com.
+- **In the chat:** 3 daily shares and 1 Unlimited, 3 players, Dec 18–19, 2026.
 ### Wordle (NYT)
 
 ```
@@ -388,7 +446,7 @@ When each game's new puzzle appears. Results never depend on it, since every sha
 | Reset | Games | Source |
 | --- | --- | --- |
 | Midnight, the player's local time | Wordle, Connections, Strands, Quordle | NYT guides; Quordle from secondary sources |
-| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion, QB Dimes (or the player's own midnight, if earlier) | [GeoSports](https://geosports.app/how-it-works) and [QB Dimes](https://qbdimes.io) state it; Krillion from a guide |
+| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion, No-Huddle, QB Dimes (or the player's own midnight, if earlier) | [GeoSports](https://geosports.app/how-it-works), [No-Huddle](https://playnohuddle.com) and [QB Dimes](https://qbdimes.io) state it; Krillion from a guide |
 | 3am Eastern | Spelling Bee (and Letter Boxed) | NYT guides |
 | 10pm Eastern the evening before; 6pm on weekends | The Mini | NYT guides, which disagree on the exact days |
 | Not published | Tightrope, Revealed, The Loop, MapTap, digit.party | One unofficial source says midnight for Tightrope |
