@@ -1,0 +1,152 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`time-machine > fixture after-another-game.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 159,
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "4/6",
+      "solved": true,
+      "start": 69,
+    },
+  ],
+  "texts": [
+    "Time Machine (2026-09-22)
+4/6 ✨
+
+🟥⬆
+🟥⬇
+🟥⬆
+🟩
+
+https://boxscore.email/games/time-machine",
+  ],
+}
+`;
+
+exports[`time-machine > fixture fail.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 6,
+      "end": 55,
+      "perfect": false,
+      "puzzle": {
+        "day": 1,
+        "month": 10,
+        "year": 2026,
+      },
+      "raw": "X/6",
+      "solved": false,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Time Machine (2026-10-01)
+X/6 ✨
+🟥⬆
+🟥⬇
+🟥⬆
+🟥⬇
+🟥⬆
+🟥⬇",
+  ],
+}
+`;
+
+exports[`time-machine > fixture first-guess.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 1,
+      "end": 35,
+      "perfect": true,
+      "puzzle": {
+        "day": 29,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "1/6",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Time Machine (2026-09-29)
+1/6 ✨
+
+🟩",
+  ],
+}
+`;
+
+exports[`time-machine > fixture no-blank-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 38,
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "2/6",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Time Machine (2026-09-23)
+2/6 ✨
+🟥⬆
+🟩",
+  ],
+}
+`;
+
+exports[`time-machine > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`time-machine > fixture typical.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 90,
+      "perfect": false,
+      "puzzle": {
+        "day": 22,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "4/6",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Time Machine (2026-09-22)
+4/6 ✨
+
+🟥⬇
+🟥⬆
+🟥⬆
+🟩
+
+https://boxscore.email/games/time-machine",
+  ],
+}
+`;

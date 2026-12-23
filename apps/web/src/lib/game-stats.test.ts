@@ -36,6 +36,13 @@ describe("groupDays", () => {
     });
   });
 
+  test("finds no easiest when only one puzzle had two players", () => {
+    const results = [result(2, 90, "1"), result(3, 75, "1", "p_mel0001"), result(6, 20, "2")];
+    expect(groupDays(results, LOWER)).toEqual({
+      hardest: { puzzle: "1", date: "2026-12-08", average: 2.5, fails: 0 },
+    });
+  });
+
   test("finds none when no puzzle had two players", () => {
     expect(groupDays([result(2, 90, "1"), result(3, 75, "2")], LOWER)).toBeUndefined();
   });

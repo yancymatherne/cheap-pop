@@ -1,0 +1,151 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`qb-dimes > fixture link-on-rating-line.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 80,
+      "meta": {
+        "dimes": 0,
+        "picks": 1,
+        "rating": 53,
+        "title": "Scout team",
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 3,
+      },
+      "raw": "53.0",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 3
+🔴🟢⚪⚪⚪
+53.0 passer rating, 0 dimes. Scout team. https://qbdimes.io/",
+  ],
+}
+`;
+
+exports[`qb-dimes > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`qb-dimes > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 66,
+      "meta": {
+        "dimes": 5,
+        "picks": 0,
+        "rating": 158.3,
+        "title": "Hall of Fame",
+      },
+      "perfect": true,
+      "puzzle": {
+        "number": 9,
+      },
+      "raw": "158.3",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 9
+🪙🪙🪙🪙🪙
+158.3 passer rating, 5 dimes. Hall of Fame.",
+  ],
+}
+`;
+
+exports[`qb-dimes > fixture played-like.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 127,
+      "meta": {
+        "dimes": 1,
+        "picks": 1,
+        "rating": 90.1,
+        "title": "Starter",
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 12,
+      },
+      "raw": "90.1",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 12
+🪙🟡🟢⚫🔴
+90.1 passer rating, 1 dime. Starter. Played like Jared Goff. Throwback: Joe Montana.
+https://qbdimes.io/",
+  ],
+}
+`;
+
+exports[`qb-dimes > fixture pro-bowl.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 80,
+      "meta": {
+        "dimes": 1,
+        "picks": 0,
+        "rating": 119.8,
+        "title": "Pro Bowl",
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 6,
+      },
+      "raw": "119.8",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 6
+🪙🟢⚪🟢🟢
+119.8 passer rating, 1 dime. Pro Bowl.
+https://qbdimes.io/",
+  ],
+}
+`;
+
+exports[`qb-dimes > fixture typical.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 79,
+      "meta": {
+        "dimes": 1,
+        "picks": 1,
+        "rating": 53,
+        "title": "Scout team",
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 3,
+      },
+      "raw": "53.0",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 3
+🔴⚪🪙⚪⚪
+53.0 passer rating, 1 dime. Scout team.
+https://qbdimes.io/",
+  ],
+}
+`;
