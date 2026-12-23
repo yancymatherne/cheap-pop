@@ -1,19 +1,20 @@
 import { cn } from "cn";
-import { count, formatDay, type Player, type Result } from "@cheap-pop/core";
+import { count, formatDay, listed, type Player, type Result } from "@cheap-pop/core";
 import {
   TITLE_MATCH_MINIMUM,
-  averagePoints,
   type BattleRoyal,
   type TitleDefense,
   type TitleMatch,
 } from "@cheap-pop/stats";
+import { dayLeaders } from "@/lib/day-leaders";
+import { withHalf } from "@/lib/format";
 import { isToday } from "@/lib/games";
 import { useReadySiteData } from "@/lib/site-data";
 import { Avatar } from "../avatar";
 import { HeadlineCard } from "../headline-card";
 
 /**
- * The latest puzzle day as a show's lineup: who leads on average points, then the main event,
+ * The latest puzzle day as a show's lineup: who leads on puzzles won, then the main event,
  * tonight's title defense or a battle royal for a vacant belt, then the undercard, everyone else with how many results they have
  * posted. Called "Today" when that day is the visitor's today.
  */
@@ -21,9 +22,24 @@ export function TodayCard({ results, date }: { results: readonly Result[]; date:
   const { manifest, players, main: event } = useReadySiteData();
   const day = results.filter((result) => result.date === date);
   const byPlayer = Map.groupBy(day, (result) => result.player);
-  const [leader] = [...byPlayer].toSorted(([, a], [, b]) => averagePoints(b) - averagePoints(a));
-  const leading = leader && players.get(leader[0]);
+  const leaders = dayLeaders(day);
   const today = isToday(date);
+  const name = (player: string) => players.get(player)?.name ?? "Unknown";
+  const [only] = byPlayer.keys();
+  // Leading means ahead of someone on a shared puzzle; before that, who has posted.
+  const headline = leaders
+    ? `${listed(leaders.players.map(name))} ${leaders.players.length > 1 ? "lead" : "leads"}`
+    : byPlayer.size > 1
+      ? `${byPlayer.size} players have posted`
+      : only && (today ? `Only ${name(only)} has posted so far` : `Only ${name(only)} posted`);
+  const won = leaders && `${withHalf(leaders.won)} ${leaders.won > 1 ? "puzzles" : "puzzle"} won`;
+  const detail = leaders
+    ? leaders.players.length > 1
+      ? `${won} each`
+      : `${won} · ${count(byPlayer.get(leaders.players[0] ?? "")?.length ?? 0, "result")}`
+    : byPlayer.size > 1
+      ? "no puzzle shared yet"
+      : only && count(byPlayer.get(only)?.length ?? 0, "result");
   // Someone who has not posted may still post today; an earlier day is over.
   const absent = today ? "not yet" : "no results";
   const posted = (player: Player) => {
@@ -58,19 +74,10 @@ export function TodayCard({ results, date }: { results: readonly Result[]; date:
       id="today-heading"
       title={`${today ? "Today" : "Latest day"} · puzzles for ${formatDay(date, date)}`}
     >
-      {leader && leading && (
+      {headline && (
         <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
-          <span className="font-heading text-2xl font-bold">
-            {/* Leading means ahead of someone: alone, they have only posted. */}
-            {byPlayer.size > 1
-              ? `${leading.name} leads`
-              : today
-                ? `Only ${leading.name} has posted so far`
-                : `Only ${leading.name} posted`}
-          </span>
-          <span className="text-sm opacity-70">
-            avg {Math.round(averagePoints(leader[1]))} points · {count(leader[1].length, "result")}
-          </span>
+          <span className="font-heading text-2xl font-bold">{headline}</span>
+          <span className="text-sm opacity-70">{detail}</span>
         </p>
       )}
 
