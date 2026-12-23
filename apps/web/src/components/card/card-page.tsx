@@ -11,6 +11,7 @@ import { WhenReady } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";
 import { PageHeader } from "../page-header";
+import { CardLinks } from "./card-links";
 import { PAGES, gameHref } from "@/lib/pages";
 
 type Game = Manifest["games"][number];
@@ -22,6 +23,7 @@ type Game = Manifest["games"][number];
 export function CardPage() {
   return (
     <Shell>
+      <CardLinks />
       <WhenReady>
         <CardContent />
       </WhenReady>

@@ -24,6 +24,7 @@ export const PAGES = {
   game: { href: "/game", title: "Game" },
   player: { href: "/player", title: "Player" },
   feud: { href: "/feud", title: "Feud" },
+  riseAndFall: { href: "/rise-and-fall", title: "Rise and fall" },
 } as const satisfies Record<string, Page>;
 
 /** A game's page. */
