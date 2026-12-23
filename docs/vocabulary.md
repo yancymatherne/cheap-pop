@@ -48,6 +48,7 @@ One word per idea, the same in code, docs, issues and on the site. Add a word he
 
 ## Screens and theme
 
+- **Link preview:** the card a chat app shows for a link to the site: the page's title, the site's description and one picture for every page (`docs/design/link-preview`).
 - **Roster:** the page and tab listing every player. Feud is under the same tab, in a row of links with the Roster at the top of both.
 - **Honors:** the belt, Hall of fame, Badges and Botchamania, the pages under the **Title** tab. "Title" is the tab's label only; in code it would read as a page's title.
 - **The card:** today's games and who has played each.

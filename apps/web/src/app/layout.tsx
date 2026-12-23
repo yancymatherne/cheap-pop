@@ -12,7 +12,12 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space
 export const metadata: Metadata = {
   // Each screen's name first: "The Card · Cheap Pop".
   title: { default: "Cheap Pop", template: "%s · Cheap Pop" },
-  description: "Daily puzzle scores, for the cheap pop.",
+  description: "Daily puzzle scores, boards and bragging rights for the group chat.",
+  // Where the site lives, so a link preview's picture has a full address. Its picture is
+  // opengraph-image.png beside this file, drawn from docs/design/link-preview.
+  metadataBase: new URL("https://yancymatherne.github.io"),
+  openGraph: { siteName: "Cheap Pop", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
