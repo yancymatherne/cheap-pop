@@ -10,11 +10,14 @@
  *
  * Five plays a day, each graded out of 200; the day is shown as an NFL passer rating, where
  * 158.3 is perfect. A dime is a perfect 200 thrown 12 or more yards downfield. One circle per
- * play: 🪙 a dime, and the site gives no legend for the others (🟢, ⚪, 🔴), so they are not
- * kept. The rating line ends with the game's name for the day (`Scout team.`, `Pro Bowl.`).
+ * play, from the game's share code: 🪙 a dime, 🟡 a laser (a perfect throw, shorter), 🟢 a good
+ * snap, ⚪ a miss, 🔴 a pick, ⚫ a sack. The rating line ends with the day's title, by its
+ * points out of 1,000: Hall of Fame, MVP, Pro Bowl, Starter, Backup QB or Scout team. Then may
+ * come `Played like <quarterback>.` and `Throwback: <quarterback>.`
  *
  * The header, the circles and the rating line are required. The link is part of the share on
- * the rating line or the next.
+ * the rating line or the next. Primetime, five more plays after Dimes, shares as
+ * `Dimes No. N Primetime 🌙` and is not read.
  *
  * @see docs/research/07-game-catalog.md
  */
@@ -33,7 +36,7 @@ export const PLAYS = 5;
 export const PERFECT_RATING = 158.3;
 
 const SHARE = new RegExp(
-  String.raw`^Dimes No\. (\d{1,4})\n((?:[🔴🟠🟡🟢🔵🟣🟤⚪⚫🪙]){${PLAYS}})\n(\d{1,3}\.\d) passer rating, ([0-${PLAYS}]) dimes?\. [A-Z][A-Za-z' -]{0,30}\.`,
+  String.raw`^Dimes No\. (\d{1,4})\n([🪙🟡🟢⚪🔴⚫]{${PLAYS}})\n(\d{1,3}\.\d) passer rating, ([0-${PLAYS}]) dimes?\. (?:Hall of Fame|MVP|Pro Bowl|Starter|Backup QB|Scout team)\.(?: Played like [^\n]{1,40}?\.)?(?: Throwback: [^\n]{1,40}?\.)?(?=$| (?:https?:\/\/)?(?:www\.)?qbdimes\.io)`,
   "gmu",
 );
 /** The link, on the rating line or the next (sticky). */
@@ -50,7 +53,6 @@ export function parse(text: string): Share<QbDimesMeta>[] {
     LINK.lastIndex = end;
     const link = LINK.exec(text);
     if (link) end += link[0].length;
-    else if (!/^(?:\n|$)/u.test(text.slice(end))) continue;
     shares.push({
       start: match.index,
       end,

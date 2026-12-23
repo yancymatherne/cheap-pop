@@ -59,6 +59,33 @@ exports[`qb-dimes > fixture perfect.txt 1`] = `
 }
 `;
 
+exports[`qb-dimes > fixture played-like.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 127,
+      "meta": {
+        "dimes": 1,
+        "rating": 90.1,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 12,
+      },
+      "raw": "90.1",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Dimes No. 12
+🪙🟡🟢⚫🔴
+90.1 passer rating, 1 dime. Starter. Played like Jared Goff. Throwback: Joe Montana.
+https://qbdimes.io/",
+  ],
+}
+`;
+
 exports[`qb-dimes > fixture pro-bowl.txt 1`] = `
 {
   "shares": [

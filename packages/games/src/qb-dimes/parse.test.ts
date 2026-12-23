@@ -44,6 +44,13 @@ describe("qb-dimes", () => {
     expect(shares[0] && text.slice(shares[0].end)).toBe("");
   });
 
+  test("takes Played like and Throwback, with a period inside a name", () => {
+    const text =
+      "Dimes No. 12\n🟡🟢🟢⚪🟢\n90.1 passer rating, 0 dimes. Starter. Played like Michael Penix Jr.. Throwback: Joe Montana.";
+
+    expect(game.parse(text)[0]?.end).toBe(text.length);
+  });
+
   test("158.3 is perfect and 100 points", () => {
     const [share] = parseFixture("perfect.txt").shares;
 
