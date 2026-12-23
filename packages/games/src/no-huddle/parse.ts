@@ -22,10 +22,17 @@
  * @see docs/research/07-game-catalog.md
  */
 import type { Share } from "../define";
-import { SHARE_DATE_PATTERN, toShareDate } from "../_text";
+import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
 
-/** Net yards: what a tie or a loss gained, or a touchdown's 65 for a win. */
-export type NoHuddleMeta = { yards: number };
+export type NoHuddleMeta = {
+  /** Net yards: what a tie or a loss gained, or a touchdown's 65 for a win. */
+  yards: number;
+  /** Snaps that were a House Call (🏈), a touchdown from wherever the ball was. */
+  houseCalls: number;
+};
+
+/** The square for a House Call. */
+export const HOUSE_CALL = "🏈";
 
 /** Snaps in a drive. */
 export const SNAPS = 6;
@@ -52,6 +59,9 @@ export function parse(text: string): Share<NoHuddleMeta>[] {
     let end = match.index + match[0].length;
     SNAP_ROW.lastIndex = end;
     const row = SNAP_ROW.exec(text);
+    const houseCalls = row
+      ? splitEmoji(row[0]).filter((square) => square === HOUSE_CALL).length
+      : 0;
     if (row) {
       end += row[0].length;
       LINK.lastIndex = end;
@@ -66,7 +76,7 @@ export function parse(text: string): Share<NoHuddleMeta>[] {
       solved: won || outcome === "Tied",
       perfect: won,
       ...(won && { attempts: Number(snaps) }),
-      meta: { yards: won ? TOUCHDOWN : Number(yards) },
+      meta: { yards: won ? TOUCHDOWN : Number(yards), houseCalls },
     });
   }
   return shares;

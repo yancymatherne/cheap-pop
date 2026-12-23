@@ -30,7 +30,7 @@ describe("no-huddle", () => {
       raw: "Lost, 27 yards",
       solved: false,
       perfect: false,
-      meta: { yards: 27 },
+      meta: { yards: 27, houseCalls: 0 },
     });
     expect(share && game.points.of(share)).toBeCloseTo(41.5, 1);
     expect(share && game.score.of(share)).toBe(27);
@@ -50,6 +50,10 @@ describe("no-huddle", () => {
     expect(share && game.points.of(share)).toBe(100);
     expect(share && game.score.of(share)).toBe(65);
     expect(share && text.slice(share.end)).toBe("");
+  });
+
+  test("counts House Calls", () => {
+    expect(parseFixture("house-call.txt").shares[0]?.meta).toEqual({ yards: 65, houseCalls: 1 });
   });
 
   test("a tie is a solve, not perfect, scored on its yards", () => {

@@ -1,11 +1,42 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`no-huddle > fixture house-call.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 95,
+      "meta": {
+        "houseCalls": 1,
+        "yards": 65,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 23,
+        "month": 12,
+        "year": 2026,
+      },
+      "raw": "Won in 2 snaps",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "No-Huddle · Dec 23, 2026
+Won in 2 snaps · ahead of 99%
+🟪🏈
+https://playnohuddle.com/r/Zp6nBq3d",
+  ],
+}
+`;
+
 exports[`no-huddle > fixture loss.txt 1`] = `
 {
   "shares": [
     {
       "end": 105,
       "meta": {
+        "houseCalls": 0,
         "yards": 27,
       },
       "perfect": false,
@@ -34,6 +65,7 @@ exports[`no-huddle > fixture lost-yards.txt 1`] = `
     {
       "end": 66,
       "meta": {
+        "houseCalls": 0,
         "yards": -5,
       },
       "perfect": false,
@@ -61,6 +93,7 @@ exports[`no-huddle > fixture no-yards.txt 1`] = `
     {
       "end": 100,
       "meta": {
+        "houseCalls": 0,
         "yards": 0,
       },
       "perfect": false,
@@ -96,6 +129,7 @@ exports[`no-huddle > fixture tie.txt 1`] = `
     {
       "end": 107,
       "meta": {
+        "houseCalls": 0,
         "yards": 31,
       },
       "perfect": false,
@@ -125,6 +159,7 @@ exports[`no-huddle > fixture win.txt 1`] = `
       "attempts": 3,
       "end": 97,
       "meta": {
+        "houseCalls": 0,
         "yards": 65,
       },
       "perfect": true,

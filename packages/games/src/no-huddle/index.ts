@@ -1,3 +1,4 @@
+import { gooseEgg, houseCall } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { type NoHuddleMeta, parse, SNAPS, TOUCHDOWN } from "./parse";
@@ -28,4 +29,5 @@ export default defineGame<NoHuddleMeta>({
     max: TOUCHDOWN,
     of: (result) => result.meta?.yards,
   },
+  badges: [houseCall, gooseEgg],
 });
