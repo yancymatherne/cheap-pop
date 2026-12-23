@@ -74,9 +74,13 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                 onPointerUp={tap}
                 // Or the tap's own click would close what the tap opened.
                 closeOnClick={false}
-                className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full border bg-card px-1.5 outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
+                className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full border bg-card px-[5px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
               >
-                <span aria-hidden="true" className="text-lg leading-none">
+                {/* A square box: an emoji's own text box is wider than the glyph, which sat it off-centre. */}
+                <span
+                  aria-hidden="true"
+                  className="flex size-5 items-center justify-center text-lg leading-none"
+                >
                   {definition.icon}
                 </span>
                 {mark && (
