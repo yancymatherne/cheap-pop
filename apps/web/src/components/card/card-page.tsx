@@ -71,7 +71,7 @@ function CardRow({
     <li className="relative flex items-center gap-3 rounded-xl border bg-card p-3 hover:bg-muted/50">
       <div className="min-w-0 flex-1">
         <GameLink game={game} />
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
           {played.length > 0 ? (
             <>
               <span aria-hidden="true">{today ? "Today" : date}:</span>
@@ -87,12 +87,17 @@ function CardRow({
           ) : (
             <span>{today ? "Nobody yet today" : `Nobody on ${date}`}</span>
           )}
-          <span aria-hidden="true">·</span>
-          {recent > 0
-            ? `${count(recent, "result")} in ${RECENT_DAYS} days`
-            : last
-              ? `Last played ${formatMonth(last, { year: true })}`
-              : "Not played yet"}
+          {/* Its own line on a phone, where it would not fit beside the avatars; beside them, after a dot, where it does. */}
+          <span className="basis-full sm:basis-auto">
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·{" "}
+            </span>
+            {recent > 0
+              ? `${count(recent, "result")} in ${RECENT_DAYS} days`
+              : last
+                ? `Last played ${formatMonth(last, { year: true })}`
+                : "Not played yet"}
+          </span>
         </p>
       </div>
       <PlayLink game={game} className="relative" />
