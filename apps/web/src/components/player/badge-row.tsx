@@ -26,8 +26,9 @@ const said = ({ title, detail, earned }: TooltipPayload) =>
   [title, detail, earned.toLowerCase()].filter(Boolean).join(", ");
 
 /**
- * A player's badges as a row of icons under their name: one icon per badge, beside its highest
- * tier, or how many times it was earned if more than once. Each icon names its award in a
+ * A player's badges as a row of chips under their name: one per badge, its icon beside its
+ * highest tier past the first, or how many times it was earned if more than once, the chip's
+ * border keeping the mark with its icon. Each icon names its award in a
  * tooltip on hover, focus or a tap, and to screen readers, so the emoji is never the only label.
  */
 export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; latest: IsoDate }) {
@@ -43,7 +44,7 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
   return (
     <TooltipProvider>
       {/* Closer to the name than the page's usual gap, so it reads as part of the header. */}
-      <ul aria-label="Badges" className="-mt-3 flex flex-wrap gap-x-2 gap-y-1">
+      <ul aria-label="Badges" className="-mt-3 flex flex-wrap gap-1.5">
         {badgeGroups(awards).map(({ definition, awards: earned }) => {
           // A group runs oldest first, so its last award is the highest tier or the newest.
           const top = earned.at(-1);
@@ -57,9 +58,10 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                 ? `Earned ${earned.length} times, last ${day}`
                 : `Earned ${day}`,
           };
+          // A first tier goes unmarked, as a badge earned once does.
           const mark =
-            definition.kind === "tiered" && top.tier !== undefined
-              ? roman(top.tier)
+            definition.kind === "tiered"
+              ? top.tier !== undefined && top.tier > 1 && roman(top.tier)
               : earned.length > 1 && `×${earned.length}`;
           const id = `badge-${definition.id}`;
           return (
@@ -72,7 +74,7 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                 onPointerUp={tap}
                 // Or the tap's own click would close what the tap opened.
                 closeOnClick={false}
-                className="flex h-7 min-w-7 items-center justify-center gap-0.5 rounded-md px-0.5 outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
+                className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full border bg-card px-1.5 outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <span aria-hidden="true" className="text-lg leading-none">
                   {definition.icon}
