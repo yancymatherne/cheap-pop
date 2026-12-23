@@ -32,7 +32,7 @@ describe("weeklyResults", () => {
   });
 
   test("names the games with the most results, and sums the rest as Other", () => {
-    const games = ["a", "b", "c", "d", "e", "f", "g"];
+    const games = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
     const results = games.flatMap((game, index) =>
       Array.from({ length: games.length - index }, () => played(game, "2026-12-01")),
     );
