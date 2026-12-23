@@ -1,0 +1,142 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`moolbak > fixture diamonds.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 1,
+      "end": 86,
+      "meta": {
+        "category": "Geography",
+        "depth": 100,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+      },
+      "raw": "100 m",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Moolbak Sun 20 Dec · Geography
+💎 Diamonds · 100 m · 1 answer
+🟫🟫🟫🟫🟫💎
+moolbak.com",
+  ],
+}
+`;
+
+exports[`moolbak > fixture gold.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 2,
+      "end": 131,
+      "meta": {
+        "category": "Geography",
+        "depth": 90,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 19,
+        "month": 12,
+      },
+      "raw": "90 m",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Moolbak Sat 19 Dec · Geography
+🥇 Gold · 90 m · 2 answers
+🟫🟫🟫🟫
+🟫🟫🥇
+The diamonds are always a little deeper down.
+moolbak.com",
+  ],
+}
+`;
+
+exports[`moolbak > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`moolbak > fixture out-of-time.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 5,
+      "end": 133,
+      "meta": {
+        "category": "Geography",
+        "depth": 60,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 20,
+        "month": 12,
+      },
+      "raw": "60 m",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Moolbak Sun 20 Dec · Geography
+🪨 Rock · 60 m · 5 answers
+🟫
+⏰
+🟫🟫
+🟫
+🟫🪨
+The diamonds are always a little deeper down.
+moolbak.com",
+  ],
+}
+`;
+
+exports[`moolbak > fixture rock.txt 1`] = `
+{
+  "shares": [
+    {
+      "attempts": 4,
+      "end": 133,
+      "meta": {
+        "category": "Geography",
+        "depth": 70,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 18,
+        "month": 12,
+      },
+      "raw": "70 m",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Moolbak Fri 18 Dec · Geography
+🪨 Rock · 70 m · 4 answers
+🟫🟫
+🟫🟫
+🟫
+🟫🪨
+The diamonds are always a little deeper down.
+moolbak.com",
+  ],
+}
+`;
+
+exports[`moolbak > fixture unlimited.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;

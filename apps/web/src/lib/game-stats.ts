@@ -11,12 +11,13 @@ export interface GroupDay {
 
 /**
  * The puzzles the group did worst and best on, by their average on the game's own scale,
- * among those at least two players did. None when no puzzle had two players.
+ * among those at least two players did. None when no puzzle had two players, and no easiest
+ * when only one did: the same puzzle would be both.
  */
 export function groupDays(
   results: readonly Result[],
   scale: Scale,
-): { hardest: GroupDay; easiest: GroupDay } | undefined {
+): { hardest: GroupDay; easiest?: GroupDay } | undefined {
   const sign = scale.better === "higher" ? 1 : -1;
   let hardest: GroupDay | undefined;
   let easiest: GroupDay | undefined;
@@ -33,5 +34,6 @@ export function groupDays(
     if (hardest === undefined || sign * average < sign * hardest.average) hardest = day;
     if (easiest === undefined || sign * average > sign * easiest.average) easiest = day;
   }
-  return hardest && easiest && { hardest, easiest };
+  if (!hardest || !easiest) return undefined;
+  return easiest.puzzle === hardest.puzzle ? { hardest } : { hardest, easiest };
 }

@@ -274,17 +274,20 @@ Krillion #145 🦐
 Time Machine (2026-09-22)
 4/6 ✨
 
-🟥⬆
 🟥⬇
 🟥⬆
+🟥⬆
 🟩
+
+https://boxscore.email/games/time-machine
 ```
 
-- **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`).
-- **Score:** guesses out of 6, lower is better. Each row is a guess: 🟥 wrong with ⬆ or ⬇ (presumably later or earlier, **to confirm**), 🟩 right. The blank line after the score is sometimes left out.
-- **Fail:** not seen. ✨ follows every score seen; meaning unknown.
-- **Play link:** unknown. One link in the chat, `timequest.fun`, may be a different game.
-- **In the chat:** 10 shares, 2 players, Sep 22 – Oct 24, 2026. Planned last (CH-101).
+- **Puzzle identity:** dated, with the year, in ISO form (`2026-09-22`). Shares are sometimes posted the next day, so the header's date, not the post's, is the puzzle's.
+- **Score:** guesses out of 6, lower is better. Each row is a guess, from the game's share code: 🟥⬆ wrong, "answer is higher" (a later year); 🟥⬇ wrong, earlier; 🟩 right. Not stored. The blank line after the score is sometimes left out. Points are the guesses left out of 6: first guess 100, then 83, 67, 50, 33, 17.
+- **Fail:** not seen. The share code writes `X/6`, scored 0 points and one past the last guess (7) on the game's page. ✨ marks a solve: the share code adds it only then. Not stored.
+- **Play link:** https://boxscore.email/games/time-machine (Box Score, the daily sports-games email; the link ends some shares).
+- **Perfect:** right first time.
+- **In the chat:** 10 shares, 2 players, Sep 22 – Oct 23, 2026. Parsed since M8 (CH-101).
 
 ### Stat Sharks
 
@@ -352,6 +355,28 @@ https://kabloom.io/b/54-6
 - **Play link:** https://kabloom.io.
 - **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
+### Moolbak
+
+```
+Moolbak Fri 18 Dec · Geography
+🪨 Rock · 70 m · 4 answers
+🟫🟫
+🟫🟫
+🟫
+🟫🪨
+The diamonds are always a little deeper down.
+moolbak.com
+```
+
+- **Puzzle identity:** dated, day and month with no year (`Fri 18 Dec`), then the day's category (`Geography`, in `meta.category`).
+- **Rules (moolbak.com):** "One question, five hints. You see them all before you type." An answer digs through the question and every hint it also fits; where it stops, that hint is the next question. "One answer, the diamonds at 100 m; two, gold at 90 m; three, silver at 80 m; more, just rock. A wrong answer is free, and there's no clock."
+- **Score:** the depth in metres (`meta.depth`), higher is better; the answers go in `attempts`. From the game's code, the depth is 110 − 10 × answers: 💎 Diamonds 100, 🥇 Gold 90, 🥈 Silver 80, 🪨 Rock 70, 60 or 50 (six answers, the most, as each digs at least one of the six layers). Points: the depth out of 100. **Perfect:** the diamonds, one answer. It can't be failed.
+- **Rows:** one per answer, from the game's share code: a 🟫 for each layer it dug through, or ⏰ when its time ran out (digging one layer), and the tier's emoji at the end of the last. Not stored.
+- **Then,** short of the diamonds, `The diamonds are always a little deeper down.`, and the link.
+- **Badge:** Rock Bottom, a mine that ends at 50 m.
+- **Moolbak Unlimited:** the paid archive, `Moolbak Unlimited · Geography` with no date: not a daily puzzle, not read.
+- **Play link:** https://moolbak.com.
+- **In the chat:** 3 daily shares and 1 Unlimited, 3 players, Dec 18–19, 2026.
 ### Wordle (NYT)
 
 ```
