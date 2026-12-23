@@ -1,3 +1,4 @@
+import { rockBottom } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { DIAMONDS, type MoolbakMeta, parse } from "./parse";
@@ -19,4 +20,5 @@ export default defineGame<MoolbakMeta>({
   parse,
   points: { version: 1, of: (share) => outOf(share.meta?.depth ?? 0, DIAMONDS) },
   score: { label: "metres", max: DIAMONDS, of: (result) => result.meta?.depth },
+  badges: [rockBottom],
 });

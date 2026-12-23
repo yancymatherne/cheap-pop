@@ -174,6 +174,12 @@ export function season(): Facts {
     shown(122, "tightrope", { rounds: rounds(Array(9).fill("✅")), meta: { score: 2450 } }),
     shown(122, "the-loop", { attempts: 1 }),
     shown(122, "moolbak", { attempts: 1, meta: { depth: 100, category: "Geography" } }),
+    shown(123, "moolbak", {
+      attempts: 6,
+      perfect: false,
+      points: 50,
+      meta: { depth: 50, category: "Geography" },
+    }),
     shown(122, "digit-party", { meta: { points: 50, percent: 100 } }),
     shown(122, "catfishing", { rounds: rounds(Array(10).fill("🐈")), meta: { score: 10 } }),
     shown(122, "kabloom", {
