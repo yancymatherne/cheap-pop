@@ -19,6 +19,7 @@ import maptap from "./maptap";
 import revealed from "./revealed";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
+import wordle from "./wordle";
 
 /** All registered games, sorted by import name (the scaffold keeps them sorted). */
 export const games: readonly GameDef[] = [
@@ -34,6 +35,7 @@ export const games: readonly GameDef[] = [
   revealed,
   theLoop,
   tightrope,
+  wordle,
 ];
 
 /** The game with this ID, or `undefined` when there is none. */
