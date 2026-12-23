@@ -76,10 +76,11 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                 closeOnClick={false}
                 className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full border bg-card px-[5px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
               >
-                {/* A square box: an emoji's own text box is wider than the glyph, which sat it off-centre. */}
+                {/* A square box, and a nudge: Apple's emoji font draws each glyph about 1.5 px left
+                    of and 1 px above the centre of its own box, measured from the rendered chips. */}
                 <span
                   aria-hidden="true"
-                  className="flex size-5 items-center justify-center text-lg leading-none"
+                  className="flex size-5 translate-x-[1.5px] translate-y-px items-center justify-center text-lg leading-none"
                 >
                   {definition.icon}
                 </span>
