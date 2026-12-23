@@ -1,10 +1,10 @@
 import { defineGame } from "../define";
 import { outOf } from "../points";
-import { HINTS, type MinuteCrypticMeta, parse } from "./parse";
+import { type MinuteCrypticMeta, parse } from "./parse";
 
 /**
- * Lower is better: the game's number is hints taken. Points are the hints left out of 11
- * (ADR-004): none taken 100, one 91, six 45. Perfect is no hints. No share of a clue given up
+ * Lower is better: the game's number is hints taken, letters included. Points are the help left
+ * out of the help the clue had, one circle each (ADR-004): of 11, none taken 100, one 91, six 45. Perfect is no hints. No share of a clue given up
  * has been seen, so every share is a solve.
  */
 export default defineGame<MinuteCrypticMeta>({
@@ -17,6 +17,12 @@ export default defineGame<MinuteCrypticMeta>({
   better: "lower",
   cannotFail: true,
   parse,
-  points: { version: 1, of: (share) => outOf(HINTS - (share.hints ?? HINTS), HINTS) },
+  points: {
+    version: 1,
+    of: (share) => {
+      const slots = share.meta?.slots ?? 0;
+      return slots === 0 ? 0 : outOf(slots - (share.hints ?? slots), slots);
+    },
+  },
   score: { label: "hints", of: (result) => result.hints },
 });

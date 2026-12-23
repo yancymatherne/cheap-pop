@@ -1,11 +1,73 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`minute-cryptic > fixture at-par.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 143,
+      "hints": 2,
+      "meta": {
+        "slots": 9,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 19,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "2 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Minute Cryptic - 19 September, 2026
+"Invented clue at par" (6)
+⚪⚪🟣🟣🟣🟣🟣🟣🟣
+🤝 2 hints – matched the community par (64,210 solvers so far).",
+  ],
+}
+`;
+
+exports[`minute-cryptic > fixture early-solver.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 202,
+      "hints": 2,
+      "meta": {
+        "slots": 6,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 18,
+        "month": 9,
+        "year": 2026,
+      },
+      "raw": "2 hints",
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "Minute Cryptic - 18 September, 2026
+"Invented clue for an early solve" (4)
+⚪🟡🟣🟣🟣🟣
+🏁 Early solver! Just 312 people so far – I solved it with 2 hints.
+https://www.minutecryptic.com/?utm_source=share",
+  ],
+}
+`;
+
 exports[`minute-cryptic > fixture no-hints.txt 1`] = `
 {
   "shares": [
     {
       "end": 203,
       "hints": 0,
+      "meta": {
+        "slots": 11,
+      },
       "perfect": true,
       "puzzle": {
         "day": 17,
@@ -40,6 +102,9 @@ exports[`minute-cryptic > fixture over-par.txt 1`] = `
     {
       "end": 181,
       "hints": 6,
+      "meta": {
+        "slots": 11,
+      },
       "perfect": false,
       "puzzle": {
         "day": 16,
@@ -66,6 +131,9 @@ exports[`minute-cryptic > fixture typical.txt 1`] = `
     {
       "end": 232,
       "hints": 1,
+      "meta": {
+        "slots": 11,
+      },
       "perfect": false,
       "puzzle": {
         "day": 16,

@@ -358,9 +358,11 @@ https://www.minutecryptic.com/?utm_source=share
 
 - **Puzzle identity:** dated, day first, with the year (`16 September, 2026`).
 - **Clue:** the day's cryptic clue and its answer's length. The game's text, not stored.
-- **Score:** hints taken, lower is better (`hints`). Eleven circles: ⚪ and 🟡 taken, 🟣 left; the taken ones always match the stated count, so a share whose count and circles differ is not read. What sets ⚪ apart from 🟡 is not known (perhaps a bigger hint). Points: hints left out of 11, so one hint is 91 and six 45. **Perfect:** no hints.
-- **Par:** the line compares the hints with the community par (`1 under`, `4 over`), led by 🏆 under par and 🏋 over. Par moves as more people solve, so it is not stored.
-- **Fail:** a clue given up has not been seen; every share counts as solved.
+- **Circles:** one per piece of help the clue has: its written hints plus the answer's letters, so the count varies by clue (11 on Sep 16). From the game's share code: ⚪ a hint taken, 🟡 a letter revealed, 🟣 not taken. The count is kept in `meta.slots`.
+- **Score:** hints taken, letters included, lower is better (`hints`): the share counts both, and the count always matches the circles, so a share where they differ is not read. Points: the help left out of the circles, so of 11, one hint is 91 and six 45. **Perfect:** no hints.
+- **Par:** the line compares the hints with the community par, from the share code: 🏆 `k under`, 🤝 `matched the community par`, 🏋 `k over`; while few have solved, `🏁 Early solver! Just N people so far – I solved it with n hints.` Par moves as more people solve, so it is not stored.
+- **Archive:** a past clue shares `I scored: even par` (or `k under par`) instead. Not read.
+- **Fail:** the game has no give-up, only revealing letters; every share counts as solved.
 - **Play link:** https://www.minutecryptic.com.
 - **In the chat:** 2 shares, 2 players, Sep 16, 2026.
 

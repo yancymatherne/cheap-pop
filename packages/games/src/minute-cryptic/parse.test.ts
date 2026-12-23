@@ -36,7 +36,18 @@ describe("minute-cryptic", () => {
     expect(share && text.slice(share.end)).toBe("\n\ngot it on the bus");
   });
 
-  test("counts 🟡 circles as hints taken", () => {
+  test("reads an early solver's line, and scores out of the circles the clue has", () => {
+    const [share] = parseFixture("early-solver.txt").shares;
+
+    expect(share).toMatchObject({ hints: 2, meta: { slots: 6 } });
+    expect(share && game.points.of(share)).toBeCloseTo(66.7, 1);
+  });
+
+  test("reads a matched par", () => {
+    expect(parseFixture("at-par.txt").shares[0]).toMatchObject({ hints: 2, meta: { slots: 9 } });
+  });
+
+  test("counts letters revealed (🟡) as hints taken", () => {
     const [share] = parseFixture("over-par.txt").shares;
 
     expect(share?.hints).toBe(6);
