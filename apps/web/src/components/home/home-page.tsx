@@ -204,9 +204,6 @@ function HomeContent() {
                 <th scope="col" className="py-2 pl-3 text-right font-normal">
                   Tied
                 </th>
-                <th scope="col" className="py-2 pl-3">
-                  <span className="sr-only">Feud</span>
-                </th>
               </tr>
             </thead>
             <tbody>
@@ -217,6 +214,13 @@ function HomeContent() {
                 >
                   {/* The names are not links of their own: the whole row opens the feud. */}
                   <td className="w-full max-w-0 py-2 font-medium">
+                    <FeudPairLink
+                      pair={pair}
+                      players={players}
+                      period={period}
+                      at={key === latestKey ? undefined : key}
+                    />
+
                     <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
                       <PlayerName player={players.get(pair.player)} link={false} />
                       <span className="hidden font-normal text-muted-foreground sm:inline">vs</span>
@@ -228,14 +232,6 @@ function HomeContent() {
                   <td className="py-2 pl-3 text-right font-semibold tabular-nums">{pair.wins}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.losses}</td>
                   <td className="py-2 pl-3 text-right tabular-nums">{pair.ties}</td>
-                  <td className="py-2 pl-3 text-right">
-                    <FeudPairLink
-                      pair={pair}
-                      players={players}
-                      period={period}
-                      at={key === latestKey ? undefined : key}
-                    />
-                  </td>
                 </tr>
               ))}
             </tbody>
