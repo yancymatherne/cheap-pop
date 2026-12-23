@@ -253,11 +253,12 @@ describe("IDs and names come from randomness, never from the sender", () => {
     expect(two[0]?.name).toBe(one[0]?.name);
   });
 
-  test("the ID and name contain nothing from the sender", () => {
+  // The ID is random letters and digits, so it can hold "555" by chance: the test above shows
+  // it comes from the random numbers alone. A name and its slugs come from word lists.
+  test("the name and slugs carry no digits from the sender", () => {
     for (let run = 0; run < 50; run += 1) {
       const [created] = loadAliases(aliasesFile()).addUnknownSenders(["+1 555 0199"]);
 
-      expect(created?.id).not.toMatch(/555|0199/);
       expect(`${created?.name} ${created?.slugs.join(" ")}`).not.toMatch(/\d/);
     }
   });
