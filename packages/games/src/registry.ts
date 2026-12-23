@@ -16,6 +16,7 @@ import geosports from "./geosports";
 import kabloom from "./kabloom";
 import krillion from "./krillion";
 import maptap from "./maptap";
+import noHuddle from "./no-huddle";
 import revealed from "./revealed";
 import theLoop from "./the-loop";
 import tightrope from "./tightrope";
@@ -31,6 +32,7 @@ export const games: readonly GameDef[] = [
   kabloom,
   krillion,
   maptap,
+  noHuddle,
   revealed,
   theLoop,
   tightrope,
