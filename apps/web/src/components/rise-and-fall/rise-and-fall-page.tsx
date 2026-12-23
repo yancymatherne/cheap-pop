@@ -1,18 +1,29 @@
 "use client";
 
-import { formatDay, formatMonth, PLAYER_PALETTE, Temporal, type IsoDate } from "@cheap-pop/core";
+import { formatDay, formatMonth, Temporal, type IsoDate } from "@cheap-pop/core";
 import Link from "next/link";
 import { periodLabel } from "@cheap-pop/stats";
+import { useTheme } from "next-themes";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { gameHref, PAGES } from "@/lib/pages";
 import { lifespans, OTHER, weeklyResults, type Lifespan } from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
-import { usePlayerShade } from "@/lib/use-player-shade";
 import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { Section } from "../section";
 import { Shell } from "../shell";
+
+/**
+ * The named games' colors, this page's own: eight, where the players' palette has six. Each
+ * theme's set is checked for color-blind readers band against neighboring band, in this order;
+ * across the whole set no eight colors can be, so the legend lists the games in the stack's
+ * order and a table gives the numbers.
+ */
+const GAME_COLORS = {
+  light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  dark: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
+} as const;
 
 /** Other's color, the page's grey, in both themes. */
 const OTHER_COLOR = "var(--muted-foreground)";
@@ -47,14 +58,11 @@ export function RiseAndFallPage() {
 
 function RiseAndFallContent() {
   const { results, latest } = useReadySiteData();
-  const shade = usePlayerShade();
+  // Recharts draws with SVG attributes, so the colors follow the theme here, not through CSS.
+  const colors = GAME_COLORS[useTheme().resolvedTheme === "dark" ? "dark" : "light"];
   const chart = weeklyResults(results, latest);
-  // The named games take the palette in order; every other game is Other's grey.
-  const colorOf = (game: string) => {
-    const index = chart.named.indexOf(game);
-    const color = PLAYER_PALETTE[index]?.light;
-    return color ? shade(color) : OTHER_COLOR;
-  };
+  // The named games take the colors in order; every other game is Other's grey.
+  const colorOf = (game: string) => colors[chart.named.indexOf(game)] ?? OTHER_COLOR;
 
   return (
     <>
@@ -144,8 +152,9 @@ function WeekChart({
             />
           ))}
         </AreaChart>
+        {/* Top band first, so a game is found by its place as well as its color. */}
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {keys.map((key) => (
+          {keys.toReversed().map((key) => (
             <li key={key} className="flex items-center gap-1.5">
               <span
                 className="size-3 rounded-sm"

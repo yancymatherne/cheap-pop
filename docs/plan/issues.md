@@ -2050,7 +2050,7 @@ Stacked area of results a day in each week by game (Recharts), and lifespans. Th
 **Done when:**
 - [ ] Check: `pnpm dev`, open Rise and fall from the row at the top of The Card and see results a day by week, stacked by game, and each game's lifespan
 - [ ] Matches the Trends mockup, less the rising and fading cards
-- [ ] Game series use the site's palette, not a default chart palette
+- [ ] Game series use the page's own eight colors, checked for color-blind readers, not a default chart palette
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 

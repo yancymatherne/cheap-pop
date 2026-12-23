@@ -2,7 +2,7 @@ import { Temporal, type GameId, type IsoDate, type Result } from "@cheap-pop/cor
 import { earliestDate, periodKey } from "@cheap-pop/stats";
 
 /** How many games get a color of their own in the chart; the rest share Other. */
-export const NAMED_GAMES = 5;
+export const NAMED_GAMES = 8;
 
 /** A week's results, a day on average, by game. */
 export interface WeekRates {
