@@ -2902,6 +2902,34 @@
     },
     {
       "date": "2026-09-16",
+      "game": "minute-cryptic",
+      "puzzle": "2026-09-16",
+      "player": "p_i9l9ys",
+      "raw": "1 hint",
+      "points": 90.91,
+      "solved": true,
+      "perfect": false,
+      "hints": 1,
+      "meta": {
+        "slots": 11
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "game": "minute-cryptic",
+      "puzzle": "2026-09-16",
+      "player": "p_j7a6c7",
+      "raw": "6 hints",
+      "points": 45.45,
+      "solved": true,
+      "perfect": false,
+      "hints": 6,
+      "meta": {
+        "slots": 11
+      }
+    },
+    {
+      "date": "2026-09-16",
       "game": "revealed",
       "puzzle": "2026-09-16",
       "player": "p_i9l9ys",
@@ -6374,6 +6402,34 @@
     },
     {
       "date": "2026-09-22",
+      "game": "stat-sharks",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "4/10",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "score": 4,
+        "statistic": "Home Runs"
+      }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "stat-sharks",
+      "puzzle": "2026-09-22",
+      "player": "p_w0t129",
+      "raw": "1/10",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "score": 1,
+        "statistic": "Home Runs"
+      }
+    },
+    {
+      "date": "2026-09-22",
       "game": "the-loop",
       "puzzle": "2026-09-22",
       "player": "p_i9l9ys",
@@ -6525,6 +6581,28 @@
       "meta": {
         "score": 1100
       }
+    },
+    {
+      "date": "2026-09-22",
+      "game": "time-machine",
+      "puzzle": "2026-09-22",
+      "player": "p_i9l9ys",
+      "raw": "4/6",
+      "points": 50,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4
+    },
+    {
+      "date": "2026-09-22",
+      "game": "time-machine",
+      "puzzle": "2026-09-22",
+      "player": "p_w0t129",
+      "raw": "4/6",
+      "points": 50,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4
     },
     {
       "date": "2026-09-23",
@@ -6933,6 +7011,20 @@
     },
     {
       "date": "2026-09-23",
+      "game": "stat-sharks",
+      "puzzle": "2026-09-23",
+      "player": "p_w0t129",
+      "raw": "0/10",
+      "points": 0,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "score": 0,
+        "statistic": "Strikeouts"
+      }
+    },
+    {
+      "date": "2026-09-23",
       "game": "the-loop",
       "puzzle": "2026-09-23",
       "player": "p_i9l9ys",
@@ -7087,6 +7179,17 @@
       "meta": {
         "score": 1860
       }
+    },
+    {
+      "date": "2026-09-23",
+      "game": "time-machine",
+      "puzzle": "2026-09-23",
+      "player": "p_w0t129",
+      "raw": "2/6",
+      "points": 83.33,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2
     },
     {
       "date": "2026-09-24",
@@ -9312,6 +9415,17 @@
       }
     },
     {
+      "date": "2026-09-29",
+      "game": "time-machine",
+      "puzzle": "2026-09-29",
+      "player": "p_w0t129",
+      "raw": "1/6",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1
+    },
+    {
       "date": "2026-09-30",
       "game": "connections",
       "puzzle": "1207",
@@ -11072,6 +11186,20 @@
       }
     },
     {
+      "date": "2026-10-04",
+      "game": "wordle",
+      "puzzle": "1933",
+      "player": "p_i9l9ys",
+      "raw": "2/6*",
+      "points": 83.33,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "meta": {
+        "hardMode": true
+      }
+    },
+    {
       "date": "2026-10-05",
       "game": "connections",
       "puzzle": "1212",
@@ -11647,6 +11775,17 @@
       "meta": {
         "score": 1950
       }
+    },
+    {
+      "date": "2026-10-05",
+      "game": "time-machine",
+      "puzzle": "2026-10-05",
+      "player": "p_w0t129",
+      "raw": "4/6",
+      "points": 50,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4
     },
     {
       "date": "2026-10-06",
@@ -16629,6 +16768,17 @@
       }
     },
     {
+      "date": "2026-10-14",
+      "game": "time-machine",
+      "puzzle": "2026-10-14",
+      "player": "p_w0t129",
+      "raw": "2/6",
+      "points": 83.33,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2
+    },
+    {
       "date": "2026-10-15",
       "game": "connections",
       "puzzle": "1222",
@@ -18001,6 +18151,17 @@
       }
     },
     {
+      "date": "2026-10-16",
+      "game": "time-machine",
+      "puzzle": "2026-10-16",
+      "player": "p_w0t129",
+      "raw": "4/6",
+      "points": 50,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4
+    },
+    {
       "date": "2026-10-17",
       "game": "connections",
       "puzzle": "1224",
@@ -18485,6 +18646,34 @@
       ],
       "meta": {
         "score": 1760
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "two-minute-drill",
+      "puzzle": "6",
+      "player": "p_i9l9ys",
+      "raw": "W · better than 65%",
+      "points": 65,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "betterThan": 65,
+        "beatCoach": true
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "game": "two-minute-drill",
+      "puzzle": "6",
+      "player": "p_j7a6c7",
+      "raw": "L · better than 23%",
+      "points": 23,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "betterThan": 23,
+        "beatCoach": false
       }
     },
     {
@@ -19639,6 +19828,17 @@
       "meta": {
         "score": 1710
       }
+    },
+    {
+      "date": "2026-10-19",
+      "game": "time-machine",
+      "puzzle": "2026-10-19",
+      "player": "p_w0t129",
+      "raw": "1/6",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1
     },
     {
       "date": "2026-10-20",
@@ -20982,6 +21182,17 @@
       }
     },
     {
+      "date": "2026-10-21",
+      "game": "time-machine",
+      "puzzle": "2026-10-21",
+      "player": "p_w0t129",
+      "raw": "1/6",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1
+    },
+    {
       "date": "2026-10-22",
       "game": "connections",
       "puzzle": "1229",
@@ -22124,6 +22335,17 @@
       "meta": {
         "score": 1970
       }
+    },
+    {
+      "date": "2026-10-23",
+      "game": "time-machine",
+      "puzzle": "2026-10-23",
+      "player": "p_w0t129",
+      "raw": "2/6",
+      "points": 83.33,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2
     },
     {
       "date": "2026-10-24",
@@ -45657,6 +45879,38 @@
     },
     {
       "date": "2026-12-10",
+      "game": "qb-dimes",
+      "puzzle": "3",
+      "player": "p_i9l9ys",
+      "raw": "53.0",
+      "points": 33.48,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "rating": 53,
+        "dimes": 1,
+        "picks": 1,
+        "title": "Scout team"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "game": "qb-dimes",
+      "puzzle": "3",
+      "player": "p_wt5wd9",
+      "raw": "53.0",
+      "points": 33.48,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "rating": 53,
+        "dimes": 0,
+        "picks": 1,
+        "title": "Scout team"
+      }
+    },
+    {
+      "date": "2026-12-10",
       "game": "revealed",
       "puzzle": "2026-12-10",
       "player": "p_i9l9ys",
@@ -47653,6 +47907,22 @@
       ],
       "meta": {
         "score": 850
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "game": "qb-dimes",
+      "puzzle": "6",
+      "player": "p_i9l9ys",
+      "raw": "119.8",
+      "points": 75.68,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "rating": 119.8,
+        "dimes": 1,
+        "picks": 0,
+        "title": "Pro Bowl"
       }
     },
     {
@@ -51142,6 +51412,36 @@
     },
     {
       "date": "2026-12-18",
+      "game": "moolbak",
+      "puzzle": "2026-12-18",
+      "player": "p_j7a6c7",
+      "raw": "70 m",
+      "points": 70,
+      "solved": true,
+      "perfect": false,
+      "attempts": 4,
+      "meta": {
+        "depth": 70,
+        "category": "Geography"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "game": "moolbak",
+      "puzzle": "2026-12-18",
+      "player": "p_wt5wd9",
+      "raw": "90 m",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "meta": {
+        "depth": 90,
+        "category": "Geography"
+      }
+    },
+    {
+      "date": "2026-12-18",
       "game": "revealed",
       "puzzle": "2026-12-18",
       "player": "p_i9l9ys",
@@ -51535,6 +51835,21 @@
       ],
       "meta": {
         "score": 894
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "game": "moolbak",
+      "puzzle": "2026-12-19",
+      "player": "p_i9l9ys",
+      "raw": "90 m",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "attempts": 2,
+      "meta": {
+        "depth": 90,
+        "category": "Geography"
       }
     },
     {
@@ -52176,6 +52491,49 @@
       ],
       "meta": {
         "score": 887
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "game": "no-huddle",
+      "puzzle": "2026-12-20",
+      "player": "p_ckhua4",
+      "raw": "Lost, 0 yards",
+      "points": 0,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "yards": 0,
+        "houseCalls": 0
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "game": "no-huddle",
+      "puzzle": "2026-12-20",
+      "player": "p_i9l9ys",
+      "raw": "Won in 3 snaps",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 3,
+      "meta": {
+        "yards": 65,
+        "houseCalls": 0
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "game": "no-huddle",
+      "puzzle": "2026-12-20",
+      "player": "p_wt5wd9",
+      "raw": "Lost, 27 yards",
+      "points": 41.54,
+      "solved": false,
+      "perfect": false,
+      "meta": {
+        "yards": 27,
+        "houseCalls": 0
       }
     },
     {

@@ -182,6 +182,62 @@
       }
     },
     {
+      "id": "minute-cryptic",
+      "name": "Minute Cryptic",
+      "url": "https://www.minutecryptic.com",
+      "tags": [
+        "words",
+        "hints"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-09-16"
+      }
+    },
+    {
+      "id": "qb-dimes",
+      "name": "QB Dimes",
+      "url": "https://qbdimes.io",
+      "tags": [
+        "sports",
+        "score"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-12-10"
+      }
+    },
+    {
+      "id": "no-huddle",
+      "name": "No-Huddle",
+      "url": "https://playnohuddle.com",
+      "tags": [
+        "trivia",
+        "sports"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-12-20"
+      }
+    },
+    {
+      "id": "moolbak",
+      "name": "Moolbak",
+      "url": "https://moolbak.com",
+      "tags": [
+        "geography",
+        "trivia"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_wt5wd9",
+        "date": "2026-12-18"
+      }
+    },
+    {
       "id": "revealed",
       "name": "Revealed",
       "url": "https://www.britannica.com/games/revealed",
@@ -193,6 +249,20 @@
       "firstPost": {
         "player": "p_wt5wd9",
         "date": "2026-09-10"
+      }
+    },
+    {
+      "id": "stat-sharks",
+      "name": "Stat Sharks",
+      "url": "https://boxscore.email/games/statsharks",
+      "tags": [
+        "trivia",
+        "score"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_w0t129",
+        "date": "2026-09-22"
       }
     },
     {
@@ -222,6 +292,48 @@
       "firstPost": {
         "player": "p_wt5wd9",
         "date": "2026-09-10"
+      }
+    },
+    {
+      "id": "time-machine",
+      "name": "Time Machine",
+      "url": "https://boxscore.email/games/time-machine",
+      "tags": [
+        "trivia",
+        "guesses"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_w0t129",
+        "date": "2026-09-22"
+      }
+    },
+    {
+      "id": "two-minute-drill",
+      "name": "Two-Minute Drill",
+      "url": "https://nfl2mindrill.com",
+      "tags": [
+        "sports",
+        "score"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_j7a6c7",
+        "date": "2026-10-17"
+      }
+    },
+    {
+      "id": "wordle",
+      "name": "Wordle",
+      "url": "https://www.nytimes.com/games/wordle/",
+      "tags": [
+        "words",
+        "guesses"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-10-04"
       }
     }
   ],
