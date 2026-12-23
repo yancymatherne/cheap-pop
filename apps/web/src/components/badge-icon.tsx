@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { CenteredEmoji } from "./centered-emoji";
 
 /**
  * A badge's emoji on its tile, hidden from screen readers since the badge's name is beside it.
@@ -13,7 +14,7 @@ export function BadgeIcon({ icon, faded = false }: { icon: string; faded?: boole
         faded && "opacity-40 grayscale",
       )}
     >
-      {icon}
+      <CenteredEmoji emoji={icon} />
     </span>
   );
 }
