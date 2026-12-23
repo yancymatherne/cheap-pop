@@ -7,7 +7,9 @@ exports[`qb-dimes > fixture link-on-rating-line.txt 1`] = `
       "end": 80,
       "meta": {
         "dimes": 0,
+        "picks": 1,
         "rating": 53,
+        "title": "Scout team",
       },
       "perfect": false,
       "puzzle": {
@@ -40,7 +42,9 @@ exports[`qb-dimes > fixture perfect.txt 1`] = `
       "end": 66,
       "meta": {
         "dimes": 5,
+        "picks": 0,
         "rating": 158.3,
+        "title": "Hall of Fame",
       },
       "perfect": true,
       "puzzle": {
@@ -66,7 +70,9 @@ exports[`qb-dimes > fixture played-like.txt 1`] = `
       "end": 127,
       "meta": {
         "dimes": 1,
+        "picks": 1,
         "rating": 90.1,
+        "title": "Starter",
       },
       "perfect": false,
       "puzzle": {
@@ -93,7 +99,9 @@ exports[`qb-dimes > fixture pro-bowl.txt 1`] = `
       "end": 80,
       "meta": {
         "dimes": 1,
+        "picks": 0,
         "rating": 119.8,
+        "title": "Pro Bowl",
       },
       "perfect": false,
       "puzzle": {
@@ -120,7 +128,9 @@ exports[`qb-dimes > fixture typical.txt 1`] = `
       "end": 79,
       "meta": {
         "dimes": 1,
+        "picks": 1,
         "rating": 53,
+        "title": "Scout team",
       },
       "perfect": false,
       "puzzle": {

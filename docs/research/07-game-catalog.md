@@ -358,9 +358,10 @@ https://qbdimes.io/
 - **Puzzle identity:** numbered (`No. 6`); No. 1 was 2026-12-08 (the site's No. 16 on Dec 23, and the chat's post dates agree).
 - **Rules (qbdimes.io):** five plays a day, the same for everyone: read the coverage, snap, and throw to the open man on time. Each play is graded out of 200 (read 80, timing 40, ball 20, eyes 20, first down 40), less 40 for a pick, 20 for a sack, 50 for the hint. "Five plays make your day, shown as an NFL passer rating where 158.3 is perfect."
 - **Score:** the passer rating (`meta.rating`), higher is better. Points: the rating out of 158.3, so 119.8 is 76 and 53.0 is 33. **Perfect:** 158.3. It can't be failed. **Botch:** under 40 points, a rating under 63.3.
-- **Circles:** one per play, from the game's share code: 🪙 Dime, 🟡 Laser, 🟢 Good snap, ⚪ Miss, 🔴 Pick, ⚫ Sacked. "A perfect 200 thrown 12 or more yards downfield is a dime; a shorter one is a laser." The dimes are counted in `meta.dimes`; the circles are not stored.
-- **Title:** the day's, by its points out of 1,000 (the rating is 158.3 × points ÷ 1,000): Hall of Fame 950+ (150.4+), MVP 820+ (129.8+), Pro Bowl 680+ (107.6+), Starter 520+ (82.3+), Backup QB 360+ (57.0+), Scout team below. Not stored. `Played like <quarterback>.` and `Throwback: <quarterback>.` may follow.
+- **Circles:** one per play, from the game's share code: 🪙 Dime, 🟡 Laser, 🟢 Good snap, ⚪ Miss, 🔴 Pick, ⚫ Sacked. "A perfect 200 thrown 12 or more yards downfield is a dime; a shorter one is a laser." The dimes are counted in `meta.dimes` and the picks in `meta.picks`; the circles are not stored.
+- **Title:** the day's, by its points out of 1,000 (the rating is 158.3 × points ÷ 1,000): Hall of Fame 950+ (150.4+), MVP 820+ (129.8+), Pro Bowl 680+ (107.6+), Starter 520+ (82.3+), Backup QB 360+ (57.0+), Scout team below, kept in `meta.title`. `Played like <quarterback>.` and `Throwback: <quarterback>.` may follow.
 - **Then** the link, on the same line or the next.
+- **Badges:** Gold Jacket, a Hall of Fame day; Picked Apart, two or more picks in a day.
 - **Not parsed:** Primetime, five more plays after Dimes (`Dimes No. N Primetime 🌙`, with 💰 when the last play is a laser, dime or good snap), and Keys, a second game on the site: no shares seen.
 - **Play link:** https://qbdimes.io.
 - **In the chat:** 3 shares, 2 players, No. 3 to No. 6, Dec 2026.

@@ -1,3 +1,4 @@
+import { goldJacket, pickedApart } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { PERFECT_RATING, parse, type QbDimesMeta } from "./parse";
@@ -23,4 +24,5 @@ export default defineGame<QbDimesMeta>({
     max: PERFECT_RATING,
     of: (result) => result.meta?.rating,
   },
+  badges: [goldJacket, pickedApart],
 });

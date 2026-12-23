@@ -30,7 +30,7 @@ describe("qb-dimes", () => {
       raw: "53.0",
       solved: true,
       perfect: false,
-      meta: { rating: 53, dimes: 1 },
+      meta: { rating: 53, dimes: 1, picks: 1, title: "Scout team" },
     });
     expect(share && game.points.of(share)).toBeCloseTo(33.5, 1);
     expect(share && isBotch({ solved: share.solved, points: game.points.of(share) })).toBe(true);
