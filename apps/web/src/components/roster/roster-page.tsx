@@ -7,19 +7,20 @@ import { formatRating } from "@/lib/boards";
 import { PAGES, playerHref } from "@/lib/pages";
 import { useReadySiteData } from "@/lib/site-data";
 import { WhenReady } from "../data-view";
-import { LinkCard } from "../link-card";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
 import { Shell } from "../shell";
+import { RosterLinks } from "./roster-links";
 
 /**
- * Everyone in the published data, by name, each linking to their page, then feuds. Each
+ * Everyone in the published data, by name, each linking to their page. Each
  * says their newest badge and their results, with this week's Puzzler Rating on the right. The
  * avatar marks the champion and number one contender, so the line doesn't name them.
  */
 export function RosterPage() {
   return (
     <Shell>
+      <RosterLinks />
       <WhenReady>
         <RosterContent />
       </WhenReady>
@@ -74,7 +75,6 @@ function RosterContent() {
           );
         })}
       </ul>
-      <LinkCard page={PAGES.feud} detail="Any two players, head to head" />
     </>
   );
 }
