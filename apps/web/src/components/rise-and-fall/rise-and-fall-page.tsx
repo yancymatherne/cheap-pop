@@ -5,7 +5,9 @@ import { periodLabel } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
 import { useState } from "react";
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
+import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
+import { oneDecimal } from "@/lib/format";
 import { gameHref, PAGES } from "@/lib/pages";
 import { lifespans, weeklyResults, type Lifespan, type WeekRates } from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
@@ -150,10 +152,18 @@ function WeekChart({
             allowDecimals={false}
             tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
           />
+          <Tooltip
+            labelFormatter={(week) =>
+              typeof week === "string" ? periodLabel("week", week, latest) : ""
+            }
+            formatter={(value) => [`${oneDecimal(Number(value))} a day`, shownName]}
+            separator=": "
+            contentStyle={TOOLTIP_STYLE}
+            cursor={{ stroke: "var(--border)" }}
+          />
           <Area
             dataKey="perDay"
-            // Straight from week to week: a curve would round off the peaks and dips.
-            type="linear"
+            type="monotone"
             stroke="var(--primary)"
             strokeWidth={2}
             fill="var(--primary)"
@@ -176,7 +186,7 @@ function WeekChart({
             {data.map(({ week, perDay }) => (
               <tr key={week}>
                 <th scope="row">{periodLabel("week", week, latest)}</th>
-                <td>{perDay.toFixed(1)}</td>
+                <td>{oneDecimal(perDay)}</td>
               </tr>
             ))}
           </tbody>
