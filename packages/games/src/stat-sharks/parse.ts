@@ -20,6 +20,7 @@
  * @see docs/research/07-game-catalog.md
  */
 import type { Share } from "../define";
+import { splitEmoji } from "../_text";
 
 export type StatSharksMeta = {
   /** Right answers in a row, out of 10. */
@@ -49,7 +50,10 @@ export function parse(text: string): Share<StatSharksMeta>[] {
     CIRCLES.lastIndex = end;
     const circles = CIRCLES.exec(text);
     // A run whose greens disagree with the score is not this share's.
-    if (circles?.[1] && [...circles[1]].filter((c) => c === "🟢").length === score) {
+    if (
+      circles?.[1] &&
+      splitEmoji(circles[1]).filter((circle) => circle === "🟢").length === score
+    ) {
       end += circles[0].length;
       LINK.lastIndex = end;
       const link = LINK.exec(text);
