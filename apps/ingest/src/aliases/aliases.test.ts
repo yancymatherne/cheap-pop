@@ -285,6 +285,54 @@ describe("IDs and names come from randomness, never from the sender", () => {
 
 const load = (content: string) => () => loadAliases(aliasesFile(content));
 
+describe("a renamed player", () => {
+  test("gets the new name's slug first, keeps the old one, and saves both", () => {
+    const path = aliasesFile(`# Who is who.
+players:
+  p_m3c9da:
+    name: Mel  # was Sleepy Otter
+    slugs: [sleepy-otter]
+    senders: ["+44 7700 900123"]
+`);
+    const aliases = loadAliases(path);
+
+    expect(aliases.players()[0]?.slugs).toEqual(["mel", "sleepy-otter"]);
+    expect(aliases.changed).toBe(true);
+    aliases.save();
+    const saved = readFileSync(path, "utf8");
+    expect(saved).toContain("slugs: [mel, sleepy-otter]");
+    expect(saved).toContain("# was Sleepy Otter");
+    expect(loadAliases(path).changed).toBe(false);
+  });
+
+  test("renamed back, the old slug moves to the front again instead of repeating", () => {
+    const aliases = loadAliases(
+      aliasesFile("players:\n  p_m3c9da: { name: Sleepy Otter, slugs: [mel, sleepy-otter] }\n"),
+    );
+    expect(aliases.players()[0]?.slugs).toEqual(["sleepy-otter", "mel"]);
+  });
+
+  test("a name whose slug is already first changes nothing", () => {
+    expect(loadAliases(aliasesFile(SAMPLE)).changed).toBe(false);
+  });
+
+  test("a new name whose slug is another player's stops ingest", () => {
+    const path = aliasesFile(`players:
+  p_7kq2xw: { name: Dave, slugs: [dave] }
+  p_m3c9da: { name: Dave!, slugs: [sleepy-otter] }
+`);
+    expect(() => loadAliases(path)).toThrow(
+      'p_m3c9da is now named "Dave!", whose slug "dave" is already p_7kq2xw\'s. Pick another name, or merge the two players.',
+    );
+  });
+
+  test("a rename past 20 slugs stops ingest", () => {
+    const old = Array.from({ length: 20 }, (_, n) => `old-${n}`).join(", ");
+    const path = aliasesFile(`players:\n  p_m3c9da: { name: Mel, slugs: [${old}] }\n`);
+    expect(() => loadAliases(path)).toThrow("would have 21 slugs");
+  });
+});
+
 describe("mistakes in the file", () => {
   test("the same sender under two players", () => {
     const content = `players:
