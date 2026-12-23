@@ -30,6 +30,15 @@ test("feudHref links a pair, all time unless a period is given", () => {
   );
 });
 
+test("feudHref adds a chosen day after the period", () => {
+  expect(feudHref(dave, otter, { period: "all", day: "2026-12-20" })).toBe(
+    "/feud?a=dave&b=sleepy-otter&day=2026-12-20",
+  );
+  expect(feudHref(dave, otter, { period: "week", at: "2026-11-30", day: "2026-12-02" })).toBe(
+    "/feud?a=dave&b=sleepy-otter&period=week&at=2026-11-30&day=2026-12-02",
+  );
+});
+
 test("every page in the app is in the list, and the list has no others", () => {
   const routes = globSync("**/page.tsx", { cwd: new URL("../app", import.meta.url) }).map(
     (file) => `/${file.replace(/\/?page\.tsx$/, "")}`,
