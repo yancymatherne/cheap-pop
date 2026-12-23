@@ -346,6 +346,24 @@ https://kabloom.io/b/54-6
 - **Play link:** https://kabloom.io.
 - **In the chat:** 8 shares, #48 to #55, Dec 2026 (CH-142).
 
+### Minute Cryptic
+
+```
+Minute Cryptic - 16 September, 2026
+"Vanilla? Ugh! Terrible ingredient for one's gag reflex?" (8)
+⚪️⚪️⚪️🟡🟡🟡🟣🟣🟣🟣🟣
+🏋 6 hints – 4 over the community par (147,623 solvers so far).
+https://www.minutecryptic.com/?utm_source=share
+```
+
+- **Puzzle identity:** dated, day first, with the year (`16 September, 2026`).
+- **Clue:** the day's cryptic clue and its answer's length. The game's text, not stored.
+- **Score:** hints taken, lower is better (`hints`). Eleven circles: ⚪ and 🟡 taken, 🟣 left; the taken ones always match the stated count, so a share whose count and circles differ is not read. What sets ⚪ apart from 🟡 is not known (perhaps a bigger hint). Points: hints left out of 11, so one hint is 91 and six 45. **Perfect:** no hints.
+- **Par:** the line compares the hints with the community par (`1 under`, `4 over`), led by 🏆 under par and 🏋 over. Par moves as more people solve, so it is not stored.
+- **Fail:** a clue given up has not been seen; every share counts as solved.
+- **Play link:** https://www.minutecryptic.com.
+- **In the chat:** 2 shares, 2 players, Sep 16, 2026.
+
 ## Reset times
 
 When each game's new puzzle appears. Results never depend on it, since every share names its puzzle; it matters later for countdowns ("streak at risk", the map's reset wave, and time after reset in the local post-time script), which is when it becomes a game setting. Checked December 2026.
