@@ -194,3 +194,41 @@ export function gameAverages(
     othersAverage: mean(others, points),
   }));
 }
+
+/** A game's results in a period, summed up for the player's Scores. */
+export interface GameScores {
+  game: GameId;
+  /** The game's results in the period, newest first. */
+  results: Result[];
+  averagePoints: number;
+  /** The result with the most points; the newest of those tied. */
+  best: Result;
+  /** How many of the results were solved. */
+  solved: number;
+}
+
+/**
+ * The player's results in a period, a summary per game: most results first, then by name.
+ * Pass only their results in the period.
+ */
+export function gameScores(
+  results: readonly Result[],
+  gameName: (game: GameId) => string,
+): GameScores[] {
+  return [...Map.groupBy(results, (result) => result.game)]
+    .map(([game, own]) => {
+      const newestFirst = own.toSorted((a, b) => b.date.localeCompare(a.date));
+      const best = newestFirst.reduce((top, result) => (result.points > top.points ? result : top));
+      return {
+        game,
+        results: newestFirst,
+        averagePoints: averagePoints(own),
+        best,
+        solved: own.filter((result) => result.solved).length,
+      };
+    })
+    .toSorted(
+      (a, b) =>
+        b.results.length - a.results.length || gameName(a.game).localeCompare(gameName(b.game)),
+    );
+}

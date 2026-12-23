@@ -1,6 +1,14 @@
 import type { Player, Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { bestGames, finisher, gameAverages, profileWeek, ratingTrend, rivals } from "./profile";
+import {
+  bestGames,
+  finisher,
+  gameAverages,
+  gameScores,
+  profileWeek,
+  ratingTrend,
+  rivals,
+} from "./profile";
 
 const result = (player: string, date: string, points: number, game = "wordle"): Result => ({
   date,
@@ -141,5 +149,28 @@ describe("gameAverages", () => {
       // Played by Mel alone: nobody else to compare with.
       { game: "mini", playerAverage: 100, playerResultCount: 1, othersAverage: undefined },
     ]);
+  });
+});
+
+describe("gameScores", () => {
+  const dave = results.filter((r) => r.player === "p_dave001");
+  const scores = gameScores(dave, (game) => game);
+
+  test("sums each game up, most results first", () => {
+    expect(scores.map((game) => [game.game, game.results.length])).toEqual([
+      ["wordle", 3],
+      ["strands", 1],
+    ]);
+    expect(scores[0]?.averagePoints).toBeCloseTo((60 + 70 + 100) / 3);
+    expect(scores[0]?.solved).toBe(3);
+  });
+
+  test("keeps each game's results newest first, and its best", () => {
+    expect(scores[0]?.results.map((r) => r.date)).toEqual([
+      "2026-12-07",
+      "2026-12-06",
+      "2026-12-05",
+    ]);
+    expect(scores[0]?.best.points).toBe(100);
   });
 });
