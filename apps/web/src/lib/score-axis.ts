@@ -90,7 +90,15 @@ export function scoreAxis(results: readonly Result[], scale: Scale): ScoreAxis |
   const count = Math.max(1, Math.round(Math.abs(top - bottom) / step));
   const toward = higher ? -1 : 1;
   const tickAt = (index: number) => tidy(top + toward * index * step);
-  const values = Array.from({ length: count + 1 }, (_, index) => tickAt(index));
+  // No score is below 0: an odd best possible stepping by 2 would pass it (7, 5, 3, 1, −1),
+  // so the last tick stops at 0 instead.
+  const values = [
+    ...new Set(
+      Array.from({ length: count + 1 }, (_, index) =>
+        higher ? Math.max(0, tickAt(index)) : tickAt(index),
+      ),
+    ),
+  ];
 
   const line = linearPoints(scored);
   const pointsAt = (tick: number) =>
@@ -102,7 +110,7 @@ export function scoreAxis(results: readonly Result[], scale: Scale): ScoreAxis |
     ticks: values.map((value) => ({ value, points: pointsAt(value) })),
     ...(fails.length > 0 && {
       fail: {
-        value: tickAt(count + 1),
+        value: tidy((values.at(-1) ?? top) + toward * step),
         points: range(fails.map((result) => result.points)),
       },
     }),
