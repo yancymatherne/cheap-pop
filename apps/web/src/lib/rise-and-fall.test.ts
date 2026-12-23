@@ -1,6 +1,6 @@
 import type { Result } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { lifespans, NAMED_GAMES, OTHER, weeklyResults } from "./rise-and-fall";
+import { lifespans, weeklyResults } from "./rise-and-fall";
 
 const played = (game: string, date: string): Result => ({
   date,
@@ -22,33 +22,32 @@ describe("weeklyResults", () => {
       played("wordle", "2026-12-08"),
       played("wordle", "2026-12-15"),
     ];
-    const { weeks } = weeklyResults(results, "2026-12-16");
+    const weeks = weeklyResults(results, "2026-12-16");
 
-    expect(weeks.map((week) => [week.week, week.perDay.wordle])).toEqual([
+    expect(weeks.map((week) => [week.week, week.byGame.wordle])).toEqual([
       ["2026-11-30", 2 / 4],
       ["2026-12-07", 1 / 7],
       ["2026-12-14", 1 / 3],
     ]);
   });
 
-  test("names the games with the most results, and sums the rest as Other", () => {
-    const games = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-    const results = games.flatMap((game, index) =>
-      Array.from({ length: games.length - index }, () => played(game, "2026-12-01")),
-    );
-    const chart = weeklyResults(results, "2026-12-01");
+  test("gives all games' results a day, and each game's", () => {
+    const results = [
+      played("wordle", "2026-12-01"),
+      played("wordle", "2026-12-02"),
+      played("connections", "2026-12-02"),
+    ];
+    const [week] = weeklyResults(results, "2026-12-02");
 
-    expect(chart.named).toEqual(games.slice(0, NAMED_GAMES));
-    expect(chart.other).toBe(true);
-    expect(chart.weeks[0]?.perDay[OTHER]).toBe(2 + 1);
-  });
-
-  test("has no Other band when every game is named", () => {
-    expect(weeklyResults([played("wordle", "2026-12-01")], "2026-12-01").other).toBe(false);
+    expect(week).toEqual({
+      week: "2026-11-30",
+      total: 3 / 2,
+      byGame: { wordle: 2 / 2, connections: 1 / 2 },
+    });
   });
 
   test("is empty with no results", () => {
-    expect(weeklyResults([], "2026-12-01").weeks).toEqual([]);
+    expect(weeklyResults([], "2026-12-01")).toEqual([]);
   });
 });
 

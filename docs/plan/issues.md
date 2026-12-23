@@ -2045,12 +2045,12 @@ Home took over the Overall page in M4 (CH-052), and `/overall` became a redirect
 **Epic:** CH-084
 **Blocked by:** CH-044 (Core metrics), CH-051 (App shell, navigation and routing)
 
-Stacked area of results a day in each week by game (Recharts), and lifespans. The mockup's rising and fading cards are left out: the owner judged them not interesting (Dec 2026).
+A chart of results a day in each week (Recharts), for all games or one chosen, on fixed axes, and lifespans. The mockup's rising and fading cards are left out: the owner judged them not interesting (Dec 2026).
 
 **Done when:**
-- [ ] Check: `pnpm dev`, open Rise and fall from the row at the top of The Card and see results a day by week, stacked by game, and each game's lifespan
+- [ ] Check: `pnpm dev`, open Rise and fall from the row at the top of The Card and see results a day by week for all games, switch to one game on the same axes, and see each game's lifespan
 - [ ] Matches the Trends mockup, less the rising and fading cards
-- [ ] Game series use the page's own eight colors, checked for color-blind readers, not a default chart palette
+- [ ] The chart and lifespans use the theme's colors, not a default chart palette
 
 **Refs:** [05-features-and-ux.md](../research/05-features-and-ux.md), [README.md](../design/README.md)
 

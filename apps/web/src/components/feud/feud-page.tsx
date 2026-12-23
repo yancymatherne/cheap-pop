@@ -43,6 +43,7 @@ import { HeadlineCard } from "../headline-card";
 import { PlayerName } from "../player-name";
 import { PageHeader } from "../page-header";
 import { PeriodChooser } from "../period-picker";
+import { SelectBox } from "../select-box";
 import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
@@ -485,27 +486,15 @@ function PlayerSelect({
   onChoose: (id: PlayerId) => void;
 }) {
   return (
-    <label
-      className="player relative flex min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card px-3 py-2.5 focus-within:outline-2 focus-within:outline-ring"
+    <SelectBox
+      label={label}
+      value={chosen.id}
+      options={players.map((player) => ({ value: player.id, label: player.name }))}
+      onChoose={onChoose}
+      lead={<span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-(--player)" />}
+      className="player flex-1"
       style={playerStyle(chosen.color)}
-    >
-      <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-(--player)" />
-      <span className="sr-only">{label}</span>
-      <select
-        value={chosen.id}
-        onChange={(event) => onChoose(event.target.value)}
-        className="min-w-0 flex-1 appearance-none truncate bg-transparent font-semibold outline-none"
-      >
-        {players.map((player) => (
-          <option key={player.id} value={player.id}>
-            {player.name}
-          </option>
-        ))}
-      </select>
-      <span aria-hidden="true" className="text-muted-foreground">
-        ▾
-      </span>
-    </label>
+    />
   );
 }
 

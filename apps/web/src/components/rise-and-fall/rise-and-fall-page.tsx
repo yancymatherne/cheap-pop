@@ -1,32 +1,26 @@
 "use client";
 
-import { formatDay, formatMonth, Temporal, type IsoDate } from "@cheap-pop/core";
-import Link from "next/link";
+import { formatDay, formatMonth, Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
 import { periodLabel } from "@cheap-pop/stats";
-import { useTheme } from "next-themes";
+import { cn } from "cn";
+import Link from "next/link";
+import { useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { gameHref, PAGES } from "@/lib/pages";
-import { lifespans, OTHER, weeklyResults, type Lifespan } from "@/lib/rise-and-fall";
+import { lifespans, weeklyResults, type Lifespan, type WeekRates } from "@/lib/rise-and-fall";
 import { useReadySiteData } from "@/lib/site-data";
 import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
+import { SelectBox } from "../select-box";
 import { Section } from "../section";
 import { Shell } from "../shell";
 
-/**
- * The named games' colors, this page's own: eight, where the players' palette has six. Each
- * theme's set is checked for color-blind readers band against neighboring band, in this order;
- * across the whole set no eight colors can be, so the legend lists the games in the stack's
- * order and a table gives the numbers.
- */
-const GAME_COLORS = {
-  light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
-  dark: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
-} as const;
+/** The chart's choice that shows every game's results together: no game has it as its id. */
+const ALL_GAMES = "all";
 
-/** Other's color, the page's grey, in both themes. */
-const OTHER_COLOR = "var(--muted-foreground)";
+/** What the chart shows: a game, by its id, or {@link ALL_GAMES}. */
+type Shown = GameId;
 
 /** The month a week counts in: its Thursday's, so a week is in the month with most of its days. */
 const monthOf = (week: IsoDate) => Temporal.PlainDate.from(week).add({ days: 3 }).toString();
@@ -58,11 +52,8 @@ export function RiseAndFallPage() {
 
 function RiseAndFallContent() {
   const { results, latest } = useReadySiteData();
-  // Recharts draws with SVG attributes, so the colors follow the theme here, not through CSS.
-  const colors = GAME_COLORS[useTheme().resolvedTheme === "dark" ? "dark" : "light"];
-  const chart = weeklyResults(results, latest);
-  // The named games take the colors in order; every other game is Other's grey.
-  const colorOf = (game: string) => colors[chart.named.indexOf(game)] ?? OTHER_COLOR;
+  const [shown, setShown] = useState<Shown>(ALL_GAMES);
+  const weeks = weeklyResults(results, latest);
 
   return (
     <>
@@ -70,12 +61,12 @@ function RiseAndFallContent() {
         title={PAGES.riseAndFall.title}
         subtitle="How much each game is played, and for how long."
       />
-      {chart.weeks.length === 0 ? (
+      {weeks.length === 0 ? (
         <Notice title="No results yet">The charts fill in once results are posted.</Notice>
       ) : (
         <>
-          <WeekChart chart={chart} colorOf={colorOf} />
-          <Lifespans spans={lifespans(results)} latest={latest} colorOf={colorOf} />
+          <WeekChart weeks={weeks} shown={shown} onShow={setShown} />
+          <Lifespans spans={lifespans(results)} latest={latest} shown={shown} />
         </>
       )}
     </>
@@ -83,36 +74,48 @@ function RiseAndFallContent() {
 }
 
 /**
- * Results a day in each week, stacked by game: the games with the most results in color, the
- * rest together as Other. The axis names each month at its first week. The table under it says
- * the same for screen readers.
+ * Results a day in each week, for all games or the one chosen. The axes stay put whichever is
+ * shown, up to the busiest week of all games, so a game reads as its part of the whole. The axis
+ * names each month at its first week. The table under it says the same for screen readers.
  */
 function WeekChart({
-  chart,
-  colorOf,
+  weeks,
+  shown,
+  onShow,
 }: {
-  chart: ReturnType<typeof weeklyResults>;
-  colorOf: (game: string) => string;
+  weeks: WeekRates[];
+  shown: Shown;
+  onShow: (shown: Shown) => void;
 }) {
-  const { gameName, latest } = useReadySiteData();
-  const keys = chart.other ? [...chart.named, OTHER] : chart.named;
-  const nameOf = (key: string) => (key === OTHER ? "Other" : gameName(key));
-  const data = chart.weeks.map(({ week, perDay }) => ({ week, ...perDay }));
+  const { games, gameName, latest } = useReadySiteData();
+  const rateOf = (week: WeekRates) =>
+    shown === ALL_GAMES ? week.total : (week.byGame[shown] ?? 0);
+  const data = weeks.map((week) => ({ week: week.week, perDay: rateOf(week) }));
+  // Rounded up to a multiple of 4, so the top tick is a round number.
+  const top = Math.ceil(Math.max(...weeks.map((week) => week.total)) / 4) * 4;
   // A tick at the first week shown and at each week that starts a month.
-  const ticks = data
-    .map((row) => row.week)
+  const ticks = weeks
+    .map((week) => week.week)
     .filter(
-      (week, index, weeks) =>
-        index === 0 || monthOf(week).slice(0, 7) !== monthOf(weeks[index - 1] ?? week).slice(0, 7),
+      (week, index, all) =>
+        index === 0 || monthOf(week).slice(0, 7) !== monthOf(all[index - 1] ?? week).slice(0, 7),
     );
+  const options = [
+    { value: ALL_GAMES, label: "All games" },
+    ...[...games.values()]
+      .map((game) => ({ value: game.id, label: game.name }))
+      .toSorted((a, b) => a.label.localeCompare(b.label)),
+  ];
+  const shownName = shown === ALL_GAMES ? "All games" : gameName(shown);
 
   return (
     <Section
       id="week-chart-heading"
       title="Results a day"
-      about="The average day's results in each week, by game, so a week under way compares with a full one."
+      about="The average day's results in each week, so a week under way compares with a full one."
       boxed
     >
+      <SelectBox label="Game" value={shown} options={options} onChoose={onShow} />
       <div aria-hidden="true">
         <AreaChart
           accessibilityLayer={false}
@@ -133,59 +136,39 @@ function WeekChart({
           />
           <YAxis
             width={32}
+            domain={[0, top]}
+            tickCount={5}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
             tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
           />
-          {keys.map((key) => (
-            <Area
-              key={key}
-              dataKey={key}
-              stackId="games"
-              type="monotone"
-              stroke="var(--card)"
-              strokeWidth={1}
-              fill={colorOf(key)}
-              fillOpacity={key === OTHER ? 0.45 : 0.9}
-              isAnimationActive={false}
-            />
-          ))}
+          <Area
+            dataKey="perDay"
+            type="monotone"
+            stroke="var(--primary)"
+            strokeWidth={2}
+            fill="var(--primary)"
+            fillOpacity={0.12}
+            isAnimationActive={false}
+          />
         </AreaChart>
-        {/* Top band first, so a game is found by its place as well as its color. */}
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {keys.toReversed().map((key) => (
-            <li key={key} className="flex items-center gap-1.5">
-              <span
-                className="size-3 rounded-sm"
-                style={{ background: colorOf(key), opacity: key === OTHER ? 0.45 : 1 }}
-              />
-              {nameOf(key)}
-            </li>
-          ))}
-        </ul>
       </div>
       {/* In a box of its own: a table keeps its width under sr-only, and would widen the page. */}
       <div className="sr-only">
         <table>
-          <caption>Results a day, by week</caption>
+          <caption>{shownName}: results a day, by week</caption>
           <thead>
             <tr>
-              <th scope="col">Month</th>
-              {keys.map((key) => (
-                <th key={key} scope="col">
-                  {nameOf(key)}
-                </th>
-              ))}
+              <th scope="col">Week</th>
+              <th scope="col">Results a day</th>
             </tr>
           </thead>
           <tbody>
-            {chart.weeks.map(({ week, perDay }) => (
+            {data.map(({ week, perDay }) => (
               <tr key={week}>
                 <th scope="row">{periodLabel("week", week, latest)}</th>
-                {keys.map((key) => (
-                  <td key={key}>{(perDay[key] ?? 0).toFixed(1)}</td>
-                ))}
+                <td>{perDay.toFixed(1)}</td>
               </tr>
             ))}
           </tbody>
@@ -197,16 +180,17 @@ function WeekChart({
 
 /**
  * Each game's first to last result, on one time line from the first result to the latest day, the
- * earliest start first. Each name opens the game's page.
+ * earliest start first, the game the chart shows standing out. Each name opens the game's page.
  */
 function Lifespans({
   spans,
   latest,
-  colorOf,
+  shown,
 }: {
   spans: Lifespan[];
   latest: IsoDate;
-  colorOf: (game: string) => string;
+  /** The game the chart shows, whose bar stands out. */
+  shown: Shown;
 }) {
   const { gameName } = useReadySiteData();
   const start = spans[0]?.first ?? latest;
@@ -228,12 +212,14 @@ function Lifespans({
             </Link>
             <div className="relative h-3 rounded-full bg-muted">
               <div
-                className="absolute inset-y-0 min-w-3 rounded-full"
+                className={cn(
+                  "absolute inset-y-0 min-w-3 rounded-full",
+                  game === shown ? "bg-primary" : "bg-muted-foreground",
+                )}
                 style={{
                   // A one-day span is a dot as wide as the track is tall; at the latest day it ends at the track's end.
                   left: `min(${at(first)}%, calc(100% - 0.75rem))`,
                   width: `${at(last) - at(first)}%`,
-                  background: colorOf(game),
                 }}
               />
               <span className="sr-only">
