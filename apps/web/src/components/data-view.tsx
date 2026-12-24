@@ -1,6 +1,7 @@
 "use client";
 
 import type { Result } from "@cheap-pop/core";
+import { useEffect } from "react";
 import { MANIFEST_FILE } from "@cheap-pop/schema";
 import type { Loaded } from "@/lib/data/use-data";
 import { useSiteData } from "@/lib/site-data";
@@ -47,5 +48,24 @@ export function pendingView<T extends { results: readonly Result[] }>(
  * checks the state itself.
  */
 export function WhenReady({ children }: { children: React.ReactNode }) {
-  return pendingView(useSiteData()) ?? children;
+  return (
+    pendingView(useSiteData()) ?? (
+      <>
+        {children}
+        <ScrollToSection />
+      </>
+    )
+  );
+}
+
+/**
+ * Scrolls to the section the address names (`#leaderboard`) once the page is drawn: the browser
+ * looks for it on arrival, before the data is in and the section exists.
+ */
+function ScrollToSection() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+  return null;
 }
