@@ -16,18 +16,25 @@ export interface FoundShare {
 /**
  * Normalizes a message and returns every share any game finds in it, in text order
  * (ties by game ID, so the order never depends on the registry's order).
+ *
+ * @throws {Error} Naming the game, when a game's parser or points throw: a bug in the game.
  */
 export function findShares(message: string, gameList: readonly GameDef[] = games): FoundShare[] {
   const text = normalizeText(message);
   return gameList
-    .flatMap((game) =>
-      game.parse(text).map((share) => ({
-        game,
-        share,
-        text: text.slice(share.start, share.end),
-        points: game.points.of(share),
-      })),
-    )
+    .flatMap((game) => {
+      try {
+        return game.parse(text).map((share) => ({
+          game,
+          share,
+          text: text.slice(share.start, share.end),
+          points: game.points.of(share),
+        }));
+      } catch (error) {
+        // The message's text stays out of the error, which may be shown or pasted anywhere.
+        throw new Error(`${game.id} failed to read a message`, { cause: error });
+      }
+    })
     .toSorted((a, b) => a.share.start - b.share.start || compareText(a.game.id, b.game.id));
 }
 

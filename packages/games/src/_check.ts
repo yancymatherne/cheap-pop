@@ -2,10 +2,10 @@
  * The checks every registered game must pass, run by `registry.test.ts`.
  *
  * What gets published about a game is checked against the published `gameSchema`, so
- * the rules live in one place. Points and the game's own score are checked on every
- * share its fixtures produce.
+ * the rules live in one place. Points, the game's own score and what a share publishes are
+ * checked on every share its fixtures produce.
  */
-import { gameSchema } from "@cheap-pop/schema";
+import { gameSchema, publishedShareSchema } from "@cheap-pop/schema";
 import type { GameDef } from "./define";
 
 /**
@@ -22,6 +22,9 @@ export function gameProblems(game: GameDef, texts: readonly string[]): string[] 
 
   for (const text of texts) {
     for (const share of game.parse(text)) {
+      for (const issue of publishedShareSchema.safeParse(share).error?.issues ?? []) {
+        problems.push(`${issue.path.join(".")}: ${issue.message} for "${share.raw}"`);
+      }
       const points = game.points.of(share);
       if (!(points >= 0 && points <= 100)) {
         problems.push(`points must be 0 to 100, got ${points} for "${share.raw}"`);

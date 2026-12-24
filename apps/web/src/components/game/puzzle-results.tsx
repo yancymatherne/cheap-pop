@@ -3,7 +3,7 @@ import { isToday, puzzleNumber, type PuzzleResults } from "@/lib/games";
 import { PlayerName } from "../player-name";
 import { RoundDetail } from "./round-detail";
 import { Section } from "../section";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 
 /** A puzzle's name: "Puzzle #1,276" for a numbered one, else `daily` ("Latest puzzle"). */
 export const puzzleName = (puzzle: PuzzleResults, daily: string) => {

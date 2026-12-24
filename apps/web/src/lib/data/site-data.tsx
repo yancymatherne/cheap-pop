@@ -28,11 +28,11 @@ import {
   type MainEvent,
 } from "@cheap-pop/stats";
 import { createContext, use } from "react";
-import { shownAwards, type ShownAward } from "./awards";
-import { api } from "./data/client";
-import { useData, type Loaded } from "./data/use-data";
-import { siteFacts } from "./facts";
-import { heldRecords, heldRecordsIn } from "./records";
+import { shownAwards, type ShownAward } from "../awards";
+import { api } from "./client";
+import { useData, type Loaded } from "./use-data";
+import { siteFacts } from "../facts";
+import { heldRecords, heldRecordsIn } from "../records";
 
 type Game = Manifest["games"][number];
 

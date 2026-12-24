@@ -59,7 +59,6 @@ export interface IngestOutcome {
   reason?: string;
 }
 
-/** Result keys (`game|puzzle|player`) in the `data/game-results-<year>.json` files on disk now. */
 /** Whether `path` is a data file that `writeData` replaces or removes: `data/<data file name>`. */
 function isReplacedDataFile(root: string, path: string): boolean {
   const [dir, name, ...rest] = relative(root, path).split(/[\\/]/);

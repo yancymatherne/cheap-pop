@@ -1,6 +1,6 @@
 import { defineRecord, type Entry } from "@cheap-pop/core";
 import { describe, expect, test } from "vitest";
-import { brokenRecords, recordHolders } from "./holders";
+import { recordHolders } from "./holders";
 
 const FACTS = { results: [], chatDays: [], context: { players: [], games: [] } };
 const record = (id: string, entries: Entry[], better: "higher" | "lower" = "higher") =>
@@ -67,21 +67,4 @@ describe("recordHolders", () => {
     expect(recordHolders(FACTS, [record("r", [])])[0]!.holders).toEqual([]);
     expect(() => recordHolders(FACTS, [record("r", []), record("r", [])])).toThrow(/"r"/);
   });
-});
-
-test("brokenRecords: records taken from someone else, the most recently taken first", () => {
-  const all = recordHolders(FACTS, [
-    record("old", [e("ann", 1, "2026-01-01"), e("ben", 2, "2026-01-05")]),
-    record("new", [
-      e("cat", 1, "2026-01-01"),
-      e("dan", 2, "2026-01-09"),
-      e("ann", 3, "2026-01-10"),
-    ]),
-    record("kept", [e("ann", 1, "2026-01-01"), e("ann", 2, "2026-01-20")]),
-  ]);
-  expect(
-    brokenRecords(all).map(
-      (b) => `${b.record.id}: ${b.holder.player} took it from ${b.previous.player}`,
-    ),
-  ).toEqual(["new: ann took it from dan", "old: ben took it from ann"]);
 });

@@ -18,9 +18,9 @@ import kabloom from "./kabloom";
 import krillion from "./krillion";
 import maptap from "./maptap";
 import minuteCryptic from "./minute-cryptic";
-import qbDimes from "./qb-dimes";
-import noHuddle from "./no-huddle";
 import moolbak from "./moolbak";
+import noHuddle from "./no-huddle";
+import qbDimes from "./qb-dimes";
 import revealed from "./revealed";
 import statSharks from "./stat-sharks";
 import theLoop from "./the-loop";
@@ -42,9 +42,9 @@ export const games: readonly GameDef[] = [
   krillion,
   maptap,
   minuteCryptic,
-  qbDimes,
-  noHuddle,
   moolbak,
+  noHuddle,
+  qbDimes,
   revealed,
   statSharks,
   theLoop,

@@ -4,7 +4,7 @@ import { Temporal, count, formatDay, listed, type PlayerId } from "@cheap-pop/co
 import type { Holder, RecordHolders } from "@cheap-pop/stats";
 import { Fragment } from "react";
 import { recordValue } from "@/lib/records";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { PlayerName } from "./player-name";
 
 /** How long a record stood: from when `previous` took it to when `holder` beat it. */

@@ -7,7 +7,6 @@ exports[`stat-sharks > fixture link-then-comment.txt 1`] = `
       "end": 96,
       "meta": {
         "score": 1,
-        "statistic": "Home Runs",
       },
       "perfect": false,
       "puzzle": {
@@ -45,7 +44,6 @@ exports[`stat-sharks > fixture perfect.txt 1`] = `
       "end": 70,
       "meta": {
         "score": 10,
-        "statistic": "Hits",
       },
       "perfect": true,
       "puzzle": {
@@ -75,7 +73,6 @@ exports[`stat-sharks > fixture typical.txt 1`] = `
       "end": 103,
       "meta": {
         "score": 4,
-        "statistic": "Home Runs",
       },
       "perfect": false,
       "puzzle": {
@@ -107,7 +104,6 @@ exports[`stat-sharks > fixture zero.txt 1`] = `
       "end": 55,
       "meta": {
         "score": 0,
-        "statistic": "Strikeouts",
       },
       "perfect": false,
       "puzzle": {

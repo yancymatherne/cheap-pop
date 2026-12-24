@@ -17,6 +17,11 @@ describe("savedState", () => {
     expect(savedState("sort", INITIAL)).toEqual({ column: "played", direction: "best" });
   });
 
+  test("gives the initial value for a saved one that is no longer valid", () => {
+    sessionStorage.setItem("sort", JSON.stringify({ column: "retired" }));
+    expect(savedState("sort", INITIAL, (saved) => saved.column !== "retired")).toEqual(INITIAL);
+  });
+
   test("gives the initial value for unreadable JSON", () => {
     sessionStorage.setItem("sort", "{not json");
     expect(savedState("sort", INITIAL)).toEqual(INITIAL);

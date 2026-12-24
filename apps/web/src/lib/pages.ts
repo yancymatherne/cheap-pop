@@ -30,10 +30,10 @@ export const PAGES = {
 /** A game's page. */
 export const gameHref = (game: GameId) => `${PAGES.game.href}?id=${encodeURIComponent(game)}`;
 
-/** A player's page, by their current slug. */
 /** A badge on the badges page: its row, by the badge's ID. */
 export const badgeHref = (badge: string) => `${PAGES.badges.href}#${badge}`;
 
+/** A player's page, by their current slug. */
 export const playerHref = (player: Player) => `${PAGES.player.href}?p=${player.slugs[0]}`;
 
 /**

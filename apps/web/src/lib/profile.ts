@@ -72,9 +72,15 @@ export function ratingTrend(
   weeks: number,
 ): TrendWeek[] {
   const last = Temporal.PlainDate.from(periodKey("week", latest));
+  const first = last.subtract({ weeks: weeks - 1 }).toString();
+  // One pass over the results, not one per week: this runs on every render of a player page.
+  const byWeek = Map.groupBy(
+    results.filter((result) => result.date >= first),
+    (result) => periodKey("week", result.date),
+  );
   return Array.from({ length: weeks }, (_, index) => {
     const week = last.subtract({ weeks: weeks - 1 - index }).toString();
-    const all = inPeriod(results, "week", week);
+    const all = byWeek.get(week) ?? [];
     return {
       week,
       player: puzzlerRating(all.filter((result) => result.player === player))?.rating,

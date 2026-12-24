@@ -11,23 +11,19 @@
  * The second line is the day's subject, the date and ✅, or ❌ for a fail. The circles
  * are attempts left when the player got it: five greens is right first time, one green is
  * right on the fifth attempt, and a fail is five white. Older shares put the link on the
- * circles line, after a space. Header, subject line and circles are required.
+ * circles line, after a space. Header, subject line and circles are required. The subject is
+ * typed text, which anyone could type, so it is not kept.
  *
  * @see docs/research/07-game-catalog.md
  */
 import type { Share } from "../define";
 import { SHARE_DATE_PATTERN, splitEmoji, toShareDate } from "../_text";
 
-export type TheLoopMeta = {
-  /** The day's subject, such as `Salvador Dalí`. */
-  subject: string;
-};
-
 /** Attempts a player has. */
 export const ATTEMPTS = 5;
 
 const HEADER = new RegExp(
-  `^THE LOOP\\n([^\\n]{1,40}): ${SHARE_DATE_PATTERN} (✅|❌)\\n(🟢{0,5}⚪{0,5})(?![🟢⚪])`,
+  `^THE LOOP\\n[^\\n]{1,40}: ${SHARE_DATE_PATTERN} (✅|❌)\\n(🟢{0,5}⚪{0,5})(?![🟢⚪])`,
   "gimu",
 );
 const LINK = /^ ?(?:https?:\/\/)?(?:www\.)?britannica\.com\/games\/loop(?:\/\d+)?\/?$/iu;
@@ -47,12 +43,12 @@ function shareEnd(text: string, from: number): number {
 }
 
 /** Finds every The Loop share in normalized message text. */
-export function parse(text: string): Share<TheLoopMeta>[] {
-  const shares: Share<TheLoopMeta>[] = [];
+export function parse(text: string): Share[] {
+  const shares: Share[] = [];
   for (const match of text.matchAll(HEADER)) {
-    const puzzle = toShareDate(match[2], match[3], match[4]);
-    const solved = match[5] === "✅";
-    const circles = splitEmoji(match[6] ?? "");
+    const puzzle = toShareDate(match[1], match[2], match[3]);
+    const solved = match[4] === "✅";
+    const circles = splitEmoji(match[5] ?? "");
     if (!puzzle || circles.length !== ATTEMPTS) continue;
     const end = shareEnd(text, match.index + match[0].length);
     const left = circles.filter((circle) => circle === "🟢").length;
@@ -69,7 +65,6 @@ export function parse(text: string): Share<TheLoopMeta>[] {
       perfect: solved && attempts === 1,
       attempts,
       rounds: circles.map((tier) => ({ tier })),
-      meta: { subject: match[1] ?? "" },
     });
   }
   return shares;

@@ -1,5 +1,6 @@
 /**
- * Helpers for Britannica's daily games: Tightrope, Revealed and likely The Loop.
+ * Helpers for Britannica's daily games: Tightrope and Revealed. The Loop's share has no blank
+ * lines to work around, so it reads its own.
  *
  * Their shares are several short parts (title, date, a body, a result line and a link)
  * separated by blank lines that players sometimes delete. These find the neighbouring

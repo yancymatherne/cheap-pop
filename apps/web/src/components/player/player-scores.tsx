@@ -8,7 +8,7 @@ import { periodFromAddress } from "@/lib/period-address";
 import { puzzleNumber } from "@/lib/games";
 import { gameHref, playerHref } from "@/lib/pages";
 import { gameScores, type GameScores } from "@/lib/profile";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { Notice } from "../data-view";
 import { PeriodChooser } from "../period-picker";
 import { Section } from "../section";

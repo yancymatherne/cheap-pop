@@ -27,8 +27,9 @@ import {
  * - `network`: the request failed or the server answered with an error.
  * - `version`: the data is in a format this version of the site does not read.
  * - `invalid`: the file is not in the shape the schema describes.
+ * - `failed`: the data loaded, but working out the stats from it failed: a bug in the site.
  */
-export type DataErrorKind = "missing" | "network" | "version" | "invalid";
+export type DataErrorKind = "missing" | "network" | "version" | "invalid" | "failed";
 
 /** A failure to load data, with a message that can be shown to a visitor as it is. */
 export class DataError extends Error {
@@ -37,8 +38,8 @@ export class DataError extends Error {
   /** The file that failed, relative to the data folder. */
   readonly file: string;
 
-  constructor(kind: DataErrorKind, file: string, message: string) {
-    super(message);
+  constructor(kind: DataErrorKind, file: string, message: string, options?: ErrorOptions) {
+    super(message, options);
     this.kind = kind;
     this.file = file;
   }

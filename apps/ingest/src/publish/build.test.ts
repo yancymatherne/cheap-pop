@@ -165,6 +165,20 @@ describe("buildData", () => {
     expect(manifest.lastUpdated).toBe("2026-12-08T16:01:00Z");
   });
 
+  test.each([
+    ["no precision", "{ city: Seattle, tz: America/Los_Angeles }"],
+    ["precision none", "{ city: Seattle, tz: America/Los_Angeles, precision: none }"],
+  ])("keeps a location with %s out of the manifest", (_what, location) => {
+    const yaml = ALIASES.replace(
+      "{ city: Seattle, tz: America/Los_Angeles, precision: city }",
+      location,
+    );
+    const [dave] = build(MESSAGES, aliases(yaml)).manifest.players;
+
+    expect(dave).not.toHaveProperty("city");
+    expect(dave).not.toHaveProperty("tz");
+  });
+
   test("counts chat: commentary around shares once, plain shares never, repeats and media", () => {
     expect(build().chatStats.get(2026)?.days).toEqual([
       { date: "2026-12-08", player: "p_dave01", messages: 2, media: 1 },

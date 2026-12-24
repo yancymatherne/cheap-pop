@@ -40,8 +40,7 @@ import { initialsOf } from "../aliases/names";
 import type { ParseRun } from "../parse/pipeline";
 import type { StoredMessage } from "../store/store";
 
-/** Player colors, from the Okabe–Ito palette, given out in `aliases.yaml` order. */
-/** Each player's published color, in order of first appearance (the palette lives in core). */
+/** Each player's published color, from the Okabe–Ito palette in core, given out in `aliases.yaml` order. */
 export const PLAYER_COLORS = PLAYER_PALETTE.map((shades) => shades.light.toLowerCase());
 
 export interface BuildInput {

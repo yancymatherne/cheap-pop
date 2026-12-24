@@ -5,7 +5,7 @@ import { inPeriod, puzzlerRating } from "@cheap-pop/stats";
 import Link from "next/link";
 import { formatRating } from "@/lib/boards";
 import { PAGES, playerHref } from "@/lib/pages";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { PlayerName } from "../player-name";
@@ -46,7 +46,7 @@ function RosterContent() {
           const newestAward = awards.find((award) => award.player === player.id);
           const detail = [
             // A no-break space keeps the icon with the name.
-            newestAward && `${newestAward.definition.icon}\u00A0${newestAward.title}`,
+            newestAward && `${newestAward.badge.icon}\u00A0${newestAward.title}`,
             count(playerResults.length, "result"),
           ]
             .filter(Boolean)

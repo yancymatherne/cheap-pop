@@ -15,7 +15,7 @@ import {
 } from "../ui/dialog";
 import { StatTile, StatTileText, statTile } from "../stat-tile";
 import { percent } from "@/lib/format";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 
 /**
  * The puzzles the group found hardest and easiest, each opening that puzzle's results, then

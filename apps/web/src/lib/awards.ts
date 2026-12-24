@@ -1,10 +1,9 @@
-import { byId, type Badge, type Facts, type IsoDate, type PlayerId } from "@cheap-pop/core";
+import type { Badge, Facts, IsoDate, PlayerId } from "@cheap-pop/core";
 import { allBadges, earnAwards, type EarnedAward } from "@cheap-pop/stats";
 import { roman } from "./format";
 
 /** An award with the badge it is for, ready to show. */
 export interface ShownAward extends EarnedAward {
-  definition: Badge;
   /** The badge's name, with its tier for a tiered one: "Workhorse II". */
   title: string;
 }
@@ -13,28 +12,19 @@ export interface ShownAward extends EarnedAward {
  * A badge's name, with a tiered award's tier in roman numerals, joined by a no-break space so
  * the tier never wraps onto a line of its own.
  */
-export const awardTitle = (definition: Badge, tier: number | undefined): string =>
-  definition.kind === "tiered" && tier !== undefined
-    ? `${definition.name}\u00A0${roman(tier)}`
-    : definition.name;
+export const awardTitle = (badge: Badge, tier: number | undefined): string =>
+  badge.kind === "tiered" && tier !== undefined ? `${badge.name}\u00A0${roman(tier)}` : badge.name;
 
 /** Every player's awards, newest first. */
-export function shownAwards(facts: Facts): ShownAward[] {
-  const definitions = byId(allBadges);
-  const shown: ShownAward[] = [];
-  for (const award of earnAwards(facts, allBadges)) {
-    // Every award comes from one of `allBadges`, so each has its definition.
-    const definition = definitions.get(award.badge);
-    if (definition) {
-      shown.push(Object.assign(award, { definition, title: awardTitle(definition, award.tier) }));
-    }
-  }
-  return shown.toReversed();
-}
+export const shownAwards = (facts: Facts): ShownAward[] =>
+  earnAwards(facts, allBadges)
+    // Each award is new from `earnAwards`, so it can take its title in place.
+    .map((award) => Object.assign(award, { title: awardTitle(award.badge, award.tier) }))
+    .toReversed();
 
 /** One badge in a player's row: the badge, and its awards, lowest tier first. */
 export interface BadgeGroup {
-  definition: Badge;
+  badge: Badge;
   awards: ShownAward[];
 }
 
@@ -47,16 +37,15 @@ export interface BadgeGroup {
 export function badgeGroups(awards: readonly ShownAward[]): BadgeGroup[] {
   const groups = new Map<string, BadgeGroup>();
   for (const award of awards) {
-    const group = groups.get(award.badge);
+    const group = groups.get(award.badge.id);
     if (group) group.awards.unshift(award);
-    else groups.set(award.badge, { definition: award.definition, awards: [award] });
+    else groups.set(award.badge.id, { badge: award.badge, awards: [award] });
   }
   return [...groups.values()];
 }
 
 /** A player's hold on a badge: their highest tier, how many awards, and the day of the newest. */
 export interface BadgeHolder {
-  definition: Badge;
   player: PlayerId;
   /** The highest tier reached, for a tiered badge. */
   tier: number | undefined;
@@ -74,13 +63,12 @@ export interface BadgeHolder {
 export function badgeHolders(awards: readonly ShownAward[]): Map<string, BadgeHolder[]> {
   const holders = new Map<string, Map<PlayerId, BadgeHolder>>();
   for (const award of awards) {
-    const byPlayer = holders.get(award.badge) ?? new Map<PlayerId, BadgeHolder>();
-    holders.set(award.badge, byPlayer);
+    const byPlayer = holders.get(award.badge.id) ?? new Map<PlayerId, BadgeHolder>();
+    holders.set(award.badge.id, byPlayer);
     const held = byPlayer.get(award.player);
     const higher = (award.tier ?? 0) > (held?.tier ?? 0);
     const later = !held || (award.tier === held.tier && award.earnedOn > held.since);
     byPlayer.set(award.player, {
-      definition: award.definition,
       player: award.player,
       tier: higher ? award.tier : held?.tier,
       awardCount: (held?.awardCount ?? 0) + 1,
@@ -102,6 +90,8 @@ export function badgeHolders(awards: readonly ShownAward[]): Map<string, BadgeHo
 
 /** One card: an award, and everyone who earned the same badge and tier that day. */
 export interface BadgeCard {
+  /** The badge, tier and day, which no other card shares. */
+  key: string;
   award: ShownAward;
   earners: PlayerId[];
 }
@@ -113,10 +103,10 @@ export interface BadgeCard {
 export function badgeCards(awards: readonly ShownAward[], shown: number): BadgeCard[] {
   const cards = new Map<string, BadgeCard>();
   for (const award of awards) {
-    const key = `${award.badge}|${award.tier ?? 0}|${award.earnedOn}`;
+    const key = `${award.badge.id}|${award.tier ?? 0}|${award.earnedOn}`;
     const card = cards.get(key);
     if (card) card.earners.push(award.player);
-    else if (cards.size < shown) cards.set(key, { award, earners: [award.player] });
+    else if (cards.size < shown) cards.set(key, { key, award, earners: [award.player] });
   }
   return [...cards.values()];
 }

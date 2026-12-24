@@ -1,13 +1,12 @@
 "use client";
 
 import { formatDay, type IsoDate } from "@cheap-pop/core";
-import { useState, type PointerEvent } from "react";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  createTooltipHandle,
+  useSharedTooltip,
 } from "@/components/ui/tooltip";
 import { badgeGroups, type ShownAward } from "@/lib/awards";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
@@ -32,20 +31,14 @@ const said = ({ title, detail, earned }: TooltipPayload) =>
  * tooltip on hover, focus or a tap, and to screen readers, so the emoji is never the only label.
  */
 export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; latest: IsoDate }) {
-  // One tooltip for the row, so a tap on another icon moves it there.
-  const [tooltip] = useState(() => createTooltipHandle<TooltipPayload>());
+  const tooltip = useSharedTooltip<TooltipPayload>();
   if (awards.length === 0) return null;
-
-  // Base UI's tooltip ignores touch, so a tap opens it.
-  const tap = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch") tooltip.open(event.currentTarget.id);
-  };
 
   return (
     <TooltipProvider>
       {/* Closer to the name than the page's usual gap, so it reads as part of the header. */}
       <ul aria-label="Badges" className="-mt-3 flex flex-wrap gap-1.5">
-        {badgeGroups(awards).map(({ definition, awards: earned }) => {
+        {badgeGroups(awards).map(({ badge, awards: earned }) => {
           // A group runs oldest first, so its last award is the highest tier or the newest.
           const top = earned.at(-1);
           if (!top) return null;
@@ -54,26 +47,23 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
             title: top.title,
             ...(top.detail && { detail: top.detail }),
             earned:
-              definition.kind !== "tiered" && earned.length > 1
+              badge.kind !== "tiered" && earned.length > 1
                 ? `Earned ${earned.length} times, last ${day}`
                 : `Earned ${day}`,
           };
           // A first tier goes unmarked, as a badge earned once does.
           const mark =
-            definition.kind === "tiered"
+            badge.kind === "tiered"
               ? top.tier !== undefined && top.tier > 1 && roman(top.tier)
               : earned.length > 1 && `×${earned.length}`;
-          const id = `badge-${definition.id}`;
+          const id = `badge-${badge.id}`;
           return (
-            <li key={definition.id}>
+            <li key={badge.id}>
               <TooltipTrigger
                 id={id}
-                handle={tooltip}
+                {...tooltip.trigger}
                 payload={payload}
                 aria-label={said(payload)}
-                onPointerUp={tap}
-                // Or the tap's own click would close what the tap opened.
-                closeOnClick={false}
                 className="flex h-8 min-w-8 items-center justify-center gap-1 rounded-full border bg-card px-[5px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {/* A square box, centred: emoji fonts each draw a little off the centre of it, by
@@ -82,7 +72,7 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
                   aria-hidden="true"
                   className="flex size-5 items-center justify-center text-lg leading-none"
                 >
-                  {definition.icon}
+                  {badge.icon}
                 </span>
                 {mark && (
                   <span aria-hidden="true" className="text-xs font-medium text-muted-foreground">
@@ -94,7 +84,7 @@ export function BadgeRow({ awards, latest }: { awards: readonly ShownAward[]; la
           );
         })}
       </ul>
-      <Tooltip handle={tooltip}>
+      <Tooltip handle={tooltip.handle}>
         {({ payload }) => (
           <TooltipContent>
             <div style={TOOLTIP_STYLE} className="max-w-64 border px-3 py-2 shadow-sm">

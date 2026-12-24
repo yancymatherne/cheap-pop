@@ -5,6 +5,7 @@ import { cn } from "cn";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGame } from "@cheap-pop/games";
+import { earliestDate } from "@cheap-pop/stats";
 import { isToday, latestPuzzle } from "@/lib/games";
 import {
   COLUMN,
@@ -17,7 +18,7 @@ import {
 import { nextSort, type Sort } from "@/lib/sort";
 import { useSessionState } from "@/lib/session-state";
 import { usePageTitle } from "@/lib/use-page-title";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { GameBadgesAndRecords } from "./game-badges-records";
 import { GameStats } from "./game-stats";
@@ -34,6 +35,8 @@ import { PageHeader } from "../page-header";
 import { PAGES } from "@/lib/pages";
 
 const DEFAULT_SORT: Sort<Column["id"]> = { column: "average", direction: "best" };
+/** A saved sort on a column this build still has. */
+const knownColumn = (saved: Sort<Column["id"]>) => Object.hasOwn(COLUMN, saved.column);
 
 /**
  * Columns that give way to names on a narrow screen unless they are the sort: Best, the widest,
@@ -60,9 +63,9 @@ export function GamePage() {
 
 function GameContent() {
   const id = useSearchParams().get("id") ?? "";
-  const { manifest, latest, results: allResults } = useReadySiteData();
-  const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT);
-  const game = manifest.games.find((candidate) => candidate.id === id);
+  const { manifest, games, latest, results: allResults } = useReadySiteData();
+  const [sort, setSort] = useSessionState(`game-sort:${id}`, DEFAULT_SORT, knownColumn);
+  const game = games.get(id);
   usePageTitle(game?.name);
 
   if (!game) {
@@ -92,7 +95,7 @@ function GameContent() {
   const sortBy = (column: Column["id"]) => setSort(nextSort(sort, column));
   const narrow = (column: Column) => column.id !== sort.column && NARROW[column.id];
   const lastPuzzle = latestPuzzle(results);
-  const first = results.reduce((min, result) => (result.date < min ? result.date : min), "9999");
+  const first = earliestDate(results);
 
   return (
     <>

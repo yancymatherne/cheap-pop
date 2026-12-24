@@ -29,13 +29,6 @@ export interface RecordHolders {
   holders: Holder[];
 }
 
-/** A record taken from another player. */
-export interface BrokenRecord {
-  record: RecordDef;
-  holder: Holder;
-  previous: Holder;
-}
-
 /**
  * Each record's holders. A player who beats their own record raises it and stays one
  * holder; it is broken only when another player beats it. On one day the best entry goes
@@ -81,17 +74,4 @@ export function recordHolders(facts: Facts, records: readonly RecordDef[]): Reco
     }
     return { record, holders };
   });
-}
-
-/** The records whose holder took them from someone else, the most recently taken first. */
-export function brokenRecords(all: readonly RecordHolders[]): BrokenRecord[] {
-  return all
-    .flatMap(({ record, holders }) => {
-      const [previous, holder] = holders.slice(-2);
-      return holders.length > 1 && previous && holder ? [{ record, holder, previous }] : [];
-    })
-    .toSorted(
-      (a, b) =>
-        compareText(b.holder.since, a.holder.since) || compareText(a.record.id, b.record.id),
-    );
 }

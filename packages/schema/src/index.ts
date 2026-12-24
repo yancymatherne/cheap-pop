@@ -22,8 +22,7 @@ export {
 } from "./files";
 export {
   gameResultsFileSchema,
-  metaSchema,
+  publishedShareSchema,
   resultSchema,
-  roundSchema,
   type GameResultsFile,
 } from "./results";

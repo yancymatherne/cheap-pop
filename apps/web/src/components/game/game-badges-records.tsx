@@ -3,7 +3,7 @@
 import { formatDay, type GameId } from "@cheap-pop/core";
 import { badgesByGame } from "@cheap-pop/stats";
 import { badgeHolders } from "@/lib/awards";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { BadgeItem } from "../badge-item";
 import { RecordItem } from "../record-item";
 import { Section } from "../section";

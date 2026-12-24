@@ -9,7 +9,7 @@ import { roundAverages } from "@/lib/rounds";
 import { PlayerName } from "../player-name";
 import { Section } from "../section";
 import { orDash, whole } from "@/lib/format";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
 import { Marker, MarkerKey, shapeAt, type Shape } from "../chart-markers";
 

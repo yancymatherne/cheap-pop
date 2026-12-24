@@ -10,6 +10,7 @@
  */
 import { compareText, dayOf, Temporal, type GameId, type IsoDate } from "@cheap-pop/core";
 import { games, resolvePuzzle, type GameDef, type Share } from "@cheap-pop/games";
+import { publishedShareSchema } from "@cheap-pop/schema";
 import type { StoredMessage } from "../store/store";
 import { findShares } from "./shares";
 
@@ -35,14 +36,15 @@ export interface Overlap {
 
 /**
  * A share that is dropped rather than published: its puzzle names no real day ("Feb 30th"),
- * a day far from when it was posted (a mistyped number), or its points fall outside 0–100.
+ * a day far from when it was posted (a mistyped number), its points fall outside 0–100, or
+ * what it would publish breaks the published schema (a score line too long, say).
  * One bad share must not stop the rest from publishing, and its text is still not chat.
  */
 export interface Unplaced {
   messageId: number;
   game: GameId;
   share: Share;
-  reason: "no such puzzle" | "far from the post date" | "points out of range";
+  reason: "no such puzzle" | "far from the post date" | "points out of range" | "not publishable";
 }
 
 /** How far a puzzle's day may be from the day it was posted: a day ahead, 180 days back. */
@@ -51,13 +53,25 @@ const DAYS_BEHIND = 180;
 
 /** Why a placed share cannot be published, or null when it can. */
 function problem(
+  share: Share,
   date: IsoDate,
   postedAt: Temporal.Instant,
   points: number,
 ): Exclude<Unplaced["reason"], "no such puzzle"> | null {
   if (!(points >= 0 && points <= 100)) return "points out of range";
+  if (!publishedShareSchema.safeParse(share).success) return "not publishable";
   const days = Temporal.PlainDate.from(dayOf(postedAt)).until(date).days;
   return days > DAYS_AHEAD || days < -DAYS_BEHIND ? "far from the post date" : null;
+}
+
+/** Runs `read`, naming the message in any error it throws, so a parser bug can be found. */
+function withMessageId<T>(messageId: number, read: () => T): T {
+  try {
+    return read();
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Message ${messageId}: ${reason}`, { cause: error });
+  }
 }
 
 export interface ParseRun {
@@ -86,7 +100,7 @@ export function parseMessages(
 
   for (const message of ordered) {
     run.messages.text += 1;
-    const found = findShares(message.text, gameList);
+    const found = withMessageId(message.id, () => findShares(message.text, gameList));
     if (found.length > 0) run.messages.withShares += 1;
 
     // Shares come sorted by start: each later share that starts before this one ends overlaps it.
@@ -100,7 +114,7 @@ export function parseMessages(
     for (const { game, share, points } of found) {
       const postedAt = Temporal.Instant.from(message.tsUtc);
       const placed = resolvePuzzle(game.puzzle, share.puzzle, postedAt);
-      const reason = placed ? problem(placed.date, postedAt, points) : "no such puzzle";
+      const reason = placed ? problem(share, placed.date, postedAt, points) : "no such puzzle";
       if (!placed || reason) {
         run.unplaced.push({
           messageId: message.id,

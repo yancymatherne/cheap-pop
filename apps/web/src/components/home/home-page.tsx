@@ -17,7 +17,7 @@ import { CATEGORIES, boardRows, places, sortRows } from "@/lib/boards";
 import { Leaderboard } from "./leaderboard";
 import { useSessionState } from "@/lib/session-state";
 import { nextSort, type Sort } from "@/lib/sort";
-import { useReadySiteData, type SiteData } from "@/lib/site-data";
+import { useReadySiteData, type SiteData } from "@/lib/data/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { GroupActivity } from "./group-activity";
 import { PlayerName } from "../player-name";

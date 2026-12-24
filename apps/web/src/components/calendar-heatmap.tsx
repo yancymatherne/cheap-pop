@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
 import { Temporal, formatDay, formatMonth, type IsoDate } from "@cheap-pop/core";
 import { DefaultTooltipContent } from "recharts";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
@@ -11,7 +11,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  createTooltipHandle,
+  useSharedTooltip,
 } from "./ui/tooltip";
 
 /**
@@ -62,6 +62,14 @@ type Shading =
       unnamed: string;
       values?: never;
     };
+
+/** What a day's tooltip says: the trigger's `payload`, handed back to the tooltip. */
+interface TooltipPayload {
+  day: string;
+  value: string;
+  /** The color of the player the day is named for, for the tooltip's swatch. */
+  hue?: string;
+}
 
 /**
  * A value per day as a grid: a row per weekday from Monday, a column per week, the last `weeks`
@@ -119,17 +127,8 @@ export function CalendarHeatmap({
     }
   }
   const [focused, setFocused] = useState(end);
-  // One tooltip for the grid, so a tap on another day moves it there.
-  const [tooltip] = useState(() =>
-    createTooltipHandle<{ day: string; value: string; hue?: string }>(),
-  );
+  const tooltip = useSharedTooltip<TooltipPayload>();
   const ids = useId();
-
-  // Base UI's tooltip ignores touch, so a tap opens it. A drag that scrolls ends in
-  // pointercancel, not pointerup, so it opens nothing.
-  const tap = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch") tooltip.open(event.currentTarget.id);
-  };
 
   const move = (event: KeyboardEvent) => {
     const step = MOVES[event.key];
@@ -195,26 +194,23 @@ export function CalendarHeatmap({
                   const look = dayOf(date);
                   const inSelection =
                     selected !== undefined && date >= selected[0] && date <= selected[1];
-                  const tip = {
+                  const payload: TooltipPayload = {
                     day: formatDay(date, end),
                     value: look.text,
                     ...(look.hue && { hue: look.hue }),
                   };
-                  const text = `${tip.day}: ${tip.value}`;
+                  const text = `${payload.day}: ${payload.value}`;
                   return (
                     <td key={date} className="p-0">
                       <TooltipTrigger
-                        handle={tooltip}
-                        payload={tip}
+                        {...tooltip.trigger}
+                        payload={payload}
                         id={`${ids}-${date}`}
                         data-date={date}
                         tabIndex={date === focused ? 0 : -1}
                         aria-label={inSelection ? `${text}, selected` : text}
                         onFocus={() => setFocused(date)}
                         onKeyDown={move}
-                        onPointerUp={tap}
-                        // Or the tap's own click would close what the tap opened.
-                        closeOnClick={false}
                         style={look.style}
                         className={`block h-4 w-full rounded-[3px] outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring ${inSelection ? "ring-2 ring-foreground" : ""} ${look.className}`}
                       />
@@ -225,7 +221,7 @@ export function CalendarHeatmap({
             ))}
           </tbody>
         </table>
-        <Tooltip handle={tooltip}>
+        <Tooltip handle={tooltip.handle}>
           {({ payload }) => (
             // Outside the grid, so it carries the hue itself: the day's own, or the grid's.
             <TooltipContent

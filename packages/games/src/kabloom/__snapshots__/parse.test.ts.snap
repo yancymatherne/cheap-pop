@@ -7,7 +7,6 @@ exports[`kabloom > fixture early.txt 1`] = `
       "end": 111,
       "meta": {
         "score": 8,
-        "title": "Golden Summit",
       },
       "perfect": true,
       "puzzle": {
@@ -59,7 +58,6 @@ exports[`kabloom > fixture fire.txt 1`] = `
     {
       "end": 110,
       "meta": {
-        "category": "Animals",
         "score": 3,
       },
       "perfect": false,
@@ -112,9 +110,7 @@ exports[`kabloom > fixture no-link.txt 1`] = `
     {
       "end": 73,
       "meta": {
-        "category": "General knowledge",
         "score": 8,
-        "title": "Golden Summit",
       },
       "perfect": true,
       "puzzle": {
@@ -171,7 +167,6 @@ exports[`kabloom > fixture short-climb.txt 1`] = `
     {
       "end": 74,
       "meta": {
-        "category": "Video games",
         "score": 6,
       },
       "perfect": false,
@@ -223,9 +218,7 @@ exports[`kabloom > fixture summit.txt 1`] = `
     {
       "end": 139,
       "meta": {
-        "category": "TV shows",
         "score": 8,
-        "title": "Golden Summit",
       },
       "perfect": true,
       "puzzle": {
@@ -277,10 +270,8 @@ exports[`kabloom > fixture timed-after-krillion.txt 1`] = `
     {
       "end": 202,
       "meta": {
-        "category": "Movies",
         "fasterThan": 91,
         "score": 8,
-        "title": "Golden Summit",
       },
       "perfect": true,
       "puzzle": {

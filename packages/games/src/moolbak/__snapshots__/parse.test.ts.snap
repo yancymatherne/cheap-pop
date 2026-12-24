@@ -7,7 +7,6 @@ exports[`moolbak > fixture diamonds.txt 1`] = `
       "attempts": 1,
       "end": 86,
       "meta": {
-        "category": "Geography",
         "depth": 100,
       },
       "perfect": true,
@@ -36,7 +35,6 @@ exports[`moolbak > fixture gold.txt 1`] = `
       "attempts": 2,
       "end": 131,
       "meta": {
-        "category": "Geography",
         "depth": 90,
       },
       "perfect": false,
@@ -74,7 +72,6 @@ exports[`moolbak > fixture out-of-time.txt 1`] = `
       "attempts": 5,
       "end": 133,
       "meta": {
-        "category": "Geography",
         "depth": 60,
       },
       "perfect": false,
@@ -108,7 +105,6 @@ exports[`moolbak > fixture rock.txt 1`] = `
       "attempts": 4,
       "end": 133,
       "meta": {
-        "category": "Geography",
         "depth": 70,
       },
       "perfect": false,

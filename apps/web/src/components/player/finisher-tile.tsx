@@ -1,6 +1,6 @@
 import type { PlayerId } from "@cheap-pop/core";
 import { FINISHER_HEAD_TO_HEADS, finisher } from "@/lib/profile";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { StatTileText, statTile } from "../stat-tile";
 
 /**
