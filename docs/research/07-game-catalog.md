@@ -478,7 +478,7 @@ https://closest2thepin.app
 - **Holes:** always NFL, NBA, MLB, in that order, each out of 100, kept as `rounds` and charted under the leagues' names. The total must be their sum.
 - **Score:** the total out of 300 (`meta.score`), higher is better. Points: the total out of 300, so 166 is 55 and 113 is 38. **Perfect:** 300. It can't be failed. **Botch:** under 40 points, a total under 120.
 - **Then** the link on its own line, added by the share sheet: the share code writes only the header, the holes and the total.
-- **Not counted yet:** the game's own badges, such as Hole In One, a hole of 100.
+- **Badges:** Hole In One, a hole of 100, as the game names it; a day with two counts once.
 - **Play link:** https://closest2thepin.app.
 - **In the chat:** 3 shares, 3 players, Dec 13 to 23, 2026, two of them with the link.
 

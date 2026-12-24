@@ -1,3 +1,4 @@
+import { holeInOne } from "./badges";
 import { defineGame } from "../define";
 import { outOf } from "../points";
 import { HOLES, MAX, parse, type ClosestToThePinMeta } from "./parse";
@@ -25,4 +26,5 @@ export default defineGame<ClosestToThePinMeta>({
     measure: "Average points out of 100",
     of: (round) => round.value,
   },
+  badges: [holeInOne],
 });

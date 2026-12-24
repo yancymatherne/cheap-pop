@@ -139,6 +139,7 @@ The owner gave them wrestling names in December 2026 (CH-162): Bullseye became S
 | Picked Apart | QB Dimes | Two or more picks (🔴) in one day (bad) | once |
 | House Call | No-Huddle | A snap the game itself calls a House Call (🏈): a touchdown from wherever the ball is | tiered |
 | Goose Egg | No-Huddle | A drive for 0 net yards or fewer (bad) | once |
+| Hole In One | Closest To The Pin | A hole of 100, the player ranked at the pin itself, named as the game names it. All three is the game's Perfect | tiered |
 | Shark Bait | Stat Sharks | 0/10, wrong on the very first pick (bad) | once |
 | Rock Bottom | Moolbak | A mine that ends at 50 m, six answers, the shallowest a mine can end (bad) | once |
 | Generational Talent | Kabloom | The top faster than 99% of everyone who reached it that day, by the share's own `faster than` figure, so against all of Kabloom's players | tiered |
