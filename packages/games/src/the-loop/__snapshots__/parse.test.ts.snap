@@ -6,9 +6,6 @@ exports[`the-loop > fixture between-comment-and-connections.txt 1`] = `
     {
       "attempts": 4,
       "end": 58,
-      "meta": {
-        "subject": "Container Ship",
-      },
       "perfect": false,
       "puzzle": {
         "day": 16,
@@ -50,9 +47,6 @@ exports[`the-loop > fixture comment-on-circles-line.txt 1`] = `
     {
       "attempts": 3,
       "end": 35,
-      "meta": {
-        "subject": "Ladybug",
-      },
       "perfect": false,
       "puzzle": {
         "day": 12,
@@ -94,9 +88,6 @@ exports[`the-loop > fixture failed.txt 1`] = `
     {
       "attempts": 5,
       "end": 32,
-      "meta": {
-        "subject": "Harpoon",
-      },
       "perfect": false,
       "puzzle": {
         "day": 12,
@@ -138,9 +129,6 @@ exports[`the-loop > fixture fifth-try-then-comment.txt 1`] = `
     {
       "attempts": 5,
       "end": 72,
-      "meta": {
-        "subject": "Knothole",
-      },
       "perfect": false,
       "puzzle": {
         "day": 25,
@@ -182,9 +170,6 @@ exports[`the-loop > fixture first-try-link-same-line.txt 1`] = `
     {
       "attempts": 1,
       "end": 80,
-      "meta": {
-        "subject": "Scissors",
-      },
       "perfect": true,
       "puzzle": {
         "day": 13,
@@ -226,9 +211,6 @@ exports[`the-loop > fixture link-next-line.txt 1`] = `
     {
       "attempts": 2,
       "end": 75,
-      "meta": {
-        "subject": "Bullwhip",
-      },
       "perfect": false,
       "puzzle": {
         "day": 15,
@@ -278,9 +260,6 @@ exports[`the-loop > fixture plain.txt 1`] = `
     {
       "attempts": 2,
       "end": 42,
-      "meta": {
-        "subject": "Space Shuttle",
-      },
       "perfect": false,
       "puzzle": {
         "day": 17,

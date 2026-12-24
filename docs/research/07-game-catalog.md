@@ -246,7 +246,7 @@ Harpoon: Dec 12 ❌
 ⚪️⚪️⚪️⚪️⚪️
 ```
 
-- **Puzzle identity:** dated, no year. The day's subject (`Salvador Dalí`) goes in `meta.subject`. The link sometimes carries a puzzle number (`games/loop/265`); the date is used.
+- **Puzzle identity:** dated, no year. The day's subject (`Salvador Dalí`) is typed text and not kept. The link sometimes carries a puzzle number (`games/loop/265`); the date is used.
 - **Result:** ✅ solved, ❌ not solved. **The circles are attempts left** (confirmed by the owner, #49): 🟢🟢🟢🟢🟢 is right first time, 🟢⚪⚪⚪⚪ on the fifth attempt, ⚪⚪⚪⚪⚪ a fail. So `attempts` = 6 − greens for a solve, 5 for a fail.
 - **Layout:** older shares (September 2026) put the link on the circles line after a space; later ones put it on its own line or leave it out. A comment on the circles line is not part of the share.
 - **Score:** attempts, lower is better; a fail counts as 6, so it stays in the average.
@@ -301,7 +301,7 @@ Statistic: Home Runs
 https://boxscore.email/games/statsharks
 ```
 
-- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) is kept in `meta.statistic`.
+- **Puzzle identity:** dated, ISO form. The day's statistic (`Home Runs`, `Strikeouts`) is typed text and not kept.
 - **Rules (boxscore.email):** "Pick the player. Build the longest streak you can": each round, pick the player with more of the day's statistic.
 - **Score:** right picks in a row out of 10, higher is better (`meta.score`). From the game's share code, the circles are 🟢 a right pick and 🔴 a wrong one, and the run ends at the first 🔴, so `0/10` is a lone 🔴. Points: the score out of 10.
 - **Can't be failed:** every share is a finished game; a low score is a botch. **Perfect:** 10/10, which the share code marks `10/10 ✨` (not seen yet).
@@ -348,7 +348,7 @@ https://kabloom.io/b/54-6
 - **Rules (kabloom.io):** 8 questions on the day's category, 25 seconds each. A wrong answer is turned down and you try another; only the clock ends the climb.
 - **Score:** questions answered before time ran out, out of 8, higher is better (`meta.score`). Points: the score out of 8, so 6/8 is 75. **Solved** and **perfect:** 8/8, the top: the game's goal, which "Only 17% reached the top" counts. A climb short of it is a **fail**, so a **botch**, even a 7/8; the owner chose the game's own condition over a gentler one (Dec 2026).
 - **The climb:** one emoji per question. ⭐, 🔥 and 🧗 are all answers right: they add up to the score (5 ⭐ and 3 🧗 in an 8/8; 🧗🔥🧗 in a 3/8). ⭐ is a rare answer, one few players gave: the owner saw it in the game (Dec 2026); the site doesn't say. What 🔥 means is still unknown. All are kept per question, so rare answers can be counted, for a later badge. 🌋 is where time ran out, ☁️ each question not reached, 👑 the top. Kept as rounds; the question chart leaves ☁️ out rather than counting it wrong.
-- **Header:** the category between the number and the 🌋 (`TV shows`, `Video games`, `Countries`, `General knowledge`, `Movies`) and, for 8/8, the title reached (`Golden Summit`), both in `meta`. No title is known for less than 8.
+- **Header:** the category between the number and the 🌋 (`TV shows`, `Video games`, `Countries`, `General knowledge`, `Movies`) and, for 8/8, the title reached (`Golden Summit`), both typed text and not kept. No title is known for less than 8.
 - **Time:** since #57, `⏱️ Top in 0:45 · faster than 91%` after the climb: `timeSec`. Only seen on a full climb. The percent goes in `meta.fasterThan`. Badges: Quick Count is the top in 30 seconds or less, Generational Talent faster than 99%.
 - **Then** a line of the game's own, about the climb (`Not one answer wasted. Only 17% reached the top.`, or `My Q2 answer was the one I needed at Q4 🤦` after a 3/8), and the link, whose path is the puzzle and the score (`/b/57-8`). The sentence is taken only when the link follows it.
 - **Early format:** #48 had no category, a 🟩 per answer right and a bare `kabloom.io`.
@@ -453,7 +453,7 @@ The diamonds are always a little deeper down.
 moolbak.com
 ```
 
-- **Puzzle identity:** dated, day and month with no year (`Fri 18 Dec`), then the day's category (`Geography`, in `meta.category`).
+- **Puzzle identity:** dated, day and month with no year (`Fri 18 Dec`), then the day's category (`Geography`, typed text and not kept).
 - **Rules (moolbak.com):** "One question, five hints. You see them all before you type." An answer digs through the question and every hint it also fits; where it stops, that hint is the next question. "One answer, the diamonds at 100 m; two, gold at 90 m; three, silver at 80 m; more, just rock. A wrong answer is free, and there's no clock."
 - **Score:** the depth in metres (`meta.depth`), higher is better; the answers go in `attempts`. From the game's code, the depth is 110 − 10 × answers: 💎 Diamonds 100, 🥇 Gold 90, 🥈 Silver 80, 🪨 Rock 70, 60 or 50 (six answers, the most, as each digs at least one of the six layers). Points: the depth out of 100. **Perfect:** the diamonds, one answer. It can't be failed.
 - **Rows:** one per answer, from the game's share code: a 🟫 for each layer it dug through, or ⏰ when its time ran out (digging one layer), and the tier's emoji at the end of the last. Not stored.

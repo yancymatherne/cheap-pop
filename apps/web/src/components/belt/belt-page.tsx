@@ -4,7 +4,7 @@ import { count, formatDay, type IsoDate, type Player } from "@cheap-pop/core";
 import { championTime, currentReign, daysHeld, reignDays, type Reign } from "@cheap-pop/stats";
 import { RECENT_WEEKS } from "@/lib/activity";
 import { recordValue } from "@/lib/records";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { playerStyle } from "@/lib/player-color";
 import { Avatar } from "../avatar";
 import { CalendarHeatmap } from "../calendar-heatmap";

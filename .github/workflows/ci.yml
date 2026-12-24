@@ -24,6 +24,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        # Nothing after checkout pushes, so the token is not left in .git/config for the
+        # install, tests and build to read.
+        with:
+          persist-credentials: false
 
       - uses: ./.github/actions/setup
 

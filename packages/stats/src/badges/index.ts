@@ -100,5 +100,3 @@ export const wrestlingBadges: readonly Badge[] = [
 
 /** Every badge, wrestling then game. */
 export const allBadges: readonly Badge[] = [...wrestlingBadges, ...gameBadges];
-
-export { WORKHORSE_TIERS } from "./workhorse";

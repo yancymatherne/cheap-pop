@@ -25,7 +25,7 @@ describe("kabloom", () => {
     expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
   });
 
-  test("reads the current format: category, title, time and both kinds of answer right", () => {
+  test("reads the current format: time and both kinds of answer right, not the typed category or title", () => {
     const { text, shares } = parseFixture("timed-after-krillion.txt");
     const [share] = shares;
 
@@ -35,7 +35,7 @@ describe("kabloom", () => {
       solved: true,
       perfect: true,
       timeSec: 45,
-      meta: { score: 8, category: "Movies", title: "Golden Summit", fasterThan: 91 },
+      meta: { score: 8, fasterThan: 91 },
     });
     expect(share?.rounds?.map((round) => round.tier).join("")).toBe("⭐⭐⭐⭐⭐🧗🧗🧗");
     expect(share?.rounds?.map((round) => game.rounds?.of(round))).toEqual(Array(8).fill(100));
@@ -50,9 +50,8 @@ describe("kabloom", () => {
     expect(share).toMatchObject({
       solved: false,
       perfect: false,
-      meta: { score: 6, category: "Video games" },
+      meta: { score: 6 },
     });
-    expect(share?.meta).not.toHaveProperty("title");
     expect(share && game.points.of(share)).toBe(75);
     expect(share && botch(share)).toBe(true);
     expect(missed && game.rounds?.of(missed)).toBe(0);
@@ -70,7 +69,7 @@ describe("kabloom", () => {
   test("reads the early format, with no category", () => {
     const [share] = parseFixture("early.txt").shares;
 
-    expect(share?.meta).toEqual({ score: 8, title: "Golden Summit" });
+    expect(share?.meta).toEqual({ score: 8 });
     expect(share?.rounds).toHaveLength(8);
   });
 

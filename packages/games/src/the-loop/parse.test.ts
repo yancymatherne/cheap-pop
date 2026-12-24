@@ -28,7 +28,7 @@ describe("the-loop", () => {
     expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
   });
 
-  test("reads the shared fields, meta, points, score and botch", () => {
+  test("reads the shared fields, points, score and botch", () => {
     const [share] = parseFixture("plain.txt").shares;
 
     expect(share).toMatchObject({
@@ -37,7 +37,6 @@ describe("the-loop", () => {
       solved: true,
       perfect: false,
       attempts: 2,
-      meta: { subject: "Space Shuttle" },
     });
     expect(share && game.points.of(share)).toBe(80);
     expect(share && game.score.of(share)).toBe(2);

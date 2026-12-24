@@ -20,7 +20,7 @@ describe("moolbak", () => {
     expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
   });
 
-  test("reads the date, depth, answers and category, and takes the rows, line and link", () => {
+  test("reads the date, depth and answers, not the typed category, and takes the rows, line and link", () => {
     const { text, shares } = parseFixture("rock.txt");
     const [share] = shares;
 
@@ -30,7 +30,7 @@ describe("moolbak", () => {
       solved: true,
       perfect: false,
       attempts: 4,
-      meta: { depth: 70, category: "Geography" },
+      meta: { depth: 70 },
     });
     expect(share && game.points.of(share)).toBe(70);
     expect(share && game.score.of(share)).toBe(70);

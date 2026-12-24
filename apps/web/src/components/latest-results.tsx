@@ -3,7 +3,7 @@ import Link from "next/link";
 import { puzzleNumber } from "@/lib/games";
 import { playerStyle } from "@/lib/player-color";
 import { Section } from "./section";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { gameHref, playerHref } from "@/lib/pages";
 
 const LATEST = 6;

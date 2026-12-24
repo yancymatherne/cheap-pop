@@ -61,7 +61,7 @@ describe("earnAwards", () => {
       each("perPeriod"),
     ]);
 
-    expect(awards.map((a) => [a.earnedOn, a.badge, a.player])).toEqual([
+    expect(awards.map((a) => [a.earnedOn, a.badge.id, a.player])).toEqual([
       [day(1), "once", "p_a"],
       [day(1), "once", "p_b"],
       [day(1), "perperiod", "p_a"],

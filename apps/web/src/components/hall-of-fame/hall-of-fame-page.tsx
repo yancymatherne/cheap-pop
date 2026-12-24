@@ -2,7 +2,7 @@
 
 import { compareText, formatDay, formatMonth } from "@cheap-pop/core";
 import { earliestDate, type Holder } from "@cheap-pop/stats";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { RecordItem } from "../record-item";

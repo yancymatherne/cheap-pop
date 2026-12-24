@@ -6,7 +6,7 @@ import type { Manifest } from "@cheap-pop/schema";
 import { RECENT_DAYS, theCard, type CardGame } from "@/lib/card";
 import { isToday } from "@/lib/games";
 import { Avatar } from "../avatar";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { WhenReady } from "../data-view";
 import { PlayLink } from "../play-link";
 import { Shell } from "../shell";

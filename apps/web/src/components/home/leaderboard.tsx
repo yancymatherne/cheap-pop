@@ -6,7 +6,7 @@ import type { Sort } from "@/lib/sort";
 import { PlayerName } from "../player-name";
 import { Delta } from "../delta";
 import { SortHeader } from "../sort-header";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 
 interface Board {
   /** In the order shown. */

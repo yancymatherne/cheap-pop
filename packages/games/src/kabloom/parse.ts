@@ -11,6 +11,7 @@
  *
  * The header is the anchor: the puzzle number, the day's category, the questions answered
  * out of 8 and, for a full climb, the title reached. The early shares (#48) had no category.
+ * The category and title are matched but not kept: anyone could type them.
  * Then, each taken only straight after the one before:
  *
  * - The climb: one emoji per question. ⭐, 🔥 and 🧗 are all answers right (they add up to
@@ -27,10 +28,6 @@ import type { Share } from "../define";
 export type KabloomMeta = {
   /** Questions answered right, out of 8. */
   score: number;
-  /** The day's category, such as "TV shows"; missing from the early shares. */
-  category?: string;
-  /** The title reached by a full climb, such as "Golden Summit". */
-  title?: string;
   /** The percent of that day's climbs to the top this one was faster than, from the time line. */
   fasterThan?: number;
 };
@@ -39,7 +36,7 @@ export type KabloomMeta = {
 export const QUESTIONS = 8;
 
 const HEADER =
-  /^Kabloom #(\d{1,5})(?: · ([^\n·🌋]+?))? 🌋 (\d)\/8(?: · ([A-Za-z][A-Za-z ]*[A-Za-z]))?$/gmu;
+  /^Kabloom #(\d{1,5})(?: · [^\n·🌋]+?)? 🌋 (\d)\/8(?: · [A-Za-z][A-Za-z ]*[A-Za-z])?$/gmu;
 const CLIMB = /\n((?:⭐|🔥|🧗|🟩|🌋|☁️|☁|👑){1,9})(?=\n|$)/uy;
 const TIME = /\n⏱️? Top in (\d{1,2}):(\d{2}) · faster than (\d{1,3})%(?=\n|$)/uy;
 const LINK =
@@ -55,7 +52,7 @@ function after(pattern: RegExp, text: string, end: number) {
 export function parse(text: string): Share<KabloomMeta>[] {
   const shares: Share<KabloomMeta>[] = [];
   for (const match of text.matchAll(HEADER)) {
-    const score = Number(match[3]);
+    const score = Number(match[2]);
     if (score > QUESTIONS) continue;
     let end = match.index + match[0].length;
 
@@ -67,7 +64,6 @@ export function parse(text: string): Share<KabloomMeta>[] {
     const link = climb && after(LINK, text, end);
     if (link) end += link[0].length;
 
-    const category = match[2];
     shares.push({
       start: match.index,
       end,
@@ -81,8 +77,6 @@ export function parse(text: string): Share<KabloomMeta>[] {
       ...(marks?.length === QUESTIONS && { rounds: marks.map((tier) => ({ tier })) }),
       meta: {
         score,
-        ...(category && { category }),
-        ...(match[4] && { title: match[4] }),
         ...(time && { fasterThan: Number(time[3]) }),
       },
     });

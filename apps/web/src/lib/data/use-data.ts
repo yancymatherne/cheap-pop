@@ -9,9 +9,13 @@ export type Loaded<T> =
   | { status: "ready"; data: T }
   | { status: "error"; error: DataError };
 
+/** A failure to show to a visitor: a load's own, or a bug in the site, which is also logged. */
 function asDataError(error: unknown): DataError {
   if (error instanceof DataError) return error;
-  return new DataError("invalid", "", "Something went wrong while reading the data.");
+  console.error(error);
+  return new DataError("failed", "", "Something went wrong while working out the scores.", {
+    cause: error,
+  });
 }
 
 /**

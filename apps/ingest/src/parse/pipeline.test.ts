@@ -22,6 +22,24 @@ function message(text: string, overrides: Partial<StoredMessage> = {}): StoredMe
   };
 }
 
+/** A game that reads a message saying "broken" as one share scoring `points`. */
+const brokenGame = (points: () => number, raw = "x") =>
+  defineGame({
+    id: "broken",
+    name: "Broken",
+    icon: "🎲",
+    url: "https://example.com",
+    tags: [],
+    puzzle: { kind: "dated" },
+    better: "higher",
+    score: { label: "score", of: () => 1 },
+    points: { version: 1, of: points },
+    parse: (text) =>
+      text === "broken"
+        ? [{ start: 0, end: 6, puzzle: { posted: true }, raw, solved: true, perfect: false }]
+        : [],
+  });
+
 describe("parseMessages", () => {
   test("a message with several games gives one result per share", () => {
     const run = parseMessages([message(fixture("multi-game.txt"))], games);
@@ -113,25 +131,28 @@ describe("parseMessages", () => {
   });
 
   test("drops a share whose points fall outside 0–100, instead of failing the publish", () => {
-    const broken = defineGame({
-      id: "broken",
-      name: "Broken",
-      icon: "🎲",
-      url: "https://example.com",
-      tags: [],
-      puzzle: { kind: "dated" },
-      better: "higher",
-      score: { label: "score", of: () => 1 },
-      points: { version: 1, of: () => 101 },
-      parse: (text) =>
-        text === "broken"
-          ? [{ start: 0, end: 6, puzzle: { posted: true }, raw: "x", solved: true, perfect: false }]
-          : [],
-    });
-    const run = parseMessages([message("broken")], [broken]);
+    const run = parseMessages([message("broken")], [brokenGame(() => 101)]);
 
     expect(run.shares).toEqual([]);
     expect(run.unplaced).toEqual([expect.objectContaining({ reason: "points out of range" })]);
+  });
+
+  test("drops a share the published schema refuses, instead of failing the publish", () => {
+    const run = parseMessages([message("broken")], [brokenGame(() => 50, "x".repeat(41))]);
+
+    expect(run.shares).toEqual([]);
+    expect(run.unplaced).toEqual([expect.objectContaining({ reason: "not publishable" })]);
+  });
+
+  test("a game that throws is named in the error, with the message", () => {
+    const throwing = brokenGame(() => {
+      throw new TypeError("no score");
+    });
+    const broken = message("broken");
+
+    expect(() => parseMessages([broken], [throwing])).toThrow(
+      `Message ${broken.id}: broken failed to read a message`,
+    );
   });
 
   test("flags two games claiming the same text, and keeps both", () => {

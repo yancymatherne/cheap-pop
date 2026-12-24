@@ -5,7 +5,7 @@ import { allBadges, gameBadges, wrestlingBadges } from "@cheap-pop/stats";
 import { useEffect, useState } from "react";
 import { badgeHolders } from "@/lib/awards";
 import { PAGES } from "@/lib/pages";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
 import { BadgeItem } from "../badge-item";

@@ -12,7 +12,7 @@ Generated from `tools/issues_src.py`; edit that file, not this one. IDs (`CH-xxx
 | M5 · Ingest done properly | 6 |
 | M6 · Fun features | 27 |
 | M7 · UX review | 22 |
-| M8 · Year in review and later | 18 |
+| M8 · Year in review and later | 28 |
 
 ## M0 · Foundations
 
@@ -2086,7 +2086,7 @@ The Card is the natural "what's left to play" page, and each row now says who ha
 ### CH-084 — Epic: Year in review and later
 
 **Labels:** `type:epic`
-**Sub-issues:** CH-081, CH-164, CH-157, CH-140, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-103, CH-113, CH-091, CH-130, CH-139
+**Sub-issues:** CH-081, CH-164, CH-157, CH-140, CH-030, CH-116, CH-085, CH-086, CH-087, CH-088, CH-090, CH-101, CH-103, CH-113, CH-091, CH-130, CH-139, CH-167, CH-168, CH-171, CH-169, CH-170, CH-172, CH-173, CH-174, CH-175, CH-176
 
 The game rise and fall page, the "I'm…" picker and today on The Card (worth it once results arrive more often than an ingest by hand), slugs on rename and dropping /overall, then stories, year in review, recap image, link previews, the map, parsers for games the group rarely plays, and last a local script for post-time stats. Parent of this milestone's issues (sub-issues).
 
@@ -2273,3 +2273,147 @@ A review of the whole system, not one change at a time, across the usual concern
 - [ ] Each finding fixed, planned as an issue, or declined with a reason
 
 **Refs:** [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-167 — Publish the day of the last update, not the minute
+
+**Labels:** `area:ingest`, `area:web`, `type:chore`
+**Epic:** CH-084
+
+The manifest's `lastUpdated` is the exact minute of the newest message, chat included, and every ingest commits it with a diff of whose counts or results grew, so the history can pin when someone posted. research/02 says when anyone posted is never published. Publish the Pacific date of the newest message (`dayOf`) instead, and show "Updated Dec 23" on Home. The field's type changes, so roll it out in two steps that never break the live site: first the schema and site accept either and ingest publishes the date; after the next ingest, drop the instant.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` writes a manifest whose last update is a date
+- [ ] Home reads "Updated" with the day only
+- [ ] No outage between the steps
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-168 — Load cost: shared facts, cached views, and ADR-007's trigger
+
+**Labels:** `area:stats`, `area:web`, `type:chore`
+**Epic:** CH-084
+
+Every page load works out badges, records and the belt on the visitor's device. Measured on the real data and on a year of it (research/09): badges 58–80 ms now and about 150 ms at a year, near ADR-007's 100 ms trigger. Before deciding on awards at ingest (CH-139): make core's `Facts` arrays readonly and drop the copies in `siteFacts`, so the views cached per results array (`puzzleDays`, `standingsByDay`, `walkBelt`, `contenderHistory`) are built once per load, not twice; cache `byPuzzle`, `streakDays` and `debuts` the same way; scope `bestWeek` once by week and player instead of filtering every result twice per week and player (15 ms now, 110 ms at a year); then make `Result`, `Player` and `Reign` readonly on `SiteData`. Re-measure and record the numbers in the pull request.
+
+**Done when:**
+- [ ] Check: the benchmark in the pull request shows load-time stats before and after, now and at a year
+- [ ] Each view cached per results array is built once per load
+- [ ] `Facts` arrays and `SiteData`'s records are readonly
+- [ ] ADR-007 updated with the new numbers, or CH-139 started if the trigger is still met
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [03-scoring-stats-badges.md](../research/03-scoring-stats-badges.md)
+
+### CH-171 — Shared helpers for days, keys, period addresses and names
+
+**Labels:** `area:core`, `area:stats`, `area:web`, `type:chore`
+**Epic:** CH-084
+**Blocks:** CH-169, CH-170
+
+The same small helpers are written by hand (research/09): days between two dates and the day after or before (about 15 places in stats and web), day-range loops (3), the result key `game|puzzle|player` and puzzle key `game|puzzle` (about 10, across ingest, schema, stats and web), "the latest period goes without `at`" (5, with `player-scores` building its URL by hand while `feudHref` exists), a player's name with "Unknown" (7), and a game's name with its puzzle number (5). Add `daysBetween`, `addDays` and a day range to `core/dates.ts`, `resultKey` and `puzzleKey` to core, a `periodView` helper beside `periodFromAddress` with `playerHref` taking a view, `playerName` on `SiteData` beside `gameName`, and `puzzleTitle` beside `puzzleNumber`, and use them everywhere. Give the head-to-head tally one vocabulary: `Matchup`'s `wins/losses/ties` and the feud's `won/lost/tied` become one, with one shared-puzzle count and one way to say a tally aloud.
+
+**Done when:**
+- [ ] Check: `git grep` finds none of the hand-written forms listed in research/09
+- [ ] Each helper has a test
+- [ ] One tally shape across stats and web
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md)
+
+### CH-169 — List, table and stat tile components
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-171 (Shared helpers for days, keys, period addresses and names)
+
+A repeated look is a component, but the list card (`divide-y rounded-2xl border bg-card` and its row padding) is written by hand about twelve times, three "card per row" lists have drifted apart, and the home and game leaderboards each build the same table (research/09). Add a `List` with a divided and a cards variant and a `ListRow` with an optional link, a `StandingsTable` that takes its columns, a wide and a button variant of `StatTile` in place of the exported `statTile()` class string, one segmented control for the period picker and the activity chart, a `TooltipBox` for the hand-drawn tooltips, and shared axis and grid props for the charts, whose tick sizes have drifted between 11 and 12.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, every list, leaderboard, stat tile and chart looks as before or better, at 420 px and 1,280 px
+- [ ] `git grep "divide-y rounded-2xl border bg-card"` finds only the component
+- [ ] No exported class strings
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [README.md](../design/README.md)
+
+### CH-170 — Stats out of the pages
+
+**Labels:** `area:web`, `area:stats`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-171 (Shared helpers for days, keys, period addresses and names)
+**Blocks:** CH-174
+
+Pages compute their own stats (research/09). `feud-page.tsx` is 653 lines: move the pair selection and the first shared result into `lib/feud.ts` with tests, split the record card, day games and closest races into their own files, and give `RecordCard` one `days` variant instead of three props derived from the period. Move `today-card.tsx`'s lineup into `lib/` with tests, and the belt and rise-and-fall pages' date logic likewise. Move the pure stats in web `lib` to `packages/stats`: `finisher`, `rivals`, `bestGames`, `gameAverages`, `ratingTrend`, the feud's runs and closest races (reusing `headToHead`'s counting), `groupFails`, `groupDays`, and the contender of the last full day now inline in `loadSiteData`. Split `belt.ts` into day standings, title history and main event, and drop its glue (the standings built twice in `mainEvent`, `puzzleDays` rebuilt for one day, every ordered pair matched twice).
+
+**Done when:**
+- [ ] Check: `pnpm dev`, the feud, Home, belt, rise and fall and player pages show the same as before
+- [ ] No page component over 300 lines
+- [ ] Each moved function has a test in its new package
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md)
+
+### CH-172 — Parser helpers
+
+**Labels:** `area:games`, `type:chore`
+**Epic:** CH-084
+
+Parser boilerplate a helper should absorb (research/09): the sticky read straight after a header is written out 13 times while Kabloom has the helper (`after`); 11 parsers hand-write their link pattern; and line helpers exist in four copies (`britannica.ts`, `geogames.ts`, Krillion, The Loop). Move `after` and the line helpers to `_text`, add a link-line pattern builder, and use them in every parser. Snapshots prove nothing changed.
+
+**Done when:**
+- [ ] Check: `pnpm test` passes with no snapshot changed
+- [ ] No parser sets `lastIndex` itself
+- [ ] No parser writes its own `(?:https?:\/\/)?(?:www\.)?` pattern
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [07-game-catalog.md](../research/07-game-catalog.md)
+
+### CH-173 — Ingest hardening
+
+**Labels:** `area:ingest`, `type:chore`
+**Epic:** CH-084
+
+From research/09: split `ingestWith` (about 210 lines: pre-flight checks, import and build, the summary, publishing) and stop building `summary` twice; validate `--tz` up front with `timeZoneSchema` in all three CLIs, share their path and zone setup, and stop catching every `RangeError`; write each data file to a temporary name and rename it, the manifest last; read the published files' result keys loosely, so a malformed or older file neither crashes nor silences the "removed" report; wrap store errors in a `StoreError` the CLI prints and use `PRAGMA user_version` for migrations; reuse the published field schemas in `aliases.ts` instead of repeating their limits; share the text-outside-shares cut between the chat count and the unknown-score report; and move `mask` out of `export/inspect` so the leak check doesn't load every parser.
+
+**Done when:**
+- [ ] Check: `pnpm ingest <export> --dry-run` on the real export gives the same summary as before
+- [ ] `pnpm ingest --tz Mars/Base` names `--tz` in its error
+- [ ] Each change has a test
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-174 — Names that say what they hold
+
+**Labels:** `area:web`, `area:stats`, `area:ingest`, `type:chore`
+**Epic:** CH-084
+**Blocked by:** CH-170 (Stats out of the pages)
+
+A count ends in `Count`, and one word means one idea (research/09). Rename the counts that read as lists (`ChampionTime.reigns`/`days`, `worstOffenders().fails`, `ProfileWeek.games`/`played`, `CardGame.recent`, the belt standing's `opponents`/`puzzles`, `GroupDay.fails`, `UnknownGroup.count`/`senders`, the export summary's counts); give the two `Standing` types and the two `RECENT_DAYS` their own names; call badge holders earners, as the vocabulary does; rename the export reader's `Entry`; and add the words the code uses but the vocabulary lacks (standing, unplaced, overlap, claim). Published fields keep their names.
+
+**Done when:**
+- [ ] Check: `git grep` finds none of the old names
+- [ ] docs/vocabulary.md lists every word used
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md)
+
+### CH-175 — CI, dependencies and the leak check
+
+**Labels:** `area:infra`, `area:ingest`, `type:chore`
+**Epic:** CH-084
+
+From research/09: pin `actions/checkout`, `actions/cache`, `upload-pages-artifact` and `deploy-pages` to SHAs with a version comment, as `mise-action` is; add Dependabot for GitHub Actions and npm; bump what is behind (Next, TypeScript, Oxlint, lucide, Base UI, pnpm); close the phone rule's gaps (nine-digit national numbers, seven-digit local numbers, digits glued to a letter) and re-run it on the repo; decide whether knip joins `pnpm check` and, with it, whether exports used only in their own file go; and make an additive schema change say "reload" to a tab opened before the deploy, or note in `version.ts` that strict schemas make it break.
+
+**Done when:**
+- [ ] Check: CI passes with every action pinned to a SHA
+- [ ] `pnpm leak-check` flags the new phone shapes in a test and passes on the repo
+- [ ] Dependabot configured
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md), [04-architecture-and-stack.md](../research/04-architecture-and-stack.md), [02-data-pipeline-and-privacy.md](../research/02-data-pipeline-and-privacy.md)
+
+### CH-176 — Web leftovers from the architecture review
+
+**Labels:** `area:web`, `type:chore`
+**Epic:** CH-084
+
+Small web findings from research/09: a lifespan run's dates can't be reached by keyboard and its screen-reader summary gives only the first and last day; The Card's stretched link shows focus only on the name; The Card's row holds a second link (Play) without the exception written down, while `FeudLink` still advises it; `today-card.tsx` builds avatar and name by hand six times instead of `PlayerName`; the badges page mirrors the hash with an effect and scrolls a second time after `WhenReady` has; the data client has no fetch timeout; `period-address.ts` and `loadSiteData` have no tests; existing helpers (`whole`, `atMostOneDecimal`, `orDash`, `cn`) are not used where they fit; and the "Title" tab label is written twice.
+
+**Done when:**
+- [ ] Check: `pnpm dev`, a lifespan run's dates by keyboard and a screen reader, and The Card's focus ring at 420 px
+- [ ] Each item fixed, or declined in the pull request
+
+**Refs:** [09-architecture-review.md](../research/09-architecture-review.md)

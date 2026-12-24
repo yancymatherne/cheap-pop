@@ -16,7 +16,7 @@ import { Avatar } from "../avatar";
 import { PlayerName } from "../player-name";
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Delta } from "../delta";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { RatingParts } from "./rating-parts";
 import { RatingTrend } from "./rating-trend";

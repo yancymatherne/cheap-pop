@@ -73,6 +73,8 @@ Points are the score out of the best possible (ADR-004), with `outOf(value, best
 
 `parse` scans the whole message, because one message can hold several shares mixed with chat. It should match only on the game's strong anchors, such as a header line or a domain, and end each share where the share format ends. A share says what the text says; the player, the resolved date and the points are added by ingest.
 
+A share's `raw` and `meta` are published, so they hold only numbers, the game's emoji and words the parser chose, never text copied from the message. Anyone in the chat can type a share's header, so a day's category or subject copied from it could carry any text. Match such a line, then drop it, or keep it only when it is one of a known list (as Revealed keeps its categories).
+
 ## Puzzle identity
 
 A result belongs to its puzzle's day, not to the day it was posted.

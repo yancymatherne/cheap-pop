@@ -5,7 +5,7 @@ import { count, type Player, type Result } from "@cheap-pop/core";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { mostPlayed } from "@/lib/games";
 import { gameAverages, type GameAverages } from "@/lib/profile";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
 
 /** Spokes: the group's most-played games. */

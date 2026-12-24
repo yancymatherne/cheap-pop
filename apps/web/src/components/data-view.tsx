@@ -4,7 +4,7 @@ import type { Result } from "@cheap-pop/core";
 import { useEffect } from "react";
 import { MANIFEST_FILE } from "@cheap-pop/schema";
 import type { Loaded } from "@/lib/data/use-data";
-import { useSiteData } from "@/lib/site-data";
+import { useSiteData } from "@/lib/data/site-data";
 
 export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (

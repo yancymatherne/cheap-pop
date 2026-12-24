@@ -66,13 +66,12 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
     kind: "once",
     evaluate: () => [],
   });
-  const shown = (definition: typeof once, earnedOn: string, tier?: number) => ({
-    badge: definition.id,
+  const shown = (of: typeof once, earnedOn: string, tier?: number) => ({
+    badge: of,
     player: "p_a",
     earnedOn,
     ...(tier && { tier }),
-    definition,
-    title: awardTitle(definition, tier),
+    title: awardTitle(of, tier),
   });
   // Newest first, as shownAwards gives them.
   const awards = [
@@ -87,19 +86,18 @@ test("a player's badges as a row: newest badge first, a tiered badge's tiers tog
   ]);
 });
 
-/** An award of `definition` to `player`, shaped as `shownAwards` gives it. */
+/** An award of badge `of` to `player`, shaped as `shownAwards` gives it. */
 const awardOf = (
-  definition: ShownAward["definition"],
+  of: ShownAward["badge"],
   player: string,
   earnedOn: string,
   tier?: number,
 ): ShownAward => ({
-  badge: definition.id,
+  badge: of,
   player,
   earnedOn,
   ...(tier && { tier }),
-  definition,
-  title: awardTitle(definition, tier),
+  title: awardTitle(of, tier),
 });
 
 test("a badge's holders: each player once, highest tier first, then most awards, then earliest", () => {
@@ -130,13 +128,13 @@ test("a badge's holders: each player once, highest tier first, then most awards,
   ]);
 
   expect(holders.get("belt")).toEqual([
-    { definition: tiered, player: "p_a", tier: 2, awardCount: 2, since: "2026-12-04" },
-    { definition: tiered, player: "p_c", tier: 1, awardCount: 1, since: "2026-09-30" },
-    { definition: tiered, player: "p_b", tier: 1, awardCount: 1, since: "2026-10-01" },
+    { player: "p_a", tier: 2, awardCount: 2, since: "2026-12-04" },
+    { player: "p_c", tier: 1, awardCount: 1, since: "2026-09-30" },
+    { player: "p_b", tier: 1, awardCount: 1, since: "2026-10-01" },
   ]);
   expect(holders.get("week")).toEqual([
-    { definition: repeated, player: "p_a", tier: undefined, awardCount: 2, since: "2026-10-19" },
-    { definition: repeated, player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
+    { player: "p_a", tier: undefined, awardCount: 2, since: "2026-10-19" },
+    { player: "p_b", tier: undefined, awardCount: 1, since: "2026-10-05" },
   ]);
   expect(holders.has("nobody")).toBe(false);
 });

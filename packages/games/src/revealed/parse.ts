@@ -52,7 +52,6 @@ const SOLVED = new RegExp(`^I solved it in ${KEYCAPS} Reveals? & ${KEYCAPS} Hint
 const FAILED = /^I couldn['’]t solve it\.(?: Can you\?)?/u;
 const LINK_PATH = /^games\/revealed(?:\/\d+)?$/u;
 
-/** `1 reveal`, `2 reveals`. */
 /** Whether `text` is a link to Revealed, with or without the puzzle number. */
 function isRevealedLink(text: string): boolean {
   const path = text.replace(/^https?:\/\/(www\.)?britannica\.com\//i, "").replace(/\/$/, "");

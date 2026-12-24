@@ -212,9 +212,6 @@ importers:
       '@cheap-pop/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      '@cheap-pop/stats':
-        specifier: workspace:*
-        version: link:../../packages/stats
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -338,9 +335,6 @@ importers:
       '@cheap-pop/games':
         specifier: workspace:*
         version: link:../games
-      '@cheap-pop/schema':
-        specifier: workspace:*
-        version: link:../schema
     devDependencies:
       '@types/node':
         specifier: ^26.6.11

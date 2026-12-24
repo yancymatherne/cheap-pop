@@ -1,6 +1,6 @@
 import { count, type PlayerId } from "@cheap-pop/core";
 import { championTime, currentReign, reignDays } from "@cheap-pop/stats";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { StatTileText, statTile } from "../stat-tile";
 
 /**

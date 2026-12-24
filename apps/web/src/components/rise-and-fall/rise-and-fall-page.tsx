@@ -11,7 +11,7 @@ import {
 import { periodLabel } from "@cheap-pop/stats";
 import { cn } from "cn";
 import Link from "next/link";
-import { useId, useState, type PointerEvent } from "react";
+import { useId, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -31,7 +31,7 @@ import {
   type PlayedRun,
   type WeekRates,
 } from "@/lib/rise-and-fall";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { CardLinks } from "../card/card-links";
 import { Notice, WhenReady } from "../data-view";
 import { PageHeader } from "../page-header";
@@ -43,7 +43,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  createTooltipHandle,
+  useSharedTooltip,
 } from "../ui/tooltip";
 
 /** The chart's choice that shows every game's results together: no game has it as its id. */
@@ -233,6 +233,12 @@ function WeekChart({
   );
 }
 
+/** What a run's tooltip says: the trigger's `payload`, handed back to the tooltip. */
+interface TooltipPayload {
+  game: string;
+  dates: string;
+}
+
 /**
  * Each game's runs of days played, on one time line from the first result to the latest day, the
  * earliest start first, so a game played now and then shows its gaps; the game the chart shows standing out. Each name opens the game's page.
@@ -248,14 +254,8 @@ function Lifespans({
   shown: Shown;
 }) {
   const { gameName } = useReadySiteData();
-  // One tooltip for every run, so a tap on another moves it there.
-  const [tooltip] = useState(() => createTooltipHandle<{ game: string; dates: string }>());
+  const tooltip = useSharedTooltip<TooltipPayload>();
   const ids = useId();
-  // Base UI's tooltip ignores touch, so a tap opens it; a drag that scrolls ends in
-  // pointercancel and opens nothing. As the calendar's days do.
-  const tap = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch") tooltip.open(event.currentTarget.id);
-  };
   const start = spans[0]?.first ?? latest;
   // Each day a slice of the track, the first result's to the latest's.
   const days = daysBetween(start, latest) + 1;
@@ -281,15 +281,12 @@ function Lifespans({
                   {runs.map((run) => (
                     <TooltipTrigger
                       key={run.from}
-                      handle={tooltip}
+                      {...tooltip.trigger}
                       payload={{ game: gameName(game), dates: runDates(run, latest) }}
                       id={`${ids}-${game}-${run.from}`}
                       // For pointing and tapping; screen readers hear the game's runs in words.
                       aria-hidden="true"
                       tabIndex={-1}
-                      onPointerUp={tap}
-                      // Or the tap's own click would close what the tap opened.
-                      closeOnClick={false}
                       className={cn(
                         // A day is under 2 px on a phone, so a lone one is drawn 4 px wide, and
                         // taps land a little above and below it.
@@ -313,7 +310,7 @@ function Lifespans({
             );
           })}
         </ul>
-        <Tooltip handle={tooltip}>
+        <Tooltip handle={tooltip.handle}>
           {({ payload }) => (
             <TooltipContent>
               <DefaultTooltipContent

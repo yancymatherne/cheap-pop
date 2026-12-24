@@ -51,21 +51,18 @@ export function LatestBadges({
           "sm:mx-0 sm:scroll-px-0 sm:px-0 sm:pb-3 sm:[&::-webkit-scrollbar]:h-1.5 sm:[&::-webkit-scrollbar-thumb]:rounded-full sm:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/30",
         )}
       >
-        {badgeCards(awards, SHOWN).map(({ award, earners }) => {
+        {badgeCards(awards, SHOWN).map(({ key, award, earners }) => {
           const earnedOn = formatDay(award.earnedOn, latest);
           const names =
             players && listed(earners.map((player) => players.get(player)?.name ?? "Unknown"));
           return (
-            <li
-              key={`${award.badge}|${award.tier ?? 0}|${award.earnedOn}`}
-              className="w-40 flex-none snap-start"
-            >
+            <li key={key} className="w-40 flex-none snap-start">
               {/* On the badges page, a plain anchor to the row, so the page sees the hash change. */}
               <Card
-                href={onBadgesPage ? `#${award.badge}` : badgeHref(award.badge)}
+                href={onBadgesPage ? `#${award.badge.id}` : badgeHref(award.badge.id)}
                 className="block h-full rounded-2xl border bg-card p-3.5 hover:bg-muted/50"
               >
-                <BadgeIcon icon={award.definition.icon} />
+                <BadgeIcon icon={award.badge.icon} />
                 <p className="mt-2.5 text-sm font-semibold">{award.title}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {names ? `${names} · ${earnedOn}` : earnedOn}

@@ -3,10 +3,8 @@ export { headToHead } from "./head-to-head";
 export type { Matchup } from "./head-to-head";
 export { averagePoints, coreMetrics } from "./metrics";
 export type { PlayerMetrics } from "./metrics";
-export { streaks } from "./streaks";
-export type { Streaks } from "./streaks";
-export { BEST_RATING, puzzlerRating, RATING_PART_MAX, RATING_VERSION } from "./rating";
-export type { PuzzlerRating, RatingPart, RatingPartId } from "./rating";
+export { BEST_RATING, puzzlerRating, RATING_PART_MAX } from "./rating";
+export type { PuzzlerRating, RatingPart } from "./rating";
 export {
   WEEKDAYS,
   earliestDate,
@@ -22,9 +20,8 @@ export type { Period } from "./periods";
 export { placesOf } from "./places";
 export { earnAwards } from "./awards";
 export type { EarnedAward } from "./awards";
-export { allBadges, badgesByGame, gameBadges, wrestlingBadges, WORKHORSE_TIERS } from "./badges";
+export { allBadges, badgesByGame, gameBadges, wrestlingBadges } from "./badges";
 export {
-  DAYS_AWAY_TO_VACATE,
   TITLE_MATCH_MINIMUM,
   championTime,
   currentReign,
@@ -33,19 +30,10 @@ export {
   mainEvent,
   titleHistory,
 } from "./belt";
-export type {
-  BattleRoyal,
-  ChampionTime,
-  MainEvent,
-  Reign,
-  Standing,
-  TitleDefense,
-  TitleMatch,
-} from "./belt";
+export type { BattleRoyal, MainEvent, Reign, TitleDefense, TitleMatch } from "./belt";
 export { contenderHistory } from "./contender";
 export type { ContenderDay } from "./contender";
-export { brokenRecords, recordHolders } from "./holders";
-export type { BrokenRecord, Holder, RecordHolders } from "./holders";
+export { recordHolders } from "./holders";
+export type { Holder, RecordHolders } from "./holders";
 export { records, recordsIn } from "./records";
-export { ratingMetric } from "./rating";
 export { byPuzzle } from "./puzzles";

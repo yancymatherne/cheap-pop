@@ -7,7 +7,7 @@ import { MEASURES, RECENT_WEEKS, coveredWeekdays, perDay, perWeekday } from "@/l
 import { CalendarHeatmap } from "../calendar-heatmap";
 import { Section } from "../section";
 import { atMostOneDecimal, orDash } from "@/lib/format";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 
 const valueOrDash = orDash(atMostOneDecimal);
 

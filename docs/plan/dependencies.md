@@ -464,6 +464,16 @@ flowchart TD
   CH130["CH-130<br/>Leftovers from the M5 review"]
   CH139["CH-139<br/>Compute awards at ingest"]
   CH140["CH-140<br/>Architecture review"]
+  CH167["CH-167<br/>Publish the day of the last update, not the minute"]
+  CH168["CH-168<br/>Load cost: shared facts, cached views, and ADR-007's trigger"]
+  CH171["CH-171<br/>Shared helpers for days, keys, period addresses and names"]
+  CH169["CH-169<br/>List, table and stat tile components"]
+  CH170["CH-170<br/>Stats out of the pages"]
+  CH172["CH-172<br/>Parser helpers"]
+  CH173["CH-173<br/>Ingest hardening"]
+  CH174["CH-174<br/>Names that say what they hold"]
+  CH175["CH-175<br/>CI, dependencies and the leak check"]
+  CH176["CH-176<br/>Web leftovers from the architecture review"]
   CH018 --> CH030
   CH020 --> CH030
   CH052 --> CH116
@@ -493,6 +503,9 @@ flowchart TD
   CH048 --> CH113
   CH044 --> CH091
   CH082 --> CH091
+  CH171 --> CH169
+  CH171 --> CH170
+  CH170 --> CH174
   CH018["CH-018<br/>ingest: aliases, player IDs and anonymous names"]:::ext
   CH020["CH-020<br/>ingest: write data/ files"]:::ext
   CH022["CH-022<br/>ingest: CLI command and publish flow"]:::ext

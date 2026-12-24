@@ -30,4 +30,18 @@ describe("gameProblems", () => {
       'score must be a number or undefined, got NaN for "700 / 1,000"',
     ]);
   });
+
+  test("reports a share the published schema refuses", () => {
+    const wordy = {
+      ...geosports,
+      parse: (text: string) =>
+        geosports
+          .parse(text)
+          .map((found) => Object.assign(found, { meta: { note: "x".repeat(41) } })),
+    };
+
+    expect(gameProblems(wordy, [share])).toEqual([
+      'meta.note: Too big: expected string to have <=40 characters for "700 / 1,000"',
+    ]);
+  });
 });

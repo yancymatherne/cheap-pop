@@ -6,7 +6,7 @@ import { CartesianGrid, ComposedChart, Line, Scatter, XAxis, YAxis } from "recha
 import { FORM_RESULTS, formLine } from "@/lib/form";
 import type { Scale } from "@/lib/leaderboard";
 import { scoreAxis } from "@/lib/score-axis";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { usePlayerShade } from "@/lib/use-player-shade";
 import { MarkerKey, OUTLINES, shapeAt, type Shape } from "../chart-markers";
 import { PlayerName } from "../player-name";

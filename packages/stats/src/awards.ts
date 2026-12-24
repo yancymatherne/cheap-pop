@@ -15,7 +15,7 @@ import { compareText, type Badge, type Award, type Facts } from "@cheap-pop/core
 
 /** An award, with the badge it is for. */
 export interface EarnedAward extends Award {
-  badge: string;
+  badge: Badge;
 }
 
 /** What makes two awards the same: one per player, per tier or per period, by kind. */
@@ -44,14 +44,14 @@ export function earnAwards(facts: Facts, badges: readonly Badge[]): EarnedAward[
       const key = awardKey(badge, award);
       const held = earliest.get(key);
       if (!held || award.earnedOn < held.earnedOn) {
-        earliest.set(key, { ...award, badge: badge.id });
+        earliest.set(key, { ...award, badge });
       }
     }
   }
   return [...earliest.values()].toSorted(
     (a, b) =>
       compareText(a.earnedOn, b.earnedOn) ||
-      compareText(a.badge, b.badge) ||
+      compareText(a.badge.id, b.badge.id) ||
       compareText(a.player, b.player) ||
       (a.tier ?? 0) - (b.tier ?? 0),
   );

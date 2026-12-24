@@ -3,7 +3,7 @@ import { SITE_OPEN_GRAPH } from "@/lib/page-preview";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppNav } from "@/components/app-nav";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SiteDataProvider } from "@/lib/site-data";
+import { SiteDataProvider } from "@/lib/data/site-data";
 import "./globals.css";
 
 // docs/design/README: Space Grotesk for headings and numbers, Inter for body text.

@@ -5,7 +5,7 @@ import type { ReactElement } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { TOOLTIP_STYLE } from "@/lib/chart-tooltip";
 import { playerStyle } from "@/lib/player-color";
-import { useLoadedSiteData } from "@/lib/site-data";
+import { useLoadedSiteData } from "@/lib/data/site-data";
 
 /**
  * A player's initials on their color, for beside their name (research/05). The initials are

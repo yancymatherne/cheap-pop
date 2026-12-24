@@ -21,7 +21,7 @@ describe("stat-sharks", () => {
     expect({ shares, texts: shares.map((s) => text.slice(s.start, s.end)) }).toMatchSnapshot();
   });
 
-  test("reads the date, statistic, score and points, and takes the circles and link", () => {
+  test("reads the date, score and points, not the typed statistic,, and takes the circles and link", () => {
     const { text, shares } = parseFixture("typical.txt");
     const [share] = shares;
 
@@ -30,7 +30,7 @@ describe("stat-sharks", () => {
       raw: "4/10",
       solved: true,
       perfect: false,
-      meta: { score: 4, statistic: "Home Runs" },
+      meta: { score: 4 },
     });
     expect(share && game.points.of(share)).toBe(40);
     expect(share && game.score.of(share)).toBe(4);

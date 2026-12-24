@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import {
+  count,
   formatDay,
   Temporal,
   type IsoDate,
@@ -20,7 +21,7 @@ import {
 } from "@cheap-pop/stats";
 import { useRouter, useSearchParams } from "next/navigation";
 import { puzzleNumber } from "@/lib/games";
-import { atMostOneDecimal, oneDecimal } from "@/lib/format";
+import { oneDecimal } from "@/lib/format";
 import { playerStyle } from "@/lib/player-color";
 import { findPlayer } from "@/lib/players";
 import {
@@ -35,7 +36,7 @@ import {
   type Run,
   type Tally,
 } from "@/lib/feud";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { usePageTitle } from "@/lib/use-page-title";
 import { Notice, WhenReady } from "../data-view";
 import { HeadToHeadBar } from "../head-to-head-bar";
@@ -50,8 +51,6 @@ import { Section } from "../section";
 import { Shell } from "../shell";
 import { StatTile } from "../stat-tile";
 import { PAGES, feudHref } from "@/lib/pages";
-
-/** The periods the address can name; with none, the page shows all time. */
 
 /** How a tally reads aloud: "98 won, 112 lost, 41 tied". */
 const said = ({ won, lost, tied }: Tally) => `${won} won, ${lost} lost, ${tied} tied`;
@@ -245,7 +244,7 @@ function FeudContent() {
                   <StatTile
                     key={player.id}
                     label={`${player.name}'s best run`}
-                    value={run ? `${run.days} ${run.days === 1 ? "day" : "days"}` : "–"}
+                    value={run ? count(run.days, "day") : "–"}
                     detail={run ? span(run, latest) : "No day won"}
                   />
                 );
@@ -326,7 +325,7 @@ function RecordCard({
       <div className="flex items-end justify-between gap-3">
         <Side player={one} wins={record.won} />
         <span aria-hidden="true" className="pb-6 text-sm opacity-80">
-          {record.tied} {record.tied === 1 ? "tie" : "ties"}
+          {count(record.tied, "tie")}
         </span>
         <Side player={other} wins={record.lost} end />
       </div>
@@ -621,7 +620,7 @@ function RaceRow({
       title={`${game}${number ? ` ${number}` : ""} · ${formatDay(race.winner.date, latest)}`}
       detail={`${name(race.winner.player)} ${race.winner.raw} vs ${name(race.loser.player)} ${race.loser.raw}`}
       winner={winner}
-      by={`${atMostOneDecimal(race.margin)} ${race.margin === 1 ? "point" : "points"}`}
+      by={count(race.margin, "point", 1)}
     />
   );
 }

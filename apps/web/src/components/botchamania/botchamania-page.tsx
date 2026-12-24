@@ -4,7 +4,7 @@ import { count, formatDay } from "@cheap-pop/core";
 import Link from "next/link";
 import { groupFails, worstOffenders, type GroupFail } from "@/lib/fails";
 import { puzzleNumber } from "@/lib/games";
-import { useReadySiteData } from "@/lib/site-data";
+import { useReadySiteData } from "@/lib/data/site-data";
 import { Notice, WhenReady } from "../data-view";
 import { ResultRow } from "../game/puzzle-results";
 import { PageHeader } from "../page-header";
