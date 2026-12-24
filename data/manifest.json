@@ -1,7 +1,7 @@
 {
   "kind": "manifest",
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-23T22:39:00Z",
+  "lastUpdated": "2026-12-24T02:05:00Z",
   "players": [
     {
       "id": "p_j7a6c7",
@@ -63,6 +63,21 @@
       "firstPost": {
         "player": "p_j7a6c7",
         "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "closest-to-the-pin",
+      "name": "Closest To The Pin",
+      "url": "https://closest2thepin.app",
+      "tags": [
+        "sports",
+        "score",
+        "rounds"
+      ],
+      "pointsVersion": 1,
+      "firstPost": {
+        "player": "p_i9l9ys",
+        "date": "2026-12-13"
       }
     },
     {
