@@ -462,6 +462,26 @@ moolbak.com
 - **Moolbak Unlimited:** the paid archive, `Moolbak Unlimited · Geography` with no date: not a daily puzzle, not read.
 - **Play link:** https://moolbak.com.
 - **In the chat:** 3 daily shares and 1 Unlimited, 3 players, Dec 18–19, 2026.
+### Closest To The Pin
+
+```
+⛳ Closest To The Pin · Dec 23
+🏈 NFL: 98
+🏀 NBA: 68
+⚾ MLB: 0
+Total: 166 / 300
+https://closest2thepin.app
+```
+
+- **Puzzle identity:** dated, without the year (`Dec 23`).
+- **Rules (closest2thepin.app):** three holes a day, one NFL, one NBA and one MLB all-time list (rushing touchdowns, points per game, RBIs), each with a pin from 1 to 100. "Name a player you think is ranked at that number. You get one pick per hole." "Land on the pin for 100 points. Every spot away costs 1 point." From the game's code, a hole is `max(0, 100 − |rank − pin|)`, and 0 for a player not on the list ("Outside the top N").
+- **Holes:** always NFL, NBA, MLB, in that order, each out of 100, kept as `rounds` and charted under the leagues' names. The total must be their sum.
+- **Score:** the total out of 300 (`meta.score`), higher is better. Points: the total out of 300, so 166 is 55 and 113 is 38. **Perfect:** 300. It can't be failed. **Botch:** under 40 points, a total under 120.
+- **Then** the link on its own line, added by the share sheet: the share code writes only the header, the holes and the total.
+- **Not counted yet:** the game's own badges, such as Hole In One, a hole of 100.
+- **Play link:** https://closest2thepin.app.
+- **In the chat:** 3 shares, 3 players, Dec 13 to 23, 2026, two of them with the link.
+
 ### Wordle (NYT)
 
 ```
@@ -485,7 +505,7 @@ When each game's new puzzle appears. Results never depend on it, since every sha
 | Reset | Games | Source |
 | --- | --- | --- |
 | Midnight, the player's local time | Wordle, Connections, Strands, Quordle | NYT guides; Quordle from secondary sources |
-| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion, No-Huddle, QB Dimes (or the player's own midnight, if earlier) | [GeoSports](https://geosports.app/how-it-works), [No-Huddle](https://playnohuddle.com) and [QB Dimes](https://qbdimes.io) state it; Krillion from a guide |
+| Midnight Eastern | GeoSports (and very likely GeoHistory, GeoScreen, GeoFooty on the same engine), Krillion, No-Huddle, Closest To The Pin, QB Dimes (or the player's own midnight, if earlier) | [GeoSports](https://geosports.app/how-it-works), [No-Huddle](https://playnohuddle.com), [Closest To The Pin](https://closest2thepin.app) and [QB Dimes](https://qbdimes.io) state it; Krillion from a guide |
 | 3am Eastern | Spelling Bee (and Letter Boxed) | NYT guides |
 | 10pm Eastern the evening before; 6pm on weekends | The Mini | NYT guides, which disagree on the exact days |
 | Not published | Tightrope, Revealed, The Loop, MapTap, digit.party | One unofficial source says midnight for Tightrope |

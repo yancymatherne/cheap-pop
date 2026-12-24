@@ -182,6 +182,16 @@ export function season(): Facts {
       points: 30,
       meta: { rating: 47.5, dimes: 0, picks: 2, title: "Scout team" },
     }),
+    shown(122, "closest-to-the-pin", {
+      rounds: Array.from({ length: 3 }, () => ({ value: 100, max: 100 })),
+      meta: { score: 300 },
+    }),
+    shown(123, "closest-to-the-pin", {
+      perfect: false,
+      points: 38,
+      rounds: [0, 37, 76].map((value) => ({ value, max: 100 })),
+      meta: { score: 113 },
+    }),
     shown(122, "no-huddle", { attempts: 2, meta: { yards: 65, houseCalls: 1 } }),
     shown(123, "no-huddle", {
       solved: false,

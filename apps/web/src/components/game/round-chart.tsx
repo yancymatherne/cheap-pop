@@ -75,6 +75,8 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
     (_, i) => 100 - i * step,
   );
   const name = view.name.toLowerCase();
+  // A position's own name, or its number.
+  const label = (position: number) => view.labels?.[position - 1] ?? String(position);
 
   return (
     <Section
@@ -94,6 +96,7 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
           <CartesianGrid vertical={false} stroke="var(--border)" />
           <XAxis
             dataKey="position"
+            tickFormatter={(position) => label(Number(position))}
             padding={{ left: 16, right: 16 }}
             tickLine={false}
             stroke="var(--border)"
@@ -109,7 +112,9 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
             tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
           />
           <Tooltip
-            labelFormatter={(position) => `${view.name} ${Number(position)}`}
+            labelFormatter={(position) =>
+              view.labels ? label(Number(position)) : `${view.name} ${Number(position)}`
+            }
             formatter={(value) => wholeOrDash(Number(value))}
             contentStyle={TOOLTIP_STYLE}
           />
@@ -137,7 +142,7 @@ export function RoundChart({ results, view }: { results: readonly Result[]; view
               </th>
               {positions.map((position) => (
                 <th key={position} scope="col" className="py-1 pl-3 text-right font-normal">
-                  {position}
+                  {label(position)}
                 </th>
               ))}
             </tr>
