@@ -78,6 +78,11 @@ export interface RoundsView {
   name: string;
   /** What the averages are, as the chart's caption: "Average score out of 100". */
   measure: string;
+  /**
+   * Each position's own name, for a game whose rounds always mean the same thing, such as
+   * Closest To The Pin's `["NFL", "NBA", "MLB"]`. Without it, rounds are numbered.
+   */
+  labels?: readonly string[];
   /** One round's number, 0 to 100. Undefined leaves the round out. */
   of: (round: Round) => number | undefined;
 }

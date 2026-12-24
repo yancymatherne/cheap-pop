@@ -1,0 +1,178 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`closest-to-the-pin > fixture comment-on-total.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 77,
+      "meta": {
+        "score": 166,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 12,
+      },
+      "raw": "166 / 300",
+      "rounds": [
+        {
+          "max": 100,
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "value": 68,
+        },
+        {
+          "max": 100,
+          "value": 0,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "⛳ Closest To The Pin · Dec 23
+🏈 NFL: 98
+🏀 NBA: 68
+⚾ MLB: 0
+Total: 166 / 300",
+  ],
+}
+`;
+
+exports[`closest-to-the-pin > fixture link.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 104,
+      "meta": {
+        "score": 113,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 12,
+      },
+      "raw": "113 / 300",
+      "rounds": [
+        {
+          "max": 100,
+          "value": 0,
+        },
+        {
+          "max": 100,
+          "value": 37,
+        },
+        {
+          "max": 100,
+          "value": 76,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "⛳ Closest To The Pin · Dec 23
+🏈 NFL: 0
+🏀 NBA: 37
+⚾ MLB: 76
+Total: 113 / 300
+https://closest2thepin.app",
+  ],
+}
+`;
+
+exports[`closest-to-the-pin > fixture no-link.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 77,
+      "meta": {
+        "score": 166,
+      },
+      "perfect": false,
+      "puzzle": {
+        "day": 23,
+        "month": 12,
+      },
+      "raw": "166 / 300",
+      "rounds": [
+        {
+          "max": 100,
+          "value": 98,
+        },
+        {
+          "max": 100,
+          "value": 68,
+        },
+        {
+          "max": 100,
+          "value": 0,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "⛳ Closest To The Pin · Dec 23
+🏈 NFL: 98
+🏀 NBA: 68
+⚾ MLB: 0
+Total: 166 / 300",
+  ],
+}
+`;
+
+exports[`closest-to-the-pin > fixture not-a-share.txt 1`] = `
+{
+  "shares": [],
+  "texts": [],
+}
+`;
+
+exports[`closest-to-the-pin > fixture perfect.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 107,
+      "meta": {
+        "score": 300,
+      },
+      "perfect": true,
+      "puzzle": {
+        "day": 4,
+        "month": 1,
+      },
+      "raw": "300 / 300",
+      "rounds": [
+        {
+          "max": 100,
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "value": 100,
+        },
+        {
+          "max": 100,
+          "value": 100,
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "⛳ Closest To The Pin · Jan 4
+🏈 NFL: 100
+🏀 NBA: 100
+⚾ MLB: 100
+Total: 300 / 300
+https://closest2thepin.app",
+  ],
+}
+`;
