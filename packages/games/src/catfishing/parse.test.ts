@@ -49,6 +49,25 @@ describe("catfishing", () => {
     expect(egg && game.rounds?.of(egg)).toBe(50);
   });
 
+  test("seasonal answers read as the usual ones: 🎅 right, ❄️ wrong", () => {
+    const [share] = parseFixture("holiday.txt").shares;
+
+    expect(share?.meta).toEqual({ score: 5 });
+    expect(share?.rounds?.map((round) => round.tier).join("")).toBe("🐈🐟🐟🐈🐟🐈🐟🐈🐟🐈");
+    expect(share && game.points.of(share)).toBe(50);
+    expect(game.parse("catfishing.net\n#915 - 1/10\n🎅🏿❄❄❄❄\n❄❄❄❄❄")[0]?.rounds?.[0]?.tier).toBe(
+      "🐈",
+    );
+  });
+
+  test("rows that don't add up to the score are left out, and the share still counts", () => {
+    const [share] = game.parse("catfishing.net\n#900 - 5/10\n🐈🐈🐈🐈🐈\n🐈🐟🐟🐟🐟\nnice");
+
+    expect(share?.meta).toEqual({ score: 5 });
+    expect(share?.rounds).toBeUndefined();
+    expect(share?.end).toBe("catfishing.net\n#900 - 5/10\n🐈🐈🐈🐈🐈\n🐈🐟🐟🐟🐟".length);
+  });
+
   test("0/10 is a botch; 10/10 is perfect and 100 points", () => {
     const [zero] = parseFixture("zero.txt").shares;
     const [ten] = game.parse("catfishing.net\n#900 - 10/10\n🐈🐈🐈🐈🐈\n🐈🐈🐈🐈🐈");
