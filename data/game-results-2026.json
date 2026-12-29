@@ -57287,6 +57287,38 @@
       "points": 50,
       "solved": true,
       "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        }
+      ],
       "meta": {
         "score": 5
       }
@@ -58015,6 +58047,638 @@
     },
     {
       "date": "2026-12-26",
+      "game": "catfishing",
+      "puzzle": "916",
+      "player": "p_i9l9ys",
+      "raw": "4/10",
+      "points": 40,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 4
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "catfishing",
+      "puzzle": "916",
+      "player": "p_w0t129",
+      "raw": "1/10",
+      "points": 10,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 1
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "closest-to-the-pin",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "127 / 300",
+      "points": 42.33,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 0,
+          "max": 100
+        },
+        {
+          "value": 80,
+          "max": 100
+        },
+        {
+          "value": 47,
+          "max": 100
+        }
+      ],
+      "meta": {
+        "score": 127
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "connections",
+      "puzzle": "1294",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "connections",
+      "puzzle": "1294",
+      "player": "p_w0t129",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "purple",
+          "blue",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "digit-party",
+      "puzzle": "1363",
+      "player": "p_i9l9ys",
+      "raw": "77%",
+      "points": 77,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 121,
+        "percent": 77
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geohistory",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "972 / 1,000",
+      "points": 97.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        }
+      ],
+      "meta": {
+        "score": 972
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geohistory",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "900 / 1,000",
+      "points": 90,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 900
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geoscreen",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "771 / 1,000",
+      "points": 77.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 771
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geoscreen",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "751 / 1,000",
+      "points": 75.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 751
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geosports",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "997 / 1,000",
+      "points": 99.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 997
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "geosports",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "891 / 1,000",
+      "points": 89.1,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 891
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "kabloom",
+      "puzzle": "62",
+      "player": "p_i9l9ys",
+      "raw": "8/8",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "timeSec": 53,
+      "rounds": [
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        }
+      ],
+      "meta": {
+        "score": 8,
+        "category": "Food & drink",
+        "title": "Golden Summit",
+        "fasterThan": 69
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "kabloom",
+      "puzzle": "62",
+      "player": "p_w0t129",
+      "raw": "8/8",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "timeSec": 52,
+      "rounds": [
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        }
+      ],
+      "meta": {
+        "score": 8,
+        "category": "Food & drink",
+        "title": "Golden Summit",
+        "fasterThan": 69
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "krillion",
+      "puzzle": "164",
+      "player": "p_i9l9ys",
+      "raw": "465",
+      "points": 66.43,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 465
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "krillion",
+      "puzzle": "164",
+      "player": "p_w0t129",
+      "raw": "355",
+      "points": 50.71,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 355
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "maptap",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "795",
+      "points": 79.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 55,
+          "max": 100,
+          "tier": "😶"
+        }
+      ],
+      "meta": {
+        "score": 795
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "maptap",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "824",
+      "points": 82.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 63,
+          "max": 100,
+          "tier": "🫣"
+        }
+      ],
+      "meta": {
+        "score": 824
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "revealed",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "1 reveal & 0 hints",
+      "points": 93.75,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 1,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-26",
       "game": "revealed",
       "puzzle": "2026-12-26",
       "player": "p_j7a6c7",
@@ -58032,6 +58696,21 @@
       "date": "2026-12-26",
       "game": "revealed",
       "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "2 reveals & 0 hints",
+      "points": 87.5,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 2,
+        "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "revealed",
+      "puzzle": "2026-12-26",
       "player": "p_wt5wd9",
       "raw": "0 reveals & 0 hints",
       "points": 100,
@@ -58041,6 +58720,1377 @@
       "meta": {
         "reveals": 0,
         "category": "Science & Tech"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "the-loop",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "1st try",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 1,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "subject": "Rorschach Inkblot"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "tightrope",
+      "puzzle": "2026-12-26",
+      "player": "p_i9l9ys",
+      "raw": "2330",
+      "points": 86.3,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2330
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "game": "tightrope",
+      "puzzle": "2026-12-26",
+      "player": "p_w0t129",
+      "raw": "880",
+      "points": 32.59,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 880
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "connections",
+      "puzzle": "1295",
+      "player": "p_i9l9ys",
+      "raw": "1 mistake",
+      "points": 80,
+      "solved": true,
+      "perfect": false,
+      "attempts": 5,
+      "rounds": [
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟪🟨🟨"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 1,
+        "groupOrder": [
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "geohistory",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "918 / 1,000",
+      "points": 91.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 918
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "geoscreen",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "850 / 1,000",
+      "points": 85,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 850
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "geosports",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "922 / 1,000",
+      "points": 92.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🏆"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 922
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "maptap",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "757",
+      "points": 75.7,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 82,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 97,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 49,
+          "max": 100,
+          "tier": "😕"
+        },
+        {
+          "value": 79,
+          "max": 100,
+          "tier": "😂"
+        }
+      ],
+      "meta": {
+        "score": 757
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "revealed",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "3 reveals & 0 hints",
+      "points": 81.25,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Arts & Culture"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "the-loop",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Ferris Wheel"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game": "tightrope",
+      "puzzle": "2026-12-27",
+      "player": "p_i9l9ys",
+      "raw": "2010",
+      "points": 74.44,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 2010
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "catfishing",
+      "puzzle": "918",
+      "player": "p_i9l9ys",
+      "raw": "3/10",
+      "points": 30,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 3
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "catfishing",
+      "puzzle": "918",
+      "player": "p_w0t129",
+      "raw": "2/10",
+      "points": 20,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐈"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 2
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "closest-to-the-pin",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "216 / 300",
+      "points": 72,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 33,
+          "max": 100
+        },
+        {
+          "value": 98,
+          "max": 100
+        },
+        {
+          "value": 85,
+          "max": 100
+        }
+      ],
+      "meta": {
+        "score": 216
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "closest-to-the-pin",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "248 / 300",
+      "points": 82.67,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 70,
+          "max": 100
+        },
+        {
+          "value": 82,
+          "max": 100
+        },
+        {
+          "value": 96,
+          "max": 100
+        }
+      ],
+      "meta": {
+        "score": 248
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "connections",
+      "puzzle": "1296",
+      "player": "p_i9l9ys",
+      "raw": "0 mistakes",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "attempts": 4,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        }
+      ],
+      "meta": {
+        "mistakes": 0,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "blue",
+          "purple"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "connections",
+      "puzzle": "1296",
+      "player": "p_j7a6c7",
+      "raw": "2 mistakes",
+      "points": 66.67,
+      "solved": true,
+      "perfect": false,
+      "attempts": 6,
+      "rounds": [
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟦🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟦"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 2,
+        "groupOrder": [
+          "yellow",
+          "green",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "connections",
+      "puzzle": "1296",
+      "player": "p_w0t129",
+      "raw": "3 mistakes",
+      "points": 57.14,
+      "solved": true,
+      "perfect": false,
+      "attempts": 7,
+      "rounds": [
+        {
+          "tier": "🟩🟩🟩🟩"
+        },
+        {
+          "tier": "🟪🟨🟦🟦"
+        },
+        {
+          "tier": "🟨🟨🟨🟨"
+        },
+        {
+          "tier": "🟪🟦🟪🟪"
+        },
+        {
+          "tier": "🟦🟪🟪🟪"
+        },
+        {
+          "tier": "🟪🟪🟪🟪"
+        },
+        {
+          "tier": "🟦🟦🟦🟦"
+        }
+      ],
+      "meta": {
+        "mistakes": 3,
+        "groupOrder": [
+          "green",
+          "yellow",
+          "purple",
+          "blue"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geohistory",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "949 / 1,000",
+      "points": 94.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 949
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geohistory",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "885 / 1,000",
+      "points": 88.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 885
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geohistory",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "769 / 1,000",
+      "points": 76.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "📜"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🔴"
+        }
+      ],
+      "meta": {
+        "score": 769
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geoscreen",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "983 / 1,000",
+      "points": 98.3,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 983
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geoscreen",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "859 / 1,000",
+      "points": 85.9,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        }
+      ],
+      "meta": {
+        "score": 859
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geoscreen",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "865 / 1,000",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🎬"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geosports",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "960 / 1,000",
+      "points": 96,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 960
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geosports",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "940 / 1,000",
+      "points": 94,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 940
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "geosports",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "865 / 1,000",
+      "points": 86.5,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟡"
+        },
+        {
+          "tier": "🟢"
+        }
+      ],
+      "meta": {
+        "score": 865
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "kabloom",
+      "puzzle": "64",
+      "player": "p_i9l9ys",
+      "raw": "4/8",
+      "points": 50,
+      "solved": false,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🌋"
+        },
+        {
+          "tier": "☁"
+        },
+        {
+          "tier": "☁"
+        },
+        {
+          "tier": "☁"
+        }
+      ],
+      "meta": {
+        "score": 4,
+        "category": "Movies"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "kabloom",
+      "puzzle": "64",
+      "player": "p_w0t129",
+      "raw": "8/8",
+      "points": 100,
+      "solved": true,
+      "perfect": true,
+      "timeSec": 77,
+      "rounds": [
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        },
+        {
+          "tier": "⭐"
+        },
+        {
+          "tier": "🧗"
+        }
+      ],
+      "meta": {
+        "score": 8,
+        "category": "Movies",
+        "title": "Golden Summit",
+        "fasterThan": 40
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "krillion",
+      "puzzle": "166",
+      "player": "p_i9l9ys",
+      "raw": "305",
+      "points": 43.57,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "🦑"
+        }
+      ],
+      "meta": {
+        "score": 305
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "krillion",
+      "puzzle": "166",
+      "player": "p_w0t129",
+      "raw": "275",
+      "points": 39.29,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "🐟"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🏮"
+        },
+        {
+          "tier": "🦑"
+        },
+        {
+          "tier": "🫧"
+        },
+        {
+          "tier": "⬛"
+        },
+        {
+          "tier": "🐟"
+        }
+      ],
+      "meta": {
+        "score": 275
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "maptap",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "948",
+      "points": 94.8,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 94,
+          "max": 100,
+          "tier": "🏅"
+        },
+        {
+          "value": 86,
+          "max": 100,
+          "tier": "🎓"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 948
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "maptap",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "932",
+      "points": 93.2,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 100,
+          "max": 100,
+          "tier": "🎯"
+        },
+        {
+          "value": 88,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 81,
+          "max": 100,
+          "tier": "✨"
+        },
+        {
+          "value": 99,
+          "max": 100,
+          "tier": "🔥"
+        },
+        {
+          "value": 95,
+          "max": 100,
+          "tier": "🏅"
+        }
+      ],
+      "meta": {
+        "score": 932
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "maptap",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "884",
+      "points": 88.4,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "value": 83,
+          "max": 100,
+          "tier": "🌟"
+        },
+        {
+          "value": 90,
+          "max": 100,
+          "tier": "👑"
+        },
+        {
+          "value": 75,
+          "max": 100,
+          "tier": "😂"
+        },
+        {
+          "value": 89,
+          "max": 100,
+          "tier": "🎉"
+        },
+        {
+          "value": 98,
+          "max": 100,
+          "tier": "🔥"
+        }
+      ],
+      "meta": {
+        "score": 884
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "revealed",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "7 reveals & 4 hints",
+      "points": 6.25,
+      "solved": true,
+      "perfect": false,
+      "hints": 4,
+      "meta": {
+        "reveals": 7,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "revealed",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "3 reveals & 0 hints",
+      "points": 81.25,
+      "solved": true,
+      "perfect": false,
+      "hints": 0,
+      "meta": {
+        "reveals": 3,
+        "category": "Person"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "the-loop",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "3 tries",
+      "points": 60,
+      "solved": true,
+      "perfect": false,
+      "attempts": 3,
+      "rounds": [
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "🟢"
+        },
+        {
+          "tier": "⚪"
+        },
+        {
+          "tier": "⚪"
+        }
+      ],
+      "meta": {
+        "subject": "Clown Shoes"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "tightrope",
+      "puzzle": "2026-12-28",
+      "player": "p_i9l9ys",
+      "raw": "2370",
+      "points": 87.78,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 2370
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "tightrope",
+      "puzzle": "2026-12-28",
+      "player": "p_j7a6c7",
+      "raw": "1990",
+      "points": 73.7,
+      "solved": true,
+      "perfect": true,
+      "rounds": [
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        }
+      ],
+      "meta": {
+        "score": 1990
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "game": "tightrope",
+      "puzzle": "2026-12-28",
+      "player": "p_w0t129",
+      "raw": "1560",
+      "points": 57.78,
+      "solved": true,
+      "perfect": false,
+      "rounds": [
+        {
+          "tier": "💔"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "✅"
+        },
+        {
+          "tier": "💔"
+        }
+      ],
+      "meta": {
+        "score": 1560
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "game": "digit-party",
+      "puzzle": "1366",
+      "player": "p_i9l9ys",
+      "raw": "82%",
+      "points": 82,
+      "solved": true,
+      "perfect": false,
+      "meta": {
+        "points": 156,
+        "percent": 82
       }
     }
   ]
