@@ -198,6 +198,64 @@ exports[`catfishing > fixture half-right.txt 1`] = `
 }
 `;
 
+exports[`catfishing > fixture holiday.txt 1`] = `
+{
+  "shares": [
+    {
+      "end": 53,
+      "meta": {
+        "score": 5,
+      },
+      "perfect": false,
+      "puzzle": {
+        "number": 915,
+      },
+      "raw": "5/10",
+      "rounds": [
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+        {
+          "tier": "🐟",
+        },
+        {
+          "tier": "🐈",
+        },
+      ],
+      "solved": true,
+      "start": 0,
+    },
+  ],
+  "texts": [
+    "catfishing.net
+#915 - 5/10
+🎅🏻❄❄🎅🏻❄
+🎅🏻❄🎅🏻❄🎅🏻",
+  ],
+}
+`;
+
 exports[`catfishing > fixture no-rows.txt 1`] = `
 {
   "shares": [

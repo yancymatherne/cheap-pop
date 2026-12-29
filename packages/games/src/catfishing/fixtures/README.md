@@ -6,6 +6,7 @@ One message per file. The catfishing.net lines (domain, score line, two rows of 
 | ----------------------- | ---------------------------------------------------------------------------- |
 | `typical.txt`           | 3/10                                                                         |
 | `half-right.txt`        | 3.5/10: one 🥚, a half-right answer                                          |
+| `holiday.txt`           | 5/10 in the Christmas 2026 emoji: 🎅🏻 right, ❄️ wrong                         |
 | `best-then-comment.txt` | The best score seen (7/10), then a blank line and a comment                  |
 | `zero.txt`              | 0/10, a botch, with a comment straight after the rows                        |
 | `blank-line-first.txt`  | A blank line before the domain, as some shares have                          |
