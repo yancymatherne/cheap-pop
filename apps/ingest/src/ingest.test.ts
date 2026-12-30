@@ -64,6 +64,7 @@ describe("ingest", { timeout: 30_000 }, () => {
     expect(output()).toContain(`A real run adds them to ${join(home, "aliases.yaml")}`);
     expect(output()).toContain("Results        geosports: 3, 3 new");
     expect(output()).toContain("Results        connections: 1, 1 new");
+    expect(output()).toMatch(/New by player  [^\n]+: \d+ \([^)]+\)\n {15}[^\n]+: \d+ \([^)]+\)/);
     // Counted by hand from the fixture, on Pacific days: Dec 5 Dave 1, Mel 1 + 1 media,
     // Priya 1, Sam 3 (two "lol" and the shares with commentary); Dec 13 Dave 1, Priya 1 media.
     // Dave's and Mel's plain shares are not chat.
@@ -160,6 +161,7 @@ describe("ingest", { timeout: 30_000 }, () => {
 
     expect(await ingest(options({ yes: true }))).toEqual({ status: "unchanged" });
     expect(output()).toContain("Results        geosports: 3, 0 new");
+    expect(output()).toContain("New by player  none");
   });
 
   test("says when published results are gone, as when a parser stops reading them", async () => {
