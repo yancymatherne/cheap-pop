@@ -13,7 +13,6 @@
  *
  * @see docs/research/01-overview-and-requirements.md
  */
-import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
@@ -22,6 +21,7 @@ import { games as registered, type GameDef } from "@cheap-pop/games";
 import { gameResultsFileSchema, parseDataFileName } from "@cheap-pop/schema";
 import { loadAliases } from "./aliases/aliases";
 import { readExport } from "./export/read";
+import { runGit } from "./git";
 import { filesToScan, formatFindings, leakRules, privateNames, scanFiles } from "./leak/scan";
 import { parseMessages } from "./parse/pipeline";
 import { buildData, writeData, type DataFiles } from "./publish/build";
@@ -168,8 +168,7 @@ async function ingestWith(
     log(`\n✗ ${reason}`);
     return { status: "failed", reason };
   };
-  const git = (...args: string[]) =>
-    execFileSync("git", args, { cwd: options.root, encoding: "utf8", stdio: "pipe" }).trim();
+  const git = (...args: string[]) => runGit(options.root, ...args).trim();
   const branch = options.branch ?? "main";
   const dataDir = join(options.root, "data");
 

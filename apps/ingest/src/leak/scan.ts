@@ -7,7 +7,7 @@
  *
  * @see docs/research/02-data-pipeline-and-privacy.md
  */
-import { execFileSync } from "node:child_process";
+import { runGit } from "../git";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 import { loadAliases } from "../aliases/aliases";
@@ -77,11 +77,7 @@ function filesUnder(dir: string): string[] {
  */
 export function filesToScan(root: string): string[] {
   const paths = existsSync(join(root, ".git"))
-    ? execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
-        cwd: root,
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
-      })
+    ? runGit(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
         .split("\0")
         .filter((path) => path !== "")
         .map((path) => join(root, path))
@@ -128,8 +124,7 @@ export function scanFiles(root: string, files: string[], rules: LeakRule[]): Fin
  * and a file staged for deletion is not scanned. Used by the pre-commit hook.
  */
 export function scanStaged(root: string, rules: LeakRule[]): Finding[] {
-  const git = (...args: string[]) =>
-    execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const git = (...args: string[]) => runGit(root, ...args);
   return git("ls-files", "-z")
     .split("\0")
     .filter((path) => path !== "" && isScanned(path))
