@@ -78,6 +78,28 @@ function firstPostSummary(manifest: DataFiles["manifest"]): string[] {
   );
 }
 
+/**
+ * Each player's new results, by game: one line per player, players and games by name, or
+ * "none".
+ */
+function newByPlayerSummary(
+  fresh: readonly { game: string; player: string }[],
+  manifest: DataFiles["manifest"],
+): string[] {
+  const names = new Map(manifest.players.map((player) => [player.id, player.name]));
+  const lines = [...Map.groupBy(fresh, (r) => names.get(r.player) ?? r.player)]
+    .toSorted(([a], [b]) => a.localeCompare(b))
+    .map(([name, results]) => {
+      const games = [...Map.groupBy(results, (r) => r.game)]
+        .toSorted(([a], [b]) => a.localeCompare(b))
+        .map(([game, ofGame]) => `${game} ${ofGame.length}`);
+      return `${name}: ${results.length} (${games.join(", ")})`;
+    });
+  return lines.length === 0
+    ? ["New by player  none"]
+    : lines.map((line, i) => `${i === 0 ? "New by player " : "              "} ${line}`);
+}
+
 /** Chat days, and the chat messages and media in them. */
 function chatSummary(days: readonly { messages: number; media: number }[]): string {
   const messages = days.reduce((n, d) => n + d.messages, 0);
@@ -270,6 +292,8 @@ async function ingestWith(
     // 5. Summary.
     const all = [...files.gameResults.values()].flatMap((f) => f.results);
     const perGame = Map.groupBy(all, (r) => r.game);
+    const fresh = all.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`));
+    const freshPerGame = Map.groupBy(fresh, (r) => r.game);
     summary = [
       "",
       `Imported       ${imported.read} messages, ${added} new (${sent(messages)} in all)`,
@@ -284,8 +308,9 @@ async function ingestWith(
         : []),
       ...[...perGame].map(
         ([game, results]) =>
-          `Results        ${game}: ${results.length}, ${results.filter((r) => !before.has(`${r.game}|${r.puzzle}|${r.player}`)).length} new`,
+          `Results        ${game}: ${results.length}, ${freshPerGame.get(game)?.length ?? 0} new`,
       ),
+      ...(perGame.size > 0 ? newByPlayerSummary(fresh, files.manifest) : []),
       ...removedSummary(before, all),
       ...(perGame.size === 0 ? ["Results        none"] : []),
       ...firstPostSummary(files.manifest),
